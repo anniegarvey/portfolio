@@ -2,9 +2,10 @@
 
 import { useDraggable } from "@dnd-kit/core";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { Clock, Inbox } from "lucide-react";
+import { ChevronDown, ChevronUp, Clock, Inbox } from "lucide-react";
 import { styled } from "next-yak";
 import { useId, useState } from "react";
+import { Button } from "@/components/Button";
 import {
   Select,
   SelectContent,
@@ -12,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/Select";
+import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import type { Activity } from "@/lib/energy-planner/schema";
 import {
   formatIdeaAge,
@@ -19,6 +21,7 @@ import {
   type IdeaSort,
   sortIdeas,
 } from "@/lib/energy-planner/utils";
+import { Modal } from "../../Modal";
 import {
   AvailableActivityCard,
   type DragHandleProps,
@@ -54,12 +57,23 @@ function getIdeaHelpers(ideas: Activity[]): string[] {
 interface IdeasShelfProps {
   ideas: Activity[];
   onEditActivity: (activity: Activity) => void;
+  // Held by the day planner, so it lasts across days until the page reloads
+  minimised: boolean;
+  onMinimisedChange: (minimised: boolean) => void;
 }
 
 // Unplanned one-offs, kept in view on the day plan so they aren't forgotten.
 // They're planned by dragging them into a zone.
-export function IdeasShelf({ ideas, onEditActivity }: IdeasShelfProps) {
+export function IdeasShelf({
+  ideas,
+  onEditActivity,
+  minimised,
+  onMinimisedChange,
+}: IdeasShelfProps) {
   const headingId = useId();
+  const contentId = useId();
+  const { removeActivity } = useEnergyPlanner();
+  const [ideaToDelete, setIdeaToDelete] = useState<Activity | null>(null);
   const [storedSort, setStoredSort] = useState<IdeaSort>(loadSort);
   const helpers = getIdeaHelpers(ideas);
   // A remembered helper may now be spelt differently on the ideas using it
@@ -82,14 +96,35 @@ export function IdeasShelf({ ideas, onEditActivity }: IdeasShelfProps) {
     }
   };
 
+  const confirmDelete = () => {
+    if (ideaToDelete) removeActivity(ideaToDelete.id);
+    setIdeaToDelete(null);
+  };
+
+  const requestDelete = (id: string) =>
+    setIdeaToDelete(ideas.find((idea) => idea.id === id) ?? null);
+
   return (
     <Shelf aria-labelledby={headingId} data-testid="ideas-shelf">
       <Header>
-        <Heading id={headingId}>
-          <Inbox aria-hidden size={16} />
-          Waiting to be planned ({ideas.length})
-        </Heading>
-        {ideas.length > 1 ? (
+        <TitleRow>
+          <Heading id={headingId}>
+            <Inbox aria-hidden size={16} />
+            Waiting to be planned ({ideas.length})
+          </Heading>
+          <Button
+            aria-controls={contentId}
+            aria-expanded={!minimised}
+            aria-label={minimised ? "Show ideas" : "Minimise ideas"}
+            onClick={() => onMinimisedChange(!minimised)}
+            size="icon"
+            title={minimised ? "Show ideas" : "Minimise ideas"}
+            variant="ghost"
+          >
+            {minimised ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+          </Button>
+        </TitleRow>
+        {!minimised && ideas.length > 1 ? (
           <Select onValueChange={handleSortChange} value={sort}>
             <SortTrigger aria-label="Sort ideas">
               <SelectValue />
@@ -109,22 +144,49 @@ export function IdeasShelf({ ideas, onEditActivity }: IdeasShelfProps) {
           </Select>
         ) : null}
       </Header>
-      {ideas.length === 0 ? (
-        <Empty>
-          Ideas you jot down wait here until you drag them into the day.
-        </Empty>
-      ) : (
-        <List>
-          {sortIdeas(ideas, sort).map((idea) => (
-            <DraggableIdea
-              age={formatIdeaAge(idea.createdAt, now)}
-              idea={idea}
-              key={idea.id}
-              onEdit={onEditActivity}
-            />
-          ))}
-        </List>
-      )}
+      <div hidden={minimised} id={contentId}>
+        {ideas.length === 0 ? (
+          <Empty>
+            Ideas you jot down wait here until you drag them into the day.
+          </Empty>
+        ) : (
+          <List>
+            {sortIdeas(ideas, sort).map((idea) => (
+              <DraggableIdea
+                age={formatIdeaAge(idea.createdAt, now)}
+                idea={idea}
+                key={idea.id}
+                onDelete={requestDelete}
+                onEdit={onEditActivity}
+              />
+            ))}
+          </List>
+        )}
+      </div>
+      <Modal
+        description="This can't be undone."
+        isOpen={!!ideaToDelete}
+        onClose={() => setIdeaToDelete(null)}
+        showDescription
+        title="Delete idea?"
+      >
+        <p>
+          Delete &ldquo;<strong>{ideaToDelete?.title}</strong>&rdquo; from your
+          ideas?
+        </p>
+        <ConfirmActions>
+          <Button
+            intent="secondary"
+            onClick={() => setIdeaToDelete(null)}
+            variant="outline"
+          >
+            Cancel
+          </Button>
+          <Button intent="danger" onClick={confirmDelete}>
+            Delete
+          </Button>
+        </ConfirmActions>
+      </Modal>
     </Shelf>
   );
 }
@@ -133,10 +195,12 @@ function DraggableIdea({
   idea,
   age,
   onEdit,
+  onDelete,
 }: {
   idea: Activity;
   age: string;
   onEdit: (activity: Activity) => void;
+  onDelete: (activityId: string) => void;
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, isDragging } =
     useDraggable({ id: `${IDEA_DRAG_PREFIX}${idea.id}` });
@@ -148,6 +212,7 @@ function DraggableIdea({
         activity={idea}
         age={age}
         dragHandleProps={{ attributes, listeners, ref: setActivatorNodeRef }}
+        onDelete={onDelete}
         onEdit={onEdit}
       />
     </IdeaItem>
@@ -159,11 +224,14 @@ export function IdeaCard({
   activity,
   age,
   onEdit,
+  onDelete,
   dragHandleProps,
 }: {
   activity: Activity;
   age: string;
   onEdit: (activity: Activity) => void;
+  // Left out of the copy drawn while dragging
+  onDelete?: (activityId: string) => void;
   dragHandleProps: DragHandleProps;
 }) {
   return (
@@ -178,6 +246,7 @@ export function IdeaCard({
           {age}
         </Age>
       }
+      onDelete={onDelete}
       onEdit={onEdit}
       showHelpers
     />
@@ -196,6 +265,12 @@ const Header = styled.div`
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+`;
+
+const TitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;
 
 const Heading = styled.h3`
@@ -241,4 +316,11 @@ const Empty = styled.p`
   margin: 0;
   font-size: 0.85rem;
   color: light-dark(var(--color-grey-600), var(--color-grey-400));
+`;
+
+const ConfirmActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
 `;

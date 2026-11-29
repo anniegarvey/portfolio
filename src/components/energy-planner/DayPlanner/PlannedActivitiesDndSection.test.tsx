@@ -50,10 +50,12 @@ function renderSection() {
       }
       dayContext="today"
       ideas={[activity("idea-1", "Repot the monstera")]}
+      ideasMinimised={false}
       onAddActivity={vi.fn()}
       onDragEnd={vi.fn()}
       onDragStart={vi.fn()}
       onEditActivity={vi.fn()}
+      onIdeasMinimisedChange={vi.fn()}
       onManageZones={vi.fn()}
       onMove={vi.fn()}
       onRemove={vi.fn()}

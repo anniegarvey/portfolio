@@ -62,4 +62,23 @@ for (const theme of ["light", "dark"] as const) {
       `ideas-shelf-${theme}.png`,
     );
   });
+
+  test(`ideas shelf minimised, ${theme}`, async ({ page }) => {
+    await openPlanner(page, theme);
+    const shelf = page.getByTestId("ideas-shelf");
+    await shelf.getByRole("button", { name: "Minimise ideas" }).click();
+    await expect(shelf).toHaveScreenshot(`ideas-shelf-minimised-${theme}.png`);
+  });
+
+  test(`delete idea dialog, ${theme}`, async ({ page }) => {
+    await openPlanner(page, theme);
+    await page
+      .getByRole("article")
+      .filter({ hasText: "Repot the monstera" })
+      .getByRole("button", { name: "Delete activity" })
+      .click();
+    await expect(
+      page.getByRole("dialog", { name: "Delete idea?" }),
+    ).toHaveScreenshot(`delete-idea-${theme}.png`);
+  });
 }
