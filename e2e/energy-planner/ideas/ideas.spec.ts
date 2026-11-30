@@ -71,6 +71,44 @@ test.describe("Jotting down and planning ideas", () => {
     ]);
   });
 
+  test("an idea can be deleted from the shelf", async ({ page }) => {
+    const shelf = page.getByTestId("ideas-shelf");
+    await shelf
+      .getByRole("article")
+      .filter({ hasText: "Repot the monstera" })
+      .getByRole("button", { name: "Delete activity" })
+      .click();
+    await page
+      .getByRole("dialog", { name: "Delete idea?" })
+      .getByRole("button", { name: "Delete" })
+      .click();
+
+    await expect(shelf.getByText("Repot the monstera")).toHaveCount(0);
+    await expect(
+      shelf.getByRole("heading", { name: "Waiting to be planned (1)" }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("Sort the photo backup")).toBeVisible();
+    await expect(page.getByText("Repot the monstera")).toHaveCount(0);
+  });
+
+  test("the shelf stays minimised across days until the page reloads", async ({
+    page,
+  }) => {
+    const shelf = page.getByTestId("ideas-shelf");
+    await shelf.getByRole("button", { name: "Minimise ideas" }).click();
+    await expect(shelf.getByText("Repot the monstera")).toBeHidden();
+
+    await page.getByRole("button", { name: "Next day" }).click();
+    await expect(
+      shelf.getByRole("button", { name: "Show ideas" }),
+    ).toBeVisible();
+    await expect(shelf.getByText("Repot the monstera")).toBeHidden();
+
+    await page.reload();
+    await expect(shelf.getByText("Repot the monstera")).toBeVisible();
+  });
+
   test("dragging an idea into a zone plans it there", async ({ page }) => {
     const handle = page.getByRole("button", {
       name: "Drag into the day: Sort the photo backup",

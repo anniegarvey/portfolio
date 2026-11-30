@@ -1,6 +1,7 @@
 import { DndContext } from "@dnd-kit/core";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { IdeasShelf } from "./IdeasShelf";
@@ -41,11 +42,24 @@ const IDEAS = [
 ];
 
 const onEdit = vi.fn();
+const removeActivity = vi.fn();
+
+function Shelf({ ideas }: { ideas: Activity[] }) {
+  const [minimised, setMinimised] = useState(false);
+  return (
+    <IdeasShelf
+      ideas={ideas}
+      minimised={minimised}
+      onEditActivity={onEdit}
+      onMinimisedChange={setMinimised}
+    />
+  );
+}
 
 function renderShelf(ideas = IDEAS) {
   return render(
     <DndContext>
-      <IdeasShelf ideas={ideas} onEditActivity={onEdit} />
+      <Shelf ideas={ideas} />
     </DndContext>,
   );
 }
@@ -74,8 +88,62 @@ describe("IdeasShelf", () => {
         { id: "social", label: "Social", color: "#f43f5e" },
         { id: "executive", label: "Executive", color: "#f97316" },
       ],
+      removeActivity,
       // biome-ignore lint/suspicious/noExplicitAny: test mock
     } as any);
+  });
+
+  it("minimises to its heading and opens again", async () => {
+    const user = userEvent.setup();
+    renderShelf();
+
+    await user.click(screen.getByRole("button", { name: "Minimise ideas" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Waiting to be planned (3)" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Repot the monstera")).not.toBeVisible();
+    expect(
+      screen.queryByRole("combobox", { name: "Sort ideas" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Show ideas" }));
+
+    expect(screen.getByText("Repot the monstera")).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Minimise ideas" }),
+    ).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("deletes an idea once confirmed", async () => {
+    const user = userEvent.setup();
+    renderShelf();
+    const card = screen.getByText("Repot the monstera").closest("article");
+
+    await user.click(
+      within(card as HTMLElement).getByRole("button", {
+        name: "Delete activity",
+      }),
+    );
+    const dialog = screen.getByRole("dialog", { name: "Delete idea?" });
+    expect(dialog).toHaveTextContent("Repot the monstera");
+    await user.click(within(dialog).getByRole("button", { name: "Delete" }));
+
+    expect(removeActivity).toHaveBeenCalledWith("Repot the monstera");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("keeps an idea when deleting is cancelled", async () => {
+    const user = userEvent.setup();
+    renderShelf();
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Delete activity" })[0],
+    );
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(removeActivity).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("explains itself when there are no ideas", () => {

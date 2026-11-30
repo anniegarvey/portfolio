@@ -237,6 +237,8 @@ export function DayPlanner({
 
   const [isWellnessConfigOpen, setIsWellnessConfigOpen] = useState(false);
   const [movedActivity, setMovedActivity] = useState<Activity | null>(null);
+  // Kept here, not stored, so it survives changing day but not a reload
+  const [ideasMinimised, setIdeasMinimised] = useState(false);
 
   const handleMove = (instanceId: string, date: string) => {
     const moved = resolvedActivities.find((r) => r.instance.id === instanceId);
@@ -317,10 +319,12 @@ export function DayPlanner({
         activitiesByZone={activitiesByZone}
         dayContext={dayContext}
         ideas={dayContext === "past" ? undefined : availableActivities}
+        ideasMinimised={ideasMinimised}
         onAddActivity={handleOpenModalForZone}
         onDragEnd={handleDragEnd}
         onDragStart={handleDragStart}
         onEditActivity={onEditActivity}
+        onIdeasMinimisedChange={setIdeasMinimised}
         onManageZones={handleManageZones}
         onMove={handleMove}
         onRemove={removeFromPlan}

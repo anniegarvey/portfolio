@@ -33,6 +33,8 @@ interface PlannedActivitiesDndSectionProps {
   // Unplanned one-offs for the shelf; left out on days that can't be planned
   ideas?: Activity[];
   activeIdea: Activity | null;
+  ideasMinimised: boolean;
+  onIdeasMinimisedChange: (minimised: boolean) => void;
   sensors: SensorDescriptor<SensorOptions>[];
   onDragStart: (event: DragOverEvent) => void;
   onDragEnd: (event: DragEndEvent) => void;
@@ -51,6 +53,8 @@ export function PlannedActivitiesDndSection({
   activeResolved,
   ideas,
   activeIdea,
+  ideasMinimised,
+  onIdeasMinimisedChange,
   sensors,
   onDragStart,
   onDragEnd,
@@ -123,7 +127,12 @@ export function PlannedActivitiesDndSection({
           ))}
         </ZonesContainer>
         {ideas ? (
-          <IdeasShelf ideas={ideas} onEditActivity={onEditActivity} />
+          <IdeasShelf
+            ideas={ideas}
+            minimised={ideasMinimised}
+            onEditActivity={onEditActivity}
+            onMinimisedChange={onIdeasMinimisedChange}
+          />
         ) : null}
         <DragOverlay>
           {activeIdea ? (
