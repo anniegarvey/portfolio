@@ -11,6 +11,9 @@ vi.mock("@/hooks/useActivityReminders", () => ({
 }));
 
 vi.mock("@/lib/energy-planner/context");
+vi.mock("@/components/energy-planner/DriveBackup", () => ({
+  DriveBackup: () => null,
+}));
 vi.mock("@/components/energy-planner/ImportExport", () => ({
   ImportExport: () => <div data-testid="import-export">ImportExport</div>,
 }));
