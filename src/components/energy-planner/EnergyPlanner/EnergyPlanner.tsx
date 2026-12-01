@@ -161,7 +161,11 @@ const WellnessLink = styled(Link)`
   align-items: center;
   justify-content: center;
   gap: 8px;
+  /* Matches the small Button beside it: browsers give buttons the system
+     font rather than the page's, and the sm size a 44px touch target. */
+  min-height: 44px;
   padding: 6px 12px;
+  font-family: system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   border-radius: 6px;
