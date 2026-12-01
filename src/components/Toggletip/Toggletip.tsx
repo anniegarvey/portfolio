@@ -17,6 +17,8 @@ interface ToggletipProps {
    * a box that clips what spills out of it, such as a dialog.
    */
   align?: "center" | "start";
+  /** Trigger button size. "md" by default. */
+  size?: "sm" | "md";
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -26,6 +28,7 @@ export function Toggletip({
   label = "About",
   icon = <Info aria-hidden size={16} />,
   align = "center",
+  size = "md",
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -84,6 +87,7 @@ export function Toggletip({
         intent="secondary"
         leftIcon={icon}
         onClick={() => setOpen((v) => !v)}
+        size={size}
         variant="outline"
       >
         {label}

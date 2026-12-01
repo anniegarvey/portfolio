@@ -6,10 +6,12 @@ import {
   forgetDrive,
   hashBackup,
   loadDriveState,
+  loadSyncBase,
   loadToken,
   requestToken,
   revokeToken,
   saveDriveState,
+  saveSyncBase,
   uploadBackup,
 } from "./driveBackup";
 
@@ -44,11 +46,18 @@ describe("local state", () => {
     expect(loadDriveState()).toEqual({ connected: false });
   });
 
-  it("forgets the connection and token", () => {
+  it("forgets the connection, token and sync history", async () => {
     saveDriveState({ connected: true });
     localStorage.setItem("drive-backup-token", "{}");
-    forgetDrive();
+    await saveSyncBase(backup(1));
+    await forgetDrive();
     expect(localStorage.length).toBe(0);
+    await expect(loadSyncBase()).resolves.toBeUndefined();
+  });
+
+  it("keeps the backup both sides last agreed on", async () => {
+    await saveSyncBase(backup(7));
+    await expect(loadSyncBase()).resolves.toEqual(backup(7));
   });
 
   it("gives no token when none is saved or it is corrupt", () => {
@@ -61,6 +70,12 @@ describe("local state", () => {
 describe("hashBackup", () => {
   it("ignores when the backup was made", () => {
     expect(hashBackup(backup(1, "a"))).toBe(hashBackup(backup(1, "b")));
+  });
+
+  it("ignores the order of fields", () => {
+    const a = { version: "", exportDate: "", data: { points: 1, zones: null } };
+    const b = { version: "", exportDate: "", data: { zones: null, points: 1 } };
+    expect(hashBackup(a as never)).toBe(hashBackup(b as never));
   });
 
   it("changes when the data does", () => {
@@ -96,14 +111,13 @@ describe("Drive files", () => {
   });
 
   it("creates the file in the app folder on first upload", async () => {
-    fetchMock
-      .mockReturnValueOnce(json({ files: [] }))
-      .mockReturnValue(json({}));
+    const file = { id: "f1", modifiedTime: "t1" };
+    fetchMock.mockReturnValue(json(file));
 
-    await uploadBackup("tok", '{"a":1}');
+    await expect(uploadBackup("tok", '{"a":1}', null)).resolves.toEqual(file);
 
-    const [url, init] = fetchMock.mock.calls[1];
-    expect(url).toContain("uploadType=multipart");
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toContain("uploadType=multipart&fields=id,modifiedTime");
     expect(init.method).toBe("POST");
     const metadata = (init.body as FormData).get("metadata");
     const text = await new Promise<string>((resolve) => {
@@ -118,14 +132,15 @@ describe("Drive files", () => {
   });
 
   it("replaces the file once it exists", async () => {
-    fetchMock
-      .mockReturnValueOnce(json({ files: [{ id: "f1", modifiedTime: "" }] }))
-      .mockReturnValue(json({}));
+    const file = { id: "f1", modifiedTime: "t2" };
+    fetchMock.mockReturnValue(json(file));
 
-    await uploadBackup("tok", '{"a":1}');
+    await expect(
+      uploadBackup("tok", '{"a":1}', { id: "f1", modifiedTime: "t1" }),
+    ).resolves.toEqual(file);
 
-    const [url, init] = fetchMock.mock.calls[1];
-    expect(url).toContain("/f1?uploadType=media");
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toContain("/f1?uploadType=media&fields=id,modifiedTime");
     expect(init).toMatchObject({ method: "PATCH", body: '{"a":1}' });
   });
 
