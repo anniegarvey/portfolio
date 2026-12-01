@@ -4,6 +4,12 @@ import {
   loadBonsaiState,
   saveBonsaiState,
 } from "@/lib/bonsai/storage";
+import { loadPresets, savePresets } from "@/lib/drift/presets";
+import {
+  DEFAULT_SETTINGS as DEFAULT_DRIFT_SETTINGS,
+  loadSettings as loadDriftSettings,
+  saveSettings as saveDriftSettings,
+} from "@/lib/drift/settings";
 import {
   clearAll,
   fetchActivities,
@@ -19,6 +25,11 @@ import {
   loadGladeState,
   saveGladeState,
 } from "@/lib/glade/storage";
+import {
+  loadMeadowmereState,
+  saveMeadowmereState,
+} from "@/lib/meadowmere/storage";
+import { makeMeadowmereState } from "@/lib/meadowmere/testFixtures";
 import { POINTS_STORAGE_KEY } from "@/lib/points/keys";
 import { loadPointsMultiplier, recordRestart } from "@/lib/points/prestige";
 import {
@@ -26,6 +37,8 @@ import {
   fetchWellnessEntries,
 } from "@/lib/wellness/storage";
 import {
+  applyBackupData,
+  createBackupData,
   exportEnergyPlannerData,
   importEnergyPlannerData,
 } from "./ImportExport.utils";
@@ -98,7 +111,7 @@ describe("exportEnergyPlannerData", () => {
     return new Promise<void>((resolve) => {
       reader.onload = () => {
         const exportedData = JSON.parse(reader.result as string);
-        expect(exportedData).toHaveProperty("version", "8.0.0");
+        expect(exportedData).toHaveProperty("version", "9.0.0");
         expect(exportedData).toHaveProperty("exportDate");
         expect(exportedData.data).toHaveProperty("oneOffActivities");
         expect(exportedData.data).toHaveProperty("repeatingActivities");
@@ -110,6 +123,7 @@ describe("exportEnergyPlannerData", () => {
         expect(exportedData.data).toHaveProperty("bonsaiGameState", null);
         expect(exportedData.data).toHaveProperty("gladeGameState", null);
         expect(exportedData.data).toHaveProperty("pointsPrestige", null);
+        expect(exportedData.data).toHaveProperty("meadowmereGameState", null);
         resolve();
       };
     });
@@ -635,5 +649,63 @@ describe("importEnergyPlannerData - data handling", () => {
 
     await expect(importEnergyPlannerData(file)).resolves.toBeUndefined();
     expect(reloadSpy).toHaveBeenCalled();
+  });
+});
+
+describe("createBackupData and applyBackupData", () => {
+  beforeEach(async () => {
+    await clearAll();
+    localStorage.clear();
+  });
+
+  it("round-trips Meadowmere and Drift", async () => {
+    const meadowmere = makeMeadowmereState();
+    const drift = { ...DEFAULT_DRIFT_SETTINGS, swirl: 0.9 };
+    const presets = [{ name: "Calm", settings: drift }];
+    saveMeadowmereState(meadowmere);
+    saveDriftSettings(drift);
+    savePresets(presets);
+
+    const backup = await createBackupData();
+    expect(backup.version).toBe("9.0.0");
+    localStorage.clear();
+    await applyBackupData(backup);
+
+    expect(loadMeadowmereState()).toEqual(meadowmere);
+    expect(loadDriftSettings()).toEqual(drift);
+    expect(loadPresets()).toEqual(presets);
+  });
+
+  it("throws for an invalid meadowmere game state", async () => {
+    await expect(
+      applyBackupData({
+        version: "9.0.0",
+        exportDate: "",
+        data: { meadowmereGameState: { plots: "nope" } },
+      } as never),
+    ).rejects.toThrow("Invalid meadowmere game state in backup file.");
+  });
+
+  it("throws for invalid drift settings", async () => {
+    await expect(
+      applyBackupData({
+        version: "9.0.0",
+        exportDate: "",
+        data: { driftSettings: "nope" },
+      } as never),
+    ).rejects.toThrow("Invalid drift settings in backup file.");
+  });
+
+  it("leaves Drift alone for backups older than v9", async () => {
+    const drift = { ...DEFAULT_DRIFT_SETTINGS, swirl: 0.9 };
+    saveDriftSettings(drift);
+
+    await applyBackupData({
+      version: "8.0.0",
+      exportDate: "",
+      data: {},
+    } as never);
+
+    expect(loadDriftSettings()).toEqual(drift);
   });
 });

@@ -6,6 +6,7 @@ import { styled } from "next-yak";
 import { useEffect, useRef, useState } from "react";
 import { CreateActivity } from "@/components/energy-planner/CreateActivity";
 import { DayPlanner } from "@/components/energy-planner/DayPlanner";
+import { DriveBackup } from "@/components/energy-planner/DriveBackup";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
 import { ImportExport } from "@/components/energy-planner/ImportExport";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
@@ -111,6 +112,7 @@ export function EnergyPlanner() {
             <Heart size={14} />
             Wellness
           </WellnessLink>
+          <DriveBackup />
           <ImportExport />
         </ActionRow>
       </PageHeader>
