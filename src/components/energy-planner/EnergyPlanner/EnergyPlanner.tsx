@@ -8,7 +8,6 @@ import { CreateActivity } from "@/components/energy-planner/CreateActivity";
 import { DayPlanner } from "@/components/energy-planner/DayPlanner";
 import { DriveBackup } from "@/components/energy-planner/DriveBackup";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
-import { ImportExport } from "@/components/energy-planner/ImportExport";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { Toggletip } from "@/components/Toggletip";
@@ -107,13 +106,15 @@ export function EnergyPlanner() {
       <PageHeader>
         <PageTitle>Energy Planner</PageTitle>
         <ActionRow>
-          <Toggletip content="Plan your day according to your energy levels. Based on extended Spoon Theory." />
+          <Toggletip
+            content="Plan your day according to your energy levels. Based on extended Spoon Theory."
+            size="sm"
+          />
           <WellnessLink href="/energy-planner/wellness">
             <Heart size={14} />
             Wellness
           </WellnessLink>
           <DriveBackup />
-          <ImportExport />
         </ActionRow>
       </PageHeader>
 
@@ -160,7 +161,11 @@ const WellnessLink = styled(Link)`
   align-items: center;
   justify-content: center;
   gap: 8px;
+  /* Matches the small Button beside it: browsers give buttons the system
+     font rather than the page's, and the sm size a 44px touch target. */
+  min-height: 44px;
   padding: 6px 12px;
+  font-family: system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   border-radius: 6px;

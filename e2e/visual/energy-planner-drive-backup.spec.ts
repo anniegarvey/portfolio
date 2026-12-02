@@ -49,4 +49,18 @@ for (const theme of ["light", "dark"] as const) {
     await expect(panel).toContainText("5 minutes ago");
     await expect(panel).toHaveScreenshot(`drive-connected-${theme}.png`);
   });
+
+  test(`planner header on a phone, ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await openBackup(page, theme, false);
+    // Close the panel: this shot is the row of buttons under the title.
+    await page.getByRole("button", { name: "Backup" }).click();
+    const title = page.getByRole("heading", {
+      name: "Energy Planner",
+      level: 1,
+    });
+    await expect(title.locator("..")).toHaveScreenshot(
+      `planner-header-phone-${theme}.png`,
+    );
+  });
 }

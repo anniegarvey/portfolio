@@ -1,9 +1,10 @@
+import { createStore, del, get, set } from "idb-keyval";
 import type { EnergyPlannerExportData } from "@/components/energy-planner/ImportExport/ImportExport.utils";
 
 /**
- * Backup to a hidden app folder in the user's own Google Drive. Only this
- * app can see the folder, and the data goes straight from the browser to
- * Google, never through our server.
+ * Backup and sync through a hidden app folder in the user's own Google
+ * Drive. Only this app can see the folder, and the data goes straight from
+ * the browser to Google, never through our server.
  */
 
 const SCOPE = "https://www.googleapis.com/auth/drive.appdata";
@@ -23,6 +24,8 @@ export interface DriveBackupState {
   lastBackupAt?: string;
   /** Fingerprint of the data last uploaded, so it isn't sent again unchanged. */
   lastBackupHash?: string;
+  /** When the Drive copy last matched this device, to spot other devices' changes. */
+  remoteModifiedTime?: string;
 }
 
 export interface DriveBackupFile {
@@ -67,14 +70,39 @@ function saveToken(token: string, expiresInSeconds: number): void {
   );
 }
 
-export function forgetDrive(): void {
+export function forgetDrive(): Promise<void> {
   localStorage.removeItem(STATE_KEY);
   localStorage.removeItem(TOKEN_KEY);
+  return del(BASE_KEY, baseStore());
 }
 
-/** A short fingerprint of a backup's data, ignoring when it was made. */
+// The backup this device and Drive last agreed on: the base that a sync
+// merges both sides' changes against. Kept in IndexedDB, as it can be large.
+const BASE_KEY = "base";
+let store: ReturnType<typeof createStore> | null = null;
+const baseStore = () => {
+  store ??= createStore("drive-sync", "data");
+  return store;
+};
+
+export function loadSyncBase(): Promise<EnergyPlannerExportData | undefined> {
+  return get(BASE_KEY, baseStore());
+}
+
+export function saveSyncBase(backup: EnergyPlannerExportData): Promise<void> {
+  return set(BASE_KEY, backup, baseStore());
+}
+
+/** A short fingerprint of a backup's data, ignoring when it was made and field order. */
 export function hashBackup(backup: EnergyPlannerExportData): string {
-  const text = JSON.stringify(backup.data);
+  // Keys sorted, so a merge that only reorders fields reads as unchanged.
+  const text = JSON.stringify(backup.data, (_key, value) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(
+          Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)),
+        )
+      : value,
+  );
   let hash = 5381;
   for (let i = 0; i < text.length; i++) {
     hash = (hash * 33) ^ text.charCodeAt(i);
@@ -186,16 +214,27 @@ export async function findBackupFile(
   return files[0] ?? null;
 }
 
-/** Replaces the backup in Drive, creating it on first use. */
-export async function uploadBackup(token: string, json: string): Promise<void> {
-  const existing = await findBackupFile(token);
+/**
+ * Replaces the backup in Drive (the `existing` file), or creates it on
+ * first use. Resolves to the file as Drive now has it.
+ */
+export async function uploadBackup(
+  token: string,
+  json: string,
+  existing: DriveBackupFile | null,
+): Promise<DriveBackupFile> {
+  const fields = "fields=id,modifiedTime";
   if (existing) {
-    await drive(`${UPLOAD_URL}/${existing.id}?uploadType=media`, token, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: json,
-    });
-    return;
+    const response = await drive(
+      `${UPLOAD_URL}/${existing.id}?uploadType=media&${fields}`,
+      token,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: json,
+      },
+    );
+    return (await response.json()) as DriveBackupFile;
   }
   const body = new FormData();
   body.append(
@@ -206,10 +245,12 @@ export async function uploadBackup(token: string, json: string): Promise<void> {
     ),
   );
   body.append("file", new Blob([json], { type: "application/json" }));
-  await drive(`${UPLOAD_URL}?uploadType=multipart`, token, {
-    method: "POST",
-    body,
-  });
+  const response = await drive(
+    `${UPLOAD_URL}?uploadType=multipart&${fields}`,
+    token,
+    { method: "POST", body },
+  );
+  return (await response.json()) as DriveBackupFile;
 }
 
 export async function downloadBackup(
