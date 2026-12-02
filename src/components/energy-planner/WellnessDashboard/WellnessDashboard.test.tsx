@@ -156,7 +156,7 @@ describe("WellnessDashboard", () => {
         ],
       });
       const list = screen.getByRole("list", { name: /wellness entries/i });
-      expect(within(list).getByText("05/01/24")).toBeInTheDocument();
+      expect(within(list).getByText("Friday 5 January")).toBeInTheDocument();
       expect(within(list).getByText("4")).toBeInTheDocument();
       expect(within(list).getByText(metricA.label)).toBeInTheDocument();
     });
@@ -178,8 +178,8 @@ describe("WellnessDashboard", () => {
       });
       const list = screen.getByRole("list", { name: /wellness entries/i });
       const items = within(list).getAllByRole("listitem");
-      expect(items[0]).toHaveTextContent("08/01/24");
-      expect(items[1]).toHaveTextContent("01/01/24");
+      expect(items[0]).toHaveTextContent("Monday 8 January");
+      expect(items[1]).toHaveTextContent("Monday 1 January");
     });
 
     it("calls deleteEntry with the correct id when delete is clicked", async () => {
@@ -240,7 +240,7 @@ describe("WellnessDashboard", () => {
       expect(
         screen.getByRole("list", { name: /wellness entries/i }),
       ).toBeInTheDocument();
-      expect(screen.getByText("05/01/24")).toBeInTheDocument();
+      expect(screen.getByText("Friday 5 January")).toBeInTheDocument();
     });
 
     it("does not show delete buttons in preserved history (read-only)", () => {
@@ -327,5 +327,114 @@ describe("WellnessDashboard", () => {
         screen.queryByText("Wellness Check Settings"),
       ).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("WellnessDashboard – reworked history", () => {
+  const burnout = {
+    enabled: true,
+    signs: [],
+    amberAt: 5,
+    redAt: 11,
+    levels: { daily: [], weekly: [], afterBurnout: [] },
+  };
+  const sign = (
+    id: string,
+    label: string,
+    category: "physical" | "cognitive",
+  ) => ({
+    id,
+    label,
+    category,
+  });
+  const entries = [
+    {
+      id: "e1",
+      date: "2024-01-30",
+      metrics: [{ metricId: metricA.id, label: metricA.label, value: 2 }],
+      note: "Rough week",
+      burnout: {
+        ticked: [
+          sign("a", "Brain fog", "cognitive"),
+          sign("b", "Headaches", "physical"),
+        ],
+        outOf: 32,
+        zone: "amber" as const,
+      },
+    },
+    {
+      id: "e2",
+      date: "2024-02-06",
+      metrics: [{ metricId: metricA.id, label: metricA.label, value: null }],
+      burnout: {
+        ticked: [sign("a", "Brain fog", "cognitive")],
+        outOf: 32,
+        zone: "green" as const,
+      },
+    },
+  ];
+
+  it("groups entries under month headings, newest first", () => {
+    renderDashboard({ entries });
+    const headings = screen
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent);
+    expect(headings).toEqual(
+      expect.arrayContaining(["February 2024", "January 2024"]),
+    );
+    expect(headings.indexOf("February 2024")).toBeLessThan(
+      headings.indexOf("January 2024"),
+    );
+  });
+
+  it("shows each entry's zone, sign count, ticked signs by category and note", () => {
+    renderDashboard({ entries });
+    const list = screen.getByRole("list", { name: /wellness entries/i });
+    expect(within(list).getByText(/Amber · 2 signs/)).toBeInTheDocument();
+    expect(within(list).getByText(/Green · 1 sign$/)).toBeInTheDocument();
+    expect(
+      within(list).getByText("Warning signs ticked (2 of 32)"),
+    ).toBeInTheDocument();
+    expect(within(list).getAllByText("Cognitive").length).toBeGreaterThan(0);
+    expect(within(list).getByText("Headaches")).toBeInTheDocument();
+    expect(within(list).getByText("Rough week")).toBeInTheDocument();
+  });
+
+  it("summarises the latest check in the overview", () => {
+    renderDashboard({ entries, config: { ...makeCtx().config, burnout } });
+    const overview = screen.getByRole("region", { name: "Overview" });
+    expect(overview).toHaveTextContent("Checks logged2");
+    expect(overview).toHaveTextContent("Last check6 Feb");
+    expect(overview).toHaveTextContent("Burnout zoneGreen");
+  });
+
+  it("says the next check is due now while one is pending", () => {
+    renderDashboard({ entries, isPending: true });
+    expect(screen.getByRole("region", { name: "Overview" })).toHaveTextContent(
+      "Next checkDue now",
+    );
+  });
+
+  it("charts burnout warning signs when entries have them", () => {
+    renderDashboard({ entries, config: { ...makeCtx().config, burnout } });
+    expect(
+      screen.getByRole("img", { name: "Burnout warning signs over time" }),
+    ).toBeInTheDocument();
+  });
+
+  it("invites setup when there is no burnout check-in, and saves it", async () => {
+    const user = userEvent.setup();
+    const ctx = renderDashboard();
+    await user.click(screen.getByRole("button", { name: "Set it up" }));
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(ctx.saveConfig).not.toHaveBeenCalled();
+  });
+
+  it("does not invite setup once a check-in exists", () => {
+    renderDashboard({ config: { ...makeCtx().config, burnout } });
+    expect(
+      screen.queryByRole("button", { name: "Set it up" }),
+    ).not.toBeInTheDocument();
   });
 });

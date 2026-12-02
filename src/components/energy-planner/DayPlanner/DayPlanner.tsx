@@ -5,7 +5,10 @@ import Link from "next/link";
 import { styled } from "next-yak";
 import { type RefObject, use, useEffect, useState } from "react";
 import { Button } from "@/components/Button";
-import { WellnessCheckCard } from "@/components/energy-planner/WellnessCheckCard";
+import {
+  WellnessCheckCard,
+  WellnessCheckDone,
+} from "@/components/energy-planner/WellnessCheckCard";
 import { WellnessConfigModal } from "@/components/energy-planner/WellnessConfigModal";
 import { QUERIES } from "@/lib/constants";
 import { WellnessCheckContext } from "@/lib/wellness/context";
@@ -95,9 +98,11 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
 
   if (ctx.currentPeriodEntry && ctx.config.enabled) {
     return (
-      <WellnessAmendButton onClick={() => setIsAmending(true)} type="button">
-        Edit today&apos;s check
-      </WellnessAmendButton>
+      <WellnessCheckDone
+        burnout={ctx.config.burnout}
+        entry={ctx.currentPeriodEntry}
+        onEdit={() => setIsAmending(true)}
+      />
     );
   }
 
@@ -428,22 +433,6 @@ const WellnessUndoActions = styled.div`
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
-`;
-
-const WellnessAmendButton = styled.button`
-  background: none;
-  border: none;
-  color: light-dark(var(--color-primary-600), var(--color-primary-400));
-  cursor: pointer;
-  font-size: 0.8rem;
-  padding: 0;
-  align-self: flex-start;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
 `;
 
 const Warning = styled.div`
