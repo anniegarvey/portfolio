@@ -422,6 +422,27 @@ export function useDayPlan(
     setBasePlan((prev) => ({ ...prev, dailyCapacity: capacity }));
   }, []);
 
+  // Records a reading at this moment; the latest reading is the capacity the
+  // day is planned against
+  const recordCapacityReading = useCallback(
+    (capacity: DayPlan["dailyCapacity"], changedBy?: string[]) => {
+      setBasePlan((prev) => ({
+        ...prev,
+        dailyCapacity: capacity,
+        capacityReadings: [
+          ...(prev.capacityReadings ?? []),
+          {
+            id: uuidv4(),
+            at: new Date().toISOString(),
+            capacity,
+            ...(changedBy?.length ? { changedBy } : {}),
+          },
+        ],
+      }));
+    },
+    [],
+  );
+
   const resolveActivities = useCallback(
     (activityMap: Map<string, Activity>): ResolvedActivity[] => {
       return dayPlan.plannedInstances.flatMap((instance) => {
@@ -443,6 +464,7 @@ export function useDayPlan(
     goToNextDay,
     goToToday,
     setDailyCapacity,
+    recordCapacityReading,
     addActivityToDayPlan,
     removeFromPlan,
     toggleActivityCompletion,

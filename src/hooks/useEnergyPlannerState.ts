@@ -1,13 +1,19 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import type { Activity, ResolvedActivity } from "@/lib/energy-planner/schema";
+import type {
+  Activity,
+  CapacityReading,
+  ResolvedActivity,
+} from "@/lib/energy-planner/schema";
 import { validateEnergyCapacity } from "@/lib/energy-planner/utils";
 import { useActivities } from "./useActivities";
 import { useAvailableActivities } from "./useAvailableActivities";
 import { useDayPlan } from "./useDayPlan";
 import { useEnergyTypes } from "./useEnergyTypes";
 import { useZones } from "./useZones";
+
+const EMPTY_READINGS: CapacityReading[] = [];
 
 export function useEnergyPlannerState() {
   const {
@@ -32,6 +38,7 @@ export function useEnergyPlannerState() {
     goToNextDay,
     goToToday,
     setDailyCapacity,
+    recordCapacityReading,
     addActivityToDayPlan,
     removeFromPlan: removeFromPlanBase,
     toggleActivityCompletion,
@@ -235,6 +242,8 @@ export function useEnergyPlannerState() {
     removeActivity,
     dailyCapacity: dayPlan.dailyCapacity,
     setDailyCapacity,
+    capacityReadings: dayPlan.capacityReadings ?? EMPTY_READINGS,
+    recordCapacityReading,
     currentDate,
     dayPlan,
     resolvedActivities,
