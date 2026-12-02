@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildEntry, isEntryFilled } from "./entry";
-import type { WellnessConfig } from "./schema";
+import type { WarningSign, WellnessConfig } from "./schema";
 import { DEFAULT_WELLNESS_METRICS } from "./schema";
 
 const BASE_CONFIG: WellnessConfig = {
@@ -98,5 +98,59 @@ describe("buildEntry", () => {
     const entry = buildEntry(BASE_CONFIG, { [METRIC_ID]: 5 }, "", "2026-01-01");
     expect(entry.metrics).toHaveLength(1);
     expect(entry.metrics[0].value).toBe(5);
+  });
+});
+
+describe("buildEntry with a burnout check-in", () => {
+  const signs: WarningSign[] = [
+    { id: "a", label: "Brain fog", category: "cognitive" },
+    { id: "b", label: "Withdrawing", category: "behavioural" },
+    { id: "c", label: "Headaches", category: "physical" },
+  ];
+  const withBurnout = (enabled: boolean): WellnessConfig => ({
+    ...BASE_CONFIG,
+    burnout: {
+      enabled,
+      signs,
+      amberAt: 2,
+      redAt: 3,
+      levels: { daily: [], weekly: [], afterBurnout: [] },
+    },
+  });
+
+  it("snapshots the ticked signs, checklist size and zone", () => {
+    const entry = buildEntry(withBurnout(true), {}, "", "2026-01-05", [
+      "a",
+      "c",
+    ]);
+    expect(entry.burnout).toEqual({
+      ticked: [signs[0], signs[2]],
+      outOf: 3,
+      zone: "amber",
+    });
+  });
+
+  it("records a green check-in when nothing is ticked", () => {
+    const entry = buildEntry(withBurnout(true), {}, "", "2026-01-05");
+    expect(entry.burnout).toEqual({ ticked: [], outOf: 3, zone: "green" });
+  });
+
+  it("ignores ids that are no longer on the checklist", () => {
+    const entry = buildEntry(withBurnout(true), {}, "", "2026-01-05", [
+      "gone",
+      "b",
+    ]);
+    expect(entry.burnout?.ticked).toEqual([signs[1]]);
+  });
+
+  it("leaves burnout off the entry when the check-in is turned off", () => {
+    const entry = buildEntry(withBurnout(false), {}, "", "2026-01-05", ["a"]);
+    expect(entry.burnout).toBeUndefined();
+  });
+});
+
+describe("isEntryFilled with a burnout check-in", () => {
+  it("counts an empty form as filled when the check-in is on", () => {
+    expect(isEntryFilled({ m: null }, "", true)).toBe(true);
   });
 });

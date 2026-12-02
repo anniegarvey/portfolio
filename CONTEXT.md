@@ -86,6 +86,20 @@ The captured record for one filled check, dated to the day it was filled in (the
 
 _Avoid_: "mood log", "journal entry" (a wellness entry is structured ratings, not prose).
 
+**Burnout check-in**
+An opt-in part of the **Wellness check**, set up once through a short guided flow. When on, each check also asks which **Warning signs** the user has noticed, and the count lands in a **Burnout zone**. Shares the check's schedule; it has no cadence of its own.
+
+**Warning sign**
+One item on the burnout checklist, in one of four categories (physical, emotional, cognitive, behavioural). Starts from a default list of 32 taken from a burnout early-warning sheet; the user can remove any and add their own.
+
+**Burnout zone**
+Green, amber or red, from how many **Warning signs** were ticked against two user-set thresholds (`amberAt`, `redAt`; defaults 5 and 11, matching the sheet's "under 5 / 5–10 / over 10"). Snapshotted on the **Wellness entry** with the ticked signs, so history doesn't shift when thresholds change.
+
+**Recovery level**
+The user's own self-care ideas at three depths: Level 1 daily recovery, Level 2 weekly recovery, Level 3 after burnout. Each **Burnout zone** points to one level (green → daily, amber → weekly, red → after burnout), and the check shows the user's ideas for it.
+
+_Avoid_: "self-care tier", "traffic light score".
+
 ---
 
 ## Bonsai Garden
