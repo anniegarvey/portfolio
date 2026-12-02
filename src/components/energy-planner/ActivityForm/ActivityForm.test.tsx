@@ -369,7 +369,10 @@ describe("ActivityForm", () => {
     fireEvent.change(screen.getByPlaceholderText(/Do Laundry/i), {
       target: { value: "Repeater" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Add Activity/i }));
+    // Submit stays disabled until the planner finishes loading
+    const submit = screen.getByRole("button", { name: /Add Activity/i });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
 
     await waitFor(() => {
       expect(storageMock.storeActivities).toHaveBeenCalledWith(
@@ -625,7 +628,10 @@ describe("ActivityForm", () => {
       target: { value: "Contextual Activity" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Add Activity/i }));
+    // Submit stays disabled until the planner finishes loading
+    const submit = screen.getByRole("button", { name: /Add Activity/i });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
 
     // The activity is immediately planned when there is a zone context,
     // so it ends up in the day plan rather than the available activities pool.
