@@ -9,11 +9,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   applyBackupData,
   createBackupData,
+  type EnergyPlannerExportData,
 } from "@/components/energy-planner/ImportExport/ImportExport.utils";
 import * as drive from "@/lib/energy-planner/driveBackup";
 import { DriveBackup } from ".";
-import { AUTO_BACKUP_INTERVAL_MS } from "./useDriveBackup";
+import { AUTO_SYNC_INTERVAL_MS } from "./useDriveBackup";
 
+vi.mock("@/components/energy-planner/ImportExport", () => ({
+  ImportExport: () => <div>Export Import</div>,
+}));
 vi.mock("@/components/energy-planner/ImportExport/ImportExport.utils");
 vi.mock("@/lib/energy-planner/driveBackup", async (importOriginal) => ({
   ...(await importOriginal<typeof drive>()),
@@ -25,9 +29,25 @@ vi.mock("@/lib/energy-planner/driveBackup", async (importOriginal) => ({
   downloadBackup: vi.fn(),
 }));
 
-const file = { id: "f1", modifiedTime: "2026-11-29T09:00:00.000Z" };
-let points = 1;
+/** This device's data, as createBackupData sees it. */
+let local: Record<string, unknown>;
+/** The copy in Drive, if any. */
+let remote: { id: string; modifiedTime: string; backup: string } | null;
+let revision = 0;
 const reload = vi.fn();
+
+const backup = (data: Record<string, unknown>) =>
+  ({ version: "9.0.0", exportDate: "", data }) as EnergyPlannerExportData;
+
+/** Another device uploads to Drive. */
+function otherDeviceUploads(data: Record<string, unknown>) {
+  revision += 1;
+  remote = {
+    id: "f1",
+    modifiedTime: `2026-12-01T10:00:0${revision}.000Z`,
+    backup: JSON.stringify(backup(data)),
+  };
+}
 
 function config(body: unknown) {
   vi.stubGlobal(
@@ -43,24 +63,61 @@ function giveToken() {
   );
 }
 
+function setVisibility(state: "visible" | "hidden") {
+  Object.defineProperty(document, "visibilityState", {
+    value: state,
+    configurable: true,
+  });
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+
 async function openPanel() {
   render(<DriveBackup />);
   fireEvent.click(await screen.findByRole("button", { name: "Backup" }));
 }
 
+/** Connected, in step with a Drive copy holding `data`. */
+async function connectedInStep(data: Record<string, unknown>) {
+  local = data;
+  otherDeviceUploads(data);
+  const synced = backup(data);
+  await drive.saveSyncBase(synced);
+  drive.saveDriveState({
+    connected: true,
+    lastBackupAt: new Date().toISOString(),
+    lastBackupHash: drive.hashBackup(synced),
+    remoteModifiedTime: remote?.modifiedTime,
+  });
+  giveToken();
+}
+
 describe("DriveBackup", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
     localStorage.clear();
-    points = 1;
+    await drive.forgetDrive();
+    local = { points: 1 };
+    remote = null;
     config({ enabled: true, clientId: "client" });
-    vi.mocked(createBackupData).mockImplementation(async () => ({
-      version: "9.0.0",
-      exportDate: new Date().toISOString(),
-      data: { points } as never,
-    }));
+    Object.defineProperty(document, "visibilityState", {
+      value: "visible",
+      configurable: true,
+    });
+    vi.mocked(createBackupData).mockImplementation(async () => backup(local));
+    vi.mocked(applyBackupData).mockImplementation(async (data) => {
+      local = data.data as Record<string, unknown>;
+    });
     vi.mocked(drive.requestToken).mockResolvedValue("tok");
-    vi.mocked(drive.findBackupFile).mockResolvedValue(null);
+    vi.mocked(drive.findBackupFile).mockImplementation(async () =>
+      remote ? { id: remote.id, modifiedTime: remote.modifiedTime } : null,
+    );
+    vi.mocked(drive.downloadBackup).mockImplementation(async () =>
+      JSON.parse(remote?.backup ?? "null"),
+    );
+    vi.mocked(drive.uploadBackup).mockImplementation(async (_token, json) => {
+      otherDeviceUploads(JSON.parse(json).data);
+      return { id: "f1", modifiedTime: remote?.modifiedTime ?? "" };
+    });
     Object.defineProperty(window, "location", {
       value: { reload },
       writable: true,
@@ -68,21 +125,25 @@ describe("DriveBackup", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("shows nothing when Drive backup isn't set up on the server", async () => {
+  it("offers only the file backup when Drive isn't set up on the server", async () => {
     config({ enabled: false });
-    const { container } = render(<DriveBackup />);
+    await openPanel();
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+
+    expect(screen.getByText("Save or load a backup file:")).toBeInTheDocument();
+    expect(screen.getByText("Export Import")).toBeInTheDocument();
+    expect(screen.queryByText(/Google Drive/)).not.toBeInTheDocument();
   });
 
-  it("shows nothing when the server can't be reached", async () => {
+  it("offers only the file backup when the server can't be reached", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(() => Promise.reject(new Error("offline"))),
     );
-    const { container } = render(<DriveBackup />);
+    await openPanel();
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+
+    expect(screen.queryByText(/Google Drive/)).not.toBeInTheDocument();
   });
 
   it("connects and makes the first backup", async () => {
@@ -92,79 +153,130 @@ describe("DriveBackup", () => {
     );
 
     expect(
-      await screen.findByText(/Backed up to Google Drive just now/),
+      await screen.findByText(/Synced with Google Drive just now/),
     ).toBeInTheDocument();
     expect(drive.requestToken).toHaveBeenCalledWith("client");
-    expect(drive.uploadBackup).toHaveBeenCalledWith("tok", expect.any(String));
-    expect(drive.loadDriveState().connected).toBe(true);
+    expect(JSON.parse(remote?.backup ?? "").data).toEqual({ points: 1 });
+    expect(screen.getByText("Or use a backup file:")).toBeInTheDocument();
   });
 
-  it("offers to restore a backup made on another device, not overwrite it", async () => {
-    vi.mocked(drive.findBackupFile).mockResolvedValue(file);
-    vi.mocked(drive.downloadBackup).mockResolvedValue({
-      version: "9.0.0",
-      data: {},
-    } as never);
+  it("merges in a backup made on another device when connecting", async () => {
+    local = { oneOffActivities: [{ id: "here" }] };
+    otherDeviceUploads({ oneOffActivities: [{ id: "there" }] });
     await openPanel();
     fireEvent.click(
       screen.getByRole("button", { name: "Connect Google Drive" }),
-    );
-
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Restore it here" }),
     );
 
     await waitFor(() => expect(reload).toHaveBeenCalled());
+    const ids = (data: unknown) =>
+      (data as { oneOffActivities: { id: string }[] }).oneOffActivities.map(
+        (a) => a.id,
+      );
+    expect(ids(local)).toEqual(["here", "there"]);
+    expect(ids(JSON.parse(remote?.backup ?? "").data)).toEqual([
+      "here",
+      "there",
+    ]);
+  });
+
+  it("pulls another device's changes on open and reloads to show them", async () => {
+    await connectedInStep({ points: 10 });
+    otherDeviceUploads({ points: 25 });
+
+    await act(async () => {
+      render(<DriveBackup />);
+    });
+
+    await waitFor(() => expect(reload).toHaveBeenCalled());
+    expect(local.points).toBe(25);
+  });
+
+  it("does nothing when both sides are already in step", async () => {
+    await connectedInStep({ points: 10 });
+    await act(async () => {
+      render(<DriveBackup />);
+    });
+    await act(async () => {});
+
     expect(drive.uploadBackup).not.toHaveBeenCalled();
-    expect(applyBackupData).toHaveBeenCalledWith({
-      version: "9.0.0",
-      data: {},
-    });
-    expect(drive.loadDriveState()).toMatchObject({
-      connected: true,
-      lastBackupAt: file.modifiedTime,
-    });
+    expect(reload).not.toHaveBeenCalled();
   });
 
-  it("can replace the Drive backup with this device instead", async () => {
-    vi.mocked(drive.findBackupFile).mockResolvedValue(file);
-    await openPanel();
-    fireEvent.click(
-      screen.getByRole("button", { name: "Connect Google Drive" }),
-    );
+  it("pushes this device's changes when hidden, and only when changed", async () => {
+    await connectedInStep({ points: 10 });
+    await act(async () => {
+      render(<DriveBackup />);
+    });
 
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Replace with this device" }),
-    );
+    await act(async () => setVisibility("hidden"));
+    expect(drive.uploadBackup).not.toHaveBeenCalled();
 
-    expect(
-      await screen.findByText(/Backed up to Google Drive/),
-    ).toBeInTheDocument();
-    expect(drive.uploadBackup).toHaveBeenCalled();
+    local = { points: 11 };
+    await act(async () => setVisibility("hidden"));
+    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(remote?.backup ?? "").data.points).toBe(11);
   });
 
-  it("can cancel a restore", async () => {
-    drive.saveDriveState({ connected: true });
-    giveToken();
-    vi.mocked(drive.findBackupFile).mockResolvedValue(file);
-    await openPanel();
-    fireEvent.click(screen.getByRole("button", { name: "Restore" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+  it("reloads on coming back when a sync while hidden changed this device", async () => {
+    await connectedInStep({ points: 10 });
+    await act(async () => {
+      render(<DriveBackup />);
+    });
+    otherDeviceUploads({ points: 30 });
 
-    expect(
-      screen.getByRole("button", { name: "Back up now" }),
-    ).toBeInTheDocument();
+    await act(async () => setVisibility("hidden"));
+    await waitFor(() => expect(applyBackupData).toHaveBeenCalled());
+    expect(reload).not.toHaveBeenCalled();
+
+    await act(async () => setVisibility("visible"));
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it("syncs on coming back to the app", async () => {
+    await connectedInStep({ points: 10 });
+    await act(async () => {
+      render(<DriveBackup />);
+    });
+    otherDeviceUploads({ points: 30 });
+
+    await act(async () => setVisibility("visible"));
+
+    await waitFor(() => expect(reload).toHaveBeenCalled());
+  });
+
+  it("pushes every few minutes, but never pulls mid-use", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    await connectedInStep({ points: 10 });
+    await act(async () => {
+      render(<DriveBackup />);
+    });
+
+    local = { points: 12 };
+    await act(async () => {
+      vi.advanceTimersByTime(AUTO_SYNC_INTERVAL_MS);
+    });
+    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalledTimes(1));
+
+    otherDeviceUploads({ points: 40 });
+    local = { points: 13 };
+    await act(async () => {
+      vi.advanceTimersByTime(AUTO_SYNC_INTERVAL_MS);
+    });
+    await act(async () => {});
+    expect(drive.uploadBackup).toHaveBeenCalledTimes(1);
     expect(applyBackupData).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 
-  it("says when there's nothing to restore", async () => {
+  it("waits for a click once the token has expired", async () => {
     drive.saveDriveState({ connected: true });
     await openPanel();
-    fireEvent.click(screen.getByRole("button", { name: "Restore" }));
+    expect(drive.uploadBackup).not.toHaveBeenCalled();
 
-    expect(
-      await screen.findByText("There's no backup in your Drive yet."),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
+    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalled());
+    expect(drive.requestToken).toHaveBeenCalled();
   });
 
   it("shows when a sign-in fails", async () => {
@@ -177,55 +289,8 @@ describe("DriveBackup", () => {
     expect(await screen.findByText("Popup closed")).toBeInTheDocument();
   });
 
-  it("backs up on open, when hidden and every few minutes, only when changed", async () => {
-    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
-    drive.saveDriveState({
-      connected: true,
-      lastBackupAt: new Date().toISOString(),
-    });
-    giveToken();
-    await act(async () => {
-      render(<DriveBackup />);
-    });
-    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalledTimes(1));
-
-    // Unchanged: nothing sent.
-    Object.defineProperty(document, "visibilityState", {
-      value: "hidden",
-      configurable: true,
-    });
-    await act(async () => {
-      document.dispatchEvent(new Event("visibilitychange"));
-    });
-    expect(drive.uploadBackup).toHaveBeenCalledTimes(1);
-
-    points = 2;
-    await act(async () => {
-      document.dispatchEvent(new Event("visibilitychange"));
-    });
-    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalledTimes(2));
-
-    points = 3;
-    await act(async () => {
-      vi.advanceTimersByTime(AUTO_BACKUP_INTERVAL_MS);
-    });
-    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalledTimes(3));
-    vi.useRealTimers();
-  });
-
-  it("waits for a click once the token has expired", async () => {
-    drive.saveDriveState({ connected: true });
-    await openPanel();
-    expect(drive.uploadBackup).not.toHaveBeenCalled();
-
-    fireEvent.click(screen.getByRole("button", { name: "Back up now" }));
-    await waitFor(() => expect(drive.uploadBackup).toHaveBeenCalled());
-    expect(drive.requestToken).toHaveBeenCalled();
-  });
-
-  it("disconnects and revokes access", async () => {
-    drive.saveDriveState({ connected: true });
-    giveToken();
+  it("disconnects, revokes access and forgets the sync history", async () => {
+    await connectedInStep({ points: 10 });
     await openPanel();
     fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
 
@@ -234,5 +299,6 @@ describe("DriveBackup", () => {
     ).toBeInTheDocument();
     expect(drive.revokeToken).toHaveBeenCalledWith("tok");
     expect(drive.loadDriveState().connected).toBe(false);
+    await expect(drive.loadSyncBase()).resolves.toBeUndefined();
   });
 });

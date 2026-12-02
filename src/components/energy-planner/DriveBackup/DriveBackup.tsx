@@ -3,93 +3,72 @@
 import { Cloud } from "lucide-react";
 import { styled } from "next-yak";
 import { Button } from "@/components/Button";
+import { ImportExport } from "@/components/energy-planner/ImportExport";
 import { Toggletip } from "@/components/Toggletip";
 import { timeAgo } from "./timeAgo";
 import { useDriveBackup } from "./useDriveBackup";
 
+/**
+ * The planner's Backup button: syncs every app's data through the user's
+ * own Google Drive, with a file export and import underneath for anyone
+ * not using Drive.
+ */
 export const DriveBackup = () => {
   const drive = useDriveBackup();
-  if (drive.status === "loading" || drive.status === "off") return null;
 
   return (
     <Toggletip
       align="start"
       content={<Panel drive={drive} />}
-      icon={<Cloud aria-hidden size={18} />}
+      icon={<Cloud aria-hidden size={16} />}
       label="Backup"
+      size="sm"
     />
   );
 };
 
 const Panel = ({ drive }: { drive: ReturnType<typeof useDriveBackup> }) => {
-  const connected = drive.status === "connected";
+  const showDrive =
+    drive.status === "connected" || drive.status === "disconnected";
 
-  if (drive.found) {
-    return (
-      <Stack>
+  return (
+    <Stack>
+      {showDrive && <DriveSection drive={drive} />}
+      <FileSection data-divided={showDrive || undefined}>
         <p>
-          Your Drive has a backup from{" "}
-          {new Date(drive.found.modifiedTime).toLocaleString()}. Restoring it
-          replaces the planner and games on this device.
+          {showDrive ? "Or use a backup file:" : "Save or load a backup file:"}
         </p>
-        <Actions>
-          <Button disabled={drive.busy} onClick={drive.restore} size="sm">
-            Restore it here
-          </Button>
-          {!connected && (
-            <Button
-              disabled={drive.busy}
-              intent="secondary"
-              onClick={drive.backUpNow}
-              size="sm"
-              variant="outline"
-            >
-              Replace with this device
-            </Button>
-          )}
-          <Button
-            disabled={drive.busy}
-            intent="secondary"
-            onClick={drive.cancelRestore}
-            size="sm"
-            variant="ghost"
-          >
-            Cancel
-          </Button>
-        </Actions>
-        {drive.error && <ErrorText>{drive.error}</ErrorText>}
-      </Stack>
-    );
-  }
+        <ImportExport />
+      </FileSection>
+    </Stack>
+  );
+};
 
+const DriveSection = ({
+  drive,
+}: {
+  drive: ReturnType<typeof useDriveBackup>;
+}) => {
+  const connected = drive.status === "connected";
   return (
     <Stack>
       {connected ? (
         <p>
           {drive.lastBackupAt
-            ? `Backed up to Google Drive ${timeAgo(drive.lastBackupAt)}.`
+            ? `Synced with Google Drive ${timeAgo(drive.lastBackupAt)}.`
             : "Connected to Google Drive."}
         </p>
       ) : (
         <p>
-          Keep a copy of your planner and games in your own Google Drive. Only
-          this app can see it.
+          Keep your planner and games in step across your devices, through your
+          own Google Drive. Only this app can see the data.
         </p>
       )}
       <Actions>
         {connected ? (
           <>
-            <Button disabled={drive.busy} onClick={drive.backUpNow} size="sm">
-              Back up now
-            </Button>
-            <Button
-              disabled={drive.busy}
-              intent="secondary"
-              onClick={drive.checkForRestore}
-              size="sm"
-              variant="outline"
-            >
-              Restore
+            <Button disabled={drive.busy} onClick={drive.syncNow} size="sm">
+              Sync now
             </Button>
             <Button
               disabled={drive.busy}
@@ -119,6 +98,19 @@ const Stack = styled.div`
 
   p {
     margin: 0;
+  }
+`;
+
+const FileSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &[data-divided] {
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid
+      light-dark(var(--color-grey-200), var(--color-grey-700));
   }
 `;
 
