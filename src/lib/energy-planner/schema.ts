@@ -126,12 +126,24 @@ export type ResolvedActivity = {
   activity: Activity;
 };
 
+// One rating of how much of each energy type feels available, at a moment
+// in the day. The first is the provisional starting pace; later ones are
+// rechecks. `changedBy` records what (if anything) shifted the reading.
+export const CapacityReadingSchema = z.object({
+  id: z.string(),
+  at: z.string(), // ISO timestamp
+  capacity: EnergyCostSchema,
+  changedBy: z.array(z.string()).optional(),
+});
+export type CapacityReading = z.infer<typeof CapacityReadingSchema>;
+
 export const DayPlanSchema = z.object({
   date: z.string(), // ISO date string YYYY-MM-DD
   plannedInstances: z.array(PlannedInstanceSchema).default([]),
   dailyCapacity: EnergyCostSchema,
   activityOrder: z.array(z.string()).optional(), // Persisted order of instance IDs
   skippedSourceActivityIds: z.array(z.string()).optional(),
+  capacityReadings: z.array(CapacityReadingSchema).optional(),
 });
 
 export type DayPlan = z.infer<typeof DayPlanSchema>;

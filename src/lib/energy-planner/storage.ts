@@ -1,6 +1,7 @@
 import { clear, createStore, del, get, keys, set } from "idb-keyval";
 import type {
   Activity,
+  CapacityReading,
   DayPlan,
   EnergyCost,
   EnergyTypeConfig,
@@ -35,6 +36,7 @@ export interface StoredDayPlan {
   dailyCapacity: EnergyCost;
   activityOrder?: string[]; // Persisted order of instance IDs
   skippedSourceActivityIds?: string[];
+  capacityReadings?: CapacityReading[];
 }
 
 /**
@@ -111,6 +113,10 @@ function toStoredDayPlan(plan: DayPlan): StoredDayPlan {
     stored.skippedSourceActivityIds = plan.skippedSourceActivityIds;
   }
 
+  if (plan.capacityReadings && plan.capacityReadings.length > 0) {
+    stored.capacityReadings = plan.capacityReadings;
+  }
+
   return stored;
 }
 
@@ -124,6 +130,7 @@ function fromStoredDayPlan(date: string, stored: StoredDayPlan): DayPlan {
     dailyCapacity: stored.dailyCapacity,
     activityOrder: stored.activityOrder,
     skippedSourceActivityIds: stored.skippedSourceActivityIds,
+    capacityReadings: stored.capacityReadings,
   };
 }
 
