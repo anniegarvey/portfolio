@@ -23,9 +23,10 @@ import {
 } from "@/lib/meadowmere/errandsModule";
 import { itemCount } from "@/lib/meadowmere/inventory";
 import {
+  describeReward,
   questProgress,
   questStatus,
-  visibleQuests,
+  questsOpenFirst,
 } from "@/lib/meadowmere/questsModule";
 import type { NeighbourId, QuestId } from "@/lib/meadowmere/schema";
 
@@ -59,7 +60,9 @@ export function NeighbourDialog({
   if (neighbourId === null) return null;
 
   const neighbour = NEIGHBOURS[neighbourId];
-  const theirQuests = visibleQuests(state).filter(
+  // Open asks first, then the newest hand-in, so nothing settled is scrolled
+  // past to find what is still wanted.
+  const theirQuests = questsOpenFirst(state).filter(
     (quest) => quest.giverId === neighbourId,
   );
   const errand = todaysErrand(state, getTodayDateString());
@@ -143,6 +146,17 @@ function QuestAsk({
       <>
         <AskTitle>{quest.title}</AskTitle>
         <AskText>{quest.thanks}</AskText>
+        <Reward>Reward: {describeReward(quest)}</Reward>
+        <Asked>
+          <summary>What {NEIGHBOURS[quest.giverId].name} asked for</summary>
+          <Checklist>
+            {questProgress(state, quest).map((line) => (
+              <Line $met key={line.key}>
+                <span aria-hidden>{line.glyph}</span> {line.label} × {line.need}
+              </Line>
+            ))}
+          </Checklist>
+        </Asked>
         {/* Calling on a neighbour whose quest was settled last week shows a
             badge that has been sitting there for days, not news. */}
         <DoneBadge
@@ -296,6 +310,25 @@ const Line = styled.li<{ $met: boolean }>`
     $met
       ? "light-dark(var(--color-green-700), var(--color-green-400))"
       : "light-dark(var(--color-grey-700), var(--color-grey-300))"};
+`;
+
+const Reward = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+`;
+
+const Asked = styled.details`
+  font-size: 0.85rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+
+  & > summary {
+    cursor: pointer;
+  }
+
+  & > ul {
+    margin-top: 0.35rem;
+  }
 `;
 
 const riseIn = keyframes`
