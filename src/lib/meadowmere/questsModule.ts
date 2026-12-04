@@ -1,12 +1,15 @@
 import {
   ALL_QUEST_IDS,
+  CROPS,
   type FriendshipCondition,
   ITEMS,
+  KEEPSAKES,
   type KeepsakeId,
   MAX_PLOTS,
   NEIGHBOURS,
   QUESTS,
   type QuestConfig,
+  SITES,
 } from "./catalog";
 import { addItems, addSeeds, hasItems, itemCount } from "./inventory";
 import { addFriendship, friendshipOf } from "./neighboursModule";
@@ -99,6 +102,53 @@ export function visibleQuests(state: MeadowmereState): QuestConfig[] {
       state.completedQuestIds.includes(quest.id) ||
       isQuestUnlocked(state, quest),
   );
+}
+
+/**
+ * Visible quests as a list shows them: open ones first in catalog order, then
+ * the settled ones, most recently handed in first, so what is next and what
+ * was just earned are both at hand.
+ */
+export function questsOpenFirst(state: MeadowmereState): QuestConfig[] {
+  const quests = visibleQuests(state);
+  const newestFirst = [...state.completedQuestIds].reverse();
+  return [
+    ...quests.filter((quest) => !state.completedQuestIds.includes(quest.id)),
+    ...newestFirst
+      .map((id) => quests.find((quest) => quest.id === id))
+      .filter((quest): quest is QuestConfig => quest !== undefined),
+  ];
+}
+
+/** Turns a quest's reward into a short human phrase for the card. */
+export function describeReward(quest: QuestConfig): string {
+  const { reward } = quest;
+  const parts: string[] = [];
+
+  for (const [cropId, count] of Object.entries(reward.seeds ?? {})) {
+    parts.push(`${count} × ${CROPS[cropId as keyof typeof CROPS].name} seeds`);
+  }
+  for (const [itemId, count] of Object.entries(reward.items ?? {})) {
+    parts.push(`${count} × ${ITEMS[itemId as keyof typeof ITEMS].name}`);
+  }
+  if (reward.unlockCropId) {
+    parts.push(`${CROPS[reward.unlockCropId].name} unlocked`);
+  }
+  if (reward.unlockSiteId) {
+    parts.push(`${SITES[reward.unlockSiteId].name} opened`);
+  }
+  if (reward.extraPlots) {
+    parts.push(`${reward.extraPlots} more plots`);
+  }
+  if (reward.keepsakeId) {
+    parts.push(
+      `a ${KEEPSAKES[reward.keepsakeId].name.toLowerCase()} for the farm`,
+    );
+  }
+  if (reward.friendship) {
+    parts.push(`+${reward.friendship} friendship`);
+  }
+  return parts.join(" · ");
 }
 
 /** One line of a quest's checklist, ready to render. */
