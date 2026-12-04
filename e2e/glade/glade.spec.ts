@@ -184,6 +184,22 @@ test.describe("Creature Glade", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("tapping a resident shows no browser tap highlight box", async ({
+    page,
+  }) => {
+    await goToGladeWithSeed(page, {
+      residents: [{ speciesId: "rabbit", x: 30, y: 60 }],
+    });
+
+    const rabbit = page
+      .getByRole("region", { name: "Glade ecosystem" })
+      .getByRole("button", { name: /^Rabbit/ });
+    await expect(rabbit).toHaveCSS(
+      "-webkit-tap-highlight-color",
+      "rgba(0, 0, 0, 0)",
+    );
+  });
+
   test("greeting a resident grows its friendship, once a day", async ({
     page,
   }) => {
