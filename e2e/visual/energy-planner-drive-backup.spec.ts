@@ -1,8 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
-import { mockStoredDayPlan, TODAY } from "../utils/mocks";
+import { mockStoredDayPlan } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
 
 test.describe.configure({ mode: "serial" });
+
+// The planner behind the panel shows today's date, which peeks past the
+// panel's edge, so the day is pinned or the shots change with the calendar.
+const PINNED_DAY = "2026-06-20";
 
 async function openBackup(
   page: Page,
@@ -14,8 +18,9 @@ async function openBackup(
     route.fulfill({ json: { enabled: true, clientId: "test-client" } }),
   );
   await page.route("https://accounts.google.com/**", (route) => route.abort());
+  await page.clock.setFixedTime(new Date(`${PINNED_DAY}T10:00:00`));
   await seedEnergyPlannerStorage(page, {
-    dayPlans: { [TODAY]: mockStoredDayPlan([]) },
+    dayPlans: { [PINNED_DAY]: mockStoredDayPlan([]) },
   });
   await page.evaluate(
     ([t, c]) => {
