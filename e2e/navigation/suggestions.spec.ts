@@ -68,6 +68,25 @@ test.describe("Suggestions", () => {
     expect(opened[0]).toContain("labels=enhancement");
   });
 
+  test("a suggestion opened from an app is labelled with that app", async ({
+    page,
+  }) => {
+    await stubWindowOpen(page);
+    await page.goto("/drift");
+
+    await page.getByRole("link", { name: "Suggest an improvement" }).click();
+    await expect(page).toHaveURL("/suggestions?from=%2Fdrift");
+
+    await page.getByLabel("Title").fill("Slower swirls");
+    await page.getByLabel("Description").fill("A calmer speed option.");
+    await page.getByRole("button", { name: "Continue to GitHub" }).click();
+
+    const opened = await page.evaluate(
+      () => (window as unknown as { __opened: string[] }).__opened,
+    );
+    expect(opened[0]).toContain("labels=enhancement%2Cdrift");
+  });
+
   test("meets accessibility standards", async ({ page, makeAxeBuilder }) => {
     await page.goto("/suggestions");
     const accessibilityScanResults = await makeAxeBuilder().analyze();
