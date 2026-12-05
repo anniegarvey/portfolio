@@ -3,9 +3,17 @@
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
+import { LIVE_APPS } from "@/components/Navigation/projects";
 import { GITHUB_REPO_URL } from "@/lib/constants";
 
-export function SuggestionForm() {
+/** Each app's GitHub label matches its slug, e.g. "/glade/…" → "glade". */
+function labelsFor(from: string | undefined) {
+  const section = from?.split("/")[1];
+  const app = LIVE_APPS.find((a) => a.slug === section);
+  return app ? `enhancement,${app.slug}` : "enhancement";
+}
+
+export function SuggestionForm({ from }: { from?: string }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [blockedUrl, setBlockedUrl] = useState<string | null>(null);
@@ -20,7 +28,7 @@ export function SuggestionForm() {
     const params = new URLSearchParams({
       title,
       body: description,
-      labels: "enhancement",
+      labels: labelsFor(from),
     });
     const url = `${GITHUB_REPO_URL}/issues/new?${params}`;
     const opened = window.open(url, "_blank", "noopener,noreferrer");

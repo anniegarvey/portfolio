@@ -73,4 +73,35 @@ describe("SuggestionForm", () => {
       ),
     );
   });
+
+  async function submit(from?: string) {
+    const user = userEvent.setup();
+    render(<SuggestionForm from={from} />);
+    await user.type(screen.getByLabelText(/title/i), "Add dark mode");
+    await user.type(screen.getByLabelText(/description/i), "Please.");
+    await user.click(
+      screen.getByRole("button", { name: /continue to github/i }),
+    );
+    const url = new URL(String(vi.mocked(window.open).mock.calls[0][0]));
+    return url.searchParams.get("labels");
+  }
+
+  it.each([
+    ["/glade", "enhancement,glade"],
+    ["/meadowmere", "enhancement,meadowmere"],
+    ["/energy-planner/wellness", "enhancement,energy-planner"],
+    ["/bonsai", "enhancement,bonsai"],
+    ["/drift", "enhancement,drift"],
+  ])("labels a suggestion opened from %s with its app", async (from, labels) => {
+    expect(await submit(from)).toBe(labels);
+  });
+
+  it.each([
+    [undefined],
+    ["/"],
+    ["/projects/energy-planner"],
+    ["/happy-birthday-mum"],
+  ])("adds no app label when opened from %s", async (from) => {
+    expect(await submit(from)).toBe("enhancement");
+  });
 });
