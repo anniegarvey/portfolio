@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { css, styled } from "next-yak";
+import { ItemSource } from "@/components/meadowmere/ItemSource";
 import { getTodayDateString } from "@/lib/date";
 import {
   ALL_KEEPSAKE_IDS,
@@ -18,6 +19,7 @@ import { itemCount } from "@/lib/meadowmere/inventory";
 import {
   describeReward,
   earnedKeepsakes,
+  type QuestProgressLine,
   questProgress,
   questStatus,
   questsOpenFirst,
@@ -53,11 +55,12 @@ function ErrandSummary() {
       </QuestText>
       {status !== "done" && (
         <ChecklistItem $met={status === "ready"}>
-          <span aria-hidden>{item.glyph}</span> {item.name}{" "}
-          <Counts>
-            {have}/{errand.amount}
-          </Counts>
-          {status === "ready" && <Check aria-hidden size={14} />}
+          <ItemSource itemId={errand.itemId}>
+            <Counts>
+              {have}/{errand.amount}
+            </Counts>
+            {status === "ready" && <Check aria-hidden size={14} />}
+          </ItemSource>
         </ChecklistItem>
       )}
       <Reward>
@@ -76,6 +79,24 @@ function ErrandSummary() {
         </Status>
       )}
     </QuestCard>
+  );
+}
+
+/** A quest line; item lines can say where the item comes from. */
+function LineContent({ line }: { line: QuestProgressLine }) {
+  const rest = (
+    <>
+      <Counts>
+        {Math.min(line.have, line.need)}/{line.need}
+      </Counts>
+      {line.met && <Check aria-hidden size={14} />}
+    </>
+  );
+  if (line.itemId) return <ItemSource itemId={line.itemId}>{rest}</ItemSource>;
+  return (
+    <>
+      <span aria-hidden>{line.glyph}</span> {line.label} {rest}
+    </>
   );
 }
 
@@ -123,11 +144,7 @@ export function QuestLog() {
                 <Checklist>
                   {lines.map((line) => (
                     <ChecklistItem $met={line.met} key={line.key}>
-                      <span aria-hidden>{line.glyph}</span> {line.label}{" "}
-                      <Counts>
-                        {Math.min(line.have, line.need)}/{line.need}
-                      </Counts>
-                      {line.met && <Check aria-hidden size={14} />}
+                      <LineContent line={line} />
                     </ChecklistItem>
                   ))}
                 </Checklist>
@@ -226,6 +243,7 @@ const Checklist = styled.ul`
 
 const ChecklistItem = styled.li<{ $met: boolean }>`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.85rem;

@@ -95,7 +95,7 @@ describe("NeighbourDialog", () => {
     expect(
       screen.getByRole("button", { name: "Not ready yet" }),
     ).toBeDisabled();
-    expect(screen.getByText(/Parsnip 1\/3/)).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveTextContent(/Parsnip 1\/3/);
   });
 
   it("hands in a quest whose requirements are met", async () => {

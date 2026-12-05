@@ -5,6 +5,7 @@ import {
   ALL_QUEST_IDS,
   ALL_SITE_IDS,
   CROPS,
+  ITEMS,
   MAX_PLOTS,
   QUESTS,
   SITES,
@@ -12,6 +13,7 @@ import {
 } from "./catalog";
 import {
   claimQuest,
+  describeItemSource,
   describeReward,
   earnedKeepsakes,
   isQuestUnlocked,
@@ -167,6 +169,7 @@ describe("questProgress", () => {
     expect(questProgress(state, QUESTS["a-bed-for-parsnips"])).toEqual([
       {
         key: "parsnip-root",
+        itemId: "parsnip-root",
         label: "Parsnip",
         glyph: "🥕",
         have: 1,
@@ -428,6 +431,25 @@ describe("friendship from quests", () => {
     }
     for (const [giver, total] of byGiver) {
       expect(total, `${giver} gets ${total} from quests`).toBeLessThan(40);
+    }
+  });
+});
+
+describe("describeItemSource", () => {
+  it("sends produce to the seed stall and the field", () => {
+    expect(describeItemSource("parsnip-root")).toBe(
+      "Grow it: plant Parsnip seeds from the seed stall.",
+    );
+  });
+
+  it("names the wild place a material is foraged at", () => {
+    expect(describeItemSource("acorn")).toBe("Forage it at The Hedgerow.");
+    expect(describeItemSource("amber")).toBe("Forage it at Misty Fen.");
+  });
+
+  it("knows where every item comes from", () => {
+    for (const itemId of Object.keys(ITEMS) as (keyof typeof ITEMS)[]) {
+      expect(describeItemSource(itemId)).toMatch(/^(Grow|Forage) it/);
     }
   });
 });
