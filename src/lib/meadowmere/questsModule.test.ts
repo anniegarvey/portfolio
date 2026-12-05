@@ -12,11 +12,13 @@ import {
 } from "./catalog";
 import {
   claimQuest,
+  describeReward,
   earnedKeepsakes,
   isQuestUnlocked,
   meetsRequirement,
   questProgress,
   questStatus,
+  questsOpenFirst,
   siteUnlockGiver,
   visibleQuests,
 } from "./questsModule";
@@ -101,6 +103,42 @@ describe("questStatus", () => {
       completedQuestIds: ["a-bed-for-parsnips"],
     });
     expect(questStatus(done, "a-bed-for-parsnips")).toBe("completed");
+  });
+});
+
+describe("questsOpenFirst", () => {
+  it("puts open quests first, then the most recently completed", () => {
+    // Completed out of catalog order: the posy before the harvest table.
+    const state = makeMeadowmereState({
+      completedQuestIds: [
+        "a-bed-for-parsnips",
+        "down-to-the-riverbank",
+        "clay-for-the-kiln",
+        "a-posy-for-the-inn",
+        "sweet-on-you",
+        "the-harvest-table",
+      ],
+    });
+    const ids = questsOpenFirst(state).map((q) => q.id);
+    const open = ids.filter((id) => !state.completedQuestIds.includes(id));
+
+    expect(ids.slice(0, open.length)).toEqual(open);
+    expect(ids.slice(open.length)).toEqual([
+      "the-harvest-table",
+      "sweet-on-you",
+      "a-posy-for-the-inn",
+      "clay-for-the-kiln",
+      "down-to-the-riverbank",
+      "a-bed-for-parsnips",
+    ]);
+  });
+});
+
+describe("describeReward", () => {
+  it("lists everything a quest gives in one short phrase", () => {
+    expect(describeReward(QUESTS["a-bed-for-parsnips"])).toBe(
+      "3 × Cornflower seeds · Cornflower unlocked · +5 friendship",
+    );
   });
 });
 

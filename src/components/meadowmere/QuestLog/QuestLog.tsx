@@ -3,7 +3,6 @@
 import { Check } from "lucide-react";
 import { css, styled } from "next-yak";
 import { getTodayDateString } from "@/lib/date";
-import type { QuestConfig } from "@/lib/meadowmere/catalog";
 import {
   ALL_KEEPSAKE_IDS,
   ALL_QUEST_IDS,
@@ -11,50 +10,18 @@ import {
   ERRAND_FRIENDSHIP,
   ERRAND_SEEDS,
   ITEMS,
-  KEEPSAKES,
   NEIGHBOURS,
-  SITES,
 } from "@/lib/meadowmere/catalog";
 import { useMeadowmere } from "@/lib/meadowmere/context";
 import { errandStatus, todaysErrand } from "@/lib/meadowmere/errandsModule";
 import { itemCount } from "@/lib/meadowmere/inventory";
 import {
+  describeReward,
   earnedKeepsakes,
   questProgress,
   questStatus,
-  visibleQuests,
+  questsOpenFirst,
 } from "@/lib/meadowmere/questsModule";
-
-/** Turns a quest's reward into a short human phrase for the card. */
-function describeReward(quest: QuestConfig): string {
-  const { reward } = quest;
-  const parts: string[] = [];
-
-  for (const [cropId, count] of Object.entries(reward.seeds ?? {})) {
-    parts.push(`${count} × ${CROPS[cropId as keyof typeof CROPS].name} seeds`);
-  }
-  for (const [itemId, count] of Object.entries(reward.items ?? {})) {
-    parts.push(`${count} × ${ITEMS[itemId as keyof typeof ITEMS].name}`);
-  }
-  if (reward.unlockCropId) {
-    parts.push(`${CROPS[reward.unlockCropId].name} unlocked`);
-  }
-  if (reward.unlockSiteId) {
-    parts.push(`${SITES[reward.unlockSiteId].name} opened`);
-  }
-  if (reward.extraPlots) {
-    parts.push(`${reward.extraPlots} more plots`);
-  }
-  if (reward.keepsakeId) {
-    parts.push(
-      `a ${KEEPSAKES[reward.keepsakeId].name.toLowerCase()} for the farm`,
-    );
-  }
-  if (reward.friendship) {
-    parts.push(`+${reward.friendship} friendship`);
-  }
-  return parts.join(" · ");
-}
 
 /**
  * The day's errand, if there is one: who wants what, and whether it is done.
@@ -115,16 +82,13 @@ function ErrandSummary() {
 /**
  * The journal: every quest the neighbours have set and how far along it is.
  * Read-only — a quest is handed in by calling on whoever asked for it. Open
- * quests come first; settled ones sink to the bottom, so the longer the chain
- * gets the less the player has to scroll past to find what is next.
+ * quests come first; settled ones sink to the bottom, newest first, so the
+ * longer the chain gets the less the player has to scroll past to find what
+ * is next.
  */
 export function QuestLog() {
   const { state } = useMeadowmere();
-  const quests = visibleQuests(state);
-  const ordered = [
-    ...quests.filter((quest) => !state.completedQuestIds.includes(quest.id)),
-    ...quests.filter((quest) => state.completedQuestIds.includes(quest.id)),
-  ];
+  const ordered = questsOpenFirst(state);
   const completed = ALL_QUEST_IDS.filter((id) =>
     state.completedQuestIds.includes(id),
   ).length;
