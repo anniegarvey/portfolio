@@ -4,7 +4,7 @@ import type {
 } from "@dnd-kit/core";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { EnergyPlannerProvider } from "../../../lib/energy-planner/context";
 import type {
   Activity,
@@ -365,6 +365,66 @@ describe("PlannedActivityCard", () => {
     await user.click(screen.getByText("Tomorrow"));
 
     expect(mockOnMove).toHaveBeenCalledWith("instance-1", expect.any(String));
+  });
+
+  describe("easing off rewards", () => {
+    // Reduced motion adds points straight away, so the total can be read back
+    const renderMovable = (
+      dayContext: "today" | "future",
+      activity: Activity = mockActivity,
+    ) => {
+      vi.stubGlobal("matchMedia", () => ({ matches: true }));
+      localStorage.clear();
+      render(
+        <PlannedActivityCard
+          activity={activity}
+          dayContext={dayContext}
+          instance={mockInstance}
+          onEdit={vi.fn()}
+          onMove={vi.fn()}
+        />,
+        { wrapper },
+      );
+    };
+    const points = () => localStorage.getItem("energy-planner-points");
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it.each([
+      "Tomorrow",
+      "Day after tomorrow",
+    ])("awards 1 point for moving today's activity to %s", async (option) => {
+      const user = userEvent.setup();
+      renderMovable("today");
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText(option));
+
+      expect(points()).toBe("1");
+    });
+
+    it("awards 1 point for skipping a repeating activity today", async () => {
+      const user = userEvent.setup();
+      renderMovable("today", {
+        ...mockActivity,
+        repeatConfig: { frequency: 1, unit: "days" },
+      });
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Skip this time"));
+
+      expect(points()).toBe("1");
+    });
+
+    it("awards nothing for moving an activity on a future day", async () => {
+      const user = userEvent.setup();
+      renderMovable("future");
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow"));
+
+      expect(points()).toBeNull();
+    });
   });
 
   it("renders drag handle when dragHandleProps are provided", () => {

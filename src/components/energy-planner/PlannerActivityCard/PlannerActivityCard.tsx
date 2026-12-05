@@ -18,7 +18,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { css, styled } from "next-yak";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { getNextDay } from "@/lib/date";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
@@ -28,6 +28,10 @@ import type {
 } from "../../../lib/energy-planner/schema";
 import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { usePoints } from "../../../lib/points/context";
+
+// Choosing to skip or move today's activity is a kind act when recovering
+// from burnout, so it earns a small reward
+const EASE_OFF_POINTS = 1;
 
 export type DragHandleProps = {
   listeners: DraggableSyntheticListeners;
@@ -143,6 +147,7 @@ export function PlannedActivityCard({
           <MoveDropdown
             activity={activity}
             instance={instance}
+            isToday={isToday}
             onMove={onMove}
             onRemove={onRemove}
           />
@@ -208,6 +213,7 @@ function HelperList({ helpers }: { helpers?: string[] }) {
 interface MoveDropdownProps {
   activity: Activity;
   instance: PlannedInstance;
+  isToday: boolean;
   onMove?: (instanceId: string, date: string) => void;
   onRemove?: (instanceId: string) => void;
 }
@@ -215,13 +221,22 @@ interface MoveDropdownProps {
 function MoveDropdown({
   activity,
   instance,
+  isToday,
   onMove,
   onRemove,
 }: MoveDropdownProps) {
   const { currentDate, moveActivityToDate, skipActivity } = useEnergyPlanner();
   const tomorrow = getNextDay(currentDate);
   const dayAfter = getNextDay(tomorrow);
+  const { awardPoints } = usePoints();
   const handleMove = onMove ?? moveActivityToDate;
+  // Only today's plan rewards easing off, so moving a later day's activity
+  // again and again can't farm points
+  const rewardEasingOff = (e: MouseEvent<HTMLElement>) => {
+    if (isToday) {
+      awardPoints(EASE_OFF_POINTS, e.currentTarget.getBoundingClientRect());
+    }
+  };
 
   return (
     <DropdownMenuPrimitive.Root modal={false}>
@@ -237,16 +252,31 @@ function MoveDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => handleMove(instance.id, tomorrow)}>
+          <DropdownMenuItem
+            onClick={(e) => {
+              rewardEasingOff(e);
+              handleMove(instance.id, tomorrow);
+            }}
+          >
             Tomorrow
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => handleMove(instance.id, dayAfter)}>
+          <DropdownMenuItem
+            onClick={(e) => {
+              rewardEasingOff(e);
+              handleMove(instance.id, dayAfter);
+            }}
+          >
             Day after tomorrow
           </DropdownMenuItem>
           {activity.repeatConfig ? (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => skipActivity(instance.id)}>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  skipActivity(instance.id);
+                }}
+              >
                 Skip this time
               </DropdownMenuItem>
             </>
