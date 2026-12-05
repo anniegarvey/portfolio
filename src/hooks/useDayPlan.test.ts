@@ -67,6 +67,33 @@ describe("useDayPlan", () => {
     expect(result.current.dayPlan.plannedInstances[1].completed).toBe(false);
   });
 
+  it("records capacity readings and plans against the latest", async () => {
+    const { result } = renderHook(() => useDayPlan(STABLE_EMPTY_ACTIVITIES));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    act(() => {
+      result.current.recordCapacityReading({ physical: 20 });
+    });
+    act(() => {
+      result.current.recordCapacityReading({ physical: 50 }, [
+        "Coffee or food",
+      ]);
+    });
+
+    const readings = result.current.dayPlan.capacityReadings ?? [];
+    expect(readings).toHaveLength(2);
+    expect(readings[0].capacity).toEqual({ physical: 20 });
+    expect(readings[0].changedBy).toBeUndefined();
+    expect(readings[1].changedBy).toEqual(["Coffee or food"]);
+    expect(Number.isNaN(Date.parse(readings[1].at))).toBe(false);
+    expect(result.current.dayPlan.dailyCapacity).toEqual({ physical: 50 });
+
+    await waitFor(async () => {
+      const stored = await fetchDayPlan(getTodayDateString());
+      expect(stored?.capacityReadings).toHaveLength(2);
+    });
+  });
+
   it("navigates to previous day and keeps that day's plan separate", async () => {
     const { result } = renderHook(() => useDayPlan(STABLE_EMPTY_ACTIVITIES));
     const today = new Date();
