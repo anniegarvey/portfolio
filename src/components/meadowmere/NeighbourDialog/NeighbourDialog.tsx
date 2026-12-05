@@ -5,6 +5,7 @@ import { keyframes, styled } from "next-yak";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { ItemSource } from "@/components/meadowmere/ItemSource";
 import { NeighbourCard } from "@/components/meadowmere/NeighbourCard";
 import { getTodayDateString } from "@/lib/date";
 import type { QuestConfig } from "@/lib/meadowmere/catalog";
@@ -175,13 +176,25 @@ function QuestAsk({
       <AskTitle>{quest.title}</AskTitle>
       <AskText>{quest.description}</AskText>
       <Checklist>
-        {questProgress(state, quest).map((line) => (
-          <Line $met={line.met} key={line.key}>
-            <span aria-hidden>{line.glyph}</span> {line.label}{" "}
-            {Math.min(line.have, line.need)}/{line.need}
-            {line.met && <Check aria-hidden size={14} />}
-          </Line>
-        ))}
+        {questProgress(state, quest).map((line) => {
+          const rest = (
+            <>
+              {Math.min(line.have, line.need)}/{line.need}
+              {line.met && <Check aria-hidden size={14} />}
+            </>
+          );
+          return (
+            <Line $met={line.met} key={line.key}>
+              {line.itemId ? (
+                <ItemSource itemId={line.itemId}>{rest}</ItemSource>
+              ) : (
+                <>
+                  <span aria-hidden>{line.glyph}</span> {line.label} {rest}
+                </>
+              )}
+            </Line>
+          );
+        })}
       </Checklist>
       <Button disabled={status !== "ready"} onClick={onHandIn} size="sm">
         {status === "ready" ? `Hand in “${quest.title}”` : "Not ready yet"}
@@ -227,9 +240,10 @@ function ErrandAsk({ errand }: { errand: Errand }) {
         <>
           <Checklist>
             <Line $met={status === "ready"}>
-              <span aria-hidden>{item.glyph}</span> {item.name} {have}/
-              {errand.amount}
-              {status === "ready" && <Check aria-hidden size={14} />}
+              <ItemSource itemId={errand.itemId}>
+                {have}/{errand.amount}
+                {status === "ready" && <Check aria-hidden size={14} />}
+              </ItemSource>
             </Line>
           </Checklist>
           <Button
@@ -303,6 +317,7 @@ const Checklist = styled.ul`
 
 const Line = styled.li<{ $met: boolean }>`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.875rem;

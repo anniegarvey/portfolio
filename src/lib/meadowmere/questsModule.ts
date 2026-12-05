@@ -1,5 +1,7 @@
 import {
+  ALL_CROP_IDS,
   ALL_QUEST_IDS,
+  ALL_SITE_IDS,
   CROPS,
   type FriendshipCondition,
   ITEMS,
@@ -120,6 +122,20 @@ export function questsOpenFirst(state: MeadowmereState): QuestConfig[] {
   ];
 }
 
+/**
+ * Where an item comes from, so a quest's shopping list can say how to fill it
+ * without spending a forage trip to find out. Every item is either a crop's
+ * produce or one site's material (the catalog test keeps it that way).
+ */
+export function describeItemSource(itemId: ItemId): string {
+  const crop = ALL_CROP_IDS.find((id) => CROPS[id].produceId === itemId);
+  if (crop) {
+    return `Grow it: plant ${CROPS[crop].name} seeds from the seed stall.`;
+  }
+  const site = ALL_SITE_IDS.find((id) => SITES[id].materials.includes(itemId));
+  return `Forage it at ${site ? SITES[site].name : "the wilds"}.`;
+}
+
 /** Turns a quest's reward into a short human phrase for the card. */
 export function describeReward(quest: QuestConfig): string {
   const { reward } = quest;
@@ -154,6 +170,8 @@ export function describeReward(quest: QuestConfig): string {
 /** One line of a quest's checklist, ready to render. */
 export interface QuestProgressLine {
   key: string;
+  /** Set on item lines, so the card can say where the item comes from. */
+  itemId?: ItemId;
   label: string;
   glyph: string;
   have: number;
@@ -171,6 +189,7 @@ export function questProgress(
       const have = itemCount(state, itemId as ItemId);
       return {
         key: itemId,
+        itemId: itemId as ItemId,
         label: item.name,
         glyph: item.glyph,
         have,
