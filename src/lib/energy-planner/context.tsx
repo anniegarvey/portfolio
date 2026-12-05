@@ -4,6 +4,7 @@ import { createContext, type ReactNode, use } from "react";
 import { useEnergyPlannerState } from "@/hooks/useEnergyPlannerState";
 import type {
   Activity,
+  CapacityReading,
   DayPlan,
   EnergyCost,
   EnergyTypeConfig,
@@ -19,6 +20,8 @@ interface EnergyPlannerContextType {
   removeActivity: (activityId: string) => void;
   dailyCapacity: EnergyCost;
   setDailyCapacity: (capacity: EnergyCost) => void;
+  capacityReadings: CapacityReading[];
+  recordCapacityReading: (capacity: EnergyCost, changedBy?: string[]) => void;
   currentDate: string;
   dayPlan: DayPlan;
   resolvedActivities: ResolvedActivity[];

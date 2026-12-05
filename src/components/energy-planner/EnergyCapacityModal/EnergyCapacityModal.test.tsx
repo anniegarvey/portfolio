@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, type Mock, test, vi } from "vitest";
+import { getNextDay, getTodayDateString } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import { usePoints } from "@/lib/points/context";
 import { EnergyCapacityModal } from "./EnergyCapacityModal";
@@ -21,7 +22,9 @@ vi.mock("../EnergyTypeManager", () => ({
 
 describe("EnergyCapacityModal", () => {
   const mockSetDailyCapacity = vi.fn();
+  const mockRecordCapacityReading = vi.fn();
   const mockAwardPoints = vi.fn();
+  const tomorrow = () => getNextDay(getTodayDateString());
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -33,59 +36,86 @@ describe("EnergyCapacityModal", () => {
       ],
       dailyCapacity: { physical: 50, social: 50, executive: 50 },
       setDailyCapacity: mockSetDailyCapacity,
-      currentDate: new Date(),
+      capacityReadings: [],
+      recordCapacityReading: mockRecordCapacityReading,
+      currentDate: getTodayDateString(),
     });
     (usePoints as unknown as Mock).mockReturnValue({
       awardPoints: mockAwardPoints,
     });
   });
 
-  test("renders correctly when open", () => {
+  test("asks for a provisional starting pace on today's first reading", () => {
     render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
-    expect(screen.getByText("Daily Energy Capacity")).toBeInTheDocument();
+    expect(screen.getByText("Starting pace")).toBeInTheDocument();
+    expect(screen.getByText(/not a forecast/)).toBeInTheDocument();
+    expect(screen.getByText(/provisional reading/)).toBeInTheDocument();
     expect(screen.getByText("Physical")).toBeInTheDocument();
     expect(screen.getByText("Social")).toBeInTheDocument();
     expect(screen.getByText("Executive")).toBeInTheDocument();
+    expect(screen.queryByText("What changed it?")).not.toBeInTheDocument();
   });
 
   test("does not render when closed", () => {
     render(<EnergyCapacityModal isOpen={false} onClose={vi.fn()} />);
-    expect(screen.queryByText("Daily Energy Capacity")).not.toBeInTheDocument();
+    expect(screen.queryByText("Starting pace")).not.toBeInTheDocument();
   });
 
-  test("allows sliding inputs", () => {
-    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+  test("saves the sliders as a reading only on Save", () => {
+    const onClose = vi.fn();
+    render(<EnergyCapacityModal isOpen={true} onClose={onClose} />);
     const sliders = screen.getAllByRole("slider");
     expect(sliders).toHaveLength(3);
 
     fireEvent.change(sliders[0], { target: { value: "80" } });
-    expect(mockSetDailyCapacity).toHaveBeenCalledWith({
-      physical: 80,
-      social: 50,
-      executive: 50,
-    });
+    fireEvent.change(sliders[1], { target: { value: "0" } });
+    expect(mockRecordCapacityReading).not.toHaveBeenCalled();
 
-    fireEvent.change(sliders[0], { target: { value: "0" } });
-    expect(mockSetDailyCapacity).toHaveBeenCalledWith({
-      physical: 0,
-      social: 50,
-      executive: 50,
-    });
-  });
-
-  test("calls onClose when Save button clicked", () => {
-    const mockOnClose = vi.fn();
-    render(<EnergyCapacityModal isOpen={true} onClose={mockOnClose} />);
-
-    fireEvent.click(screen.getByText("Save"));
-    expect(mockOnClose).toHaveBeenCalled();
-  });
-
-  test("awards 3 points when Save button clicked", () => {
-    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
-
-    fireEvent.click(screen.getByText("Save"));
+    fireEvent.click(screen.getByText("Save starting pace"));
+    expect(mockRecordCapacityReading).toHaveBeenCalledWith(
+      { physical: 80, social: 0, executive: 50 },
+      [],
+    );
+    expect(mockSetDailyCapacity).not.toHaveBeenCalled();
     expect(mockAwardPoints).toHaveBeenCalledWith(3, expect.any(Object));
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  test("offers signal questions for each preset type", () => {
+    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+    expect(screen.getAllByText("Not sure? Notice signals")).toHaveLength(3);
+    expect(
+      screen.getByText("Can I choose between two options?"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Hearing a critic?")).toBeInTheDocument();
+  });
+
+  test("a later reading today is a recheck that records what changed", () => {
+    (useEnergyPlanner as unknown as Mock).mockReturnValue({
+      energyTypes: [{ id: "physical", label: "Physical", color: "#6366f1" }],
+      dailyCapacity: { physical: 20 },
+      setDailyCapacity: mockSetDailyCapacity,
+      capacityReadings: [
+        { id: "r1", at: "2026-12-02T08:05:00", capacity: { physical: 20 } },
+      ],
+      recordCapacityReading: mockRecordCapacityReading,
+      currentDate: getTodayDateString(),
+    });
+    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+    expect(screen.getByText("Recheck your energy")).toBeInTheDocument();
+    expect(screen.getByText(/since 8:05/)).toBeInTheDocument();
+    expect(screen.getByText(/not your worth/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "45" } });
+    expect(screen.getByText(/was 20%/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText("Coffee or food"));
+    fireEvent.click(screen.getByLabelText("Moved around"));
+    fireEvent.click(screen.getByLabelText("Moved around"));
+    fireEvent.click(screen.getByText("Save recheck"));
+    expect(mockRecordCapacityReading).toHaveBeenCalledWith({ physical: 45 }, [
+      "Coffee or food",
+    ]);
   });
 
   test("opens and closes EnergyTypeManagerModal when Manage Energy Types button clicked", () => {
@@ -102,35 +132,38 @@ describe("EnergyCapacityModal", () => {
 
   test("handles missing capacity value gracefully", () => {
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
-      energyTypes: [{ id: "missing", label: "Missing", color: "#ccc" }],
+      energyTypes: [{ id: "missing", label: "Missing", color: "#cccccc" }],
       dailyCapacity: {}, // "missing" is undefined
       setDailyCapacity: mockSetDailyCapacity,
-      currentDate: new Date(),
+      capacityReadings: [],
+      recordCapacityReading: mockRecordCapacityReading,
+      currentDate: tomorrow(),
     });
 
     render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
-    const sliders = screen.getAllByRole("slider");
-    // Since it's undefined in capacity, it should fallback to 0
-    expect(sliders[0]).toHaveValue("0");
+    const slider = screen.getByRole("slider");
+    expect(slider).toHaveValue("0");
+    expect(screen.queryByText("Not sure? Notice signals")).toBeNull();
 
-    // Changing value
-    fireEvent.change(sliders[0], { target: { value: "30" } });
-    expect(mockSetDailyCapacity).toHaveBeenCalledWith({
-      missing: 30, // should merge successfully
-    });
+    fireEvent.change(slider, { target: { value: "30" } });
+    fireEvent.change(slider, { target: { value: "abc" } });
+    fireEvent.change(slider, { target: { value: "30" } });
+    fireEvent.click(screen.getByText("Save"));
+    expect(mockSetDailyCapacity).toHaveBeenCalledWith({ missing: 30 });
+    expect(mockRecordCapacityReading).not.toHaveBeenCalled();
   });
 
   test("renders alternative description for future dates", () => {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 1);
-
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
       energyTypes: [],
       dailyCapacity: {},
       setDailyCapacity: mockSetDailyCapacity,
-      currentDate: futureDate,
+      capacityReadings: [],
+      recordCapacityReading: mockRecordCapacityReading,
+      currentDate: tomorrow(),
     });
     render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+    expect(screen.getByText("Daily Energy Capacity")).toBeInTheDocument();
     expect(screen.getByText(/Capacity for/)).toBeInTheDocument();
   });
 });

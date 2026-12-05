@@ -12,6 +12,7 @@ import { useWellnessCheck } from "@/lib/wellness/context";
 import { getPeriodForDate } from "@/lib/wellness/schedule";
 import { buildTrends } from "@/lib/wellness/trends";
 import { BurnoutChart } from "./BurnoutChart";
+import { CapacityHistory } from "./CapacityHistory";
 import { EntryHistory } from "./EntryHistory";
 import { formatShortDate } from "./format";
 import { MetricChart } from "./MetricChart";
@@ -148,6 +149,8 @@ export function WellnessDashboard() {
           </Section>
         </>
       )}
+
+      <CapacityHistory />
 
       <WellnessConfigModal
         isOpen={isConfigOpen}
