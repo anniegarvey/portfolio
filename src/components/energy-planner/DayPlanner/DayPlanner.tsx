@@ -15,6 +15,7 @@ import { WellnessCheckContext } from "@/lib/wellness/context";
 import type { Activity } from "../../../lib/energy-planner/schema";
 import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { AvailableActivitiesModal } from "../AvailableActivitiesModal";
+import { CapacityRecheck } from "../CapacityRecheck";
 import { DateSelector } from "../DateSelector";
 import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
 import { JotBox } from "../JotBox";
@@ -296,6 +297,10 @@ export function DayPlanner({
         energyTypes={energyTypes}
         usage={usage}
       />
+
+      {onOpenCapacityModal ? (
+        <CapacityRecheck onRecheck={onOpenCapacityModal} />
+      ) : null}
 
       {viewingToday && capacityWarnings.length > 0 ? (
         <Warning>

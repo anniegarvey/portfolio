@@ -32,7 +32,18 @@ The full sequence of states a projected instance moves through: _due check_ → 
 The persisted record for a single date. Contains concrete planned instances, daily capacity, persisted activity order, and skipped source activity IDs. Projected instances are merged in at runtime and excluded from storage.
 
 **Daily capacity**
-A per-energy-type limit set by the user for a given day. Used to calculate whether the day's activities exceed the user's energy budget.
+A per-energy-type limit set by the user for a given day. Used to calculate whether the day's activities exceed the user's energy budget. On today's plan it is the latest **Capacity reading**.
+
+**Capacity reading**
+One rating of each energy type at a moment in the day (`capacityReadings` on the **Day plan**), with optional reasons for what changed it. Readings are kept, not overwritten, so the wellness page can show how each day moved.
+
+**Starting pace**
+Today's first **Capacity reading**: provisional, taken while the user may still be groggy, and framed as "a starting pace, not a forecast".
+
+**Recheck**
+A later **Capacity reading**. The day plan offers one after the first completed activity or 90 minutes after the **Starting pace**, whichever comes first. "Still the same" records the starting pace again.
+
+_Avoid_: "forecast", "score" (a reading describes now, not the whole day or the person).
 
 **Energy type**
 A user-configurable dimension of energy cost (e.g. Physical, Social, Executive). Each activity carries a cost per energy type; each day plan carries a capacity per energy type.

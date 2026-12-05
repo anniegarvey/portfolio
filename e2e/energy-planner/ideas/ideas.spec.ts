@@ -159,7 +159,7 @@ test.describe("Opening the installed app", () => {
   }) => {
     await goToEnergyPlannerWithSeed(page, {});
     await page
-      .getByRole("dialog", { name: "Daily Energy Capacity" })
+      .getByRole("dialog", { name: "Starting pace" })
       .getByRole("button", { name: "Save" })
       .click();
     await expect(
