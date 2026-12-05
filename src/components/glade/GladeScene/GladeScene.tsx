@@ -592,6 +592,9 @@ const ResidentButton = styled.button`
   border: none;
   background: none;
   cursor: pointer;
+  /* Mobile browsers paint a blue box over a tapped button; the greet bounce
+     is the feedback here, and keyboard focus keeps its outline below. */
+  -webkit-tap-highlight-color: transparent;
   transition: transform 150ms var(--ease-out);
 
   &:hover {
