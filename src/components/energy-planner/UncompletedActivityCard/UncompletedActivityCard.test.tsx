@@ -72,9 +72,9 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByText(/10.*P/)).toBeInTheDocument();
-    expect(screen.getByText(/5.*S/)).toBeInTheDocument();
-    expect(screen.getByText(/15.*E/)).toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toHaveTextContent("10 Physical");
+    expect(screen.getByTitle("5 Social")).toHaveTextContent("5 Social");
+    expect(screen.getByTitle("15 Executive")).toHaveTextContent("15 Executive");
   });
 
   it("hides unchecked/zero energy types", () => {
@@ -93,9 +93,9 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByText(/10.*P/)).toBeInTheDocument();
-    expect(screen.queryByText(/S/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/E/)).not.toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
+    expect(screen.queryByTitle(/Social/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Executive/)).not.toBeInTheDocument();
   });
 
   it("renders Complete button", () => {

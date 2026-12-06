@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   countDaysThatRose,
+  getEnergyTypeIcon,
   getSignalQuestions,
   isRecheckDue,
   RECHECK_AFTER_MINUTES,
@@ -45,6 +46,58 @@ describe("getSignalQuestions", () => {
         isPreset: false,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("custom signals", () => {
+  const custom = {
+    id: "creative",
+    label: "Creative",
+    color: "#000000",
+    isPreset: false,
+  };
+
+  test("uses a type's own signals over the preset ones", () => {
+    expect(
+      getSignalQuestions({ ...custom, id: "social", signals: ["Mine?"] }),
+    ).toEqual(["Mine?"]);
+  });
+
+  test("respects a type whose signals were cleared", () => {
+    expect(
+      getSignalQuestions({ ...custom, id: "social", signals: [] }),
+    ).toEqual([]);
+  });
+
+  test("gives a custom type its own signals", () => {
+    expect(getSignalQuestions({ ...custom, signals: ["Any ideas?"] })).toEqual([
+      "Any ideas?",
+    ]);
+  });
+});
+
+describe("getEnergyTypeIcon", () => {
+  const type = (id: string, label = "x") => ({
+    id,
+    label,
+    color: "#000000",
+    isPreset: false,
+  });
+
+  test("matches the preset types so stored types get icons", () => {
+    expect(getEnergyTypeIcon(type("physical"))).toBe("activity");
+    expect(getEnergyTypeIcon(type("social"))).toBe("users");
+    expect(getEnergyTypeIcon(type("ef", "Executive Functioning"))).toBe(
+      "brain",
+    );
+  });
+
+  test("uses the type's chosen icon first", () => {
+    expect(getEnergyTypeIcon({ ...type("social"), icon: "leaf" })).toBe("leaf");
+  });
+
+  test("falls back to a generic icon for a custom type", () => {
+    expect(getEnergyTypeIcon(type("creative", "Creative"))).toBe("zap");
   });
 });
 

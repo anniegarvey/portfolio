@@ -4,9 +4,30 @@ import { Plus } from "lucide-react";
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
+import {
+  getEnergyTypeIcon,
+  getSignalQuestions,
+} from "../../../lib/energy-planner/capacityReadings";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
-import { PRESET_ENERGY_TYPES } from "../../../lib/energy-planner/schema";
+import {
+  ENERGY_TYPE_ICONS,
+  type EnergyTypeIcon,
+  PRESET_ENERGY_TYPES,
+} from "../../../lib/energy-planner/schema";
 import { Modal } from "../../Modal";
+import { EnergyTypeIcon as EnergyTypeIconMark, ICONS } from "../EnergyTypeIcon";
+
+const DEFAULT_ICON: EnergyTypeIcon = "zap";
+
+const presetSignals = (label: string) =>
+  getSignalQuestions({ id: "", label, color: "#000000", isPreset: false });
+
+/** One signal per line; blank lines and stray spaces are dropped. */
+const parseSignals = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 
 function EnergyTypeDialog({
   isOpen,
@@ -17,6 +38,10 @@ function EnergyTypeDialog({
   setLabel,
   color,
   setColor,
+  icon,
+  setIcon,
+  signals,
+  setSignals,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -26,13 +51,20 @@ function EnergyTypeDialog({
   setLabel: (label: string) => void;
   color: string;
   setColor: (color: string) => void;
+  icon: EnergyTypeIcon;
+  setIcon: (icon: EnergyTypeIcon) => void;
+  signals: string;
+  setSignals: (signals: string) => void;
 }) {
   const labelId = useId();
   const colorId = useId();
+  const signalsId = useId();
 
-  const handlePresetClick = (preset: { label: string; color: string }) => {
+  const handlePresetClick = (preset: (typeof PRESET_ENERGY_TYPES)[number]) => {
     setLabel(preset.label);
     setColor(preset.color);
+    setIcon(preset.icon);
+    setSignals(presetSignals(preset.label).join("\n"));
   };
 
   return (
@@ -57,17 +89,24 @@ function EnergyTypeDialog({
       <FormField>
         <Label>Preset Suggestions</Label>
         <PresetGrid>
-          {PRESET_ENERGY_TYPES.map((preset) => (
-            <Button
-              fullWidth
-              key={preset.label}
-              leftIcon={<ColorIndicator $color={preset.color} />}
-              onClick={() => handlePresetClick(preset)}
-              variant="outline"
-            >
-              {preset.label}
-            </Button>
-          ))}
+          {PRESET_ENERGY_TYPES.map((preset) => {
+            const { Icon } = ICONS[preset.icon];
+            return (
+              <Button
+                fullWidth
+                key={preset.label}
+                leftIcon={
+                  <TypeIcon $color={preset.color}>
+                    <Icon aria-hidden size={14} />
+                  </TypeIcon>
+                }
+                onClick={() => handlePresetClick(preset)}
+                variant="outline"
+              >
+                {preset.label}
+              </Button>
+            );
+          })}
         </PresetGrid>
       </FormField>
 
@@ -82,6 +121,42 @@ function EnergyTypeDialog({
           />
           <ColorValue>{color}</ColorValue>
         </ColorPickerWrapper>
+      </FormField>
+
+      <IconFieldset>
+        <Legend>Icon</Legend>
+        <IconGrid>
+          {ENERGY_TYPE_ICONS.map((name) => {
+            const { Icon, label: iconLabel } = ICONS[name];
+            return (
+              <IconOption $color={color} key={name} title={iconLabel}>
+                <input
+                  aria-label={iconLabel}
+                  checked={icon === name}
+                  name="energy-type-icon"
+                  onChange={() => setIcon(name)}
+                  type="radio"
+                />
+                <Icon aria-hidden size={18} />
+              </IconOption>
+            );
+          })}
+        </IconGrid>
+      </IconFieldset>
+
+      <FormField>
+        <Label htmlFor={signalsId}>Signals to notice (one per line)</Label>
+        <Hint>
+          Shown as &ldquo;Not sure? Notice signals&rdquo; when you rate this
+          energy.
+        </Hint>
+        <TextArea
+          id={signalsId}
+          onChange={(e) => setSignals(e.target.value)}
+          placeholder="e.g., Can I begin a familiar task?"
+          rows={4}
+          value={signals}
+        />
       </FormField>
 
       <DialogActions>
@@ -106,6 +181,8 @@ function EnergyTypeManagerContent() {
   );
   const [label, setLabel] = useState("");
   const [color, setColor] = useState("#14b8a6");
+  const [icon, setIcon] = useState<EnergyTypeIcon>(DEFAULT_ICON);
+  const [signals, setSignals] = useState("");
 
   const handleOpenDialog = (typeId?: string) => {
     if (typeId) {
@@ -114,11 +191,15 @@ function EnergyTypeManagerContent() {
         setEditingType(typeId);
         setLabel(type.label);
         setColor(type.color);
+        setIcon(getEnergyTypeIcon(type));
+        setSignals(getSignalQuestions(type).join("\n"));
       }
     } else {
       setEditingType(null);
       setLabel("");
       setColor("#14b8a6");
+      setIcon(DEFAULT_ICON);
+      setSignals("");
     }
     setIsOpen(true);
   };
@@ -128,6 +209,8 @@ function EnergyTypeManagerContent() {
     setEditingType(null);
     setLabel("");
     setColor("#14b8a6");
+    setIcon(DEFAULT_ICON);
+    setSignals("");
   };
 
   const handleSave = () => {
@@ -140,12 +223,16 @@ function EnergyTypeManagerContent() {
           ...existingType,
           label: label.trim(),
           color,
+          icon,
+          signals: parseSignals(signals),
         });
       }
     } else {
       addEnergyType({
         label: label.trim(),
         color,
+        icon,
+        signals: parseSignals(signals),
       });
     }
     handleClose();
@@ -180,7 +267,9 @@ function EnergyTypeManagerContent() {
       <TypeList>
         {energyTypes.map((type) => (
           <TypeItem key={type.id}>
-            <ColorIndicator $color={type.color} />
+            <TypeIcon $color={type.color}>
+              <EnergyTypeIconMark type={type} />
+            </TypeIcon>
             <TypeLabel>{type.label}</TypeLabel>
             <Actions>
               <Button
@@ -207,12 +296,16 @@ function EnergyTypeManagerContent() {
       <EnergyTypeDialog
         color={color}
         editingType={editingType}
+        icon={icon}
         isOpen={isOpen}
         label={label}
         onClose={handleClose}
         onSave={handleSave}
         setColor={setColor}
+        setIcon={setIcon}
         setLabel={setLabel}
+        setSignals={setSignals}
+        signals={signals}
       />
 
       <Modal
@@ -271,14 +364,6 @@ const TypeItem = styled.div`
   background-color: light-dark(white, var(--color-grey-700));
   border-radius: 0.25rem;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
-`;
-
-const ColorIndicator = styled.div<{ $color: string }>`
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background-color: ${({ $color }) => $color};
-  flex-shrink: 0;
 `;
 
 const TypeLabel = styled.span`
@@ -351,4 +436,91 @@ const DialogActions = styled.div`
   justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 1.5rem;
+`;
+
+const TypeIcon = styled.span<{ $color: string }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background-color: ${({ $color }) => `${$color}30`};
+  border: 1px solid ${({ $color }) => `${$color}80`};
+  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+`;
+
+const IconFieldset = styled.fieldset`
+  border: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+`;
+
+const Legend = styled.legend`
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+`;
+
+const IconGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 0.5rem;
+`;
+
+// The radio covers the tile so the whole 44px square is the touch target
+const IconOption = styled.label<{ $color: string }>`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:has(input:checked) {
+    border: 2px solid ${({ $color }) => $color};
+    background-color: ${({ $color }) => `${$color}30`};
+    color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+`;
+
+const Hint = styled.p`
+  margin: -0.25rem 0 0.5rem;
+  font-size: 0.8rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+`;
+
+const TextArea = styled.textarea`
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-grey-500);
+  border-radius: 0.25rem;
+  background: light-dark(white, var(--color-grey-700));
+  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 1px;
+  }
 `;

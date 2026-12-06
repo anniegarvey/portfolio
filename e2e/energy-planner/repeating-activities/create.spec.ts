@@ -28,8 +28,8 @@ test.describe("Repeating Activities - Create", () => {
       page.getByTestId("selected-activities").getByText(repeatingActivity.name),
     ).toBeVisible();
 
-    // Verify Repeat Icon is present (title="Repeating Activity")
-    await expect(page.locator("div[title='Repeating Activity']")).toBeVisible();
+    // Verify the repeat icon beside the title is present
+    await expect(page.getByTitle("Repeating activity")).toBeVisible();
 
     const accessibilityScanResults = await makeAxeBuilder().analyze();
     expect(violationFingerprints(accessibilityScanResults)).toMatchSnapshot();

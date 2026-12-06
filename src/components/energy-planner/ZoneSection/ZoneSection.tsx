@@ -90,17 +90,25 @@ export function ZoneSection({
           ))}
         </ZoneActivityList>
       </SortableContext>
-      <Button
+      <AddActivityButton
         aria-label={`Add activity to ${zone.name}`}
         leftIcon={<Plus size={16} />}
         onClick={onAddActivity}
-        variant="dashed"
+        variant="ghost"
       >
         Add Activity
-      </Button>
+      </AddActivityButton>
     </ZoneContainer>
   );
 }
+
+// A quiet purple tint rather than a dashed outline, so dashes only ever mean
+// "repeating activity" on the day plan
+const AddActivityButton = styled(Button)`
+  && {
+    background-color: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
+  }
+`;
 
 const ZoneContainer = styled.div`
   border: 2px dotted light-dark(var(--color-grey-300), var(--color-grey-500));
