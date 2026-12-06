@@ -1,4 +1,9 @@
-import type { CapacityReading, DayPlan, EnergyTypeConfig } from "./schema";
+import type {
+  CapacityReading,
+  DayPlan,
+  EnergyTypeConfig,
+  EnergyTypeIcon,
+} from "./schema";
 
 /**
  * How long after the starting pace the day plan offers a recheck, if no
@@ -18,12 +23,18 @@ export const CHANGE_REASONS = [
 ] as const;
 
 /**
- * Observable signals to notice when a number is hard to pick, by energy
- * type. Matched on the type's id or label so renamed presets still match.
+ * Observable signals to notice when a number is hard to pick, and an icon,
+ * by energy type. Matched on the type's id or label so renamed presets (and
+ * types stored before icons and custom signals existed) still match.
  */
-const SIGNAL_QUESTIONS: { match: RegExp; questions: string[] }[] = [
+const PRESET_DETAILS: {
+  match: RegExp;
+  icon: EnergyTypeIcon;
+  questions: string[];
+}[] = [
   {
     match: /physical|body/i,
+    icon: "activity",
     questions: [
       "Am I hungry, shaky, heavy, tense or in pain?",
       "Does standing or moving feel restoring or effortful?",
@@ -32,6 +43,7 @@ const SIGNAL_QUESTIONS: { match: RegExp; questions: string[] }[] = [
   },
   {
     match: /social/i,
+    icon: "users",
     questions: [
       "Does the thought of talking to someone feel neutral, effortful or aversive?",
       "Could I manage back-and-forth conversation?",
@@ -40,6 +52,7 @@ const SIGNAL_QUESTIONS: { match: RegExp; questions: string[] }[] = [
   },
   {
     match: /exec/i,
+    icon: "brain",
     questions: [
       "Can I choose between two options?",
       "Can I begin a familiar task?",
@@ -49,12 +62,19 @@ const SIGNAL_QUESTIONS: { match: RegExp; questions: string[] }[] = [
   },
 ];
 
-export function getSignalQuestions(type: EnergyTypeConfig): string[] {
-  return (
-    SIGNAL_QUESTIONS.find(
-      ({ match }) => match.test(type.id) || match.test(type.label),
-    )?.questions ?? []
+function presetFor(type: EnergyTypeConfig) {
+  return PRESET_DETAILS.find(
+    ({ match }) => match.test(type.id) || match.test(type.label),
   );
+}
+
+/** The type's own signals once edited, otherwise its preset's. */
+export function getSignalQuestions(type: EnergyTypeConfig): string[] {
+  return type.signals ?? presetFor(type)?.questions ?? [];
+}
+
+export function getEnergyTypeIcon(type: EnergyTypeConfig): EnergyTypeIcon {
+  return type.icon ?? presetFor(type)?.icon ?? "zap";
 }
 
 /**

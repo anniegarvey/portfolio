@@ -1,6 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
-import { mockPlannedInstance, mockStoredDayPlan, TODAY } from "../utils/mocks";
+import {
+  mockPlannedInstance,
+  mockStoredDayPlan,
+  TODAY,
+  YESTERDAY,
+} from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
 
 test.describe.configure({ mode: "serial" });
@@ -39,6 +44,10 @@ async function openPlanner(page: Page, theme: "light" | "dark") {
   await seedEnergyPlannerStorage(page, {
     activities: [ONE_OFF, REPEATING, DONE],
     dayPlans: {
+      // Left undone yesterday, so it shows as an uncompleted activity
+      [YESTERDAY]: mockStoredDayPlan([
+        mockPlannedInstance(ONE_OFF.id, { id: "leftover", zoneId: "morning" }),
+      ]),
       [TODAY]: mockStoredDayPlan([
         mockPlannedInstance(ONE_OFF.id, { zoneId: "morning" }),
         mockPlannedInstance(DONE.id, { zoneId: "morning", completed: true }),
@@ -73,5 +82,30 @@ for (const theme of ["light", "dark"] as const) {
     await expect(
       page.getByRole("article").filter({ has: undo }),
     ).toHaveScreenshot(`activity-undo-focus-${theme}.png`);
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`energy type editor with icon and signals, ${theme}`, async ({
+    page,
+  }) => {
+    await openPlanner(page, theme);
+    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: "Manage Energy Types" }).click();
+    await page.getByRole("button", { name: "Edit Social" }).click();
+    const dialog = page.getByRole("dialog", { name: "Edit Energy Type" });
+    await dialog.getByRole("radio", { name: "People" }).waitFor();
+    await expect(dialog).toHaveScreenshot(`energy-type-editor-${theme}.png`);
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`uncompleted activity from a previous day, ${theme}`, async ({
+    page,
+  }) => {
+    await openPlanner(page, theme);
+    const section = page.getByTestId("uncompleted-activities");
+    await section.getByTitle("10 Physical").waitFor();
+    await expect(section).toHaveScreenshot(`uncompleted-${theme}.png`);
   });
 }

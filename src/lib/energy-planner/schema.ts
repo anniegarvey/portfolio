@@ -1,27 +1,72 @@
 import { z } from "zod";
 
 // Energy Type Configuration
+/** Icons an energy type can pick, drawn by EnergyTypeIcon. */
+export const ENERGY_TYPE_ICONS = [
+  "activity",
+  "users",
+  "brain",
+  "heart",
+  "zap",
+  "sun",
+  "moon",
+  "eye",
+  "ear",
+  "message",
+  "palette",
+  "leaf",
+  "coffee",
+  "smile",
+] as const;
+export type EnergyTypeIcon = (typeof ENERGY_TYPE_ICONS)[number];
+
 export const EnergyTypeConfigSchema = z.object({
   id: z.string().min(1, "ID is required"),
   label: z.string().min(1, "Label is required"),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be a valid hex color"),
   isPreset: z.boolean().default(false),
+  // Both optional so types stored before they existed still load; missing
+  // ones fall back to the preset match in capacityReadings.ts
+  icon: z.enum(ENERGY_TYPE_ICONS).optional(),
+  signals: z.array(z.string()).optional(),
 });
 
 export type EnergyTypeConfig = z.infer<typeof EnergyTypeConfigSchema>;
 
 // Default energy types for backward compatibility
 export const DEFAULT_ENERGY_TYPES: EnergyTypeConfig[] = [
-  { id: "physical", label: "Physical", color: "#14b8a6", isPreset: true },
-  { id: "social", label: "Social", color: "#f43f5e", isPreset: true },
-  { id: "executive", label: "Executive", color: "#f97316", isPreset: true },
+  {
+    id: "physical",
+    label: "Physical",
+    color: "#14b8a6",
+    isPreset: true,
+    icon: "activity",
+  },
+  {
+    id: "social",
+    label: "Social",
+    color: "#f43f5e",
+    isPreset: true,
+    icon: "users",
+  },
+  {
+    id: "executive",
+    label: "Executive",
+    color: "#f97316",
+    isPreset: true,
+    icon: "brain",
+  },
 ];
 
 // Preset suggestions for users
-export const PRESET_ENERGY_TYPES = [
-  { label: "Executive Functioning", color: "#f97316" },
-  { label: "Social", color: "#f43f5e" },
-  { label: "Physical", color: "#14b8a6" },
+export const PRESET_ENERGY_TYPES: {
+  label: string;
+  color: string;
+  icon: EnergyTypeIcon;
+}[] = [
+  { label: "Executive Functioning", color: "#f97316", icon: "brain" },
+  { label: "Social", color: "#f43f5e", icon: "users" },
+  { label: "Physical", color: "#14b8a6", icon: "activity" },
 ];
 
 // Zone Configuration

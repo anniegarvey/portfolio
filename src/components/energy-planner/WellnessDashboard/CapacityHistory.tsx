@@ -15,6 +15,7 @@ import {
   fetchDayPlan,
   fetchEnergyTypes,
 } from "@/lib/energy-planner/storage";
+import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { formatEntryDate } from "./format";
 
 /** How many recent day plans the history looks through. */
@@ -87,6 +88,7 @@ export function CapacityHistory() {
                     <Level key={type.id}>
                       <LevelLabel>
                         <Dot $color={type.color} aria-hidden />
+                        <EnergyTypeIcon size={14} type={type} />
                         {type.label}
                       </LevelLabel>
                       <LevelValue>

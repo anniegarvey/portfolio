@@ -1,0 +1,35 @@
+import {
+  Activity,
+  Brain,
+  Coffee,
+  Ear,
+  Eye,
+  Heart,
+  Leaf,
+  type LucideIcon,
+  MessageCircle,
+  Moon,
+  Palette,
+  Smile,
+  Sun,
+  Users,
+  Zap,
+} from "lucide-react";
+import type { EnergyTypeIcon as IconName } from "../../../lib/energy-planner/schema";
+
+export const ICONS: Record<IconName, { Icon: LucideIcon; label: string }> = {
+  activity: { Icon: Activity, label: "Pulse" },
+  users: { Icon: Users, label: "People" },
+  brain: { Icon: Brain, label: "Brain" },
+  heart: { Icon: Heart, label: "Heart" },
+  zap: { Icon: Zap, label: "Spark" },
+  sun: { Icon: Sun, label: "Sun" },
+  moon: { Icon: Moon, label: "Moon" },
+  eye: { Icon: Eye, label: "Eye" },
+  ear: { Icon: Ear, label: "Ear" },
+  message: { Icon: MessageCircle, label: "Speech bubble" },
+  palette: { Icon: Palette, label: "Palette" },
+  leaf: { Icon: Leaf, label: "Leaf" },
+  coffee: { Icon: Coffee, label: "Coffee" },
+  smile: { Icon: Smile, label: "Smile" },
+};

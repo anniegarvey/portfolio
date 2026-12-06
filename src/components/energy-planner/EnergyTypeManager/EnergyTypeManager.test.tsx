@@ -186,4 +186,55 @@ describe("EnergyTypeManagerModal", () => {
       screen.getByText("Add Energy Type", { selector: "h2" }),
     ).toBeInTheDocument();
   });
+
+  it("saves a chosen icon and signals for a custom type", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByText("Add Energy Type"));
+
+    fireEvent.change(screen.getByLabelText("Label"), {
+      target: { value: "Creative" },
+    });
+    fireEvent.click(screen.getByRole("radio", { name: "Palette" }));
+    fireEvent.change(screen.getByLabelText(/signals to notice/i), {
+      target: { value: "Do ideas come easily?\n\n  Can I make a mess?  " },
+    });
+    fireEvent.click(screen.getByText("Add", { selector: "button" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit Creative" }));
+    expect(screen.getByRole("radio", { name: "Palette" })).toBeChecked();
+    expect(screen.getByLabelText(/signals to notice/i)).toHaveValue(
+      "Do ideas come easily?\nCan I make a mess?",
+    );
+  });
+
+  it("starts a preset type's signals from its built-in questions", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit Social" }));
+
+    expect(screen.getByRole("radio", { name: "People" })).toBeChecked();
+    expect(
+      (screen.getByLabelText(/signals to notice/i) as HTMLTextAreaElement)
+        .value,
+    ).toContain("Could I manage back-and-forth conversation?");
+  });
+
+  it("keeps cleared signals cleared", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit Social" }));
+    fireEvent.change(screen.getByLabelText(/signals to notice/i), {
+      target: { value: "" },
+    });
+    fireEvent.click(screen.getByText("Update", { selector: "button" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit Social" }));
+    expect(screen.getByLabelText(/signals to notice/i)).toHaveValue("");
+  });
+
+  it("picks up a preset's icon", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByText("Add Energy Type"));
+    fireEvent.click(screen.getByText("Executive Functioning"));
+
+    expect(screen.getByRole("radio", { name: "Brain" })).toBeChecked();
+  });
 });

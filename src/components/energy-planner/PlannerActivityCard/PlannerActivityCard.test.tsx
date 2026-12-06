@@ -52,9 +52,9 @@ describe("PlannedActivityCard", () => {
     );
 
     expect(screen.getByText("Test Activity")).toBeInTheDocument();
-    expect(screen.getByText("10 P")).toBeInTheDocument();
-    expect(screen.getByText("20 S")).toBeInTheDocument();
-    expect(screen.getByText("5 E")).toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("20 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {
@@ -231,7 +231,6 @@ describe("PlannedActivityCard", () => {
     expect(screen.getByLabelText("Mark as not done")).toBeInTheDocument();
   });
 
-  // Undoing a completion isn't destructive, so it shouldn't look like one
   it("keeps the undo button neutral rather than danger red", () => {
     render(
       <PlannedActivityCard
@@ -490,9 +489,82 @@ describe("PlannedActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.getByText("25 P")).toBeInTheDocument();
-    expect(screen.getByText("50 S")).toBeInTheDocument();
-    expect(screen.getByText("75 E")).toBeInTheDocument();
+    expect(screen.getByTitle("25 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("50 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("75 Executive")).toBeInTheDocument();
+  });
+
+  it("names each energy type in full for screen readers", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(screen.getByTitle("10 Physical")).toHaveTextContent("10 Physical");
+  });
+
+  it("shows the repeat icon beside the title", () => {
+    render(
+      <PlannedActivityCard
+        activity={{
+          ...mockActivity,
+          repeatConfig: { frequency: 1, unit: "days" },
+        }}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    const title = screen.getByRole("button", { name: "Test Activity" });
+    expect(title.parentElement).toHaveTextContent("Repeats");
+  });
+
+  it("gives the done button the primary colour and keeps move neutral", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(
+      screen.getByLabelText("Mark as done").style.getPropertyValue("--btn-bg"),
+    ).toBe("var(--color-primary-700)");
+    expect(
+      screen.getByLabelText("Move activity").style.getPropertyValue("--btn-bg"),
+    ).toContain("grey");
+  });
+
+  // Undoing a completion isn't destructive, so it shouldn't look like one
+  it("keeps the undo button neutral rather than danger red", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        completed
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(
+      screen
+        .getByLabelText("Mark as not done")
+        .style.getPropertyValue("--btn-bg"),
+    ).toContain("grey");
   });
 
   it("does not render energy badge if cost is 0", () => {
@@ -510,9 +582,9 @@ describe("PlannedActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.queryByText(/0 P/)).not.toBeInTheDocument();
-    expect(screen.getByText(/10 S/)).toBeInTheDocument();
-    expect(screen.queryByText(/0 E/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Physical/)).not.toBeInTheDocument();
+    expect(screen.getByTitle("10 Social")).toBeInTheDocument();
+    expect(screen.queryByTitle(/Executive/)).not.toBeInTheDocument();
   });
 });
 
@@ -525,9 +597,9 @@ describe("AvailableActivityCard", () => {
     });
 
     expect(screen.getByText("Test Activity")).toBeInTheDocument();
-    expect(screen.getByText("10 P")).toBeInTheDocument();
-    expect(screen.getByText("20 S")).toBeInTheDocument();
-    expect(screen.getByText("5 E")).toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("20 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {
@@ -669,8 +741,8 @@ describe("AvailableActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.queryByText(/0 P/)).not.toBeInTheDocument();
-    expect(screen.getByText(/10 S/)).toBeInTheDocument();
-    expect(screen.queryByText(/0 E/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Physical/)).not.toBeInTheDocument();
+    expect(screen.getByTitle("10 Social")).toBeInTheDocument();
+    expect(screen.queryByTitle(/Executive/)).not.toBeInTheDocument();
   });
 });
