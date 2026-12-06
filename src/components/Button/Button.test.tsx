@@ -131,6 +131,21 @@ describe("Button", () => {
     });
   });
 
+  // A style prop (including the one styled(Button) wrappers pass) must add
+  // to the intent's colour variables, not replace them
+  it("keeps the intent colours when given a style", () => {
+    render(
+      <Button intent="danger" style={{ marginBottom: "16px" }}>
+        Label
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    expect(button.style.marginBottom).toBe("16px");
+    expect(button.style.getPropertyValue("--btn-bg")).toBe(
+      "var(--color-rose-700)",
+    );
+  });
+
   describe("size", () => {
     it.each(["sm", "md", "icon"] as const)("renders size=%s", (size) => {
       const { container } = render(<Button size={size}>Label</Button>);

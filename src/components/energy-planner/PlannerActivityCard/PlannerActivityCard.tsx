@@ -28,6 +28,7 @@ import type {
 } from "../../../lib/energy-planner/schema";
 import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { usePoints } from "../../../lib/points/context";
+import { EnergyTypeIcon } from "../EnergyTypeIcon";
 
 // Choosing to skip or move today's activity is a kind act when recovering
 // from burnout, so it earns a small reward
@@ -65,7 +66,6 @@ export function PlannedActivityCard({
   onMove,
   dragHandleProps,
 }: PlannedActivityCardProps) {
-  const { energyTypes } = useEnergyPlanner();
   const { awardPoints } = usePoints();
   const isToday = dayContext === "today";
   const isPast = dayContext === "past";
@@ -87,6 +87,12 @@ export function PlannedActivityCard({
           <ActivityTitle onClick={() => onEdit(activity)}>
             {activity.title}
           </ActivityTitle>
+          {activity.repeatConfig ? (
+            <RepeatMark title="Repeating activity">
+              <RotateCw aria-hidden size={14} />
+              <VisuallyHidden>Repeats</VisuallyHidden>
+            </RepeatMark>
+          ) : null}
         </ActivityTitleRow>
         {activity.description ? (
           <ActivityDescription onClick={() => onEdit(activity)}>
@@ -100,21 +106,7 @@ export function PlannedActivityCard({
           onEdit={onEdit}
         />
         <EnergyBadges>
-          {energyTypes.map((type) => {
-            const value = activity.energyCost[type.id] || 0;
-            if (value === 0) return null;
-            return (
-              <Badge $color={type.color} key={type.id}>
-                {value} {type.label.charAt(0).toUpperCase()}
-              </Badge>
-            );
-          })}
-          {activity.repeatConfig ? (
-            <RepeatBadge title="Repeating Activity">
-              <RotateCw size={12} />
-              <VisuallyHidden>Repeat</VisuallyHidden>
-            </RepeatBadge>
-          ) : null}
+          <EnergyCostBadges activity={activity} />
         </EnergyBadges>
         <HelperList helpers={activity.helpers} />
       </ActivityContent>
@@ -122,7 +114,7 @@ export function PlannedActivityCard({
         {onToggleCompletion && isToday ? (
           <CompletionButton
             aria-label={completed ? "Mark as not done" : "Mark as done"}
-            intent="secondary"
+            intent={completed ? "secondary" : "primary"}
             onClick={(e) => {
               if (!completed) {
                 const energySum = Object.values(activity.energyCost).reduce(
@@ -155,6 +147,22 @@ export function PlannedActivityCard({
       </Actions>
     </Card>
   );
+}
+
+// Icon and number, with the type's full name for screen readers and on hover
+function EnergyCostBadges({ activity }: { activity: Activity }) {
+  const { energyTypes } = useEnergyPlanner();
+  return energyTypes.map((type) => {
+    const value = activity.energyCost[type.id] || 0;
+    if (value === 0) return null;
+    return (
+      <Badge $color={type.color} key={type.id} title={`${value} ${type.label}`}>
+        <EnergyTypeIcon type={type} />
+        {value}
+        <VisuallyHidden> {type.label}</VisuallyHidden>
+      </Badge>
+    );
+  });
 }
 
 // Hard-to-start activities get one nudge at a time: a tiny first step makes
@@ -243,6 +251,7 @@ function MoveDropdown({
       <DropdownMenuTrigger asChild>
         <Button
           aria-label="Move activity"
+          intent="secondary"
           size="icon"
           title="Move activity"
           variant="ghost"
@@ -320,7 +329,6 @@ export function AvailableActivityCard({
   showHelpers,
   meta,
 }: AvailableActivityCardProps) {
-  const { energyTypes } = useEnergyPlanner();
   const { awardPoints } = usePoints();
 
   return (
@@ -347,15 +355,7 @@ export function AvailableActivityCard({
           </ActivityDescription>
         ) : null}
         <EnergyBadges>
-          {energyTypes.map((type) => {
-            const value = activity.energyCost[type.id] || 0;
-            if (value === 0) return null;
-            return (
-              <Badge $color={type.color} key={type.id}>
-                {value} {type.label.charAt(0).toUpperCase()}
-              </Badge>
-            );
-          })}
+          <EnergyCostBadges activity={activity} />
           {meta}
         </EnergyBadges>
         {showHelpers ? <HelperList helpers={activity.helpers} /> : null}
@@ -401,17 +401,17 @@ const DragHandle = styled.div`
   padding: 12px;
   margin-left: -14px;
   margin-right: -10px;
-  color: var(--color-grey-400);
+  color: light-dark(var(--color-grey-500), var(--color-grey-400));
   cursor: grab;
   touch-action: none;
 
   &:active {
     cursor: grabbing;
-    color: var(--color-grey-600);
+    color: light-dark(var(--color-grey-700), var(--color-grey-200));
   }
 
   &:hover {
-    color: var(--color-grey-500);
+    color: light-dark(var(--color-grey-600), var(--color-grey-300));
   }
 `;
 
@@ -422,7 +422,7 @@ const Card = styled.article<{
 }>`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   display: flex;
   align-items: center;
@@ -451,7 +451,6 @@ const Card = styled.article<{
     css`
       background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
       border-color: light-dark(var(--color-grey-300), var(--color-grey-700));
-      opacity: 0.8;
     `}
 
   &:has(${DragHandle}:hover) {
@@ -565,21 +564,11 @@ const ActivityDescription = styled.button`
   }
 `;
 
-const RepeatBadge = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 6px;
-  border-radius: 999px;
-  background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
-
-  svg {
-    flex-shrink: 0;
-  }
+// Beside the title so repeating activities are easy to pick out at a glance
+const RepeatMark = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
+  color: light-dark(var(--color-primary-700), var(--color-primary-400));
 `;
 
 const EnergyBadges = styled.div`
@@ -610,6 +599,9 @@ const Helper = styled.span`
 `;
 
 const Badge = styled.span<{ $color: string }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.7rem;
   font-weight: 600;
   padding: 4px 8px;

@@ -39,16 +39,18 @@ export function Button({
       $variant={variant}
       disabled={disabled}
       ref={ref}
+      type="button"
+      {...props}
+      // After {...props} so a passed style adds to the intent colours
+      // instead of replacing them
+      aria-disabled={loading || undefined}
+      // These must come after {...props} so loading state always wins
+      aria-labelledby={loading ? `${labelId} ${statusId}` : undefined}
+      onClick={loading ? undefined : onClick}
       style={{
         ...intentVariables[intent],
         ...props.style,
       }}
-      type="button"
-      {...props}
-      // These must come after {...props} so loading state always wins
-      aria-disabled={loading || undefined}
-      aria-labelledby={loading ? `${labelId} ${statusId}` : undefined}
-      onClick={loading ? undefined : onClick}
     >
       {loading ? (
         <>

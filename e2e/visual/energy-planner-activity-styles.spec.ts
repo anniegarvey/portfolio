@@ -75,3 +75,17 @@ for (const theme of ["light", "dark"] as const) {
     ).toHaveScreenshot(`activity-undo-focus-${theme}.png`);
   });
 }
+
+for (const theme of ["light", "dark"] as const) {
+  test(`energy type editor with icon and signals, ${theme}`, async ({
+    page,
+  }) => {
+    await openPlanner(page, theme);
+    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: "Manage Energy Types" }).click();
+    await page.getByRole("button", { name: "Edit Social" }).click();
+    const dialog = page.getByRole("dialog", { name: "Edit Energy Type" });
+    await dialog.getByRole("radio", { name: "People" }).waitFor();
+    await expect(dialog).toHaveScreenshot(`energy-type-editor-${theme}.png`);
+  });
+}
