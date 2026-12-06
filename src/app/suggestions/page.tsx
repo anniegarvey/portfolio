@@ -7,7 +7,7 @@ import { SuggestionForm } from "./SuggestionForm";
 // biome-ignore lint/style/useComponentExportOnlyModules: Next.js metadata must be exported from layout
 export const metadata: Metadata = {
   title: "Suggest an Improvement",
-  description: "Suggest an improvement for this site as a GitHub issue.",
+  description: "Suggest an improvement for this site.",
 };
 
 export default async function SuggestionsPage({
@@ -23,9 +23,8 @@ export default async function SuggestionsPage({
         <PageTitle>Suggest an Improvement</PageTitle>
       </PageHeader>
       <Intro>
-        Got an idea to make this site better? Describe it below — this opens
-        GitHub in a new tab with a pre-filled issue for you to submit (a GitHub
-        account is required).
+        Got an idea to make this site better? Describe it below and it goes
+        straight to Annie as a GitHub issue. No account needed.
       </Intro>
       <SuggestionForm from={typeof from === "string" ? from : undefined} />
     </MaxWidthWrapper>

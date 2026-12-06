@@ -2,16 +2,21 @@ import { expect, test } from "../utils/accessibility-test";
 
 const MOBILE_VIEWPORT = { width: 390, height: 844 };
 
-// Stub window.open so the test never files a real GitHub issue; the URL it
-// would have opened is recorded on window.__opened for assertions.
-async function stubWindowOpen(page: import("@playwright/test").Page) {
-  await page.addInitScript(() => {
-    (window as unknown as { __opened: string[] }).__opened = [];
-    window.open = (url) => {
-      (window as unknown as { __opened: string[] }).__opened.push(String(url));
-      return null;
-    };
+// Stub the filing route so the test never files a real GitHub issue; the
+// bodies it would have sent are returned for assertions.
+async function stubFiling(page: import("@playwright/test").Page) {
+  const sent: Record<string, string>[] = [];
+  await page.route("**/api/suggestions", async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({
+      status: 201,
+      json: {
+        number: 99,
+        url: "https://github.com/anniegarvey/portfolio/issues/99",
+      },
+    });
   });
+  return sent;
 }
 
 test.describe("Suggestions", () => {
@@ -41,13 +46,13 @@ test.describe("Suggestions", () => {
     await expect(page).toHaveURL("/suggestions");
   });
 
-  test("submitting the form opens a pre-filled GitHub issue URL", async ({
+  test("submitting the form files the suggestion and stays on the page", async ({
     page,
   }) => {
-    await stubWindowOpen(page);
+    const sent = await stubFiling(page);
     await page.goto("/suggestions");
 
-    const submit = page.getByRole("button", { name: "Continue to GitHub" });
+    const submit = page.getByRole("button", { name: "Send suggestion" });
     await expect(submit).toBeDisabled();
 
     await page.getByLabel("Title").fill("Add a dark mode toggle");
@@ -57,21 +62,22 @@ test.describe("Suggestions", () => {
     await expect(submit).toBeEnabled();
     await submit.click();
 
-    const opened = await page.evaluate(
-      () => (window as unknown as { __opened: string[] }).__opened,
+    await expect(page.getByRole("status")).toHaveText(
+      "Thanks! It's issue #99.",
     );
-    expect(opened).toHaveLength(1);
-    expect(opened[0]).toContain(
-      "https://github.com/anniegarvey/portfolio/issues/new?",
-    );
-    expect(opened[0]).toContain("title=Add+a+dark+mode+toggle");
-    expect(opened[0]).toContain("labels=enhancement");
+    await expect(page).toHaveURL("/suggestions");
+    await expect(page.getByText(/blocked/i)).toHaveCount(0);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({
+      title: "Add a dark mode toggle",
+      description: "It would be great to switch themes from the nav.",
+    });
   });
 
-  test("a suggestion opened from an app is labelled with that app", async ({
+  test("a suggestion opened from an app says which app it came from", async ({
     page,
   }) => {
-    await stubWindowOpen(page);
+    const sent = await stubFiling(page);
     await page.goto("/drift");
 
     await page.getByRole("link", { name: "Suggest an improvement" }).click();
@@ -79,12 +85,10 @@ test.describe("Suggestions", () => {
 
     await page.getByLabel("Title").fill("Slower swirls");
     await page.getByLabel("Description").fill("A calmer speed option.");
-    await page.getByRole("button", { name: "Continue to GitHub" }).click();
+    await page.getByRole("button", { name: "Send suggestion" }).click();
 
-    const opened = await page.evaluate(
-      () => (window as unknown as { __opened: string[] }).__opened,
-    );
-    expect(opened[0]).toContain("labels=enhancement%2Cdrift");
+    await expect(page.getByRole("status")).toContainText("#99");
+    expect(sent[0].from).toBe("/drift");
   });
 
   test("meets accessibility standards", async ({ page, makeAxeBuilder }) => {
