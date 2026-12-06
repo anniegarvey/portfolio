@@ -150,7 +150,7 @@ export function PlannedActivityCard({
 }
 
 // Icon and number, with the type's full name for screen readers and on hover
-function EnergyCostBadges({ activity }: { activity: Activity }) {
+export function EnergyCostBadges({ activity }: { activity: Activity }) {
   const { energyTypes } = useEnergyPlanner();
   return energyTypes.map((type) => {
     const value = activity.energyCost[type.id] || 0;

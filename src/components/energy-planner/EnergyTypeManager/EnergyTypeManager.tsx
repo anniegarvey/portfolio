@@ -89,17 +89,24 @@ function EnergyTypeDialog({
       <FormField>
         <Label>Preset Suggestions</Label>
         <PresetGrid>
-          {PRESET_ENERGY_TYPES.map((preset) => (
-            <Button
-              fullWidth
-              key={preset.label}
-              leftIcon={<ColorIndicator $color={preset.color} />}
-              onClick={() => handlePresetClick(preset)}
-              variant="outline"
-            >
-              {preset.label}
-            </Button>
-          ))}
+          {PRESET_ENERGY_TYPES.map((preset) => {
+            const { Icon } = ICONS[preset.icon];
+            return (
+              <Button
+                fullWidth
+                key={preset.label}
+                leftIcon={
+                  <TypeIcon $color={preset.color}>
+                    <Icon aria-hidden size={14} />
+                  </TypeIcon>
+                }
+                onClick={() => handlePresetClick(preset)}
+                variant="outline"
+              >
+                {preset.label}
+              </Button>
+            );
+          })}
         </PresetGrid>
       </FormField>
 
@@ -357,14 +364,6 @@ const TypeItem = styled.div`
   background-color: light-dark(white, var(--color-grey-700));
   border-radius: 0.25rem;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
-`;
-
-const ColorIndicator = styled.div<{ $color: string }>`
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background-color: ${({ $color }) => $color};
-  flex-shrink: 0;
 `;
 
 const TypeLabel = styled.span`
