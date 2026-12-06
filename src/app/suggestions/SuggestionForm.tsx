@@ -3,36 +3,47 @@
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
-import { LIVE_APPS } from "@/components/Navigation/projects";
-import { GITHUB_REPO_URL } from "@/lib/constants";
 
-/** Each app's GitHub label matches its slug, e.g. "/glade/…" → "glade". */
-function labelsFor(from: string | undefined) {
-  const section = from?.split("/")[1];
-  const app = LIVE_APPS.find((a) => a.slug === section);
-  return app ? `enhancement,${app.slug}` : "enhancement";
-}
+type Status =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent"; number: number; url: string }
+  | { kind: "error"; message: string };
 
 export function SuggestionForm({ from }: { from?: string }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [blockedUrl, setBlockedUrl] = useState<string | null>(null);
+  // Hidden from people; bots that fill it are dropped by the server
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
   const titleId = useId();
   const descriptionId = useId();
 
   const canSubmit = title.trim() !== "" && description.trim() !== "";
 
-  function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-
-    const params = new URLSearchParams({
-      title,
-      body: description,
-      labels: labelsFor(from),
-    });
-    const url = `${GITHUB_REPO_URL}/issues/new?${params}`;
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    setBlockedUrl(opened ? null : url);
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch("/api/suggestions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ title, description, from, website }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus({ kind: "error", message: data.error });
+        return;
+      }
+      setStatus({ kind: "sent", number: data.number, url: data.url });
+      setTitle("");
+      setDescription("");
+    } catch {
+      setStatus({
+        kind: "error",
+        message: "Couldn't send your suggestion. Check your connection.",
+      });
+    }
   }
 
   return (
@@ -59,18 +70,36 @@ export function SuggestionForm({ from }: { from?: string }) {
             value={description}
           />
         </Field>
-        <Button disabled={!canSubmit} type="submit">
-          Continue to GitHub
+        <Honeypot aria-hidden>
+          <input
+            autoComplete="off"
+            name="website"
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            value={website}
+          />
+        </Honeypot>
+        <Button
+          disabled={!canSubmit}
+          loading={status.kind === "sending"}
+          type="submit"
+        >
+          Send suggestion
         </Button>
       </Form>
-      {blockedUrl && (
-        <BlockedNotice role="alert">
-          Your browser blocked the new tab.{" "}
-          <a href={blockedUrl} rel="noopener noreferrer" target="_blank">
-            Open the GitHub issue manually
-          </a>
-          .
-        </BlockedNotice>
+      <Notice aria-live="polite" role="status">
+        {status.kind === "sent" && (
+          <>
+            Thanks! It's issue{" "}
+            <a href={status.url} rel="noopener noreferrer" target="_blank">
+              #{status.number}
+            </a>
+            .
+          </>
+        )}
+      </Notice>
+      {status.kind === "error" && (
+        <ErrorNotice role="alert">{status.message}</ErrorNotice>
       )}
     </>
   );
@@ -129,9 +158,27 @@ const TextArea = styled.textarea`
   }
 `;
 
-const BlockedNotice = styled.p`
+const Honeypot = styled.div`
+  position: absolute;
+  left: -9999px;
+`;
+
+const Notice = styled.p`
   max-width: 40rem;
   margin-inline: auto;
   margin-top: 1rem;
+
+  &:empty {
+    display: none;
+  }
+
+  a {
+    color: light-dark(var(--color-primary-700), var(--color-primary-300));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+`;
+
+const ErrorNotice = styled(Notice)`
   color: light-dark(var(--color-rose-700), var(--color-rose-300));
 `;
