@@ -231,6 +231,24 @@ describe("PlannedActivityCard", () => {
     expect(screen.getByLabelText("Mark as not done")).toBeInTheDocument();
   });
 
+  // Undoing a completion isn't destructive, so it shouldn't look like one
+  it("keeps the undo button neutral rather than danger red", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        completed
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    const undo = screen.getByLabelText("Mark as not done");
+    expect(undo.getAttribute("style") ?? "").not.toContain("rose");
+  });
+
   it("toggles completion when clicked on a completed activity", async () => {
     const user = userEvent.setup();
     const mockOnToggleCompletion = vi.fn();

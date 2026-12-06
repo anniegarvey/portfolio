@@ -120,9 +120,9 @@ export function PlannedActivityCard({
       </ActivityContent>
       <Actions>
         {onToggleCompletion && isToday ? (
-          <Button
+          <CompletionButton
             aria-label={completed ? "Mark as not done" : "Mark as done"}
-            intent={completed ? "danger" : "secondary"}
+            intent="secondary"
             onClick={(e) => {
               if (!completed) {
                 const energySum = Object.values(activity.energyCost).reduce(
@@ -141,7 +141,7 @@ export function PlannedActivityCard({
             variant="ghost"
           >
             {completed ? <Undo2 size={18} /> : <Check size={18} />}
-          </Button>
+          </CompletionButton>
         ) : null}
         {!(completed || isPast) ? (
           <MoveDropdown
@@ -438,20 +438,19 @@ const Card = styled.article<{
       border-style: solid;
     `}
 
-  /* Projected (repeating, due) cards must read as distinct from concrete
-     in-plan cards, so this wins over $selected. */
+  /* Projected (repeating, due) cards keep the plan's purple but go dashed,
+     so they read as distinct from concrete in-plan cards. */
   ${({ $isProjected }) =>
     $isProjected &&
     css`
       border-style: dashed;
-      border-color: light-dark(var(--color-teal-600), var(--color-teal-400));
     `}
 
   ${({ $completed }) =>
     $completed &&
     css`
-      background-color: light-dark(var(--color-grey-100), var(--color-grey-700));
-      border-color: light-dark(var(--color-grey-300), var(--color-grey-600));
+      background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
+      border-color: light-dark(var(--color-grey-300), var(--color-grey-700));
       opacity: 0.8;
     `}
 
@@ -618,6 +617,16 @@ const Badge = styled.span<{ $color: string }>`
   background-color: ${({ $color }) => `${$color}30`};
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
   border: 1px solid ${({ $color }) => `${$color}50`};
+`;
+
+// On touch screens a tapped button keeps its hover background, which made
+// the toggle look like it had a filled focus style. Leave it to the outline.
+const CompletionButton = styled(Button)`
+  @media (hover: none) {
+    &&:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: transparent;
+    }
+  }
 `;
 
 const Actions = styled.div`
