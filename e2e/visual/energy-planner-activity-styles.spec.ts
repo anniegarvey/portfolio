@@ -1,14 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
-import {
-  mockPlannedInstance,
-  mockStoredDayPlan,
-  TODAY,
-  YESTERDAY,
-} from "../utils/mocks";
+import { mockPlannedInstance, mockStoredDayPlan } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
 
 test.describe.configure({ mode: "serial" });
+
+// Fixed dates, so the uncompleted card's "from <date>" label never changes
+const TODAY = "2026-12-06";
+const YESTERDAY = "2026-12-05";
 
 const activity = (
   n: number,
@@ -41,6 +40,7 @@ const REPEATING = activity(2, "Water the plants", {
 const DONE = activity(3, "Tidy the kitchen");
 
 async function openPlanner(page: Page, theme: "light" | "dark") {
+  await page.clock.setFixedTime(new Date(`${TODAY}T12:00:00`));
   await seedEnergyPlannerStorage(page, {
     activities: [ONE_OFF, REPEATING, DONE],
     dayPlans: {
