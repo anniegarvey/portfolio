@@ -87,6 +87,27 @@ test.describe("Suggestions", () => {
     expect(opened[0]).toContain("labels=enhancement%2Cdrift");
   });
 
+  test("opening GitHub in a real tab shows no blocked notice", async ({
+    page,
+    context,
+  }) => {
+    // Real window.open, with GitHub stubbed so no issue page loads.
+    await context.route("https://github.com/**", (route) =>
+      route.fulfill({ body: "stub" }),
+    );
+    await page.goto("/suggestions");
+
+    await page.getByLabel("Title").fill("Add a dark mode toggle");
+    await page.getByLabel("Description").fill("Switch themes from the nav.");
+    const popup = page.waitForEvent("popup");
+    await page.getByRole("button", { name: "Continue to GitHub" }).click();
+
+    await expect(await popup).toHaveURL(
+      /^https:\/\/github\.com\/anniegarvey\/portfolio\/issues\/new\?/,
+    );
+    await expect(page.getByText(/blocked the new tab/)).toHaveCount(0);
+  });
+
   test("meets accessibility standards", async ({ page, makeAxeBuilder }) => {
     await page.goto("/suggestions");
     const accessibilityScanResults = await makeAxeBuilder().analyze();
