@@ -31,7 +31,10 @@ export function SuggestionForm({ from }: { from?: string }) {
       labels: labelsFor(from),
     });
     const url = `${GITHUB_REPO_URL}/issues/new?${params}`;
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    // No "noopener" feature: with it, browsers return null even when the tab
+    // opens, which looked like a block. Cut the opener link by hand instead.
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
     setBlockedUrl(opened ? null : url);
   }
 

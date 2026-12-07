@@ -46,7 +46,30 @@ describe("SuggestionForm", () => {
     expect(url).toContain("title=Add+dark+mode");
     expect(url).toContain("labels=enhancement");
     expect(target).toBe("_blank");
-    expect(features).toBe("noopener,noreferrer");
+    expect(features).toBeUndefined();
+  });
+
+  it("shows no blocked notice when the tab opens, and cuts the opener link", async () => {
+    // Real browsers return null for any open with noopener or noreferrer,
+    // even when the tab opened, so only those features count as "blocked".
+    const tab = { opener: window } as unknown as Window;
+    vi.mocked(window.open).mockImplementation((_url, _target, features) =>
+      /noopener|noreferrer/.test(String(features ?? "")) ? null : tab,
+    );
+    const user = userEvent.setup();
+    render(<SuggestionForm />);
+
+    await user.type(screen.getByLabelText(/title/i), "Add dark mode");
+    await user.type(
+      screen.getByLabelText(/description/i),
+      "It would be great to have a dark theme.",
+    );
+    await user.click(
+      screen.getByRole("button", { name: /continue to github/i }),
+    );
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(tab.opener).toBeNull();
   });
 
   it("shows a fallback link if the popup is blocked", async () => {
