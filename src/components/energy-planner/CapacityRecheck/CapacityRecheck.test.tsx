@@ -47,7 +47,7 @@ describe("CapacityRecheck", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(`${getTodayDateString()}T08:30:00`));
+    vi.setSystemTime(new Date(`${getTodayDateString()}T08:40:00`));
     (usePoints as unknown as Mock).mockReturnValue({ awardPoints });
   });
   afterEach(() => vi.useRealTimers());
@@ -80,7 +80,21 @@ describe("CapacityRecheck", () => {
     expect(screen.getByRole("note", { name: "Energy recheck" })).toBeVisible();
   });
 
-  test("offers a recheck as soon as an activity is completed", () => {
+  test("waits until half an hour after the starting pace, even once an activity is completed", () => {
+    vi.setSystemTime(new Date(`${getTodayDateString()}T08:20:00`));
+    setup({ readings: [start()], completed: 1 });
+    expect(screen.getByText(/provisional/)).toHaveTextContent(
+      "A recheck comes at 8:35.",
+    );
+    expect(screen.queryByRole("note")).toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(15 * 60_000);
+    });
+    expect(screen.getByRole("note", { name: "Energy recheck" })).toBeVisible();
+  });
+
+  test("offers a recheck once an activity is completed after the first half hour", () => {
     const onRecheck = setup({ readings: [start()], completed: 1 });
     expect(screen.getByText(/not your worth/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Recheck" }));

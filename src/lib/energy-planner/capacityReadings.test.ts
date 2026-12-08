@@ -4,6 +4,7 @@ import {
   getEnergyTypeIcon,
   getSignalQuestions,
   isRecheckDue,
+  MIN_MINUTES_BEFORE_RECHECK,
   RECHECK_AFTER_MINUTES,
   recheckDueAt,
   summariseReadingDays,
@@ -121,8 +122,14 @@ describe("isRecheckDue", () => {
   });
 
   test("due early once an activity is completed", () => {
-    expect(isRecheckDue([start], 1, new Date("2026-12-02T08:10:00Z"))).toBe(
+    expect(isRecheckDue([start], 1, new Date("2026-12-02T08:30:00Z"))).toBe(
       true,
+    );
+  });
+
+  test("not due within the minimum gap, even with an activity completed", () => {
+    expect(isRecheckDue([start], 1, new Date("2026-12-02T08:29:00Z"))).toBe(
+      false,
     );
   });
 
@@ -134,9 +141,15 @@ describe("isRecheckDue", () => {
   });
 
   test("recheckDueAt adds the delay", () => {
-    expect(recheckDueAt(start).getTime() - new Date(start.at).getTime()).toBe(
-      RECHECK_AFTER_MINUTES * 60_000,
-    );
+    expect(
+      recheckDueAt(start, 0).getTime() - new Date(start.at).getTime(),
+    ).toBe(RECHECK_AFTER_MINUTES * 60_000);
+  });
+
+  test("recheckDueAt adds only the minimum gap once an activity is completed", () => {
+    expect(
+      recheckDueAt(start, 2).getTime() - new Date(start.at).getTime(),
+    ).toBe(MIN_MINUTES_BEFORE_RECHECK * 60_000);
   });
 });
 

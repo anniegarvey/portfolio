@@ -44,10 +44,10 @@ export function CapacityRecheck({ onRecheck }: CapacityRecheckProps) {
   // Re-render when the delay runs out, so the offer appears on its own
   useEffect(() => {
     if (!start || isDue) return;
-    const wait = recheckDueAt(start).getTime() - Date.now();
+    const wait = recheckDueAt(start, completedCount).getTime() - Date.now();
     const timer = setTimeout(() => setNow(new Date()), Math.max(0, wait));
     return () => clearTimeout(timer);
-  }, [start, isDue]);
+  }, [start, isDue, completedCount]);
 
   if (!start) return null;
 
@@ -55,8 +55,10 @@ export function CapacityRecheck({ onRecheck }: CapacityRecheckProps) {
     return (
       <Note>
         Starting pace from {formatReadingTime(start.at)}, provisional. A recheck
-        comes after your first finished activity or at{" "}
-        {formatReadingTime(recheckDueAt(start).toISOString())}.
+        comes{" "}
+        {completedCount === 0 ? "after your first finished activity or " : ""}
+        at{" "}
+        {formatReadingTime(recheckDueAt(start, completedCount).toISOString())}.
       </Note>
     );
   }
