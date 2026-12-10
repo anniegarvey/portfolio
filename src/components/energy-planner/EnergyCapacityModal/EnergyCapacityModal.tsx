@@ -9,6 +9,7 @@ import {
   CHANGE_REASONS,
   formatReadingTime,
   getSignalQuestions,
+  MIN_MINUTES_BEFORE_RECHECK,
   RECHECK_AFTER_MINUTES,
 } from "@/lib/energy-planner/capacityReadings";
 import type { EnergyCost } from "@/lib/energy-planner/schema";
@@ -125,7 +126,8 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
         <Provisional>
           Low is fine. This is a provisional reading, and the planner will offer
           a recheck after your first finished activity or{" "}
-          {RECHECK_AFTER_MINUTES} minutes.
+          {RECHECK_AFTER_MINUTES} minutes, though not within the first{" "}
+          {MIN_MINUTES_BEFORE_RECHECK}.
         </Provisional>
       )}
 

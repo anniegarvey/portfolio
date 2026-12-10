@@ -12,6 +12,13 @@ import type {
  */
 export const RECHECK_AFTER_MINUTES = 90;
 
+/**
+ * The shortest gap between the starting pace and a recheck offer, even once
+ * an activity is done, so ticking off tasks straight after setting the pace
+ * doesn't bring an instant, pointless prompt.
+ */
+export const MIN_MINUTES_BEFORE_RECHECK = 30;
+
 /** Quick picks for "What changed it?" on a recheck. */
 export const CHANGE_REASONS = [
   "Coffee or food",
@@ -79,8 +86,7 @@ export function getEnergyTypeIcon(type: EnergyTypeConfig): EnergyTypeIcon {
 
 /**
  * Whether the day plan should offer a recheck: there is a starting pace and
- * nothing since, and either enough time has passed or an activity has been
- * completed (a natural moment to notice what's left).
+ * nothing since, and its due time has come (see `recheckDueAt`).
  */
 export function isRecheckDue(
   readings: CapacityReading[],
@@ -88,14 +94,21 @@ export function isRecheckDue(
   now: Date,
 ): boolean {
   if (readings.length !== 1) return false;
-  if (completedCount > 0) return true;
-  return now.getTime() >= recheckDueAt(readings[0]).getTime();
+  return now.getTime() >= recheckDueAt(readings[0], completedCount).getTime();
 }
 
-export function recheckDueAt(start: CapacityReading): Date {
-  return new Date(
-    new Date(start.at).getTime() + RECHECK_AFTER_MINUTES * 60_000,
-  );
+/**
+ * When the recheck is offered: after the full delay, or sooner once an
+ * activity has been completed (a natural moment to notice what's left), but
+ * never within the minimum gap.
+ */
+export function recheckDueAt(
+  start: CapacityReading,
+  completedCount: number,
+): Date {
+  const minutes =
+    completedCount > 0 ? MIN_MINUTES_BEFORE_RECHECK : RECHECK_AFTER_MINUTES;
+  return new Date(new Date(start.at).getTime() + minutes * 60_000);
 }
 
 /** "8:05" in the viewer's locale */

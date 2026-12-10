@@ -1,6 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { CapacityReading } from "@/lib/energy-planner/schema";
-import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
+import {
+  DEFAULT_CAPACITY,
+  mockOneOffActivity,
+  mockPlannedInstance,
+  TODAY,
+} from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
 
 test.describe.configure({ mode: "serial" });
@@ -63,6 +68,33 @@ for (const theme of ["light", "dark"] as const) {
     await modal.getByText("Moved around").click();
     await modal.getByText("Hearing a critic?").click();
     await expect(modal).toHaveScreenshot(`capacity-recheck-modal-${theme}.png`);
+  });
+
+  test(`recheck waits half an hour after the starting pace, ${theme}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.clock.setFixedTime(new Date(`${TODAY}T10:30:00`));
+    await seedEnergyPlannerStorage(page, {
+      activities: [mockOneOffActivity],
+      dayPlans: {
+        [TODAY]: {
+          dailyCapacity: START,
+          capacityReadings: [reading("r1", TODAY, "10:20", START)],
+          plannedInstances: [
+            mockPlannedInstance(mockOneOffActivity.id, { completed: true }),
+          ],
+        },
+      },
+    });
+    await page.evaluate((t) => localStorage.setItem("theme", t), theme);
+    await page.goto("/energy-planner");
+    await page.waitForLoadState("networkidle");
+    const note = page.getByText(/Starting pace from .*provisional/);
+    await expect(note).toContainText("A recheck comes at 10:50.");
+    await expect(note).toHaveScreenshot(
+      `capacity-recheck-waiting-${theme}.png`,
+    );
   });
 
   test(`readings history, ${theme}`, async ({ page }) => {
