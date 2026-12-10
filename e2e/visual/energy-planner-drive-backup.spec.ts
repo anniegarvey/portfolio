@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { mockStoredDayPlan } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { getDevToolsMask } from "./reveal-all";
 
 test.describe.configure({ mode: "serial" });
 
@@ -69,3 +70,29 @@ for (const theme of ["light", "dark"] as const) {
     );
   });
 }
+
+// A phone, not a narrow desktop window: only mobile browsers widen the
+// window to fit an overflowing popover, which hid half the panel (#244).
+test.describe("on a phone", () => {
+  test.use({
+    viewport: { width: 412, height: 915 },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`backup panel stays on screen, ${theme}`, async ({ page }) => {
+      const panel = await openBackup(page, theme, false);
+      const box = await panel.boundingBox();
+      const pageWidth = await page.evaluate(
+        () => document.documentElement.clientWidth,
+      );
+      expect(box && box.x + box.width).toBeLessThanOrEqual(pageWidth);
+      // Just the header and the panel, not the planner further down.
+      await expect(page).toHaveScreenshot(`backup-panel-phone-${theme}.png`, {
+        clip: { x: 0, y: 0, width: 412, height: 480 },
+        mask: getDevToolsMask(page),
+      });
+    });
+  }
+});
