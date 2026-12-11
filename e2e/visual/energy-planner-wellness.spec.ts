@@ -147,6 +147,9 @@ for (const theme of ["light", "dark"] as const) {
   test(`wellness history, ${theme}`, async ({ page }) => {
     // Anchored in the future, so no "next check" date that moves daily
     await seed(page, theme, config("2099-01-01"), ENTRIES);
+    // Before the seeded day plan, so the energy history (which covers the
+    // 30 days up to today) stays empty whatever day the test runs
+    await page.clock.setFixedTime(new Date("2026-11-20T12:00:00"));
     await page.goto("/energy-planner/wellness");
     const history = page.getByRole("list", { name: "Wellness entries" });
     await history.waitFor();

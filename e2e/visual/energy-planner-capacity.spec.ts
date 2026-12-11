@@ -98,7 +98,8 @@ for (const theme of ["light", "dark"] as const) {
   });
 
   test(`readings history, ${theme}`, async ({ page }) => {
-    await page.clock.setFixedTime(new Date(`${TODAY}T10:30:00`));
+    // Pinned, as the history covers the 30 days up to today
+    await page.clock.setFixedTime(new Date("2026-12-02T18:00:00"));
     await seedEnergyPlannerStorage(page, {
       dayPlans: {
         "2026-11-30": {
