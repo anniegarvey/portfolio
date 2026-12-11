@@ -12,8 +12,8 @@ import {
 import { WellnessConfigModal } from "@/components/energy-planner/WellnessConfigModal";
 import { QUERIES } from "@/lib/constants";
 import { WellnessCheckContext } from "@/lib/wellness/context";
+import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { Activity } from "../../../lib/energy-planner/schema";
-import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { AvailableActivitiesModal } from "../AvailableActivitiesModal";
 import { CapacityRecheck } from "../CapacityRecheck";
 import { DateSelector } from "../DateSelector";
@@ -241,6 +241,8 @@ export function DayPlanner({
     handleDragEnd,
   } = useDayPlannerState({ onOpenCreateActivity });
 
+  const { isHardToStart, hardToStartSettings, setHardToStartSettings } =
+    useEnergyPlanner();
   const [isWellnessConfigOpen, setIsWellnessConfigOpen] = useState(false);
   const [movedActivity, setMovedActivity] = useState<Activity | null>(null);
   // Kept here, not stored, so it survives changing day but not a reload
@@ -345,8 +347,10 @@ export function DayPlanner({
 
       <AvailableActivitiesModal
         availableActivities={availableActivities}
+        hardToStartSettings={hardToStartSettings}
         isOpen={isModalOpen}
         onAddActivity={handleAddToPlanForZone}
+        onChangeHardToStartSettings={setHardToStartSettings}
         onClose={handleCloseModal}
         onDeleteActivity={removeActivity}
         onEditActivity={onEditActivity}

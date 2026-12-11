@@ -11,6 +11,7 @@ import type {
   ResolvedActivity,
   ZoneConfig,
 } from "./schema";
+import type { HardToStartSettings } from "./utils";
 
 interface EnergyPlannerContextType {
   oneOffActivities: Activity[];
@@ -63,6 +64,9 @@ interface EnergyPlannerContextType {
   reorderZones: (zones: ZoneConfig[]) => void;
   assignActivityToZone: (instanceId: string, zoneId: string) => void;
   skipActivity: (instanceId: string) => void;
+  hardToStartSettings: HardToStartSettings;
+  setHardToStartSettings: (settings: HardToStartSettings) => void;
+  isHardToStart: (activity: Activity) => boolean;
 }
 
 const EnergyPlannerContext = createContext<

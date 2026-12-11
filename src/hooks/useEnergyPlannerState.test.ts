@@ -1,6 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { act } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getNextDay, getPreviousDay, getTodayDateString } from "@/lib/date";
+import type { Activity } from "@/lib/energy-planner/schema";
 import * as storageMock from "@/lib/energy-planner/storage";
 import { useEnergyPlannerState } from "./useEnergyPlannerState";
 
@@ -9,6 +11,7 @@ vi.mock("@/lib/energy-planner/storage");
 describe("useEnergyPlannerState", () => {
   beforeEach(() => {
     (storageMock as unknown as { __reset: () => void }).__reset();
+    localStorage.clear();
   });
 
   it("initializes with empty activities", async () => {
@@ -640,6 +643,140 @@ describe("useEnergyPlannerState", () => {
         (i) => i.sourceActivityId === activityId,
       );
       expect(movedInstance).toBeDefined();
+    });
+  });
+
+  describe("putting activities off", () => {
+    const factors = {
+      initiationDifficulty: 1,
+      terminationDifficulty: 1,
+      isRestorative: false,
+    };
+    const yesterday = getPreviousDay(getTodayDateString());
+
+    async function seedLeftUndone() {
+      const activity: Activity = {
+        id: "11111111-1111-4111-8111-111111111111",
+        title: "Tax return",
+        energyCost: { physical: 1, social: 0, executive: 5 },
+        factors,
+        createdAt: new Date(),
+      };
+      await storageMock.storeActivities([activity]);
+      await storageMock.storeDayPlan(yesterday, {
+        date: yesterday,
+        plannedInstances: [
+          {
+            id: "22222222-2222-4222-8222-222222222222",
+            sourceActivityId: activity.id,
+            completed: false,
+          },
+        ],
+        dailyCapacity: { physical: 10, social: 10, executive: 10 },
+      });
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+        expect(result.current.uncompletedActivities).toHaveLength(1);
+      });
+      return result;
+    }
+
+    it("records the day when an activity is moved to a later day", async () => {
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      await act(async () => {
+        result.current.addActivity({
+          title: "Call the bank",
+          energyCost: { physical: 0, social: 5, executive: 5 },
+          factors,
+        });
+      });
+      const activityId = result.current.oneOffActivities[0].id;
+      await act(async () => result.current.addToPlan(activityId));
+      const instanceId = result.current.dayPlan.plannedInstances[0].id;
+      const today = result.current.currentDate;
+
+      await act(async () => {
+        await result.current.moveActivityToDate(instanceId, getNextDay(today));
+      });
+
+      expect(result.current.oneOffActivities[0].putOffDates).toEqual([today]);
+    });
+
+    it("records a skip without undoing the new due date", async () => {
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      const today = result.current.currentDate;
+      await act(async () => {
+        result.current.addActivity({
+          title: "Stretch",
+          energyCost: { physical: 3, social: 0, executive: 1 },
+          factors,
+          repeatConfig: { frequency: 1, unit: "days", nextDueDate: today },
+        });
+      });
+      await waitFor(() =>
+        expect(result.current.dayPlan.plannedInstances).toHaveLength(1),
+      );
+
+      await act(async () => {
+        result.current.skipActivity(
+          result.current.dayPlan.plannedInstances[0].id,
+        );
+      });
+
+      const [stretch] = result.current.repeatingActivities;
+      expect(stretch.putOffDates).toEqual([today]);
+      expect(stretch.repeatConfig?.nextDueDate).toBe(getNextDay(today));
+    });
+
+    it("records the past day when a left-undone activity is brought to today", async () => {
+      const result = await seedLeftUndone();
+      const { instanceId, fromDate } = result.current.uncompletedActivities[0];
+
+      await act(async () => {
+        await result.current.moveActivityToToday(instanceId, fromDate);
+      });
+
+      expect(result.current.oneOffActivities[0].putOffDates).toEqual([
+        yesterday,
+      ]);
+    });
+
+    it("records the past day when a left-undone activity is unplanned", async () => {
+      const result = await seedLeftUndone();
+      const { instanceId, fromDate } = result.current.uncompletedActivities[0];
+
+      await act(async () => {
+        await result.current.moveActivityToUnplanned(instanceId, fromDate);
+      });
+
+      await waitFor(() =>
+        expect(result.current.oneOffActivities[0].putOffDates).toEqual([
+          yesterday,
+        ]),
+      );
+    });
+
+    it("judges hard to start with the saved threshold", async () => {
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      const activity = {
+        id: "33333333-3333-4333-8333-333333333333",
+        title: "Dentist",
+        energyCost: {},
+        factors,
+        createdAt: new Date(),
+        putOffDates: [yesterday, result.current.currentDate],
+      } as Activity;
+
+      expect(result.current.isHardToStart(activity)).toBe(false);
+      act(() =>
+        result.current.setHardToStartSettings({ windowDays: 60, threshold: 2 }),
+      );
+      expect(result.current.hardToStartSettings.threshold).toBe(2);
+      expect(result.current.isHardToStart(activity)).toBe(true);
     });
   });
 });

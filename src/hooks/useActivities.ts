@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from "uuid";
 import { getTodayDateString } from "@/lib/date";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { fetchActivities, storeActivities } from "@/lib/energy-planner/storage";
+import { addPutOffDate } from "@/lib/energy-planner/utils";
 
 export function useActivities() {
   const [activities, setActivitiesState] = useState<Activity[]>([]);
@@ -64,6 +65,18 @@ export function useActivities() {
     });
   };
 
+  // Functional update, so it can't undo a change made in the same tick (a
+  // skip also advances the activity's next due date)
+  const recordPutOff = (activityId: string, date: string) => {
+    setActivitiesState((prev) =>
+      prev.map((a) =>
+        a.id === activityId
+          ? { ...a, putOffDates: addPutOffDate(a.putOffDates, date) }
+          : a,
+      ),
+    );
+  };
+
   const removeActivityState = (activityId: string) => {
     setActivitiesState((prev) => {
       const filtered = prev.filter((a) => a.id !== activityId);
@@ -102,6 +115,7 @@ export function useActivities() {
     addActivity,
     updateActivity,
     removeActivityState,
+    recordPutOff,
     reorderActivities,
     reorderRepeatingActivities,
   };
