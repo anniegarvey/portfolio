@@ -1,6 +1,5 @@
 import type {
   CapacityReading,
-  DayPlan,
   EnergyTypeConfig,
   EnergyTypeIcon,
 } from "./schema";
@@ -117,48 +116,4 @@ export function formatReadingTime(at: string): string {
     hour: "numeric",
     minute: "2-digit",
   });
-}
-
-export interface ReadingDay {
-  date: string;
-  readings: CapacityReading[];
-  /** Per energy type: latest reading minus the first. */
-  change: Record<string, number>;
-}
-
-/** Days with readings, newest first, each with how far the day moved. */
-export function summariseReadingDays(
-  plans: Pick<DayPlan, "date" | "capacityReadings">[],
-): ReadingDay[] {
-  return plans
-    .filter((p) => (p.capacityReadings?.length ?? 0) > 0)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map((p) => {
-      const readings = [...(p.capacityReadings ?? [])].sort((a, b) =>
-        a.at.localeCompare(b.at),
-      );
-      const first = readings[0].capacity;
-      const last = readings[readings.length - 1].capacity;
-      const change: Record<string, number> = {};
-      for (const id of new Set([...Object.keys(first), ...Object.keys(last)])) {
-        change[id] = (last[id] ?? 0) - (first[id] ?? 0);
-      }
-      return { date: p.date, readings, change };
-    });
-}
-
-/**
- * Of the days that were rechecked, how many saw some energy rise after the
- * starting pace: a rough sign of how much the first reading is grogginess.
- */
-export function countDaysThatRose(days: ReadingDay[]): {
-  rose: number;
-  rechecked: number;
-} {
-  const rechecked = days.filter((d) => d.readings.length > 1);
-  return {
-    rechecked: rechecked.length,
-    rose: rechecked.filter((d) => Object.values(d.change).some((v) => v > 0))
-      .length,
-  };
 }
