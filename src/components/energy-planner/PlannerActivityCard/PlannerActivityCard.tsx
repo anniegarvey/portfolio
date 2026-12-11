@@ -26,7 +26,6 @@ import type {
   Activity,
   PlannedInstance,
 } from "../../../lib/energy-planner/schema";
-import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { usePoints } from "../../../lib/points/context";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
 
@@ -167,8 +166,8 @@ export function EnergyCostBadges({ activity }: { activity: Activity }) {
 
 // Hard-to-start activities get one nudge at a time: a tiny first step makes
 // starting smaller, then a set time turns it into an if-then plan.
-function getStartHint(activity: Activity, done: boolean) {
-  if (done || !isHardToStart(activity)) return null;
+function getStartHint(activity: Activity, done: boolean, hardToStart: boolean) {
+  if (done || !hardToStart) return null;
   if (!activity.firstStep) return "Hard to start? Add a tiny first step";
   if (!activity.reminderTime) return "Hard to start? Pick a time to begin";
   return null;
@@ -185,8 +184,9 @@ function GettingStartedHelp({
   isPast: boolean;
   onEdit: (activity: Activity) => void;
 }) {
+  const { isHardToStart } = useEnergyPlanner();
   const done = completed || isPast;
-  const startHint = getStartHint(activity, done);
+  const startHint = getStartHint(activity, done, isHardToStart(activity));
   return (
     <>
       {activity.firstStep && !done ? (

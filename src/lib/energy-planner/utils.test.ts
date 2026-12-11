@@ -7,7 +7,9 @@ import type {
 } from "./schema";
 import { DEFAULT_HELPERS } from "./schema";
 import {
+  addPutOffDate,
   applyRepeatingDrag,
+  countPutOffDays,
   filterActivities,
   formatIdeaAge,
   getHelperOptions,
@@ -444,9 +446,81 @@ describe("isHardToStart", () => {
     }) as Activity;
 
   it("is true from a start difficulty of 6", () => {
-    expect(isHardToStart(withDifficulty(5))).toBe(false);
-    expect(isHardToStart(withDifficulty(6))).toBe(true);
-    expect(isHardToStart(withDifficulty(10))).toBe(true);
+    expect(isHardToStart(withDifficulty(5), "2026-12-11")).toBe(false);
+    expect(isHardToStart(withDifficulty(6), "2026-12-11")).toBe(true);
+    expect(isHardToStart(withDifficulty(10), "2026-12-11")).toBe(true);
+  });
+
+  it("is true once it has been put off on enough days", () => {
+    const putOff = (days: number) =>
+      ({
+        ...withDifficulty(0),
+        putOffDates: Array.from(
+          { length: days },
+          (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`,
+        ),
+      }) as Activity;
+    expect(isHardToStart(putOff(6), "2026-12-11")).toBe(false);
+    expect(isHardToStart(putOff(7), "2026-12-11")).toBe(true);
+    expect(
+      isHardToStart(putOff(3), "2026-12-11", { windowDays: 60, threshold: 3 }),
+    ).toBe(true);
+  });
+});
+
+describe("countPutOffDays", () => {
+  const base = {
+    factors: {
+      initiationDifficulty: 0,
+      terminationDifficulty: 0,
+      isRestorative: false,
+    },
+  } as Activity;
+
+  it("counts each put-off day once, inside the window", () => {
+    const activity = {
+      ...base,
+      putOffDates: ["2026-10-12", "2026-10-13", "2026-12-01", "2026-12-01"],
+    } as Activity;
+    // A 60-day window ending 2026-12-10 starts on 2026-10-12
+    expect(countPutOffDays(activity, "2026-12-10", 60)).toBe(3);
+    expect(countPutOffDays(activity, "2026-12-11", 60)).toBe(2);
+    expect(countPutOffDays(activity, "2026-12-10", 10)).toBe(1);
+    expect(countPutOffDays(activity, "2026-12-10", 9)).toBe(0);
+  });
+
+  it("counts each day a repeating activity was left overdue, before today", () => {
+    const overdue = {
+      ...base,
+      repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-12-08" },
+    } as Activity;
+    expect(countPutOffDays(overdue, "2026-12-11", 60)).toBe(3);
+    expect(countPutOffDays(overdue, "2026-12-08", 60)).toBe(0);
+    expect(countPutOffDays(overdue, "2026-12-11", 2)).toBe(1);
+  });
+
+  it("doesn't count an overdue day twice when it was also skipped or moved", () => {
+    const activity = {
+      ...base,
+      putOffDates: ["2026-12-09", "2026-12-11"],
+      repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-12-08" },
+    } as Activity;
+    expect(countPutOffDays(activity, "2026-12-11", 60)).toBe(4);
+  });
+
+  it("is 0 for an activity never put off", () => {
+    expect(countPutOffDays(base, "2026-12-11", 60)).toBe(0);
+  });
+});
+
+describe("addPutOffDate", () => {
+  it("adds a date once and drops dates over a year old", () => {
+    expect(addPutOffDate(undefined, "2026-12-11")).toEqual(["2026-12-11"]);
+    expect(addPutOffDate(["2026-12-11"], "2026-12-11")).toEqual(["2026-12-11"]);
+    expect(addPutOffDate(["2025-12-11", "2025-12-12"], "2026-12-11")).toEqual([
+      "2025-12-12",
+      "2026-12-11",
+    ]);
   });
 });
 

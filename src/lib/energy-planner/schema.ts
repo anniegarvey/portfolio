@@ -150,6 +150,8 @@ export const ActivitySchema = z.object({
   firstStep: z.string().optional(),
   // Things that make starting easier, e.g. "Audiobook" playing in the background
   helpers: z.array(z.string()).optional(),
+  // Dates (YYYY-MM-DD) it was skipped, moved to a later day or left undone
+  putOffDates: z.array(z.string()).optional(),
 });
 export type Activity = z.infer<typeof ActivitySchema>;
 

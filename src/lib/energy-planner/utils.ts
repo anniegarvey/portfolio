@@ -1,5 +1,6 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
+import { getNextDay, toLocalDateString } from "@/lib/date";
 import {
   type Activity,
   DEFAULT_HELPERS,
@@ -154,8 +155,68 @@ export function applyRepeatingDrag(
 // Start difficulty (0-10) at or above which the planner offers getting-started help
 export const HARD_TO_START_THRESHOLD = 6;
 
-export function isHardToStart(activity: Activity): boolean {
-  return activity.factors.initiationDifficulty >= HARD_TO_START_THRESHOLD;
+export interface HardToStartSettings {
+  windowDays: number; // How far back put-off days count
+  threshold: number; // Put-off days in that window that make it hard to start
+}
+
+// Room for one bad week without everything turning "hard to start"
+export const DEFAULT_HARD_TO_START_SETTINGS: HardToStartSettings = {
+  windowDays: 60,
+  threshold: 7,
+};
+
+// Longest window offered, and how long put-off dates are kept
+export const MAX_PUT_OFF_WINDOW_DAYS = 365;
+
+function daysBefore(date: string, days: number): string {
+  const d = new Date(`${date}T12:00:00`);
+  d.setDate(d.getDate() - days);
+  return toLocalDateString(d);
+}
+
+// Records a day the activity was put off, keeping a year of history
+export function addPutOffDate(
+  dates: string[] | undefined,
+  date: string,
+): string[] {
+  const oldest = daysBefore(date, MAX_PUT_OFF_WINDOW_DAYS - 1);
+  const kept = (dates ?? []).filter((d) => d >= oldest && d !== date);
+  return [...kept, date].sort();
+}
+
+// Days in the last `windowDays` (today included) on which the activity was
+// put off: skipped, moved to a later day, or left undone. A repeating
+// activity left overdue counts every day it stayed due, before today.
+export function countPutOffDays(
+  activity: Activity,
+  today: string,
+  windowDays: number,
+): number {
+  const start = daysBefore(today, windowDays - 1);
+  const days = new Set((activity.putOffDates ?? []).filter((d) => d >= start));
+  const dueDate = activity.repeatConfig?.nextDueDate;
+  if (dueDate) {
+    for (
+      let d = dueDate < start ? start : dueDate;
+      d < today;
+      d = getNextDay(d)
+    ) {
+      days.add(d);
+    }
+  }
+  return days.size;
+}
+
+export function isHardToStart(
+  activity: Activity,
+  today: string,
+  settings: HardToStartSettings = DEFAULT_HARD_TO_START_SETTINGS,
+): boolean {
+  return (
+    activity.factors.initiationDifficulty >= HARD_TO_START_THRESHOLD ||
+    countPutOffDays(activity, today, settings.windowDays) >= settings.threshold
+  );
 }
 
 // The default helpers followed by every other helper used so far, without
