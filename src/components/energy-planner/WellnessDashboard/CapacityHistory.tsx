@@ -1,33 +1,33 @@
 import { styled } from "next-yak";
 import { useEffect, useId, useState } from "react";
+import { getTodayDateString } from "@/lib/date";
 import {
-  countDaysThatRose,
-  formatReadingTime,
-  type ReadingDay,
-  summariseReadingDays,
-} from "@/lib/energy-planner/capacityReadings";
+  buildEnergyHistory,
+  ENERGY_HISTORY_DAYS,
+  type EnergyHistory,
+  tallyReasons,
+} from "@/lib/energy-planner/energyHistory";
 import {
+  type DayPlan,
   DEFAULT_ENERGY_TYPES,
   type EnergyTypeConfig,
 } from "@/lib/energy-planner/schema";
 import {
+  fetchActivities,
   fetchAllDayPlanDates,
   fetchDayPlan,
   fetchEnergyTypes,
 } from "@/lib/energy-planner/storage";
-import { EnergyTypeIcon } from "../EnergyTypeIcon";
-import { formatEntryDate } from "./format";
-
-/** How many recent day plans the history looks through. */
-const HISTORY_DAYS = 14;
+import { EnergyHistoryChart } from "./EnergyHistoryChart";
+import { ReasonTally } from "./ReasonTally";
 
 /**
- * Starting pace next to the latest reading for recent days, so patterns
- * (like mornings that always rise after coffee) show over a week or two.
+ * How each energy type's readings and use moved over the last month: one
+ * chart per type, then which recheck reasons went with bigger shifts.
  */
 export function CapacityHistory() {
   const [data, setData] = useState<{
-    days: ReadingDay[];
+    history: EnergyHistory;
     types: EnergyTypeConfig[];
   } | null>(null);
   const titleId = useId();
@@ -35,13 +35,23 @@ export function CapacityHistory() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const dates = (await fetchAllDayPlanDates()).slice(-HISTORY_DAYS);
-      const plans = await Promise.all(dates.map((d) => fetchDayPlan(d)));
-      const types = (await fetchEnergyTypes()) ?? DEFAULT_ENERGY_TYPES;
+      const today = getTodayDateString();
+      const dates = (await fetchAllDayPlanDates()).filter((d) => d <= today);
+      const plans = await Promise.all(
+        dates.slice(-ENERGY_HISTORY_DAYS).map((d) => fetchDayPlan(d)),
+      );
+      const [activities, types] = await Promise.all([
+        fetchActivities(),
+        fetchEnergyTypes(),
+      ]);
       if (cancelled) return;
       setData({
-        days: summariseReadingDays(plans.filter((p) => p !== null)),
-        types,
+        history: buildEnergyHistory(
+          plans.filter((p): p is DayPlan => p !== null),
+          activities,
+          today,
+        ),
+        types: types ?? DEFAULT_ENERGY_TYPES,
       });
     })();
     return () => {
@@ -49,71 +59,30 @@ export function CapacityHistory() {
     };
   }, []);
 
-  if (!data || data.days.length === 0) return null;
+  if (!data?.history.some(({ day }) => day)) return null;
 
-  const { rose, rechecked } = countDaysThatRose(data.days);
+  const days = data.history.flatMap(({ day }) => (day ? [day] : []));
+  const rechecked = days.filter((d) => d.readings.length > 1);
+  const rose = rechecked.filter((d) => {
+    const first = d.readings[0].capacity;
+    const last = d.readings[d.readings.length - 1].capacity;
+    return Object.keys(last).some((t) => last[t] > (first[t] ?? 0));
+  }).length;
 
   return (
     <Section aria-labelledby={titleId}>
       <div>
         <Title id={titleId}>Energy readings</Title>
         <Hint>
-          {rechecked === 0
-            ? "Your starting pace each day. Recheck later in the day to see how it compares."
-            : `On ${rose} of ${rechecked} rechecked ${rechecked === 1 ? "day" : "days"}, some energy rose after the starting pace.`}
+          {rechecked.length === 0
+            ? "Your readings and the energy you used over the last 30 days. Recheck later in the day to see how it compares with your starting pace."
+            : `On ${rose} of ${rechecked.length} rechecked ${rechecked.length === 1 ? "day" : "days"} in the last 30, some energy rose after the starting pace. Hover or tap a day for its readings.`}
         </Hint>
       </div>
-      <Days>
-        {data.days.map((day) => {
-          const first = day.readings[0];
-          const last = day.readings[day.readings.length - 1];
-          const reasons = [
-            ...new Set(day.readings.flatMap((r) => r.changedBy ?? [])),
-          ];
-          return (
-            <DayCard key={day.date}>
-              <DayHead>
-                <DayDate>{formatEntryDate(day.date)}</DayDate>
-                <Times>
-                  {formatReadingTime(first.at)}
-                  {last !== first && ` → ${formatReadingTime(last.at)}`}
-                </Times>
-              </DayHead>
-              <Levels>
-                {data.types.map((type) => {
-                  const from = first.capacity[type.id] ?? 0;
-                  const to = last.capacity[type.id] ?? 0;
-                  const change = day.change[type.id] ?? 0;
-                  return (
-                    <Level key={type.id}>
-                      <LevelLabel>
-                        <Dot $color={type.color} aria-hidden />
-                        <EnergyTypeIcon size={14} type={type} />
-                        {type.label}
-                      </LevelLabel>
-                      <LevelValue>
-                        {from === to ? `${from}%` : `${from}% → ${to}%`}
-                      </LevelValue>
-                      <Change data-dir={Math.sign(change)}>
-                        {change !== 0
-                          ? `${change > 0 ? "+" : ""}${change}`
-                          : ""}
-                      </Change>
-                    </Level>
-                  );
-                })}
-              </Levels>
-              {reasons.length > 0 && (
-                <Reasons aria-label="What changed it">
-                  {reasons.map((r) => (
-                    <Reason key={r}>{r}</Reason>
-                  ))}
-                </Reasons>
-              )}
-            </DayCard>
-          );
-        })}
-      </Days>
+      {data.types.map((type) => (
+        <EnergyHistoryChart history={data.history} key={type.id} type={type} />
+      ))}
+      <ReasonTally reasons={tallyReasons(data.history)} types={data.types} />
     </Section>
   );
 }
@@ -136,102 +105,4 @@ const Hint = styled.p`
   font-size: 0.9rem;
   line-height: 1.45;
   color: light-dark(var(--color-grey-600), var(--color-grey-400));
-`;
-
-const Days = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-`;
-
-const DayCard = styled.article`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 16px 20px;
-  background-color: light-dark(white, oklch(18% 0.03 270));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
-  border-radius: 12px;
-`;
-
-const DayHead = styled.div`
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-`;
-
-const DayDate = styled.span`
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-`;
-
-const Times = styled.span`
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
-`;
-
-const Levels = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, max-content) auto auto;
-  align-items: center;
-  gap: 8px 14px;
-  justify-content: start;
-`;
-
-const Level = styled.div`
-  display: contents;
-`;
-
-const LevelLabel = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
-`;
-
-const Dot = styled.span<{ $color: string }>`
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: ${({ $color }) => $color};
-`;
-
-const LevelValue = styled.span`
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
-`;
-
-const Change = styled.span`
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
-
-  &[data-dir="1"] {
-    color: light-dark(var(--color-primary-700), var(--color-primary-300));
-  }
-`;
-
-const Reasons = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-`;
-
-const Reason = styled.li`
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  background-color: light-dark(var(--color-primary-50), oklch(26% 0.06 292));
-  border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  color: light-dark(var(--color-primary-900), var(--color-primary-100));
 `;

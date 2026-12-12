@@ -1,13 +1,11 @@
 import { describe, expect, test } from "vitest";
 import {
-  countDaysThatRose,
   getEnergyTypeIcon,
   getSignalQuestions,
   isRecheckDue,
   MIN_MINUTES_BEFORE_RECHECK,
   RECHECK_AFTER_MINUTES,
   recheckDueAt,
-  summariseReadingDays,
 } from "./capacityReadings";
 import type { CapacityReading } from "./schema";
 
@@ -150,53 +148,5 @@ describe("isRecheckDue", () => {
     expect(
       recheckDueAt(start, 2).getTime() - new Date(start.at).getTime(),
     ).toBe(MIN_MINUTES_BEFORE_RECHECK * 60_000);
-  });
-});
-
-describe("summariseReadingDays", () => {
-  test("skips days without readings and sorts newest first", () => {
-    const days = summariseReadingDays([
-      { date: "2026-12-01", capacityReadings: [reading("a", { x: 1 })] },
-      { date: "2026-12-03" },
-      { date: "2026-12-02", capacityReadings: [reading("b", { x: 1 })] },
-    ]);
-    expect(days.map((d) => d.date)).toEqual(["2026-12-02", "2026-12-01"]);
-  });
-
-  test("change is latest minus first per type, in time order", () => {
-    const [day] = summariseReadingDays([
-      {
-        date: "2026-12-02",
-        capacityReadings: [
-          reading("2026-12-02T10:00:00Z", { physical: 50, social: 20 }),
-          reading("2026-12-02T08:00:00Z", { physical: 20, executive: 10 }),
-        ],
-      },
-    ]);
-    expect(day.readings[0].at).toBe("2026-12-02T08:00:00Z");
-    expect(day.change).toEqual({ physical: 30, executive: -10, social: 20 });
-  });
-});
-
-describe("countDaysThatRose", () => {
-  test("counts only rechecked days, and those where something rose", () => {
-    const days = summariseReadingDays([
-      {
-        date: "2026-12-01",
-        capacityReadings: [
-          reading("1a", { physical: 20 }),
-          reading("1b", { physical: 40 }),
-        ],
-      },
-      {
-        date: "2026-12-02",
-        capacityReadings: [
-          reading("2a", { physical: 40 }),
-          reading("2b", { physical: 30 }),
-        ],
-      },
-      { date: "2026-12-03", capacityReadings: [reading("3a", { x: 1 })] },
-    ]);
-    expect(countDaysThatRose(days)).toEqual({ rose: 1, rechecked: 2 });
   });
 });
