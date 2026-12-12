@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
 import type { ScheduleRequest } from "./schema";
 
-const SET_KEY = "push:schedules";
+// Every stored device, scored by when its next reminder is due, so a send run
+// reads only the schedules with something to send.
+const DUE_KEY = "push:due";
+// Before the due index, devices were listed in a plain set. Each run moves any
+// still listed there into the index; this can go once that set is gone.
+const LEGACY_SET_KEY = "push:schedules";
 
 // Abandoned devices drop out on their own. The planner rewrites its schedule
 // every time it's opened, so only one left unopened this long expires.
@@ -9,11 +14,12 @@ export const SCHEDULE_TTL_SECONDS = 35 * 24 * 60 * 60;
 
 // The schedule endpoint is open to anyone, so cap how many devices it holds
 // to bound what a stranger can make the server store and send to.
-export const MAX_SCHEDULES = 50;
+export const MAX_SCHEDULES = 500;
 
 // Replaces a schedule only if nobody has changed it since it was read, so the
 // sender can't overwrite a newer list the planner saved meanwhile.
 const COMPARE_AND_SET = `if redis.call('GET', KEYS[1]) == ARGV[1] then
+  redis.call('ZADD', KEYS[2], ARGV[4], KEYS[1])
   return redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])
 end
 return false`;
@@ -35,6 +41,12 @@ async function redis<T>(command: (string | number)[]): Promise<T> {
   return result;
 }
 
+/** When a schedule next needs a send run: its earliest reminder, or never. */
+const nextDue = (schedule: ScheduleRequest): number | string =>
+  schedule.reminders.length === 0
+    ? "+inf"
+    : Math.min(...schedule.reminders.map((r) => r.at));
+
 const keyFor = (endpoint: string) =>
   `push:schedule:${createHash("sha256").update(endpoint).digest("hex")}`;
 
@@ -50,8 +62,11 @@ export async function saveSchedule(
   schedule: ScheduleRequest,
 ): Promise<boolean> {
   const key = keyFor(schedule.subscription.endpoint);
-  const known = await redis<number>(["SISMEMBER", SET_KEY, key]);
-  if (!known && (await redis<number>(["SCARD", SET_KEY])) >= MAX_SCHEDULES) {
+  const known = await redis<string | null>(["ZSCORE", DUE_KEY, key]);
+  if (
+    known === null &&
+    (await redis<number>(["ZCARD", DUE_KEY])) >= MAX_SCHEDULES
+  ) {
     return false;
   }
   await redis([
@@ -61,24 +76,33 @@ export async function saveSchedule(
     "EX",
     SCHEDULE_TTL_SECONDS,
   ]);
-  await redis(["SADD", SET_KEY, key]);
+  await redis(["ZADD", DUE_KEY, nextDue(schedule), key]);
   return true;
 }
 
 export async function deleteSchedule(endpoint: string): Promise<void> {
   const key = keyFor(endpoint);
   await redis(["DEL", key]);
-  await redis(["SREM", SET_KEY, key]);
+  await redis(["ZREM", DUE_KEY, key]);
 }
 
-export async function loadAllSchedules(): Promise<StoredSchedule[]> {
-  const keys = await redis<string[]>(["SMEMBERS", SET_KEY]);
-  const values = await Promise.all(
-    keys.map((key) => redis<string | null>(["GET", key])),
-  );
-  // Expired schedules leave their key behind in the set; tidy those up.
+async function moveLegacySchedules(): Promise<void> {
+  const keys = await redis<string[]>(["SMEMBERS", LEGACY_SET_KEY]);
+  if (keys.length === 0) return;
+  // Scored as due now; the send run that reads them sets their real score.
+  await redis(["ZADD", DUE_KEY, ...keys.flatMap((key) => [0, key])]);
+  await redis(["DEL", LEGACY_SET_KEY]);
+}
+
+/** The schedules with a reminder due at or before `now`. */
+export async function loadDueSchedules(now: number): Promise<StoredSchedule[]> {
+  await moveLegacySchedules();
+  const keys = await redis<string[]>(["ZRANGEBYSCORE", DUE_KEY, "-inf", now]);
+  if (keys.length === 0) return [];
+  const values = await redis<(string | null)[]>(["MGET", ...keys]);
+  // Expired schedules leave their key behind in the index; tidy those up.
   const expired = keys.filter((_, i) => values[i] === null);
-  if (expired.length > 0) await redis(["SREM", SET_KEY, ...expired]);
+  if (expired.length > 0) await redis(["ZREM", DUE_KEY, ...expired]);
   return keys.flatMap((key, i) => {
     const raw = values[i];
     return raw === null
@@ -98,11 +122,13 @@ export async function replaceSchedule(
   const result = await redis<string | null>([
     "EVAL",
     COMPARE_AND_SET,
-    1,
+    2,
     stored.key,
+    DUE_KEY,
     stored.raw,
     JSON.stringify(next),
     SCHEDULE_TTL_SECONDS,
+    nextDue(next),
   ]);
   return result === "OK";
 }
