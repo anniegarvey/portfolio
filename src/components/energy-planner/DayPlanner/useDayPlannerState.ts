@@ -15,6 +15,7 @@ import {
   getReorderedItems,
   IDEA_DRAG_PREFIX,
 } from "@/lib/energy-planner/utils";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type {
@@ -188,7 +189,11 @@ export function useDayPlannerState({
     addToPlan(idea.id, zoneId, idea);
     const rect = active.rect.current.translated;
     if (rect) {
-      awardPoints(3, new DOMRect(rect.left, rect.top, rect.width, rect.height));
+      awardPoints(
+        POINTS_FOR.planningActivity,
+        new DOMRect(rect.left, rect.top, rect.width, rect.height),
+        `for planning "${idea.title}"`,
+      );
     }
   };
 

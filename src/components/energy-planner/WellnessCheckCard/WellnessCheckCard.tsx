@@ -5,6 +5,7 @@ import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
 import { BurnoutSetupModal } from "@/components/energy-planner/BurnoutSetupModal";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
 import { WARNING_SIGN_CATEGORIES } from "@/lib/wellness/burnout";
 import { useWellnessCheck } from "@/lib/wellness/context";
@@ -15,8 +16,6 @@ import type {
   WellnessMetric,
 } from "@/lib/wellness/schema";
 import { RecoveryPlan } from "./RecoveryPlan";
-
-const WELLNESS_CHECK_POINTS = 5;
 
 interface WellnessCheckCardProps {
   onOpenConfig?: () => void;
@@ -172,7 +171,12 @@ export function WellnessCheckCard({
             setIsSaving(true);
             try {
               await handleSave();
-              if (!initialEntry) awardPoints(WELLNESS_CHECK_POINTS, rect);
+              if (!initialEntry)
+                awardPoints(
+                  POINTS_FOR.wellnessCheck,
+                  rect,
+                  "for your wellness check",
+                );
             } finally {
               setIsSaving(false);
             }

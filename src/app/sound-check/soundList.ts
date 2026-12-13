@@ -11,6 +11,20 @@ import * as points from "@/lib/points/sounds";
 // sound check page plays exactly what ships. Add a sound's play function here
 // when you add it; soundList.test.ts fails if one is missing.
 
+/**
+ * A reward's coins landing as they do in the app: one note each, about
+ * 30ms apart (the particles' stagger), and a chord after a big one.
+ */
+function playLanding(count: number) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      points.playLandSound(i, count);
+      if (i === count - 1 && count >= points.BIG_WIN_POINTS)
+        points.playBigWinSound();
+    }, i * 30);
+  }
+}
+
 export interface SoundEntry {
   label: string;
   play: () => void;
@@ -104,7 +118,10 @@ export const SOUND_GROUPS: SoundGroup[] = [
     name: "Points",
     sounds: [
       { label: "Collect", play: points.playCollectSound },
-      { label: "Deposit", play: points.playDepositSound },
+      { label: "One coin lands", play: () => points.playLandSound() },
+      { label: "+6 lands", play: () => playLanding(6) },
+      { label: "+40 lands", play: () => playLanding(40) },
+      { label: "Big win chord", play: points.playBigWinSound },
     ],
   },
 ];

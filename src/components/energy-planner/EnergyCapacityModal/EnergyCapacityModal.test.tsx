@@ -77,7 +77,11 @@ describe("EnergyCapacityModal", () => {
       [],
     );
     expect(mockSetDailyCapacity).not.toHaveBeenCalled();
-    expect(mockAwardPoints).toHaveBeenCalledWith(3, expect.any(Object));
+    expect(mockAwardPoints).toHaveBeenCalledWith(
+      3,
+      expect.any(Object),
+      "for checking in on your energy",
+    );
     expect(onClose).toHaveBeenCalled();
   });
 

@@ -21,6 +21,17 @@ interface ToggletipProps {
   size?: "sm" | "md";
   /** Show only the icon, with the label as the button's accessible name. */
   iconOnly?: boolean;
+  /**
+   * Draws a custom trigger in place of the labelled button. Spread the props
+   * onto a <button>.
+   */
+  trigger?: (props: TriggerProps) => React.ReactNode;
+}
+
+interface TriggerProps {
+  "aria-controls": string;
+  "aria-expanded": boolean;
+  onClick: () => void;
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -32,6 +43,7 @@ export function Toggletip({
   align = "center",
   size = "md",
   iconOnly = false,
+  trigger,
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -87,7 +99,13 @@ export function Toggletip({
 
   return (
     <Wrapper ref={wrapperRef}>
-      {iconOnly ? (
+      {trigger ? (
+        trigger({
+          "aria-controls": id,
+          "aria-expanded": open,
+          onClick: () => setOpen((v) => !v),
+        })
+      ) : iconOnly ? (
         <Button
           aria-controls={id}
           aria-expanded={open}
