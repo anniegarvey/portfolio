@@ -1,5 +1,6 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
+import { checkIsActivityDue } from "@/hooks/dayPlanUtils";
 import { getNextDay, toLocalDateString } from "@/lib/date";
 import {
   type Activity,
@@ -187,7 +188,7 @@ export function addPutOffDate(
 
 // Days in the last `windowDays` (today included) on which the activity was
 // put off: skipped, moved to a later day, or left undone. A repeating
-// activity left overdue counts every day it stayed due, before today.
+// activity left overdue counts each day it was due, before today.
 export function countPutOffDays(
   activity: Activity,
   today: string,
@@ -202,7 +203,8 @@ export function countPutOffDays(
       d < today;
       d = getNextDay(d)
     ) {
-      days.add(d);
+      // The due date is an anchor: a weekly activity is due every 7th day
+      if (checkIsActivityDue(activity, d)) days.add(d);
     }
   }
   return days.size;

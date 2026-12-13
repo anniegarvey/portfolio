@@ -499,6 +499,15 @@ describe("countPutOffDays", () => {
     expect(countPutOffDays(overdue, "2026-12-11", 2)).toBe(1);
   });
 
+  it("counts only the days a less-than-daily activity was due", () => {
+    const weekly = {
+      ...base,
+      repeatConfig: { frequency: 1, unit: "weeks", nextDueDate: "2026-11-27" },
+    } as Activity;
+    // Due 27 Nov, 4 Dec and 11 Dec: only the two before today count
+    expect(countPutOffDays(weekly, "2026-12-11", 60)).toBe(2);
+  });
+
   it("doesn't count an overdue day twice when it was also skipped or moved", () => {
     const activity = {
       ...base,
