@@ -3,6 +3,7 @@ import type { Activity, PlannedInstance } from "@/lib/energy-planner/schema";
 import {
   calculateNextDueDate,
   checkIsActivityDue,
+  lastDueDateBefore,
   mergeInstancesWithOrder,
   projectedInstanceId,
 } from "./dayPlanUtils";
@@ -261,5 +262,42 @@ describe("calculateNextDueDate", () => {
     expect(
       calculateNextDueDate("2026-01-15", { frequency: 1, unit: "years" }),
     ).toBe("2027-01-15");
+  });
+});
+
+describe("lastDueDateBefore", () => {
+  const weekly = (nextDueDate?: string) =>
+    baseActivity({
+      repeatConfig: { frequency: 1, unit: "weeks", nextDueDate },
+    });
+
+  it("is undefined for a one-off or a repeat with no due date", () => {
+    expect(lastDueDateBefore(baseActivity(), "2026-01-15")).toBeUndefined();
+    expect(lastDueDateBefore(weekly(), "2026-01-15")).toBeUndefined();
+  });
+
+  it("is undefined when the first due date is today or later", () => {
+    expect(
+      lastDueDateBefore(weekly("2026-01-15"), "2026-01-15"),
+    ).toBeUndefined();
+    expect(
+      lastDueDateBefore(weekly("2026-01-20"), "2026-01-15"),
+    ).toBeUndefined();
+  });
+
+  it("is the due date itself when that is the only one before today", () => {
+    expect(lastDueDateBefore(weekly("2026-01-12"), "2026-01-15")).toBe(
+      "2026-01-12",
+    );
+  });
+
+  it("is the latest scheduled day before today", () => {
+    expect(lastDueDateBefore(weekly("2025-12-29"), "2026-01-15")).toBe(
+      "2026-01-12",
+    );
+    // A day before the next one falls due
+    expect(lastDueDateBefore(weekly("2025-12-29"), "2026-01-19")).toBe(
+      "2026-01-12",
+    );
   });
 });

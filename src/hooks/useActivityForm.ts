@@ -72,6 +72,9 @@ export function useActivityForm({
   const [unit, setUnit] = useState<RepeatUnit>(
     initialData?.repeatConfig?.unit || "days",
   );
+  const [carryOver, setCarryOver] = useState(
+    initialData?.repeatConfig?.carryOver ?? false,
+  );
   // Default to initial context date only if creating a new repeating activity contextually
   const [nextDueDate, setNextDueDate] = useState(
     initialData?.repeatConfig?.nextDueDate || initialContext?.date || "",
@@ -129,6 +132,7 @@ export function useActivityForm({
         setIsRepeating(true);
         setFrequency(activity.repeatConfig.frequency);
         setUnit(activity.repeatConfig.unit);
+        setCarryOver(Boolean(activity.repeatConfig.carryOver));
         setNextDueDate(
           activity.repeatConfig.nextDueDate || initialContext?.date || "",
         );
@@ -136,6 +140,7 @@ export function useActivityForm({
         setIsRepeating(false);
         setFrequency(1);
         setUnit("days");
+        setCarryOver(false);
         setNextDueDate(initialContext?.date || "");
       }
     },
@@ -144,6 +149,7 @@ export function useActivityForm({
 
   const trimmedFirstStep = firstStep.trim() || undefined;
   const savedHelpers = helpers.length > 0 ? helpers : undefined;
+  const savedCarryOver = carryOver || undefined;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,6 +173,7 @@ export function useActivityForm({
         unit,
         nextDueDate: nextDueDate || undefined,
         defaultZoneId: defaultZoneId || undefined,
+        carryOver: savedCarryOver,
       };
     } else {
       activityData.repeatConfig = undefined;
@@ -245,6 +252,7 @@ export function useActivityForm({
     setIsRepeating(false);
     setFrequency(1);
     setUnit("days");
+    setCarryOver(false);
     setNextDueDate("");
     setDefaultZoneId(initialContext?.zoneId);
   };
@@ -265,6 +273,8 @@ export function useActivityForm({
     unit,
     setUnit,
     nextDueDate,
+    carryOver,
+    setCarryOver,
     setNextDueDate,
     handleSubmit,
     formId,

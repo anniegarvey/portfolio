@@ -81,6 +81,21 @@ export function mergeInstancesWithOrder(
   return ordered;
 }
 
+// The latest day before `date` the activity was scheduled for, if any
+export function lastDueDateBefore(
+  activity: Activity,
+  date: string,
+): string | undefined {
+  const config = activity.repeatConfig;
+  let due = config?.nextDueDate;
+  if (!due || due >= date) return undefined;
+  for (;;) {
+    const next = calculateNextDueDate(due, config);
+    if (!next || next >= date) return due;
+    due = next;
+  }
+}
+
 export function calculateNextDueDate(
   currentDueDate: string | undefined,
   config: Activity["repeatConfig"],
