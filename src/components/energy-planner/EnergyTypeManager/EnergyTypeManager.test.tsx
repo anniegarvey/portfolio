@@ -218,6 +218,43 @@ describe("EnergyTypeManagerModal", () => {
     ).toContain("Could I manage back-and-forth conversation?");
   });
 
+  it("saves a description for a custom type", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByText("Add Energy Type"));
+
+    fireEvent.change(screen.getByLabelText("Label"), {
+      target: { value: "Sensory" },
+    });
+    fireEvent.change(screen.getByLabelText("Description"), {
+      target: { value: "  Noise, light and busy places.  " },
+    });
+    fireEvent.click(screen.getByText("Add", { selector: "button" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit Sensory" }));
+    expect(screen.getByLabelText("Description")).toHaveValue(
+      "Noise, light and busy places.",
+    );
+  });
+
+  it("starts a preset type's description from the built-in one", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit Social" }));
+
+    expect(
+      (screen.getByLabelText("Description") as HTMLTextAreaElement).value,
+    ).toMatch(/^Talking, meetings/);
+  });
+
+  it("fills the description from a preset suggestion", () => {
+    render(<TestWrapper />);
+    fireEvent.click(screen.getByText("Add Energy Type"));
+    fireEvent.click(screen.getByText("Executive Functioning"));
+
+    expect(
+      (screen.getByLabelText("Description") as HTMLTextAreaElement).value,
+    ).toMatch(/^Planning, deciding/);
+  });
+
   it("keeps cleared signals cleared", () => {
     render(<TestWrapper />);
     fireEvent.click(screen.getByRole("button", { name: "Edit Social" }));

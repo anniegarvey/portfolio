@@ -19,6 +19,8 @@ interface ToggletipProps {
   align?: "center" | "start";
   /** Trigger button size. "md" by default. */
   size?: "sm" | "md";
+  /** Show only the icon, with the label as the button's accessible name. */
+  iconOnly?: boolean;
   /**
    * Draws a custom trigger in place of the labelled button. Spread the props
    * onto a <button>.
@@ -40,6 +42,7 @@ export function Toggletip({
   icon = <Info aria-hidden size={16} />,
   align = "center",
   size = "md",
+  iconOnly = false,
   trigger,
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
@@ -102,6 +105,19 @@ export function Toggletip({
           "aria-expanded": open,
           onClick: () => setOpen((v) => !v),
         })
+      ) : iconOnly ? (
+        <Button
+          aria-controls={id}
+          aria-expanded={open}
+          aria-label={label}
+          intent="secondary"
+          onClick={() => setOpen((v) => !v)}
+          size="icon"
+          title={label}
+          variant="ghost"
+        >
+          {icon}
+        </Button>
       ) : (
         <Button
           aria-controls={id}

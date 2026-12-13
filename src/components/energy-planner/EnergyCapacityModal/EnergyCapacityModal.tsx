@@ -18,6 +18,7 @@ import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import { usePoints } from "../../../lib/points/context";
 import { Modal } from "../../Modal";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
+import { EnergyTypeInfo } from "../EnergyTypeInfo";
 import { EnergyTypeManagerModal } from "../EnergyTypeManager";
 
 type Mode = "start" | "recheck" | "plan";
@@ -144,10 +145,13 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
           const earlier = start?.capacity[type.id];
           return (
             <InputGroup key={type.id}>
-              <Label htmlFor={`capacity-${type.id}`}>
-                <EnergyTypeIcon size={16} type={type} />
-                {type.label}
-              </Label>
+              <LabelRow>
+                <Label htmlFor={`capacity-${type.id}`}>
+                  <EnergyTypeIcon size={16} type={type} />
+                  {type.label}
+                </Label>
+                <EnergyTypeInfo type={type} />
+              </LabelRow>
               <Value>
                 {earlier !== undefined && earlier !== draft[type.id] && (
                   <Earlier>was {earlier}% · </Earlier>
@@ -281,6 +285,12 @@ const InputGroup = styled.div`
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 8px;
+`;
+
+const LabelRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;
 
 const Label = styled.label`

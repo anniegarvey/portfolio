@@ -5,6 +5,7 @@ import { useId } from "react";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { EnergyCost } from "../../../lib/energy-planner/schema";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
+import { EnergyTypeInfo } from "../EnergyTypeInfo";
 
 interface EnergyCostFieldsProps {
   energyCost: EnergyCost;
@@ -24,10 +25,13 @@ export function EnergyCostFields({
       <Grid>
         {energyTypes.map((type) => (
           <Field key={type.id}>
-            <Label htmlFor={`${idPrefix}-${type.id}`}>
-              <EnergyTypeIcon size={14} type={type} />
-              {type.label}
-            </Label>
+            <LabelRow>
+              <Label htmlFor={`${idPrefix}-${type.id}`}>
+                <EnergyTypeIcon size={14} type={type} />
+                {type.label}
+              </Label>
+              <EnergyTypeInfo type={type} />
+            </LabelRow>
             <NumberInput
               id={`${idPrefix}-${type.id}`}
               max="100"
@@ -67,6 +71,12 @@ const Field = styled.div`
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+`;
+
+const LabelRow = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 4px;
 `;
 
 const Label = styled.label`

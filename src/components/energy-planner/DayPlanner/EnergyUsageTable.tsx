@@ -2,6 +2,7 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { styled } from "next-yak";
 import type { EnergyTypeConfig } from "../../../lib/energy-planner/schema";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
+import { EnergyTypeInfo } from "../EnergyTypeInfo";
 
 interface EnergyUsageTableProps {
   energyTypes: EnergyTypeConfig[];
@@ -41,6 +42,7 @@ export function EnergyUsageTable({
               <Label>
                 <EnergyTypeIcon size={14} type={type} />
                 {type.label}
+                <EnergyTypeInfo type={type} />
               </Label>
               <Value>
                 <Track>
@@ -79,13 +81,11 @@ const Row = styled.tr`
 `;
 
 const Label = styled.td`
-  display: inline-block;
-  width: 100px;
-
-  svg {
-    vertical-align: -2px;
-    margin-right: 4px;
-  }
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  min-width: 148px;
 
   font-size: 0.875rem;
   font-weight: 500;
