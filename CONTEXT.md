@@ -26,7 +26,7 @@ A lightweight reference linking an activity to a day plan. Holds only `sourceAct
 A transient planned instance generated at runtime for a repeating activity that is due on a given date. Never persisted — recreated on load. Distinguished by `isProjected: true`. Solidifies into a concrete instance on any user interaction (complete, skip, zone assign).
 
 **Repeating activity projection lifecycle**
-The full sequence of states a projected instance moves through: _due check_ → _projection_ → _complete_ (advances `nextDueDate` from the scheduled due date) or _skip_ (advances `nextDueDate` from the current date, records the source activity ID in `skippedSourceActivityIds`). Owned by `useProjectedActivities`.
+The full sequence of states a projected instance moves through: _due check_ → _projection_ → _complete_ (advances `nextDueDate` from the scheduled due date) or _skip_ (advances `nextDueDate` from the current date, records the source activity ID in `skippedSourceActivityIds`). Owned by `useProjectedActivities`. Moving an instance to a later day keeps the schedule, unless the user picks **Shift later repeats**, which restarts `nextDueDate` from the day it moved to.
 
 **Day plan**
 The persisted record for a single date. Contains concrete planned instances, daily capacity, persisted activity order, and skipped source activity IDs. Projected instances are merged in at runtime and excluded from storage.

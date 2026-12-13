@@ -20,6 +20,7 @@ import {
 import { css, styled } from "next-yak";
 import type { MouseEvent, ReactNode } from "react";
 import { Button } from "@/components/Button";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import { getNextDay } from "@/lib/date";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type {
@@ -50,7 +51,7 @@ interface PlannedActivityCardProps {
   onEdit: (activity: Activity) => void;
   onToggleCompletion?: (instanceId: string) => void;
   onRemove?: (instanceId: string) => void;
-  onMove?: (instanceId: string, date: string) => void;
+  onMove?: (instanceId: string, date: string, options?: MoveOptions) => void;
   dragHandleProps?: DragHandleProps;
 }
 
@@ -218,11 +219,21 @@ function HelperList({ helpers }: { helpers?: string[] }) {
   );
 }
 
+const SHIFT_LATER_REPEATS: MoveOptions = { shiftLaterRepeats: true };
+
+// Shifting an every-day activity would change nothing, since it's due again
+// on whichever day it moves to
+function canShiftLaterRepeats(activity: Activity): boolean {
+  const repeat = activity.repeatConfig;
+  if (!repeat) return false;
+  return !(repeat.unit === "days" && repeat.frequency === 1);
+}
+
 interface MoveDropdownProps {
   activity: Activity;
   instance: PlannedInstance;
   isToday: boolean;
-  onMove?: (instanceId: string, date: string) => void;
+  onMove?: (instanceId: string, date: string, options?: MoveOptions) => void;
   onRemove?: (instanceId: string) => void;
 }
 
@@ -277,6 +288,30 @@ function MoveDropdown({
           >
             Day after tomorrow
           </DropdownMenuItem>
+          {canShiftLaterRepeats(activity) ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>
+                Move and shift later repeats
+              </DropdownMenuLabel>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  handleMove(instance.id, tomorrow, SHIFT_LATER_REPEATS);
+                }}
+              >
+                Tomorrow onwards
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  handleMove(instance.id, dayAfter, SHIFT_LATER_REPEATS);
+                }}
+              >
+                Day after tomorrow onwards
+              </DropdownMenuItem>
+            </>
+          ) : null}
           {activity.repeatConfig ? (
             <>
               <DropdownMenuSeparator />
@@ -658,6 +693,12 @@ const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
     background-color: var(--color-primary-600);
     color: white;
   }
+`;
+
+const DropdownMenuLabel = styled(DropdownMenuPrimitive.Label)`
+  font-size: 0.75rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  padding: 4px 10px;
 `;
 
 const DropdownMenuSeparator = styled(DropdownMenuPrimitive.Separator)`

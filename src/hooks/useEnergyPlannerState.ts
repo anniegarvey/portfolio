@@ -13,7 +13,7 @@ import {
 } from "@/lib/energy-planner/utils";
 import { useActivities } from "./useActivities";
 import { useAvailableActivities } from "./useAvailableActivities";
-import { useDayPlan } from "./useDayPlan";
+import { type MoveOptions, useDayPlan } from "./useDayPlan";
 import { useEnergyTypes } from "./useEnergyTypes";
 import { useHardToStartSettings } from "./useHardToStartSettings";
 import { useZones } from "./useZones";
@@ -206,9 +206,9 @@ export function useEnergyPlannerState() {
   );
 
   const moveActivityToDate = useCallback(
-    async (instanceId: string, targetDate: string) => {
+    async (instanceId: string, targetDate: string, options?: MoveOptions) => {
       const sourceActivityId = sourceIdOf(instanceId);
-      await moveActivityToDateBase(instanceId, targetDate);
+      await moveActivityToDateBase(instanceId, targetDate, options);
       if (sourceActivityId && targetDate > currentDate) {
         recordPutOff(sourceActivityId, currentDate);
       }
