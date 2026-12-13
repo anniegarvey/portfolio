@@ -4,6 +4,12 @@ import {
   loadBonsaiState,
   saveBonsaiState,
 } from "@/lib/bonsai/storage";
+import { loadPresets, savePresets } from "@/lib/drift/presets";
+import {
+  DEFAULT_SETTINGS as DEFAULT_DRIFT_SETTINGS,
+  loadSettings as loadDriftSettings,
+  saveSettings as saveDriftSettings,
+} from "@/lib/drift/settings";
 import {
   clearAll,
   fetchActivities,
@@ -19,12 +25,20 @@ import {
   loadGladeState,
   saveGladeState,
 } from "@/lib/glade/storage";
+import {
+  loadMeadowmereState,
+  saveMeadowmereState,
+} from "@/lib/meadowmere/storage";
+import { makeMeadowmereState } from "@/lib/meadowmere/testFixtures";
 import { POINTS_STORAGE_KEY } from "@/lib/points/keys";
+import { loadPointsMultiplier, recordRestart } from "@/lib/points/prestige";
 import {
   fetchWellnessConfig,
   fetchWellnessEntries,
 } from "@/lib/wellness/storage";
 import {
+  applyBackupData,
+  createBackupData,
   exportEnergyPlannerData,
   importEnergyPlannerData,
 } from "./ImportExport.utils";
@@ -97,7 +111,7 @@ describe("exportEnergyPlannerData", () => {
     return new Promise<void>((resolve) => {
       reader.onload = () => {
         const exportedData = JSON.parse(reader.result as string);
-        expect(exportedData).toHaveProperty("version", "7.0.0");
+        expect(exportedData).toHaveProperty("version", "9.0.0");
         expect(exportedData).toHaveProperty("exportDate");
         expect(exportedData.data).toHaveProperty("oneOffActivities");
         expect(exportedData.data).toHaveProperty("repeatingActivities");
@@ -108,6 +122,8 @@ describe("exportEnergyPlannerData", () => {
         expect(exportedData.data).toHaveProperty("points", null);
         expect(exportedData.data).toHaveProperty("bonsaiGameState", null);
         expect(exportedData.data).toHaveProperty("gladeGameState", null);
+        expect(exportedData.data).toHaveProperty("pointsPrestige", null);
+        expect(exportedData.data).toHaveProperty("meadowmereGameState", null);
         resolve();
       };
     });
@@ -117,6 +133,7 @@ describe("exportEnergyPlannerData", () => {
     localStorage.setItem(POINTS_STORAGE_KEY, "150");
     saveBonsaiState(createInitialBonsaiState());
     saveGladeState(createInitialGladeState());
+    recordRestart("glade", 71);
 
     await exportEnergyPlannerData();
 
@@ -130,6 +147,10 @@ describe("exportEnergyPlannerData", () => {
         expect(exportedData.data.points).toBe(150);
         expect(exportedData.data.bonsaiGameState.trees).toHaveLength(1);
         expect(exportedData.data.gladeGameState.visitors).toHaveLength(1);
+        expect(exportedData.data.pointsPrestige).toEqual({
+          meadowmere: { restarts: 0, bonusPercent: 0 },
+          glade: { restarts: 1, bonusPercent: 71 },
+        });
         resolve();
       };
     });
@@ -531,6 +552,46 @@ describe("importEnergyPlannerData - data handling", () => {
     expect(loadGladeState()).toEqual(gladeState);
   });
 
+  it("restores the restart bonuses behind the points multiplier", async () => {
+    localStorage.clear();
+    const data = {
+      version: "8.0.0",
+      exportDate: new Date().toISOString(),
+      data: {
+        pointsPrestige: {
+          meadowmere: { restarts: 1, bonusPercent: 64 },
+          glade: { restarts: 1, bonusPercent: 71 },
+        },
+      },
+    };
+    const fileContent = JSON.stringify(data);
+    const file = new File([fileContent], "backup.json", {
+      type: "application/json",
+    });
+    file.text = vi.fn().mockResolvedValue(fileContent);
+
+    await importEnergyPlannerData(file);
+
+    expect(loadPointsMultiplier()).toBeCloseTo(2.35);
+  });
+
+  it("throws for an invalid points multiplier", async () => {
+    const data = {
+      version: "8.0.0",
+      exportDate: new Date().toISOString(),
+      data: { pointsPrestige: { glade: "lots" } },
+    };
+    const fileContent = JSON.stringify(data);
+    const file = new File([fileContent], "backup.json", {
+      type: "application/json",
+    });
+    file.text = vi.fn().mockResolvedValue(fileContent);
+
+    await expect(importEnergyPlannerData(file)).rejects.toThrow(
+      "Invalid points multiplier in backup file.",
+    );
+  });
+
   it("throws for invalid bonsai game state shape", async () => {
     const data = {
       version: "7.0.0",
@@ -588,5 +649,63 @@ describe("importEnergyPlannerData - data handling", () => {
 
     await expect(importEnergyPlannerData(file)).resolves.toBeUndefined();
     expect(reloadSpy).toHaveBeenCalled();
+  });
+});
+
+describe("createBackupData and applyBackupData", () => {
+  beforeEach(async () => {
+    await clearAll();
+    localStorage.clear();
+  });
+
+  it("round-trips Meadowmere and Drift", async () => {
+    const meadowmere = makeMeadowmereState();
+    const drift = { ...DEFAULT_DRIFT_SETTINGS, swirl: 0.9 };
+    const presets = [{ name: "Calm", settings: drift }];
+    saveMeadowmereState(meadowmere);
+    saveDriftSettings(drift);
+    savePresets(presets);
+
+    const backup = await createBackupData();
+    expect(backup.version).toBe("9.0.0");
+    localStorage.clear();
+    await applyBackupData(backup);
+
+    expect(loadMeadowmereState()).toEqual(meadowmere);
+    expect(loadDriftSettings()).toEqual(drift);
+    expect(loadPresets()).toEqual(presets);
+  });
+
+  it("throws for an invalid meadowmere game state", async () => {
+    await expect(
+      applyBackupData({
+        version: "9.0.0",
+        exportDate: "",
+        data: { meadowmereGameState: { plots: "nope" } },
+      } as never),
+    ).rejects.toThrow("Invalid meadowmere game state in backup file.");
+  });
+
+  it("throws for invalid drift settings", async () => {
+    await expect(
+      applyBackupData({
+        version: "9.0.0",
+        exportDate: "",
+        data: { driftSettings: "nope" },
+      } as never),
+    ).rejects.toThrow("Invalid drift settings in backup file.");
+  });
+
+  it("leaves Drift alone for backups older than v9", async () => {
+    const drift = { ...DEFAULT_DRIFT_SETTINGS, swirl: 0.9 };
+    saveDriftSettings(drift);
+
+    await applyBackupData({
+      version: "8.0.0",
+      exportDate: "",
+      data: {},
+    } as never);
+
+    expect(loadDriftSettings()).toEqual(drift);
   });
 });

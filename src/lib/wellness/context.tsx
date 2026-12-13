@@ -30,11 +30,13 @@ export interface WellnessCheckContextType {
   saveEntry: (
     responses: Record<string, number | null>,
     note: string,
+    tickedSignIds?: string[],
   ) => Promise<void>;
   amendEntry: (
     id: string,
     responses: Record<string, number | null>,
     note: string,
+    tickedSignIds?: string[],
   ) => Promise<void>;
   deleteEntry: (id: string) => Promise<void>;
   saveConfig: (config: WellnessConfig) => Promise<void>;
@@ -123,8 +125,18 @@ export function WellnessProvider({ children }: { children: ReactNode }) {
   }, [config, entries, today]);
 
   const saveEntry = useCallback(
-    async (responses: Record<string, number | null>, note: string) => {
-      const entry = buildEntry(config, responses, note, getTodayDateString());
+    async (
+      responses: Record<string, number | null>,
+      note: string,
+      tickedSignIds?: string[],
+    ) => {
+      const entry = buildEntry(
+        config,
+        responses,
+        note,
+        getTodayDateString(),
+        tickedSignIds,
+      );
       const newEntries = [...entries, entry];
       await storeWellnessEntries(newEntries);
       setEntries(newEntries);
@@ -137,10 +149,17 @@ export function WellnessProvider({ children }: { children: ReactNode }) {
       id: string,
       responses: Record<string, number | null>,
       note: string,
+      tickedSignIds?: string[],
     ) => {
       const existing = entries.find((e) => e.id === id);
       if (!existing) return;
-      const amended = buildEntry(config, responses, note, existing.date);
+      const amended = buildEntry(
+        config,
+        responses,
+        note,
+        existing.date,
+        tickedSignIds,
+      );
       const newEntries = entries.filter((e) => e.id !== id).concat(amended);
       await storeWellnessEntries(newEntries);
       setEntries(newEntries);

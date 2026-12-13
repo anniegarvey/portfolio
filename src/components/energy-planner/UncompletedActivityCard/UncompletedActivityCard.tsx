@@ -8,6 +8,7 @@ import { formatDateForDisplay } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { usePoints } from "@/lib/points/context";
+import { EnergyCostBadges } from "../PlannerActivityCard";
 
 interface UncompletedActivityCardProps {
   activity: Activity;
@@ -21,7 +22,6 @@ export function UncompletedActivityCard({
   fromDate,
 }: UncompletedActivityCardProps) {
   const {
-    energyTypes,
     markActivityCompleteOnDate,
     moveActivityToToday,
     moveActivityToUnplanned,
@@ -56,15 +56,7 @@ export function UncompletedActivityCard({
           <ActivityDescription>{activity.description}</ActivityDescription>
         )}
         <EnergyBadges>
-          {energyTypes.map((type) => {
-            const value = activity.energyCost[type.id] || 0;
-            if (value === 0) return null;
-            return (
-              <Badge $color={type.color} key={type.id}>
-                {value} {type.label.charAt(0).toUpperCase()}
-              </Badge>
-            );
-          })}
+          <EnergyCostBadges activity={activity} />
         </EnergyBadges>
       </ActivityContent>
       <Actions>
@@ -144,16 +136,6 @@ const EnergyBadges = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-`;
-
-const Badge = styled.span<{ $color: string }>`
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background-color: ${({ $color }) => `${$color}30`};
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
-  border: 1px solid ${({ $color }) => `${$color}50`};
 `;
 
 const Actions = styled.div`

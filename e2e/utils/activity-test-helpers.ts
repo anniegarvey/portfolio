@@ -24,7 +24,7 @@ export async function goToEnergyPlanner(
   }: { physical?: string; social?: string; executive?: string },
 ) {
   await page.goto("/energy-planner");
-  const modal = page.getByRole("dialog", { name: "Daily Energy Capacity" });
+  const modal = page.getByRole("dialog", { name: "Starting pace" });
 
   // Wait a short moment for the modal to potentially appear
   try {

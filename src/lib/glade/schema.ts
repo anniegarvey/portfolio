@@ -116,6 +116,13 @@ export const ResidentSchema = z.object({
   name: z.string().min(1).max(24).optional(),
   tamedDate: z.string(),
   position: GladePositionSchema,
+  /**
+   * Greets counted towards friendship, one a day at most. The level comes
+   * from this (see friendshipModule). Optional so older saves still parse.
+   */
+  friendship: z.number().int().min(0).optional(),
+  /** The day this resident's greet last counted. */
+  lastGreetedDate: z.string().optional(),
 });
 export type Resident = z.infer<typeof ResidentSchema>;
 
@@ -165,6 +172,17 @@ export type TriedPreference = z.infer<typeof TriedPreferenceSchema>;
 
 // ─── Game State ───────────────────────────────────────────────────────────────
 
+/**
+ * The extras bought on one calendar day, so each one's price can climb with
+ * every purchase that day. A record from an earlier day counts as nothing.
+ */
+export const GladeExtrasBoughtSchema = z.object({
+  date: z.string(),
+  rounds: z.number().int().min(0),
+  invites: z.number().int().min(0),
+});
+export type GladeExtrasBought = z.infer<typeof GladeExtrasBoughtSchema>;
+
 export const GladeStateSchema = z.object({
   visitors: z.array(WildVisitorSchema),
   residents: z.array(ResidentSchema),
@@ -198,5 +216,7 @@ export const GladeStateSchema = z.object({
     .partialRecord(SpeciesIdSchema, TriedPreferenceSchema)
     .default(() => ({})),
   lastAdvanceDate: z.string().optional(),
+  /** Extras bought with points today. Optional so older saves still parse. */
+  extrasBought: GladeExtrasBoughtSchema.optional(),
 });
 export type GladeState = z.infer<typeof GladeStateSchema>;

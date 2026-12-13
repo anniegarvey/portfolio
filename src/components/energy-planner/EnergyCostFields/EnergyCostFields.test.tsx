@@ -23,6 +23,22 @@ describe("EnergyCostFields", () => {
     expect(screen.getByLabelText("Executive")).toBeInTheDocument();
   });
 
+  // Icons tie each type together across the app without relying on colour
+  it("shows each type's icon beside its label", () => {
+    render(
+      <EnergyCostFields
+        energyCost={{ physical: 1, social: 1, executive: 1 }}
+        onChange={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    for (const name of ["Physical", "Social", "Executive"]) {
+      const label = screen.getByText(name, { selector: "label" });
+      expect(label.querySelector("svg")).toBeInTheDocument();
+    }
+  });
+
   it("displays current energy cost values", () => {
     const mockOnChange = vi.fn();
     const energyCost = { physical: 15, social: 25, executive: 35 };

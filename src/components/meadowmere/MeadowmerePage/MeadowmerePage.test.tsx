@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useMeadowmere } from "@/lib/meadowmere/context";
@@ -103,6 +103,23 @@ describe("how-to-play modal", () => {
     expect(
       screen.getByText(/Materials are what neighbours want as gifts/),
     ).toBeVisible();
+  });
+
+  it("lists what each forage site can give", async () => {
+    const user = userEvent.setup();
+    render(<MeadowmerePage />);
+
+    await user.click(screen.getByRole("button", { name: "How to play" }));
+
+    const dialog = screen.getByRole("dialog", { name: "How to play" });
+    expect(
+      within(dialog).getByRole("heading", { name: "Forage sites" }),
+    ).toBeVisible();
+    expect(within(dialog).getByText("The Hedgerow")).toBeVisible();
+    expect(
+      within(dialog).getByText("Acorn, Bramble Berry, Feather"),
+    ).toBeVisible();
+    expect(within(dialog).getByText("Misty Fen")).toBeVisible();
   });
 
   it("remembers it was dismissed, so it doesn't reopen on the next visit", async () => {

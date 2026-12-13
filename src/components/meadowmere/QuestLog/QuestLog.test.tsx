@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ITEMS, NEIGHBOURS } from "@/lib/meadowmere/catalog";
 import {
@@ -116,7 +117,9 @@ describe("QuestLog", () => {
     expect(
       screen.getByText("Ready — call on Nessa to hand it in."),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Hand in/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("shows the giver's thanks once completed and unlocks the next quest", () => {
@@ -234,5 +237,55 @@ describe("journal extras", () => {
     render(<QuestLog />);
 
     expect(screen.getByText("Done today")).toBeInTheDocument();
+  });
+});
+
+describe("where an asked-for item comes from", () => {
+  it("is hidden until the item is tapped", async () => {
+    const user = userEvent.setup();
+    mock();
+    render(<QuestLog />);
+
+    const parsnip = screen.getByRole("button", { name: /Parsnip/ });
+    expect(parsnip).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByText("Grow it: plant Parsnip seeds from the seed stall."),
+    ).not.toBeInTheDocument();
+
+    await user.click(parsnip);
+
+    expect(parsnip).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByText("Grow it: plant Parsnip seeds from the seed stall."),
+    ).toBeVisible();
+  });
+
+  it("hides again on a second tap", async () => {
+    const user = userEvent.setup();
+    mock();
+    render(<QuestLog />);
+
+    const parsnip = screen.getByRole("button", { name: /Parsnip/ });
+    await user.click(parsnip);
+    await user.click(parsnip);
+
+    expect(
+      screen.queryByText("Grow it: plant Parsnip seeds from the seed stall."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("works for today's errand too", async () => {
+    const user = userEvent.setup();
+    const { errand, state } = errandState(false);
+    mock({ state });
+    render(<QuestLog />);
+
+    const name = ITEMS[errand.itemId].name;
+    const buttons = screen.getAllByRole("button", {
+      name: new RegExp(name),
+    });
+    await user.click(buttons[0]);
+
+    expect(screen.getAllByText(/^(Grow|Forage) it/)[0]).toBeVisible();
   });
 });

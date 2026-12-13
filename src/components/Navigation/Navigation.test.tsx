@@ -323,6 +323,16 @@ describe("Navigation", () => {
     }
   });
 
+  it("tells the suggestion form which page it was opened from", () => {
+    vi.mocked(usePathname).mockReturnValue("/glade");
+    renderWithTheme();
+    for (const link of screen.getAllByRole("link", {
+      name: /suggest an improvement/i,
+    })) {
+      expect(link).toHaveAttribute("href", "/suggestions?from=%2Fglade");
+    }
+  });
+
   it("renders theme toggle button defaulting to system mode", () => {
     renderWithTheme();
     expect(

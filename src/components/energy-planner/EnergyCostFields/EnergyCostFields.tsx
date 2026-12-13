@@ -4,6 +4,7 @@ import { styled } from "next-yak";
 import { useId } from "react";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { EnergyCost } from "../../../lib/energy-planner/schema";
+import { EnergyTypeIcon } from "../EnergyTypeIcon";
 
 interface EnergyCostFieldsProps {
   energyCost: EnergyCost;
@@ -23,7 +24,10 @@ export function EnergyCostFields({
       <Grid>
         {energyTypes.map((type) => (
           <Field key={type.id}>
-            <Label htmlFor={`${idPrefix}-${type.id}`}>{type.label}</Label>
+            <Label htmlFor={`${idPrefix}-${type.id}`}>
+              <EnergyTypeIcon size={14} type={type} />
+              {type.label}
+            </Label>
             <NumberInput
               id={`${idPrefix}-${type.id}`}
               max="100"
@@ -66,6 +70,9 @@ const Field = styled.div`
 `;
 
 const Label = styled.label`
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     text-transform: capitalize;
     font-size: 0.875rem;
     font-weight: 500;

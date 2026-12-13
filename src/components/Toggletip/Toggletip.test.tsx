@@ -1,12 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Toggletip } from "./Toggletip";
 
 const CONTENT = "Plan your day according to your energy levels.";
 
 describe("Toggletip", () => {
+  // jsdom lays nothing out, so the page is given the window's width.
+  beforeEach(() => {
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
+      window.innerWidth,
+    );
+  });
+
   it("renders the trigger button", () => {
     render(<Toggletip content={CONTENT} />);
     expect(screen.getByRole("button", { name: "About" })).toBeInTheDocument();
@@ -171,5 +178,32 @@ describe("Toggletip", () => {
     await user.click(screen.getByRole("button", { name: "About" }));
 
     expect(popover.style.transform).toBe("translateX(-48px)");
+  });
+
+  // Mobile browsers widen window.innerWidth to fit content that spills past
+  // the screen, including this popover, so it can't be the screen's edge.
+  it("measures overflow against the page width, not a widened window", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
+      412,
+    );
+    vi.spyOn(window, "innerWidth", "get").mockReturnValue(504);
+    render(<Toggletip align="start" content={CONTENT} />);
+    const popover = screen.getByRole("status", { hidden: true });
+    vi.spyOn(popover, "getBoundingClientRect").mockReturnValue({
+      left: 256,
+      right: 496,
+      width: 240,
+      height: 87,
+      top: 0,
+      bottom: 87,
+      x: 256,
+      y: 0,
+      toJSON() {},
+    });
+
+    await user.click(screen.getByRole("button", { name: "About" }));
+
+    expect(popover.style.transform).toBe("translateX(-92px)");
   });
 });

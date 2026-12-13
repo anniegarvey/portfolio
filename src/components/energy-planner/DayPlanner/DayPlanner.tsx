@@ -3,17 +3,23 @@
 import { Coins, Leaf, Pencil, Plus, TreePine, X as XIcon } from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
-import { use, useEffect, useState } from "react";
+import { type RefObject, use, useEffect, useState } from "react";
 import { Button } from "@/components/Button";
-import { WellnessCheckCard } from "@/components/energy-planner/WellnessCheckCard";
+import {
+  WellnessCheckCard,
+  WellnessCheckDone,
+} from "@/components/energy-planner/WellnessCheckCard";
 import { WellnessConfigModal } from "@/components/energy-planner/WellnessConfigModal";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import { QUERIES } from "@/lib/constants";
 import { WellnessCheckContext } from "@/lib/wellness/context";
+import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { Activity } from "../../../lib/energy-planner/schema";
-import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { AvailableActivitiesModal } from "../AvailableActivitiesModal";
+import { CapacityRecheck } from "../CapacityRecheck";
 import { DateSelector } from "../DateSelector";
 import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
+import { JotBox } from "../JotBox";
 import { RestorativeNudge } from "../RestorativeNudge";
 import { ZoneManagerModal } from "../ZoneManagerModal";
 import { EnergyUsageTable } from "./EnergyUsageTable";
@@ -29,6 +35,7 @@ interface DayPlannerProps {
     onCreatedWithType?: (type: "one-off" | "repeating") => void,
   ) => void;
   onOpenCapacityModal?: () => void;
+  jotBoxRef?: RefObject<HTMLInputElement | null>;
 }
 
 function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
@@ -93,9 +100,11 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
 
   if (ctx.currentPeriodEntry && ctx.config.enabled) {
     return (
-      <WellnessAmendButton onClick={() => setIsAmending(true)} type="button">
-        Edit today&apos;s check
-      </WellnessAmendButton>
+      <WellnessCheckDone
+        burnout={ctx.config.burnout}
+        entry={ctx.currentPeriodEntry}
+        onEdit={() => setIsAmending(true)}
+      />
     );
   }
 
@@ -185,6 +194,7 @@ export function DayPlanner({
   onEditActivity,
   onOpenCreateActivity,
   onOpenCapacityModal,
+  jotBoxRef,
 }: DayPlannerProps) {
   const wellnessCtx = use(WellnessCheckContext);
 
@@ -219,6 +229,7 @@ export function DayPlanner({
     isModalOpen,
     isZoneManagerOpen,
     activeResolved,
+    activeIdea,
     sensors,
     handleOpenManageActivities,
     handleCloseModal,
@@ -231,12 +242,20 @@ export function DayPlanner({
     handleDragEnd,
   } = useDayPlannerState({ onOpenCreateActivity });
 
+  const { isHardToStart, hardToStartSettings, setHardToStartSettings } =
+    useEnergyPlanner();
   const [isWellnessConfigOpen, setIsWellnessConfigOpen] = useState(false);
   const [movedActivity, setMovedActivity] = useState<Activity | null>(null);
+  // Kept here, not stored, so it survives changing day but not a reload
+  const [ideasMinimised, setIdeasMinimised] = useState(false);
 
-  const handleMove = (instanceId: string, date: string) => {
+  const handleMove = (
+    instanceId: string,
+    date: string,
+    options?: MoveOptions,
+  ) => {
     const moved = resolvedActivities.find((r) => r.instance.id === instanceId);
-    moveActivityToDate(instanceId, date);
+    moveActivityToDate(instanceId, date, options);
     setMovedActivity(
       moved && isHardToStart(moved.activity) ? moved.activity : null,
     );
@@ -278,11 +297,17 @@ export function DayPlanner({
         </ButtonGroup>
       </Header>
 
+      <JotBox inputRef={jotBoxRef} />
+
       <EnergyUsageTable
         dailyCapacity={dailyCapacity}
         energyTypes={energyTypes}
         usage={usage}
       />
+
+      {onOpenCapacityModal ? (
+        <CapacityRecheck onRecheck={onOpenCapacityModal} />
+      ) : null}
 
       {viewingToday && capacityWarnings.length > 0 ? (
         <Warning>
@@ -306,13 +331,17 @@ export function DayPlanner({
       ) : null}
 
       <PlannedActivitiesDndSection
+        activeIdea={activeIdea}
         activeResolved={activeResolved}
         activitiesByZone={activitiesByZone}
         dayContext={dayContext}
+        ideas={dayContext === "past" ? undefined : availableActivities}
+        ideasMinimised={ideasMinimised}
         onAddActivity={handleOpenModalForZone}
         onDragEnd={handleDragEnd}
         onDragStart={handleDragStart}
         onEditActivity={onEditActivity}
+        onIdeasMinimisedChange={setIdeasMinimised}
         onManageZones={handleManageZones}
         onMove={handleMove}
         onRemove={removeFromPlan}
@@ -323,8 +352,10 @@ export function DayPlanner({
 
       <AvailableActivitiesModal
         availableActivities={availableActivities}
+        hardToStartSettings={hardToStartSettings}
         isOpen={isModalOpen}
         onAddActivity={handleAddToPlanForZone}
+        onChangeHardToStartSettings={setHardToStartSettings}
         onClose={handleCloseModal}
         onDeleteActivity={removeActivity}
         onEditActivity={onEditActivity}
@@ -416,22 +447,6 @@ const WellnessUndoActions = styled.div`
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
-`;
-
-const WellnessAmendButton = styled.button`
-  background: none;
-  border: none;
-  color: light-dark(var(--color-primary-600), var(--color-primary-400));
-  cursor: pointer;
-  font-size: 0.8rem;
-  padding: 0;
-  align-self: flex-start;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
 `;
 
 const Warning = styled.div`

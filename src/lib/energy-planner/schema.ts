@@ -1,27 +1,72 @@
 import { z } from "zod";
 
 // Energy Type Configuration
+/** Icons an energy type can pick, drawn by EnergyTypeIcon. */
+export const ENERGY_TYPE_ICONS = [
+  "activity",
+  "users",
+  "brain",
+  "heart",
+  "zap",
+  "sun",
+  "moon",
+  "eye",
+  "ear",
+  "message",
+  "palette",
+  "leaf",
+  "coffee",
+  "smile",
+] as const;
+export type EnergyTypeIcon = (typeof ENERGY_TYPE_ICONS)[number];
+
 export const EnergyTypeConfigSchema = z.object({
   id: z.string().min(1, "ID is required"),
   label: z.string().min(1, "Label is required"),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Must be a valid hex color"),
   isPreset: z.boolean().default(false),
+  // Both optional so types stored before they existed still load; missing
+  // ones fall back to the preset match in capacityReadings.ts
+  icon: z.enum(ENERGY_TYPE_ICONS).optional(),
+  signals: z.array(z.string()).optional(),
 });
 
 export type EnergyTypeConfig = z.infer<typeof EnergyTypeConfigSchema>;
 
 // Default energy types for backward compatibility
 export const DEFAULT_ENERGY_TYPES: EnergyTypeConfig[] = [
-  { id: "physical", label: "Physical", color: "#14b8a6", isPreset: true },
-  { id: "social", label: "Social", color: "#f43f5e", isPreset: true },
-  { id: "executive", label: "Executive", color: "#f97316", isPreset: true },
+  {
+    id: "physical",
+    label: "Physical",
+    color: "#14b8a6",
+    isPreset: true,
+    icon: "activity",
+  },
+  {
+    id: "social",
+    label: "Social",
+    color: "#f43f5e",
+    isPreset: true,
+    icon: "users",
+  },
+  {
+    id: "executive",
+    label: "Executive",
+    color: "#f97316",
+    isPreset: true,
+    icon: "brain",
+  },
 ];
 
 // Preset suggestions for users
-export const PRESET_ENERGY_TYPES = [
-  { label: "Executive Functioning", color: "#f97316" },
-  { label: "Social", color: "#f43f5e" },
-  { label: "Physical", color: "#14b8a6" },
+export const PRESET_ENERGY_TYPES: {
+  label: string;
+  color: string;
+  icon: EnergyTypeIcon;
+}[] = [
+  { label: "Executive Functioning", color: "#f97316", icon: "brain" },
+  { label: "Social", color: "#f43f5e", icon: "users" },
+  { label: "Physical", color: "#14b8a6", icon: "activity" },
 ];
 
 // Zone Configuration
@@ -38,6 +83,16 @@ export const DEFAULT_ZONES: ZoneConfig[] = [
   { id: "morning", name: "Morning", order: 0 },
   { id: "afternoon", name: "Afternoon", order: 1 },
   { id: "evening", name: "Evening", order: 2 },
+];
+
+// Starter ideas for helpers; any helper used on an activity joins these options
+export const DEFAULT_HELPERS = [
+  "Soothing music",
+  "Soundscape",
+  "Audiobook",
+  "Upbeat music",
+  "Candle",
+  "Coffee",
 ];
 
 export const EnergyLevelSchema = z.number().min(0).max(100);
@@ -93,6 +148,10 @@ export const ActivitySchema = z.object({
     .optional(),
   // The smallest action that counts as starting, e.g. "Open the laptop"
   firstStep: z.string().optional(),
+  // Things that make starting easier, e.g. "Audiobook" playing in the background
+  helpers: z.array(z.string()).optional(),
+  // Dates (YYYY-MM-DD) it was skipped, moved to a later day or left undone
+  putOffDates: z.array(z.string()).optional(),
 });
 export type Activity = z.infer<typeof ActivitySchema>;
 
@@ -114,12 +173,24 @@ export type ResolvedActivity = {
   activity: Activity;
 };
 
+// One rating of how much of each energy type feels available, at a moment
+// in the day. The first is the provisional starting pace; later ones are
+// rechecks. `changedBy` records what (if anything) shifted the reading.
+export const CapacityReadingSchema = z.object({
+  id: z.string(),
+  at: z.string(), // ISO timestamp
+  capacity: EnergyCostSchema,
+  changedBy: z.array(z.string()).optional(),
+});
+export type CapacityReading = z.infer<typeof CapacityReadingSchema>;
+
 export const DayPlanSchema = z.object({
   date: z.string(), // ISO date string YYYY-MM-DD
   plannedInstances: z.array(PlannedInstanceSchema).default([]),
   dailyCapacity: EnergyCostSchema,
   activityOrder: z.array(z.string()).optional(), // Persisted order of instance IDs
   skippedSourceActivityIds: z.array(z.string()).optional(),
+  capacityReadings: z.array(CapacityReadingSchema).optional(),
 });
 
 export type DayPlan = z.infer<typeof DayPlanSchema>;

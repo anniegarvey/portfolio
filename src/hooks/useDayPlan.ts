@@ -55,6 +55,10 @@ async function appendNewInstanceToDatePlan(
   });
 }
 
+export interface MoveOptions {
+  shiftLaterRepeats?: boolean;
+}
+
 export function useDayPlan(
   repeatingActivities: Activity[] = [],
   onUpdateActivity?: (activity: Activity) => void,
@@ -339,30 +343,44 @@ export function useDayPlan(
     [currentDate, removeFromPlan],
   );
 
+  const repeatingActivitiesRef = useRef(repeatingActivities);
+  repeatingActivitiesRef.current = repeatingActivities;
+
+  // Shifting later repeats restarts a repeating activity's schedule from the
+  // day it moved to, so the next gap is a full period rather than a short one
+  const restartScheduleFrom = useCallback(
+    (sourceActivityId: string, date: string) => {
+      const activity = repeatingActivitiesRef.current.find(
+        (a) => a.id === sourceActivityId,
+      );
+      if (!activity?.repeatConfig) return;
+      onUpdateActivityRef.current?.({
+        ...activity,
+        repeatConfig: { ...activity.repeatConfig, nextDueDate: date },
+      });
+    },
+    [],
+  );
+
   const moveActivityToDate = useCallback(
-    async (instanceId: string, targetDate: string) => {
+    async (instanceId: string, targetDate: string, options?: MoveOptions) => {
       // Check projected instances first — they're not in basePlan so removeFromPlan won't find them
       const projected = projectedInstancesRef.current.find(
         (i) => i.id === instanceId,
       );
-      if (projected) {
-        onSkip(projected.sourceActivityId);
-        await appendNewInstanceToDatePlan(targetDate, {
-          sourceActivityId: projected.sourceActivityId,
-          zoneId: projected.zoneId,
-        });
-        return;
+      const moved = projected ?? removeFromPlan(instanceId);
+      if (!moved) return;
+      if (projected) onSkip(projected.sourceActivityId);
+      if (options?.shiftLaterRepeats) {
+        restartScheduleFrom(moved.sourceActivityId, targetDate);
       }
 
-      const removedInstance = removeFromPlan(instanceId);
-      if (!removedInstance) return;
-
       await appendNewInstanceToDatePlan(targetDate, {
-        sourceActivityId: removedInstance.sourceActivityId,
-        zoneId: removedInstance.zoneId,
+        sourceActivityId: moved.sourceActivityId,
+        zoneId: moved.zoneId,
       });
     },
-    [removeFromPlan, onSkip],
+    [removeFromPlan, onSkip, restartScheduleFrom],
   );
 
   const skipActivity = useCallback(
@@ -422,6 +440,27 @@ export function useDayPlan(
     setBasePlan((prev) => ({ ...prev, dailyCapacity: capacity }));
   }, []);
 
+  // Records a reading at this moment; the latest reading is the capacity the
+  // day is planned against
+  const recordCapacityReading = useCallback(
+    (capacity: DayPlan["dailyCapacity"], changedBy?: string[]) => {
+      setBasePlan((prev) => ({
+        ...prev,
+        dailyCapacity: capacity,
+        capacityReadings: [
+          ...(prev.capacityReadings ?? []),
+          {
+            id: uuidv4(),
+            at: new Date().toISOString(),
+            capacity,
+            ...(changedBy?.length ? { changedBy } : {}),
+          },
+        ],
+      }));
+    },
+    [],
+  );
+
   const resolveActivities = useCallback(
     (activityMap: Map<string, Activity>): ResolvedActivity[] => {
       return dayPlan.plannedInstances.flatMap((instance) => {
@@ -443,6 +482,7 @@ export function useDayPlan(
     goToNextDay,
     goToToday,
     setDailyCapacity,
+    recordCapacityReading,
     addActivityToDayPlan,
     removeFromPlan,
     toggleActivityCompletion,

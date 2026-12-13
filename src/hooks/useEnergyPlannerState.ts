@@ -1,13 +1,24 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import type { Activity, ResolvedActivity } from "@/lib/energy-planner/schema";
-import { validateEnergyCapacity } from "@/lib/energy-planner/utils";
+import { getTodayDateString } from "@/lib/date";
+import type {
+  Activity,
+  CapacityReading,
+  ResolvedActivity,
+} from "@/lib/energy-planner/schema";
+import {
+  isHardToStart as checkHardToStart,
+  validateEnergyCapacity,
+} from "@/lib/energy-planner/utils";
 import { useActivities } from "./useActivities";
 import { useAvailableActivities } from "./useAvailableActivities";
-import { useDayPlan } from "./useDayPlan";
+import { type MoveOptions, useDayPlan } from "./useDayPlan";
 import { useEnergyTypes } from "./useEnergyTypes";
+import { useHardToStartSettings } from "./useHardToStartSettings";
 import { useZones } from "./useZones";
+
+const EMPTY_READINGS: CapacityReading[] = [];
 
 export function useEnergyPlannerState() {
   const {
@@ -18,6 +29,7 @@ export function useEnergyPlannerState() {
     addActivity: addActivityBase,
     updateActivity: updateActivityBase,
     removeActivityState,
+    recordPutOff,
     reorderActivities,
     reorderRepeatingActivities,
   } = useActivities();
@@ -32,18 +44,19 @@ export function useEnergyPlannerState() {
     goToNextDay,
     goToToday,
     setDailyCapacity,
+    recordCapacityReading,
     addActivityToDayPlan,
     removeFromPlan: removeFromPlanBase,
     toggleActivityCompletion,
     markActivityCompleteOnDate,
-    moveActivityToToday,
+    moveActivityToToday: moveActivityToTodayBase,
     moveActivityToUnplanned: moveActivityToUnplannedBase,
     reorderPlannedActivities,
     assignActivityToZone,
     deleteFromPlan,
     resolveActivities,
-    moveActivityToDate,
-    skipActivity,
+    moveActivityToDate: moveActivityToDateBase,
+    skipActivity: skipActivityBase,
   } = useDayPlan(repeatingActivities, updateActivityBase);
 
   const {
@@ -75,6 +88,7 @@ export function useEnergyPlannerState() {
 
   const {
     availableActivities,
+    planningStateLoaded,
     uncompletedActivities,
     scheduleActivity,
     unscheduleActivity,
@@ -152,6 +166,11 @@ export function useEnergyPlannerState() {
 
       await moveActivityToUnplannedBase(instanceId, fromDate);
 
+      // Taking a left-undone activity off a past day puts it off again
+      if (sourceActivityId && fromDate < getTodayDateString()) {
+        recordPutOff(sourceActivityId, fromDate);
+      }
+
       if (activity && !activity.repeatConfig && sourceActivityId) {
         unscheduleActivity(sourceActivityId);
       }
@@ -163,7 +182,59 @@ export function useEnergyPlannerState() {
       activityMap,
       currentDate,
       unscheduleActivity,
+      recordPutOff,
     ],
+  );
+
+  const sourceIdOf = useCallback(
+    (instanceId: string) =>
+      dayPlan.plannedInstances.find((i) => i.id === instanceId)
+        ?.sourceActivityId,
+    [dayPlan.plannedInstances],
+  );
+
+  // Skipping, or moving to a later day, counts as putting the activity off
+  const skipActivity = useCallback(
+    (instanceId: string) => {
+      const sourceActivityId = sourceIdOf(instanceId);
+      // Skip first: it saves the activity's next due date from a snapshot,
+      // and recording after it keeps the put-off date
+      skipActivityBase(instanceId);
+      if (sourceActivityId) recordPutOff(sourceActivityId, currentDate);
+    },
+    [sourceIdOf, skipActivityBase, recordPutOff, currentDate],
+  );
+
+  const moveActivityToDate = useCallback(
+    async (instanceId: string, targetDate: string, options?: MoveOptions) => {
+      const sourceActivityId = sourceIdOf(instanceId);
+      await moveActivityToDateBase(instanceId, targetDate, options);
+      if (sourceActivityId && targetDate > currentDate) {
+        recordPutOff(sourceActivityId, currentDate);
+      }
+    },
+    [sourceIdOf, moveActivityToDateBase, recordPutOff, currentDate],
+  );
+
+  // Bringing a left-undone activity forward from a past day puts it off
+  const moveActivityToToday = useCallback(
+    async (instanceId: string, fromDate: string) => {
+      const sourceActivityId = uncompletedActivities.find(
+        (u) => u.instanceId === instanceId,
+      )?.activity.id;
+      await moveActivityToTodayBase(instanceId, fromDate);
+      if (sourceActivityId) recordPutOff(sourceActivityId, fromDate);
+    },
+    [uncompletedActivities, moveActivityToTodayBase, recordPutOff],
+  );
+
+  const { settings: hardToStartSettings, setSettings: setHardToStartSettings } =
+    useHardToStartSettings();
+
+  const isHardToStart = useCallback(
+    (activity: Activity) =>
+      checkHardToStart(activity, getTodayDateString(), hardToStartSettings),
+    [hardToStartSettings],
   );
 
   const removeActivity = useCallback(
@@ -220,7 +291,11 @@ export function useEnergyPlannerState() {
   );
 
   const isLoading =
-    activitiesLoading || dayPlanLoading || typesLoading || zonesLoading;
+    activitiesLoading ||
+    dayPlanLoading ||
+    typesLoading ||
+    zonesLoading ||
+    !planningStateLoaded;
 
   return {
     oneOffActivities,
@@ -230,6 +305,8 @@ export function useEnergyPlannerState() {
     removeActivity,
     dailyCapacity: dayPlan.dailyCapacity,
     setDailyCapacity,
+    capacityReadings: dayPlan.capacityReadings ?? EMPTY_READINGS,
+    recordCapacityReading,
     currentDate,
     dayPlan,
     resolvedActivities,
@@ -263,5 +340,8 @@ export function useEnergyPlannerState() {
     reorderZones,
     assignActivityToZone,
     skipActivity,
+    hardToStartSettings,
+    setHardToStartSettings,
+    isHardToStart,
   };
 }

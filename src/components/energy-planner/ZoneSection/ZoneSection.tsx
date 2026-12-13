@@ -8,6 +8,7 @@ import {
 import { Plus, Settings } from "lucide-react";
 import { styled } from "next-yak";
 import { Button } from "@/components/Button";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import type {
   Activity,
   ResolvedActivity,
@@ -23,7 +24,7 @@ interface ZoneSectionProps {
   onAddActivity: () => void;
   onEditActivity: (activity: Activity) => void;
   onRemove: (instanceId: string) => void;
-  onMove: (instanceId: string, date: string) => void;
+  onMove: (instanceId: string, date: string, options?: MoveOptions) => void;
   onToggleCompletion: (instanceId: string) => void;
   onManageZones: () => void;
 }
@@ -90,17 +91,25 @@ export function ZoneSection({
           ))}
         </ZoneActivityList>
       </SortableContext>
-      <Button
+      <AddActivityButton
         aria-label={`Add activity to ${zone.name}`}
         leftIcon={<Plus size={16} />}
         onClick={onAddActivity}
-        variant="dashed"
+        variant="ghost"
       >
         Add Activity
-      </Button>
+      </AddActivityButton>
     </ZoneContainer>
   );
 }
+
+// A quiet purple tint rather than a dashed outline, so dashes only ever mean
+// "repeating activity" on the day plan
+const AddActivityButton = styled(Button)`
+  && {
+    background-color: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
+  }
+`;
 
 const ZoneContainer = styled.div`
   border: 2px dotted light-dark(var(--color-grey-300), var(--color-grey-500));

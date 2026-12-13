@@ -13,21 +13,28 @@ import {
   Footprints,
   GripVertical,
   RotateCw,
+  Sparkles,
   Trash2,
   Undo2,
 } from "lucide-react";
 import { css, styled } from "next-yak";
+import type { MouseEvent, ReactNode } from "react";
 import { Button } from "@/components/Button";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import { getNextDay } from "@/lib/date";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type {
   Activity,
   PlannedInstance,
 } from "../../../lib/energy-planner/schema";
-import { isHardToStart } from "../../../lib/energy-planner/utils";
 import { usePoints } from "../../../lib/points/context";
+import { EnergyTypeIcon } from "../EnergyTypeIcon";
 
-type DragHandleProps = {
+// Choosing to skip or move today's activity is a kind act when recovering
+// from burnout, so it earns a small reward
+const EASE_OFF_POINTS = 1;
+
+export type DragHandleProps = {
   listeners: DraggableSyntheticListeners;
   attributes: DraggableAttributes;
   ref: (node: HTMLElement | null) => void;
@@ -44,7 +51,7 @@ interface PlannedActivityCardProps {
   onEdit: (activity: Activity) => void;
   onToggleCompletion?: (instanceId: string) => void;
   onRemove?: (instanceId: string) => void;
-  onMove?: (instanceId: string, date: string) => void;
+  onMove?: (instanceId: string, date: string, options?: MoveOptions) => void;
   dragHandleProps?: DragHandleProps;
 }
 
@@ -59,7 +66,6 @@ export function PlannedActivityCard({
   onMove,
   dragHandleProps,
 }: PlannedActivityCardProps) {
-  const { energyTypes } = useEnergyPlanner();
   const { awardPoints } = usePoints();
   const isToday = dayContext === "today";
   const isPast = dayContext === "past";
@@ -81,6 +87,12 @@ export function PlannedActivityCard({
           <ActivityTitle onClick={() => onEdit(activity)}>
             {activity.title}
           </ActivityTitle>
+          {activity.repeatConfig ? (
+            <RepeatMark title="Repeating activity">
+              <RotateCw aria-hidden size={14} />
+              <VisuallyHidden>Repeats</VisuallyHidden>
+            </RepeatMark>
+          ) : null}
         </ActivityTitleRow>
         {activity.description ? (
           <ActivityDescription onClick={() => onEdit(activity)}>
@@ -94,28 +106,15 @@ export function PlannedActivityCard({
           onEdit={onEdit}
         />
         <EnergyBadges>
-          {energyTypes.map((type) => {
-            const value = activity.energyCost[type.id] || 0;
-            if (value === 0) return null;
-            return (
-              <Badge $color={type.color} key={type.id}>
-                {value} {type.label.charAt(0).toUpperCase()}
-              </Badge>
-            );
-          })}
-          {activity.repeatConfig ? (
-            <RepeatBadge title="Repeating Activity">
-              <RotateCw size={12} />
-              <VisuallyHidden>Repeat</VisuallyHidden>
-            </RepeatBadge>
-          ) : null}
+          <EnergyCostBadges activity={activity} />
         </EnergyBadges>
+        <HelperList helpers={activity.helpers} />
       </ActivityContent>
       <Actions>
         {onToggleCompletion && isToday ? (
-          <Button
+          <CompletionButton
             aria-label={completed ? "Mark as not done" : "Mark as done"}
-            intent={completed ? "danger" : "secondary"}
+            intent={completed ? "secondary" : "primary"}
             onClick={(e) => {
               if (!completed) {
                 const energySum = Object.values(activity.energyCost).reduce(
@@ -134,12 +133,13 @@ export function PlannedActivityCard({
             variant="ghost"
           >
             {completed ? <Undo2 size={18} /> : <Check size={18} />}
-          </Button>
+          </CompletionButton>
         ) : null}
         {!(completed || isPast) ? (
           <MoveDropdown
             activity={activity}
             instance={instance}
+            isToday={isToday}
             onMove={onMove}
             onRemove={onRemove}
           />
@@ -149,10 +149,26 @@ export function PlannedActivityCard({
   );
 }
 
+// Icon and number, with the type's full name for screen readers and on hover
+export function EnergyCostBadges({ activity }: { activity: Activity }) {
+  const { energyTypes } = useEnergyPlanner();
+  return energyTypes.map((type) => {
+    const value = activity.energyCost[type.id] || 0;
+    if (value === 0) return null;
+    return (
+      <Badge $color={type.color} key={type.id} title={`${value} ${type.label}`}>
+        <EnergyTypeIcon type={type} />
+        {value}
+        <VisuallyHidden> {type.label}</VisuallyHidden>
+      </Badge>
+    );
+  });
+}
+
 // Hard-to-start activities get one nudge at a time: a tiny first step makes
 // starting smaller, then a set time turns it into an if-then plan.
-function getStartHint(activity: Activity, done: boolean) {
-  if (done || !isHardToStart(activity)) return null;
+function getStartHint(activity: Activity, done: boolean, hardToStart: boolean) {
+  if (done || !hardToStart) return null;
   if (!activity.firstStep) return "Hard to start? Add a tiny first step";
   if (!activity.reminderTime) return "Hard to start? Pick a time to begin";
   return null;
@@ -169,8 +185,9 @@ function GettingStartedHelp({
   isPast: boolean;
   onEdit: (activity: Activity) => void;
 }) {
+  const { isHardToStart } = useEnergyPlanner();
   const done = completed || isPast;
-  const startHint = getStartHint(activity, done);
+  const startHint = getStartHint(activity, done, isHardToStart(activity));
   return (
     <>
       {activity.firstStep && !done ? (
@@ -188,29 +205,64 @@ function GettingStartedHelp({
   );
 }
 
+// Shown on the day plan so activities sharing a helper can be chained together
+function HelperList({ helpers }: { helpers?: string[] }) {
+  if (!helpers?.length) return null;
+  return (
+    <Helpers>
+      <Sparkles aria-hidden size={12} />
+      <VisuallyHidden>Helpers:</VisuallyHidden>
+      {helpers.map((helper) => (
+        <Helper key={helper}>{helper}</Helper>
+      ))}
+    </Helpers>
+  );
+}
+
+const SHIFT_LATER_REPEATS: MoveOptions = { shiftLaterRepeats: true };
+
+// Shifting an every-day activity would change nothing, since it's due again
+// on whichever day it moves to
+function canShiftLaterRepeats(activity: Activity): boolean {
+  const repeat = activity.repeatConfig;
+  if (!repeat) return false;
+  return !(repeat.unit === "days" && repeat.frequency === 1);
+}
+
 interface MoveDropdownProps {
   activity: Activity;
   instance: PlannedInstance;
-  onMove?: (instanceId: string, date: string) => void;
+  isToday: boolean;
+  onMove?: (instanceId: string, date: string, options?: MoveOptions) => void;
   onRemove?: (instanceId: string) => void;
 }
 
 function MoveDropdown({
   activity,
   instance,
+  isToday,
   onMove,
   onRemove,
 }: MoveDropdownProps) {
   const { currentDate, moveActivityToDate, skipActivity } = useEnergyPlanner();
   const tomorrow = getNextDay(currentDate);
   const dayAfter = getNextDay(tomorrow);
+  const { awardPoints } = usePoints();
   const handleMove = onMove ?? moveActivityToDate;
+  // Only today's plan rewards easing off, so moving a later day's activity
+  // again and again can't farm points
+  const rewardEasingOff = (e: MouseEvent<HTMLElement>) => {
+    if (isToday) {
+      awardPoints(EASE_OFF_POINTS, e.currentTarget.getBoundingClientRect());
+    }
+  };
 
   return (
     <DropdownMenuPrimitive.Root modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           aria-label="Move activity"
+          intent="secondary"
           size="icon"
           title="Move activity"
           variant="ghost"
@@ -220,16 +272,55 @@ function MoveDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => handleMove(instance.id, tomorrow)}>
+          <DropdownMenuItem
+            onClick={(e) => {
+              rewardEasingOff(e);
+              handleMove(instance.id, tomorrow);
+            }}
+          >
             Tomorrow
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => handleMove(instance.id, dayAfter)}>
+          <DropdownMenuItem
+            onClick={(e) => {
+              rewardEasingOff(e);
+              handleMove(instance.id, dayAfter);
+            }}
+          >
             Day after tomorrow
           </DropdownMenuItem>
+          {canShiftLaterRepeats(activity) ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>
+                Move and shift later repeats
+              </DropdownMenuLabel>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  handleMove(instance.id, tomorrow, SHIFT_LATER_REPEATS);
+                }}
+              >
+                Tomorrow onwards
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  handleMove(instance.id, dayAfter, SHIFT_LATER_REPEATS);
+                }}
+              >
+                Day after tomorrow onwards
+              </DropdownMenuItem>
+            </>
+          ) : null}
           {activity.repeatConfig ? (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => skipActivity(instance.id)}>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  rewardEasingOff(e);
+                  skipActivity(instance.id);
+                }}
+              >
                 Skip this time
               </DropdownMenuItem>
             </>
@@ -249,7 +340,8 @@ function MoveDropdown({
 }
 
 // ─── Available Activity Card ──────────────────────────────────────────────────
-// Used in AvailableActivitiesModal (unplanned activities list).
+// Used in AvailableActivitiesModal (unplanned activities list) and the ideas
+// shelf, which adds the helpers and how long the idea has waited.
 
 interface AvailableActivityCardProps {
   activity: Activity;
@@ -257,6 +349,9 @@ interface AvailableActivityCardProps {
   onAdd?: (activityId: string) => void;
   onDelete?: (activityId: string) => void;
   dragHandleProps?: DragHandleProps;
+  dragLabel?: string;
+  showHelpers?: boolean;
+  meta?: ReactNode;
 }
 
 export function AvailableActivityCard({
@@ -265,8 +360,10 @@ export function AvailableActivityCard({
   onAdd,
   onDelete,
   dragHandleProps,
+  dragLabel,
+  showHelpers,
+  meta,
 }: AvailableActivityCardProps) {
-  const { energyTypes } = useEnergyPlanner();
   const { awardPoints } = usePoints();
 
   return (
@@ -275,7 +372,7 @@ export function AvailableActivityCard({
         <DragHandle
           {...dragHandleProps.listeners}
           {...dragHandleProps.attributes}
-          aria-label={`Reorder activity: ${activity.title}`}
+          aria-label={dragLabel ?? `Reorder activity: ${activity.title}`}
           ref={dragHandleProps.ref}
         >
           <GripVertical size={20} />
@@ -293,16 +390,10 @@ export function AvailableActivityCard({
           </ActivityDescription>
         ) : null}
         <EnergyBadges>
-          {energyTypes.map((type) => {
-            const value = activity.energyCost[type.id] || 0;
-            if (value === 0) return null;
-            return (
-              <Badge $color={type.color} key={type.id}>
-                {value} {type.label.charAt(0).toUpperCase()}
-              </Badge>
-            );
-          })}
+          <EnergyCostBadges activity={activity} />
+          {meta}
         </EnergyBadges>
+        {showHelpers ? <HelperList helpers={activity.helpers} /> : null}
       </ActivityContent>
       <Actions>
         {onDelete ? (
@@ -345,17 +436,17 @@ const DragHandle = styled.div`
   padding: 12px;
   margin-left: -14px;
   margin-right: -10px;
-  color: var(--color-grey-400);
+  color: light-dark(var(--color-grey-500), var(--color-grey-400));
   cursor: grab;
   touch-action: none;
 
   &:active {
     cursor: grabbing;
-    color: var(--color-grey-600);
+    color: light-dark(var(--color-grey-700), var(--color-grey-200));
   }
 
   &:hover {
-    color: var(--color-grey-500);
+    color: light-dark(var(--color-grey-600), var(--color-grey-300));
   }
 `;
 
@@ -366,7 +457,7 @@ const Card = styled.article<{
 }>`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   display: flex;
   align-items: center;
@@ -382,21 +473,19 @@ const Card = styled.article<{
       border-style: solid;
     `}
 
-  /* Projected (repeating, due) cards must read as distinct from concrete
-     in-plan cards, so this wins over $selected. */
+  /* Projected (repeating, due) cards keep the plan's purple but go dashed,
+     so they read as distinct from concrete in-plan cards. */
   ${({ $isProjected }) =>
     $isProjected &&
     css`
       border-style: dashed;
-      border-color: light-dark(var(--color-teal-600), var(--color-teal-400));
     `}
 
   ${({ $completed }) =>
     $completed &&
     css`
-      background-color: light-dark(var(--color-grey-100), var(--color-grey-700));
-      border-color: light-dark(var(--color-grey-300), var(--color-grey-600));
-      opacity: 0.8;
+      background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
+      border-color: light-dark(var(--color-grey-300), var(--color-grey-700));
     `}
 
   &:has(${DragHandle}:hover) {
@@ -510,29 +599,44 @@ const ActivityDescription = styled.button`
   }
 `;
 
-const RepeatBadge = styled.div`
+// Beside the title so repeating activities are easy to pick out at a glance
+const RepeatMark = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
+  color: light-dark(var(--color-primary-700), var(--color-primary-400));
+`;
+
+const EnergyBadges = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+// Small and quiet so it's a cue for chaining activities, not another badge row
+const Helpers = styled.p`
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  margin: 6px 0 0;
   font-size: 0.7rem;
-  font-weight: 600;
-  padding: 6px;
-  border-radius: 999px;
-  background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  color: light-dark(var(--color-grey-700), var(--color-grey-300));
 
   svg {
     flex-shrink: 0;
   }
 `;
 
-const EnergyBadges = styled.div`
-  display: flex;
-  gap: 8px;
+const Helper = styled.span`
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px dashed light-dark(var(--color-grey-400), var(--color-grey-600));
 `;
 
 const Badge = styled.span<{ $color: string }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.7rem;
   font-weight: 600;
   padding: 4px 8px;
@@ -540,6 +644,16 @@ const Badge = styled.span<{ $color: string }>`
   background-color: ${({ $color }) => `${$color}30`};
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
   border: 1px solid ${({ $color }) => `${$color}50`};
+`;
+
+// On touch screens a tapped button keeps its hover background, which made
+// the toggle look like it had a filled focus style. Leave it to the outline.
+const CompletionButton = styled(Button)`
+  @media (hover: none) {
+    &&:hover:not(:disabled):not([aria-disabled="true"]) {
+      background-color: transparent;
+    }
+  }
 `;
 
 const Actions = styled.div`
@@ -579,6 +693,12 @@ const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
     background-color: var(--color-primary-600);
     color: white;
   }
+`;
+
+const DropdownMenuLabel = styled(DropdownMenuPrimitive.Label)`
+  font-size: 0.75rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  padding: 4px 10px;
 `;
 
 const DropdownMenuSeparator = styled(DropdownMenuPrimitive.Separator)`

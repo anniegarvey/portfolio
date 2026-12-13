@@ -28,6 +28,7 @@ import { useWellnessCheck } from "@/lib/wellness/context";
 import type { WellnessConfig, WellnessMetric } from "@/lib/wellness/schema";
 import { WellnessUnitSchema } from "@/lib/wellness/schema";
 import { Modal } from "../../Modal";
+import { BurnoutSetupModal } from "../BurnoutSetupModal";
 import { ContentWithDragHandle } from "../SortableItem";
 import { WellnessMetricFormModal } from "./WellnessMetricFormModal";
 
@@ -49,6 +50,8 @@ export function WellnessConfigModal({
   const [editingMetric, setEditingMetric] = useState<WellnessMetric | null>(
     null,
   );
+
+  const [isBurnoutSetupOpen, setIsBurnoutSetupOpen] = useState(false);
 
   const frequencyId = useId();
   const unitId = useId();
@@ -148,6 +151,7 @@ export function WellnessConfigModal({
               value={draft.frequency}
             />
             <UnitSelect
+              aria-label="Unit"
               id={unitId}
               onChange={(e) =>
                 setDraft((d) => ({
@@ -244,6 +248,54 @@ export function WellnessConfigModal({
           </Button>
         </Section>
 
+        <Section>
+          <SectionTitle>Burnout check-in</SectionTitle>
+          {draft.burnout ? (
+            <>
+              <ToggleRow>
+                <input
+                  checked={draft.burnout.enabled}
+                  onChange={(e) => {
+                    const enabled = e.target.checked;
+                    setDraft((d) =>
+                      d.burnout
+                        ? { ...d, burnout: { ...d.burnout, enabled } }
+                        : d,
+                    );
+                  }}
+                  type="checkbox"
+                />
+                Include burnout warning signs in each check
+              </ToggleRow>
+              <Hint>
+                {draft.burnout.signs.length} warning signs. Amber from{" "}
+                {draft.burnout.amberAt}, red from {draft.burnout.redAt}.
+              </Hint>
+              <Button
+                intent="secondary"
+                onClick={() => setIsBurnoutSetupOpen(true)}
+                variant="outline"
+              >
+                Edit recovery levels and signs
+              </Button>
+            </>
+          ) : (
+            <>
+              <Hint>
+                Tick burnout warning signs with each check, and see your own
+                recovery plan for the zone you&apos;re in.
+              </Hint>
+              <Button
+                intent="secondary"
+                onClick={() => setIsBurnoutSetupOpen(true)}
+                variant="outline"
+              >
+                Set up a burnout check-in
+              </Button>
+            </>
+          )}
+        </Section>
+
         <FooterActions>
           <Button intent="secondary" onClick={onClose} variant="outline">
             Cancel
@@ -274,6 +326,13 @@ export function WellnessConfigModal({
           </ConfirmationActions>
         </Modal>
       )}
+
+      <BurnoutSetupModal
+        initial={draft.burnout}
+        isOpen={isBurnoutSetupOpen}
+        onClose={() => setIsBurnoutSetupOpen(false)}
+        onSave={(burnout) => setDraft((d) => ({ ...d, burnout }))}
+      />
 
       <WellnessMetricFormModal
         editingMetric={editingMetric}
@@ -430,6 +489,28 @@ const EndpointChip = styled.span`
 const Actions = styled.div`
   display: flex;
   gap: 8px;
+`;
+
+const ToggleRow = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary-600);
+  }
+`;
+
+const Hint = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
 `;
 
 const FooterActions = styled.div`

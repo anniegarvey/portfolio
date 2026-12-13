@@ -4,6 +4,13 @@ import {
   BonsaiGameStateSchema,
 } from "@/lib/bonsai/schema";
 import { loadBonsaiState, saveBonsaiState } from "@/lib/bonsai/storage";
+import { loadPresets, type Preset, savePresets } from "@/lib/drift/presets";
+import {
+  type DriftSettings,
+  DriftSettingsSchema,
+  loadSettings as loadDriftSettings,
+  saveSettings as saveDriftSettings,
+} from "@/lib/drift/settings";
 import type {
   Activity,
   DayPlan,
@@ -23,7 +30,21 @@ import {
 } from "@/lib/energy-planner/storage";
 import { type GladeState, GladeStateSchema } from "@/lib/glade/schema";
 import { loadGladeState, saveGladeState } from "@/lib/glade/storage";
-import { POINTS_STORAGE_KEY } from "@/lib/points/keys";
+import {
+  type MeadowmereState,
+  MeadowmereStateSchema,
+} from "@/lib/meadowmere/schema";
+import {
+  loadMeadowmereState,
+  saveMeadowmereState,
+} from "@/lib/meadowmere/storage";
+import { POINTS_STORAGE_KEY, PRESTIGE_STORAGE_KEY } from "@/lib/points/keys";
+import {
+  loadPrestigeState,
+  type PrestigeState,
+  PrestigeStateSchema,
+  savePrestigeState,
+} from "@/lib/points/prestige";
 import type { WellnessConfig, WellnessEntry } from "@/lib/wellness/schema";
 import {
   WellnessConfigSchema,
@@ -50,10 +71,16 @@ export interface EnergyPlannerExportData {
     points: number | null;
     bonsaiGameState: BonsaiGameState | null;
     gladeGameState: GladeState | null;
+    /** Restart bonuses behind the points multiplier (v8+). */
+    pointsPrestige: PrestigeState | null;
+    /** Meadowmere and Drift (v9+). */
+    meadowmereGameState?: MeadowmereState | null;
+    driftSettings?: DriftSettings | null;
+    driftPresets?: Preset[] | null;
   };
 }
 
-const EXPORT_VERSION = "7.0.0"; // Added points and game state (Bonsai, Glade)
+const EXPORT_VERSION = "9.0.0"; // Added Meadowmere and Drift
 
 function loadPoints(): number | null {
   const stored = localStorage.getItem(POINTS_STORAGE_KEY);
@@ -63,9 +90,10 @@ function loadPoints(): number | null {
 }
 
 /**
- * Exports all energy planner data from IndexedDB to a JSON file
+ * Gathers every app's saved data (planner, wellness, points and the games)
+ * into one backup, shared by the file export and Google Drive backup.
  */
-export async function exportEnergyPlannerData(): Promise<void> {
+export async function createBackupData(): Promise<EnergyPlannerExportData> {
   const dates = await fetchAllDayPlanDates();
   const dayPlans: { date: string; plan: DayPlan }[] = [];
 
@@ -85,7 +113,7 @@ export async function exportEnergyPlannerData(): Promise<void> {
       fetchWellnessEntries(),
     ]);
 
-  const exportData: EnergyPlannerExportData = {
+  return {
     version: EXPORT_VERSION,
     exportDate: new Date().toISOString(),
     data: {
@@ -100,9 +128,22 @@ export async function exportEnergyPlannerData(): Promise<void> {
       points: loadPoints(),
       bonsaiGameState: loadBonsaiState(),
       gladeGameState: loadGladeState(),
+      pointsPrestige:
+        localStorage.getItem(PRESTIGE_STORAGE_KEY) === null
+          ? null
+          : loadPrestigeState(),
+      meadowmereGameState: loadMeadowmereState(),
+      driftSettings: loadDriftSettings(),
+      driftPresets: loadPresets(),
     },
   };
+}
 
+/**
+ * Exports all energy planner data from IndexedDB to a JSON file
+ */
+export async function exportEnergyPlannerData(): Promise<void> {
+  const exportData = await createBackupData();
   const jsonString = JSON.stringify(exportData, null, 2);
   const blob = new Blob([jsonString], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -143,7 +184,8 @@ async function importWellnessData(
 
 /**
  * Validates and stores the points balance and game states from imported
- * data. Backups older than v7 simply don't carry these fields.
+ * data. Backups older than v7 simply don't carry these fields, and those
+ * older than v8 carry no restart bonuses.
  * @throws Error if a game state fails schema validation
  */
 function importGameData(data: EnergyPlannerExportData["data"]): void {
@@ -164,6 +206,37 @@ function importGameData(data: EnergyPlannerExportData["data"]): void {
     }
     saveGladeState(result.data);
   }
+  if (data.pointsPrestige) {
+    const result = PrestigeStateSchema.safeParse(data.pointsPrestige);
+    if (!result.success) {
+      throw new Error("Invalid points multiplier in backup file.");
+    }
+    savePrestigeState(result.data);
+  }
+}
+
+/**
+ * Validates and stores Meadowmere and Drift, which backups carry from v9.
+ * @throws Error if either fails schema validation
+ */
+function importMeadowmereAndDrift(data: EnergyPlannerExportData["data"]): void {
+  if (data.meadowmereGameState) {
+    const result = MeadowmereStateSchema.safeParse(data.meadowmereGameState);
+    if (!result.success) {
+      throw new Error("Invalid meadowmere game state in backup file.");
+    }
+    saveMeadowmereState(result.data);
+  }
+  if (data.driftSettings) {
+    const result = DriftSettingsSchema.safeParse(data.driftSettings);
+    if (!result.success) {
+      throw new Error("Invalid drift settings in backup file.");
+    }
+    saveDriftSettings(result.data);
+  }
+  if (Array.isArray(data.driftPresets)) {
+    savePresets(data.driftPresets);
+  }
 }
 
 /**
@@ -177,8 +250,20 @@ export async function importEnergyPlannerData(file: File): Promise<void> {
   }
 
   const text = await file.text();
-  const data = JSON.parse(text) as EnergyPlannerExportData;
+  await applyBackupData(JSON.parse(text) as EnergyPlannerExportData);
 
+  // Reload the page to reflect the imported data
+  window.location.reload();
+}
+
+/**
+ * Writes a backup (from a file or Google Drive) into this device's storage,
+ * replacing what is there for every app the backup carries.
+ * @throws Error if the backup is malformed or fails schema validation
+ */
+export async function applyBackupData(
+  data: EnergyPlannerExportData,
+): Promise<void> {
   // Validate the structure
   if (!(data.version && data.data)) {
     throw new Error("Invalid file format. Missing required fields.");
@@ -205,7 +290,5 @@ export async function importEnergyPlannerData(file: File): Promise<void> {
   }
   await importWellnessData(data.data);
   importGameData(data.data);
-
-  // Reload the page to reflect the imported data
-  window.location.reload();
+  importMeadowmereAndDrift(data.data);
 }

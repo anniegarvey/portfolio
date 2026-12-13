@@ -4,7 +4,7 @@ import type {
 } from "@dnd-kit/core";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { EnergyPlannerProvider } from "../../../lib/energy-planner/context";
 import type {
   Activity,
@@ -52,9 +52,9 @@ describe("PlannedActivityCard", () => {
     );
 
     expect(screen.getByText("Test Activity")).toBeInTheDocument();
-    expect(screen.getByText("10 P")).toBeInTheDocument();
-    expect(screen.getByText("20 S")).toBeInTheDocument();
-    expect(screen.getByText("5 E")).toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("20 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {
@@ -97,6 +97,17 @@ describe("PlannedActivityCard", () => {
       );
       return onEdit;
     }
+
+    it("shows the chosen helpers so activities can be chained", () => {
+      renderCard({ ...mockActivity, helpers: ["Audiobook", "Coffee"] });
+      const helpers = screen.getByText("Helpers:").parentElement;
+      expect(helpers).toHaveTextContent("Helpers:AudiobookCoffee");
+    });
+
+    it("shows no helpers when none are chosen", () => {
+      renderCard({ ...mockActivity, helpers: [] });
+      expect(screen.queryByText("Helpers:")).not.toBeInTheDocument();
+    });
 
     it("shows the first tiny step", () => {
       renderCard({ ...mockActivity, firstStep: "Open the folder" });
@@ -218,6 +229,23 @@ describe("PlannedActivityCard", () => {
     );
 
     expect(screen.getByLabelText("Mark as not done")).toBeInTheDocument();
+  });
+
+  it("keeps the undo button neutral rather than danger red", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        completed
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    const undo = screen.getByLabelText("Mark as not done");
+    expect(undo.getAttribute("style") ?? "").not.toContain("rose");
   });
 
   it("toggles completion when clicked on a completed activity", async () => {
@@ -356,6 +384,135 @@ describe("PlannedActivityCard", () => {
     expect(mockOnMove).toHaveBeenCalledWith("instance-1", expect.any(String));
   });
 
+  describe("shifting later repeats", () => {
+    const weekly: Activity = {
+      ...mockActivity,
+      repeatConfig: { frequency: 1, unit: "weeks" },
+    };
+    const renderWith = (activity: Activity, onMove = vi.fn()) =>
+      render(
+        <PlannedActivityCard
+          activity={activity}
+          dayContext="today"
+          instance={mockInstance}
+          onEdit={vi.fn()}
+          onMove={onMove}
+        />,
+        { wrapper },
+      );
+
+    it.each([
+      "Tomorrow onwards",
+      "Day after tomorrow onwards",
+    ])("moves and shifts the schedule with %s", async (option) => {
+      const user = userEvent.setup();
+      const onMove = vi.fn();
+      renderWith(weekly, onMove);
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText(option));
+
+      expect(onMove).toHaveBeenCalledWith("instance-1", expect.any(String), {
+        shiftLaterRepeats: true,
+      });
+    });
+
+    it("moves to the same day as the plain option", async () => {
+      const user = userEvent.setup();
+      const onMove = vi.fn();
+      renderWith(weekly, onMove);
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow"));
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow onwards"));
+
+      expect(onMove.mock.calls[0][1]).toBe(onMove.mock.calls[1][1]);
+      expect(onMove.mock.calls[0]).toHaveLength(2);
+    });
+
+    it("isn't offered for an activity that repeats every day", async () => {
+      const user = userEvent.setup();
+      renderWith({
+        ...mockActivity,
+        repeatConfig: { frequency: 1, unit: "days" },
+      });
+
+      await user.click(screen.getByLabelText("Move activity"));
+
+      expect(screen.queryByText("Tomorrow onwards")).not.toBeInTheDocument();
+    });
+
+    it("isn't offered for a one-off activity", async () => {
+      const user = userEvent.setup();
+      renderWith(mockActivity);
+
+      await user.click(screen.getByLabelText("Move activity"));
+
+      expect(screen.queryByText("Tomorrow onwards")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("easing off rewards", () => {
+    // Reduced motion adds points straight away, so the total can be read back
+    const renderMovable = (
+      dayContext: "today" | "future",
+      activity: Activity = mockActivity,
+    ) => {
+      vi.stubGlobal("matchMedia", () => ({ matches: true }));
+      localStorage.clear();
+      render(
+        <PlannedActivityCard
+          activity={activity}
+          dayContext={dayContext}
+          instance={mockInstance}
+          onEdit={vi.fn()}
+          onMove={vi.fn()}
+        />,
+        { wrapper },
+      );
+    };
+    const points = () => localStorage.getItem("energy-planner-points");
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it.each([
+      "Tomorrow",
+      "Day after tomorrow",
+    ])("awards 1 point for moving today's activity to %s", async (option) => {
+      const user = userEvent.setup();
+      renderMovable("today");
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText(option));
+
+      expect(points()).toBe("1");
+    });
+
+    it("awards 1 point for skipping a repeating activity today", async () => {
+      const user = userEvent.setup();
+      renderMovable("today", {
+        ...mockActivity,
+        repeatConfig: { frequency: 1, unit: "days" },
+      });
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Skip this time"));
+
+      expect(points()).toBe("1");
+    });
+
+    it("awards nothing for moving an activity on a future day", async () => {
+      const user = userEvent.setup();
+      renderMovable("future");
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow"));
+
+      expect(points()).toBeNull();
+    });
+  });
+
   it("renders drag handle when dragHandleProps are provided", () => {
     const dragHandleProps = {
       listeners: {
@@ -401,9 +558,82 @@ describe("PlannedActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.getByText("25 P")).toBeInTheDocument();
-    expect(screen.getByText("50 S")).toBeInTheDocument();
-    expect(screen.getByText("75 E")).toBeInTheDocument();
+    expect(screen.getByTitle("25 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("50 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("75 Executive")).toBeInTheDocument();
+  });
+
+  it("names each energy type in full for screen readers", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(screen.getByTitle("10 Physical")).toHaveTextContent("10 Physical");
+  });
+
+  it("shows the repeat icon beside the title", () => {
+    render(
+      <PlannedActivityCard
+        activity={{
+          ...mockActivity,
+          repeatConfig: { frequency: 1, unit: "days" },
+        }}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    const title = screen.getByRole("button", { name: "Test Activity" });
+    expect(title.parentElement).toHaveTextContent("Repeats");
+  });
+
+  it("gives the done button the primary colour and keeps move neutral", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(
+      screen.getByLabelText("Mark as done").style.getPropertyValue("--btn-bg"),
+    ).toBe("var(--color-primary-700)");
+    expect(
+      screen.getByLabelText("Move activity").style.getPropertyValue("--btn-bg"),
+    ).toContain("grey");
+  });
+
+  // Undoing a completion isn't destructive, so it shouldn't look like one
+  it("keeps the undo button neutral rather than danger red", () => {
+    render(
+      <PlannedActivityCard
+        activity={mockActivity}
+        completed
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+        onToggleCompletion={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(
+      screen
+        .getByLabelText("Mark as not done")
+        .style.getPropertyValue("--btn-bg"),
+    ).toContain("grey");
   });
 
   it("does not render energy badge if cost is 0", () => {
@@ -421,9 +651,9 @@ describe("PlannedActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.queryByText(/0 P/)).not.toBeInTheDocument();
-    expect(screen.getByText(/10 S/)).toBeInTheDocument();
-    expect(screen.queryByText(/0 E/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Physical/)).not.toBeInTheDocument();
+    expect(screen.getByTitle("10 Social")).toBeInTheDocument();
+    expect(screen.queryByTitle(/Executive/)).not.toBeInTheDocument();
   });
 });
 
@@ -436,9 +666,9 @@ describe("AvailableActivityCard", () => {
     });
 
     expect(screen.getByText("Test Activity")).toBeInTheDocument();
-    expect(screen.getByText("10 P")).toBeInTheDocument();
-    expect(screen.getByText("20 S")).toBeInTheDocument();
-    expect(screen.getByText("5 E")).toBeInTheDocument();
+    expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
+    expect(screen.getByTitle("20 Social")).toBeInTheDocument();
+    expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {
@@ -580,8 +810,8 @@ describe("AvailableActivityCard", () => {
       { wrapper },
     );
 
-    expect(screen.queryByText(/0 P/)).not.toBeInTheDocument();
-    expect(screen.getByText(/10 S/)).toBeInTheDocument();
-    expect(screen.queryByText(/0 E/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Physical/)).not.toBeInTheDocument();
+    expect(screen.getByTitle("10 Social")).toBeInTheDocument();
+    expect(screen.queryByTitle(/Executive/)).not.toBeInTheDocument();
   });
 });

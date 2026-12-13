@@ -1,11 +1,14 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
-import type {
-  Activity,
-  EnergyCost,
-  EnergyTypeConfig,
-  ResolvedActivity,
-  ZoneConfig,
+import { checkIsActivityDue } from "@/hooks/dayPlanUtils";
+import { getNextDay, toLocalDateString } from "@/lib/date";
+import {
+  type Activity,
+  DEFAULT_HELPERS,
+  type EnergyCost,
+  type EnergyTypeConfig,
+  type ResolvedActivity,
+  type ZoneConfig,
 } from "./schema";
 
 /**
@@ -153,6 +156,142 @@ export function applyRepeatingDrag(
 // Start difficulty (0-10) at or above which the planner offers getting-started help
 export const HARD_TO_START_THRESHOLD = 6;
 
-export function isHardToStart(activity: Activity): boolean {
-  return activity.factors.initiationDifficulty >= HARD_TO_START_THRESHOLD;
+export interface HardToStartSettings {
+  windowDays: number; // How far back put-off days count
+  threshold: number; // Put-off days in that window that make it hard to start
+}
+
+// Room for one bad week without everything turning "hard to start"
+export const DEFAULT_HARD_TO_START_SETTINGS: HardToStartSettings = {
+  windowDays: 60,
+  threshold: 7,
+};
+
+// Longest window offered, and how long put-off dates are kept
+export const MAX_PUT_OFF_WINDOW_DAYS = 365;
+
+function daysBefore(date: string, days: number): string {
+  const d = new Date(`${date}T12:00:00`);
+  d.setDate(d.getDate() - days);
+  return toLocalDateString(d);
+}
+
+// Records a day the activity was put off, keeping a year of history
+export function addPutOffDate(
+  dates: string[] | undefined,
+  date: string,
+): string[] {
+  const oldest = daysBefore(date, MAX_PUT_OFF_WINDOW_DAYS - 1);
+  const kept = (dates ?? []).filter((d) => d >= oldest && d !== date);
+  return [...kept, date].sort();
+}
+
+// Days in the last `windowDays` (today included) on which the activity was
+// put off: skipped, moved to a later day, or left undone. A repeating
+// activity left overdue counts each day it was due, before today.
+export function countPutOffDays(
+  activity: Activity,
+  today: string,
+  windowDays: number,
+): number {
+  const start = daysBefore(today, windowDays - 1);
+  const days = new Set((activity.putOffDates ?? []).filter((d) => d >= start));
+  const dueDate = activity.repeatConfig?.nextDueDate;
+  if (dueDate) {
+    for (
+      let d = dueDate < start ? start : dueDate;
+      d < today;
+      d = getNextDay(d)
+    ) {
+      // The due date is an anchor: a weekly activity is due every 7th day
+      if (checkIsActivityDue(activity, d)) days.add(d);
+    }
+  }
+  return days.size;
+}
+
+export function isHardToStart(
+  activity: Activity,
+  today: string,
+  settings: HardToStartSettings = DEFAULT_HARD_TO_START_SETTINGS,
+): boolean {
+  return (
+    activity.factors.initiationDifficulty >= HARD_TO_START_THRESHOLD ||
+    countPutOffDays(activity, today, settings.windowDays) >= settings.threshold
+  );
+}
+
+// The default helpers followed by every other helper used so far, without
+// repeats (ignoring case), so the form offers everything tried before.
+export function getHelperOptions(usedHelpers: string[]): string[] {
+  const options = new Map<string, string>();
+  for (const helper of [...DEFAULT_HELPERS, ...usedHelpers]) {
+    const name = helper.trim();
+    const key = name.toLowerCase();
+    if (name && !options.has(key)) options.set(key, name);
+  }
+  return [...options.values()];
+}
+
+// True when the planner runs as the installed app rather than in a browser tab
+export function isInstalledApp(): boolean {
+  return Boolean(window.matchMedia?.("(display-mode: standalone)").matches);
+}
+
+// ─── Ideas shelf ─────────────────────────────────────────────────────────────
+
+// Drag ids for ideas on the shelf, so they can't be mistaken for planned instances
+export const IDEA_DRAG_PREFIX = "idea:";
+
+export type IdeaSort =
+  | "newest"
+  | "oldest"
+  | "least-energy"
+  | "most-energy"
+  | `helper:${string}`;
+
+export function getTotalEnergy(activity: Activity): number {
+  return Object.values(activity.energyCost).reduce((sum, v) => sum + v, 0);
+}
+
+const createdTime = (activity: Activity) =>
+  new Date(activity.createdAt).getTime();
+
+// Ideas are unplanned one-off activities. A helper sort brings the ideas that
+// use that helper to the front; ties fall back to newest first.
+export function sortIdeas(ideas: Activity[], sort: IdeaSort): Activity[] {
+  const newest = (a: Activity, b: Activity) => createdTime(b) - createdTime(a);
+  const compare = (a: Activity, b: Activity): number => {
+    if (sort === "oldest") return -newest(a, b);
+    if (sort === "least-energy" || sort === "most-energy") {
+      const diff = getTotalEnergy(a) - getTotalEnergy(b);
+      return (sort === "least-energy" ? diff : -diff) || newest(a, b);
+    }
+    if (sort.startsWith("helper:")) {
+      const helper = sort.slice("helper:".length).toLowerCase();
+      const uses = (x: Activity) =>
+        x.helpers?.some((h) => h.toLowerCase() === helper) ? 0 : 1;
+      return uses(a) - uses(b) || newest(a, b);
+    }
+    return newest(a, b);
+  };
+  return [...ideas].sort(compare);
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const localMidnight = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+
+// How long an idea has been waiting, in calendar days, shown in the largest
+// whole unit that fits
+export function formatIdeaAge(createdAt: Date, now: Date): string {
+  const days = Math.round(
+    (localMidnight(now) - localMidnight(new Date(createdAt))) / DAY_MS,
+  );
+  if (days < 1) return "Today";
+  if (days < 14) return days === 1 ? "1 day" : `${days} days`;
+  if (days < 60) return `${Math.floor(days / 7)} weeks`;
+  if (days < 730) return `${Math.floor(days / 30)} months`;
+  return `${Math.floor(days / 365)} years`;
 }

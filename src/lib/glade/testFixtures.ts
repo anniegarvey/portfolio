@@ -60,6 +60,7 @@ export function makeGladeContext(
     tamedResidentId: null,
     clearTamedVisitor: vi.fn(),
     nameResident: vi.fn(),
+    greetResident: vi.fn().mockReturnValue({ counted: false, levelUp: null }),
     gladeSceneRef: { current: null },
     offerTreat: vi.fn(),
     approachVisitor: vi.fn(),
@@ -68,7 +69,10 @@ export function makeGladeContext(
     buyIngredient: vi.fn().mockReturnValue(false),
     buyMissingIngredients: vi.fn().mockReturnValue(false),
     buyLesson: vi.fn().mockReturnValue(false),
+    buyExtraRound: vi.fn().mockReturnValue(false),
+    inviteVisitor: vi.fn().mockReturnValue(false),
     resetGlade: vi.fn(),
+    restartGlade: vi.fn(),
     ...overrides,
   };
 }

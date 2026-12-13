@@ -1,12 +1,20 @@
 import { Lightbulb } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { styled } from "next-yak";
 
 const LABEL = "Suggest an improvement";
 
 export function SuggestionButton() {
+  const pathname = usePathname();
+  // The form labels the suggestion with the app it was opened from.
+  const href =
+    pathname === "/"
+      ? "/suggestions"
+      : `/suggestions?${new URLSearchParams({ from: pathname })}`;
+
   return (
-    <StyledLink aria-label={LABEL} href="/suggestions" title={LABEL}>
+    <StyledLink aria-label={LABEL} href={href} title={LABEL}>
       <Lightbulb aria-hidden="true" size={20} />
     </StyledLink>
   );

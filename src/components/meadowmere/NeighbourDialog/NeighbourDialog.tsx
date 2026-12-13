@@ -5,6 +5,7 @@ import { keyframes, styled } from "next-yak";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { ItemSource } from "@/components/meadowmere/ItemSource";
 import { NeighbourCard } from "@/components/meadowmere/NeighbourCard";
 import { getTodayDateString } from "@/lib/date";
 import type { QuestConfig } from "@/lib/meadowmere/catalog";
@@ -23,9 +24,10 @@ import {
 } from "@/lib/meadowmere/errandsModule";
 import { itemCount } from "@/lib/meadowmere/inventory";
 import {
+  describeReward,
   questProgress,
   questStatus,
-  visibleQuests,
+  questsOpenFirst,
 } from "@/lib/meadowmere/questsModule";
 import type { NeighbourId, QuestId } from "@/lib/meadowmere/schema";
 
@@ -59,7 +61,9 @@ export function NeighbourDialog({
   if (neighbourId === null) return null;
 
   const neighbour = NEIGHBOURS[neighbourId];
-  const theirQuests = visibleQuests(state).filter(
+  // Open asks first, then the newest hand-in, so nothing settled is scrolled
+  // past to find what is still wanted.
+  const theirQuests = questsOpenFirst(state).filter(
     (quest) => quest.giverId === neighbourId,
   );
   const errand = todaysErrand(state, getTodayDateString());
@@ -143,6 +147,17 @@ function QuestAsk({
       <>
         <AskTitle>{quest.title}</AskTitle>
         <AskText>{quest.thanks}</AskText>
+        <Reward>Reward: {describeReward(quest)}</Reward>
+        <Asked>
+          <summary>What {NEIGHBOURS[quest.giverId].name} asked for</summary>
+          <Checklist>
+            {questProgress(state, quest).map((line) => (
+              <Line $met key={line.key}>
+                <span aria-hidden>{line.glyph}</span> {line.label} × {line.need}
+              </Line>
+            ))}
+          </Checklist>
+        </Asked>
         {/* Calling on a neighbour whose quest was settled last week shows a
             badge that has been sitting there for days, not news. */}
         <DoneBadge
@@ -161,13 +176,25 @@ function QuestAsk({
       <AskTitle>{quest.title}</AskTitle>
       <AskText>{quest.description}</AskText>
       <Checklist>
-        {questProgress(state, quest).map((line) => (
-          <Line $met={line.met} key={line.key}>
-            <span aria-hidden>{line.glyph}</span> {line.label}{" "}
-            {Math.min(line.have, line.need)}/{line.need}
-            {line.met && <Check aria-hidden size={14} />}
-          </Line>
-        ))}
+        {questProgress(state, quest).map((line) => {
+          const rest = (
+            <>
+              {Math.min(line.have, line.need)}/{line.need}
+              {line.met && <Check aria-hidden size={14} />}
+            </>
+          );
+          return (
+            <Line $met={line.met} key={line.key}>
+              {line.itemId ? (
+                <ItemSource itemId={line.itemId}>{rest}</ItemSource>
+              ) : (
+                <>
+                  <span aria-hidden>{line.glyph}</span> {line.label} {rest}
+                </>
+              )}
+            </Line>
+          );
+        })}
       </Checklist>
       <Button disabled={status !== "ready"} onClick={onHandIn} size="sm">
         {status === "ready" ? `Hand in “${quest.title}”` : "Not ready yet"}
@@ -213,9 +240,10 @@ function ErrandAsk({ errand }: { errand: Errand }) {
         <>
           <Checklist>
             <Line $met={status === "ready"}>
-              <span aria-hidden>{item.glyph}</span> {item.name} {have}/
-              {errand.amount}
-              {status === "ready" && <Check aria-hidden size={14} />}
+              <ItemSource itemId={errand.itemId}>
+                {have}/{errand.amount}
+                {status === "ready" && <Check aria-hidden size={14} />}
+              </ItemSource>
             </Line>
           </Checklist>
           <Button
@@ -289,6 +317,7 @@ const Checklist = styled.ul`
 
 const Line = styled.li<{ $met: boolean }>`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.875rem;
@@ -296,6 +325,25 @@ const Line = styled.li<{ $met: boolean }>`
     $met
       ? "light-dark(var(--color-green-700), var(--color-green-400))"
       : "light-dark(var(--color-grey-700), var(--color-grey-300))"};
+`;
+
+const Reward = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+`;
+
+const Asked = styled.details`
+  font-size: 0.85rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+
+  & > summary {
+    cursor: pointer;
+  }
+
+  & > ul {
+    margin-top: 0.35rem;
+  }
 `;
 
 const riseIn = keyframes`

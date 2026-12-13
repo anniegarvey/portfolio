@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { usePoints } from "@/lib/points/context";
@@ -115,6 +115,7 @@ describe("WellnessCheckCard", () => {
     expect(saveEntry).toHaveBeenCalledWith(
       { [DEFAULT_WELLNESS_METRICS[0].id]: 3 },
       "",
+      [],
     );
   });
 
@@ -189,68 +190,22 @@ describe("WellnessCheckCard", () => {
         "b3f8d1c2-7b4e-4f9a-8c6d-1e2f3a4b5c6e": null,
       },
       "",
+      [],
     );
   });
 
-  describe("note expander", () => {
-    it("renders 'Add note' toggle button", () => {
+  describe("note field", () => {
+    it("is always visible and starts empty", () => {
       renderCard();
       expect(
-        screen.getByRole("button", { name: "Add note" }),
-      ).toBeInTheDocument();
-    });
-
-    it("note textarea is hidden by default", () => {
-      renderCard();
-      expect(
-        screen.queryByRole("textbox", { name: "Note" }),
-      ).not.toBeInTheDocument();
-    });
-
-    it("clicking 'Add note' reveals the note textarea", async () => {
-      const user = userEvent.setup();
-      renderCard();
-
-      await user.click(screen.getByRole("button", { name: "Add note" }));
-
-      expect(screen.getByRole("textbox", { name: "Note" })).toBeInTheDocument();
-    });
-
-    it("toggle label changes to 'Hide note' when expanded", async () => {
-      const user = userEvent.setup();
-      renderCard();
-
-      await user.click(screen.getByRole("button", { name: "Add note" }));
-
-      expect(
-        screen.getByRole("button", { name: "Hide note" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.queryByRole("button", { name: "Add note" }),
-      ).not.toBeInTheDocument();
-    });
-
-    it("clicking 'Hide note' collapses the textarea", async () => {
-      const user = userEvent.setup();
-      renderCard();
-
-      await user.click(screen.getByRole("button", { name: "Add note" }));
-      await user.click(screen.getByRole("button", { name: "Hide note" }));
-
-      expect(
-        screen.queryByRole("textbox", { name: "Note" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("textbox", { name: /anything else/i }),
+      ).toHaveValue("");
     });
   });
 
   describe("note-only entry (extended fill floor)", () => {
-    it("save button remains disabled with empty note and no rating", async () => {
-      const user = userEvent.setup();
+    it("save button remains disabled with empty note and no rating", () => {
       renderCard();
-
-      await user.click(screen.getByRole("button", { name: "Add note" }));
-      // textarea is visible but empty
-
       expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
     });
 
@@ -258,9 +213,8 @@ describe("WellnessCheckCard", () => {
       const user = userEvent.setup();
       renderCard();
 
-      await user.click(screen.getByRole("button", { name: "Add note" }));
       await user.type(
-        screen.getByRole("textbox", { name: "Note" }),
+        screen.getByRole("textbox", { name: /anything else/i }),
         "Feeling tired today",
       );
 
@@ -271,9 +225,8 @@ describe("WellnessCheckCard", () => {
       const user = userEvent.setup();
       const { saveEntry } = renderCard();
 
-      await user.click(screen.getByRole("button", { name: "Add note" }));
       await user.type(
-        screen.getByRole("textbox", { name: "Note" }),
+        screen.getByRole("textbox", { name: /anything else/i }),
         "Feeling tired today",
       );
       await user.click(screen.getByRole("button", { name: "Save" }));
@@ -282,6 +235,7 @@ describe("WellnessCheckCard", () => {
       expect(saveEntry).toHaveBeenCalledWith(
         { [DEFAULT_WELLNESS_METRICS[0].id]: null },
         "Feeling tired today",
+        [],
       );
     });
   });
@@ -302,9 +256,8 @@ describe("WellnessCheckCard", () => {
       const user = userEvent.setup();
       renderCard();
 
-      await user.click(screen.getByRole("button", { name: "Add note" }));
       await user.type(
-        screen.getByRole("textbox", { name: "Note" }),
+        screen.getByRole("textbox", { name: /anything else/i }),
         "Just a note",
       );
       await user.click(screen.getByRole("button", { name: "Save" }));
@@ -374,9 +327,9 @@ describe("amend mode (initialEntry provided)", () => {
     );
   });
 
-  it("pre-fills and expands note from the existing entry", () => {
+  it("pre-fills the note from the existing entry", () => {
     renderCard({}, { initialEntry: existingEntry });
-    expect(screen.getByRole("textbox", { name: "Note" })).toHaveValue(
+    expect(screen.getByRole("textbox", { name: /anything else/i })).toHaveValue(
       "Feeling okay",
     );
   });
@@ -395,6 +348,7 @@ describe("amend mode (initialEntry provided)", () => {
       "test-entry-id",
       { [DEFAULT_WELLNESS_METRICS[0].id]: 4 },
       "Feeling okay",
+      [],
     );
     expect(saveEntry).not.toHaveBeenCalled();
   });
@@ -418,7 +372,7 @@ describe("amend mode (initialEntry provided)", () => {
     expect(onSave).toHaveBeenCalledOnce();
   });
 
-  it("entry without note does not expand note section", () => {
+  it("entry without note starts with an empty note", () => {
     const entryWithoutNote: import("@/lib/wellness/schema").WellnessEntry = {
       id: "test-entry-id-2",
       date: "2024-01-03",
@@ -431,8 +385,142 @@ describe("amend mode (initialEntry provided)", () => {
       ],
     };
     renderCard({}, { initialEntry: entryWithoutNote });
+    expect(screen.getByRole("textbox", { name: /anything else/i })).toHaveValue(
+      "",
+    );
+  });
+});
+
+describe("burnout check-in", () => {
+  const burnout: import("@/lib/wellness/schema").BurnoutCheckIn = {
+    enabled: true,
+    signs: [
+      { id: "s1", label: "Brain fog", category: "cognitive" },
+      { id: "s2", label: "Withdrawing", category: "behavioural" },
+      { id: "s3", label: "Headaches", category: "physical" },
+    ],
+    amberAt: 2,
+    redAt: 3,
+    levels: {
+      daily: ["Quiet room"],
+      weekly: ["Lazy Sunday"],
+      afterBurnout: [],
+    },
+  };
+  const config = {
+    enabled: true,
+    anchorDate: "2024-01-01",
+    frequency: 1,
+    unit: "weeks" as const,
+    metrics: DEFAULT_WELLNESS_METRICS,
+    burnout,
+  };
+
+  it("shows the signs by category and starts in green with daily ideas", () => {
+    renderCard({ config });
     expect(
-      screen.queryByRole("textbox", { name: "Note" }),
+      screen.getByRole("checkbox", { name: "Brain fog" }),
+    ).not.toBeChecked();
+    expect(screen.getByText("Cognitive")).toBeInTheDocument();
+    expect(screen.getByText("0 of 3")).toBeInTheDocument();
+    const plan = screen.getByRole("region", { name: "Recovery plan" });
+    expect(plan).toHaveTextContent("Green: you're okay");
+    expect(plan).toHaveTextContent("Quiet room");
+  });
+
+  it("moves to amber, then red, as signs are ticked", async () => {
+    const user = userEvent.setup();
+    renderCard({ config });
+    const plan = screen.getByRole("region", { name: "Recovery plan" });
+
+    await user.click(screen.getByRole("checkbox", { name: "Brain fog" }));
+    await user.click(screen.getByRole("checkbox", { name: "Withdrawing" }));
+    expect(screen.getByText("2 of 3")).toBeInTheDocument();
+    expect(plan).toHaveTextContent("Amber: warning zone");
+    expect(plan).toHaveTextContent("Lazy Sunday");
+
+    await user.click(screen.getByRole("checkbox", { name: "Headaches" }));
+    expect(plan).toHaveTextContent("Red: burnout territory");
+    expect(plan).toHaveTextContent("No ideas saved for this level yet");
+
+    await user.click(screen.getByRole("checkbox", { name: "Headaches" }));
+    expect(screen.getByText("2 of 3")).toBeInTheDocument();
+  });
+
+  it("can be saved with nothing ticked, and passes the ticked ids", async () => {
+    const user = userEvent.setup();
+    const { saveEntry } = renderCard({ config });
+    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+
+    await user.click(screen.getByRole("checkbox", { name: "Withdrawing" }));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(saveEntry).toHaveBeenCalledWith(
+      { [DEFAULT_WELLNESS_METRICS[0].id]: null },
+      "",
+      ["s2"],
+    );
+  });
+
+  it("pre-ticks the signs from the entry being edited", () => {
+    renderCard(
+      { config },
+      {
+        initialEntry: {
+          id: "e1",
+          date: "2024-01-02",
+          metrics: [],
+          burnout: { ticked: [burnout.signs[0]], outOf: 3, zone: "green" },
+        },
+      },
+    );
+    expect(screen.getByRole("checkbox", { name: "Brain fog" })).toBeChecked();
+  });
+
+  it("hides the checklist when the check-in is turned off", () => {
+    renderCard({
+      config: { ...config, burnout: { ...burnout, enabled: false } },
+    });
+    expect(
+      screen.queryByRole("region", { name: "Burnout warning signs" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Add a burnout check-in" }),
     ).not.toBeInTheDocument();
   });
+
+  it("offers setup when there is no check-in yet, and saves it to the config", async () => {
+    const user = userEvent.setup();
+    const saveConfig = vi.fn().mockResolvedValue(undefined);
+    renderCard({ saveConfig });
+
+    await user.click(
+      screen.getByRole("button", { name: "Add a burnout check-in" }),
+    );
+    const dialog = screen.getByRole("dialog");
+    await user.click(
+      within(dialog).getByRole("button", { name: "Get started" }),
+    );
+    for (let i = 0; i < 3; i++) {
+      await user.click(within(dialog).getByRole("button", { name: "Next" }));
+    }
+    await user.click(
+      within(dialog).getByRole("button", { name: "Start checking in" }),
+    );
+
+    expect(saveConfig).toHaveBeenCalledWith(
+      expect.objectContaining({
+        burnout: expect.objectContaining({ enabled: true, amberAt: 5 }),
+      }),
+    );
+  });
+});
+
+it("hides the turn-off button while editing a saved check", () => {
+  renderCard(
+    {},
+    { initialEntry: { id: "e", date: "2024-01-02", metrics: [] } },
+  );
+  expect(
+    screen.queryByRole("button", { name: "Turn off wellness checks" }),
+  ).not.toBeInTheDocument();
 });

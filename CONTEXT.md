@@ -26,13 +26,24 @@ A lightweight reference linking an activity to a day plan. Holds only `sourceAct
 A transient planned instance generated at runtime for a repeating activity that is due on a given date. Never persisted — recreated on load. Distinguished by `isProjected: true`. Solidifies into a concrete instance on any user interaction (complete, skip, zone assign).
 
 **Repeating activity projection lifecycle**
-The full sequence of states a projected instance moves through: _due check_ → _projection_ → _complete_ (advances `nextDueDate` from the scheduled due date) or _skip_ (advances `nextDueDate` from the current date, records the source activity ID in `skippedSourceActivityIds`). Owned by `useProjectedActivities`.
+The full sequence of states a projected instance moves through: _due check_ → _projection_ → _complete_ (advances `nextDueDate` from the scheduled due date) or _skip_ (advances `nextDueDate` from the current date, records the source activity ID in `skippedSourceActivityIds`). Owned by `useProjectedActivities`. Moving an instance to a later day keeps the schedule, unless the user picks **Shift later repeats**, which restarts `nextDueDate` from the day it moved to.
 
 **Day plan**
 The persisted record for a single date. Contains concrete planned instances, daily capacity, persisted activity order, and skipped source activity IDs. Projected instances are merged in at runtime and excluded from storage.
 
 **Daily capacity**
-A per-energy-type limit set by the user for a given day. Used to calculate whether the day's activities exceed the user's energy budget.
+A per-energy-type limit set by the user for a given day. Used to calculate whether the day's activities exceed the user's energy budget. On today's plan it is the latest **Capacity reading**.
+
+**Capacity reading**
+One rating of each energy type at a moment in the day (`capacityReadings` on the **Day plan**), with optional reasons for what changed it. Readings are kept, not overwritten, so the wellness page can show how each day moved.
+
+**Starting pace**
+Today's first **Capacity reading**: provisional, taken while the user may still be groggy, and framed as "a starting pace, not a forecast".
+
+**Recheck**
+A later **Capacity reading**. The day plan offers one after the first completed activity or 90 minutes after the **Starting pace**, whichever comes first. "Still the same" records the starting pace again.
+
+_Avoid_: "forecast", "score" (a reading describes now, not the whole day or the person).
 
 **Energy type**
 A user-configurable dimension of energy cost (e.g. Physical, Social, Executive). Each activity carries a cost per energy type; each day plan carries a capacity per energy type.
@@ -44,13 +55,28 @@ A named time-of-day slot (e.g. Morning, Afternoon, Evening). Activities and proj
 An optional `firstStep` on an **Activity**: the smallest action that counts as starting it (e.g. "Open the folder"). Shown on the activity's card in the day plan until it is completed.
 
 **Hard to start**
-An **Activity** whose start difficulty (`factors.initiationDifficulty`) is 6 or more (`isHardToStart`). Its card nudges the user to add a **First step**, then a **Reminder** time, and moving it to another day shows a kind note instead of nothing.
+An **Activity** whose start difficulty (`factors.initiationDifficulty`) is 6 or more, or that was **Put off** on 7 or more days in the last 60 (both numbers set in the Available Activities modal) (`isHardToStart`). Its card nudges the user to add a **First step**, then a **Reminder** time, and moving it to another day shows a kind note instead of nothing.
+
+**Put off**
+A day an **Activity** was skipped, moved to a later day, or left undone (brought forward or unplanned from a past day), kept in `putOffDates`. A **Repeating activity** left overdue also counts each day it was due (every 7th day for a weekly one). Each day counts once.
+
+**Helper**
+Something that makes starting an **Activity** easier, usually running in the background (e.g. "Audiobook", "Coffee"). An activity holds any number in `helpers`. The form offers the default ideas plus every helper used on any activity so far, and new ones can be typed in. The activity's card in the day plan lists its helpers, so activities sharing one can be planned back to back.
+
+**Idea**
+A **One-off activity** that hasn't been planned on any day yet. Often saved from the **Jot box** with only a title, with energy costs filled in later.
+
+**Jot box**
+The one-line field at the top of the day plan. Typing a title and pressing Enter saves it as an **Idea**. When the planner is opened (or returned to) as the installed app, the jot box takes focus.
+
+**Ideas shelf**
+The list of every **Idea** under the zones on today's and future day plans, showing how long each has waited. It can be sorted by age, total energy cost or a **Helper**. An idea is planned by dragging it into a **Zone**.
 
 **Uncompleted activity**
 A one-off activity that was planned on a past date but never marked complete. Surfaced across all stored day plans by `fetchOneOffPlanningState`.
 
 **Reminder**
-An optional time of day (`reminderTime`) set on an **Activity**. On any day the activity is planned (concrete or projected) and not yet completed or skipped, a browser notification is sent at that time. Checked by the page while the planner is open, so it cannot fire with every tab closed (no backend to push from). Fires at most once per activity per day, and not more than an hour late.
+An optional time of day (`reminderTime`) set on an **Activity**. On any day the activity is planned (concrete or projected) and not yet completed or skipped, a notification is sent at that time, at most once per activity per day and not more than an hour late. While the planner is open the page sends it itself. On a device subscribed to push, the planner also hands the server its upcoming reminders (as fixed times, for the next 30 days), and a scheduled job sends them while the planner is closed; reopening the planner refreshes that list.
 
 ---
 
@@ -73,6 +99,20 @@ A named dimension the user rates each check, on a fixed 1–5 scale, with option
 The captured record for one filled check, dated to the day it was filled in (the actual report day, even if the period started earlier). Snapshots each configured metric's id, label, and value at capture time (value may be null for an unanswered metric), plus an optional free-text note — making entries self-describing, immutable historical records that survive later edits or deletion of a **Metric**. Must contain at least one answered metric or a note to count as filled.
 
 _Avoid_: "mood log", "journal entry" (a wellness entry is structured ratings, not prose).
+
+**Burnout check-in**
+An opt-in part of the **Wellness check**, set up once through a short guided flow. When on, each check also asks which **Warning signs** the user has noticed, and the count lands in a **Burnout zone**. Shares the check's schedule; it has no cadence of its own.
+
+**Warning sign**
+One item on the burnout checklist, in one of four categories (physical, emotional, cognitive, behavioural). Starts from a default list of 32 taken from a burnout early-warning sheet; the user can remove any and add their own.
+
+**Burnout zone**
+Green, amber or red, from how many **Warning signs** were ticked against two user-set thresholds (`amberAt`, `redAt`; defaults 5 and 11, matching the sheet's "under 5 / 5–10 / over 10"). Snapshotted on the **Wellness entry** with the ticked signs, so history doesn't shift when thresholds change.
+
+**Recovery level**
+The user's own self-care ideas at three depths: Level 1 daily recovery, Level 2 weekly recovery, Level 3 after burnout. Each **Burnout zone** points to one level (green → daily, amber → weekly, red → after burnout), and the check shows the user's ideas for it.
+
+_Avoid_: "self-care tier", "traffic light score".
 
 ---
 
@@ -141,6 +181,12 @@ A cooked consumable offered to a wild visitor for trust. A species' **favourite 
 **Benefit role**
 The daily contribution a species makes as a resident: _Forager_ (gathers ingredients), _Soother_ (passively builds trust with wild visitors), _Beacon_ (attracts rarer visitors), or _Muse_ (boosts skill XP gains).
 
+**Another round**
+An **Extra** that lets a **Wild visitor** accept all three **Taming actions** again today. Offered once every action the player has unlocked has been taken.
+
+**Invitation**
+An **Extra** that brings one more **Wild visitor** for today, drawn with the same weights as the morning's visitors but never a species already here.
+
 **Daily glade advance**
 The once-per-calendar-day tick: yesterday's wild visitors depart (banking trust), a fresh set of one to three visitors is drawn, and resident benefits apply. Mirrors the Bonsai **Daily advance** pattern.
 
@@ -171,7 +217,7 @@ Something standing on a tile that the farmer can act on: a **Plot**, a **Site**,
 Where a **Neighbour** lives. Calling on one is how gifts are given and quests handed in.
 
 **Seed stall**
-Where seed packets are bought with points. The only thing points are spent on in Meadowmere (see ADR 0007).
+Where seed packets and **Grow tonic** are bought with points (see ADR 0007, ADR 0009).
 
 **Barn cat**
 A cat that takes a different perch each day, there to be found and petted. Its perch is derived from the date of the last **Daily Meadowmere advance**, and only ever falls on hedge or rock — ground the farmer could never stand on — so a feature that moves every morning can never wall off a loop.
@@ -253,12 +299,33 @@ What a quest pays out: seeds, items, a crop unlock, a site unlock, extra plots, 
 **Errand**
 A small repeatable ask, one a day once the first quest is done: one neighbour wants two or three of something the player can already grow or forage, preferring something they like. Handed in at their **Cottage** for seeds and friendship. Derived from the date and what is unlocked; only `lastErrandDate` is stored, to allow one hand-in a day. Keeps something to aim for after the quest chain runs out.
 
+**Extra trip**
+A forage trip bought with points once the day's free trips are spent. Its price climbs with each one bought that day, up to a daily cap. An **Extra** (see Shared Infrastructure).
+
+**Grow tonic**
+An **Extra** from the **Seed stall** that moves every growing planting a day further along, by moving its `plantedDate` a day earlier. Only sold while something is growing.
+
+**Extra gift**
+An **Extra** that lets a neighbour already given today's **Gift** take one more. Once per neighbour per day.
+
 **Daily Meadowmere advance**
 The once-per-calendar-day tick: forage trips refill and the digest reports what ripened while the player was away. Growth needs no work here because it is derived. Watering and gifting limits expire on their own, being date-stamped. Mirrors the Bonsai **Daily advance** and **Daily glade advance** pattern.
 
 ---
 
 ## Shared Infrastructure
+
+**Extra**
+A speedup bought with points inside a Playground game. Its price climbs with each one bought that day and stops at a daily cap; the record of what was bought (`extrasBought`) counts as nothing once its date has passed (see ADR 0009).
+
+**Restart**
+Trading a Meadowmere or Creature Glade game's progress for a **Restart bonus**. Offered from halfway (13 quests, or 11 residents). What was learned stays: Meadowmere's gift hints, Glade's discovered and tried preferences. Points are never touched.
+
+**Restart bonus**
+What a **Restart** adds to the **Points multiplier**, in whole percent: 4 per Meadowmere quest completed; 3, 5, 10, 15 or 25 per Glade resident by rarity.
+
+**Points multiplier**
+One plus every **Restart bonus** from both games. Scales every points award from the Energy Planner, so a restart in either game speeds up every game. Stored on its own (`points-prestige`), never in a game's save.
 
 **Points system**
 The cross-cutting module that manages the points currency shared between the Energy Planner and the Playground games (Bonsai Garden, Creature Glade, Meadowmere). Handles awarding, spending, particle animations, and localStorage persistence.

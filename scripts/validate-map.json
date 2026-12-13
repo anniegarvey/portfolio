@@ -3,6 +3,7 @@
     "src/**/energy-planner/**": "e2e/energy-planner",
     "src/lib/wellness/**": "e2e/energy-planner",
     "src/lib/points/**": "e2e/energy-planner",
+    "src/lib/push/**": "e2e/energy-planner",
     "src/hooks/**": "e2e/energy-planner",
     "src/**/bonsai/**": "e2e/bonsai",
     "src/**/glade/**": "e2e/glade",
@@ -26,6 +27,7 @@
       "e2e/meadowmere"
     ],
     "src/components/ResetProgress/**": ["e2e/glade", "e2e/meadowmere"],
+    "src/components/RestartGame/**": ["e2e/glade", "e2e/meadowmere"],
     "src/components/Select/**": ["e2e/energy-planner", "e2e/meadowmere"],
     "src/components/Toggletip/**": ["e2e/energy-planner", "e2e/glade"],
     "src/components/Button/**": "e2e",
@@ -49,7 +51,6 @@
     "e2e/utils/activity-test-helpers.ts": "e2e/energy-planner",
     "e2e/utils/accessibility-test.ts": "e2e/energy-planner",
     "e2e/utils/mocks.ts": "e2e/energy-planner",
-    "e2e/visual/**": "e2e/visual",
     "playwright.config.ts": "e2e",
     "playwright.base.config.ts": "e2e"
   },
@@ -64,6 +65,7 @@
     "vitest.setup.ts"
   ],
   "skip": [
+    "e2e/visual/**",
     "*.md",
     "**/*.md",
     "*.html",

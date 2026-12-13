@@ -1,15 +1,22 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type {
   Activity,
   EnergyTypeConfig,
   ResolvedActivity,
   ZoneConfig,
 } from "./schema";
+import { DEFAULT_HELPERS } from "./schema";
 import {
+  addPutOffDate,
   applyRepeatingDrag,
+  countPutOffDays,
   filterActivities,
+  formatIdeaAge,
+  getHelperOptions,
   getReorderedItems,
   isHardToStart,
+  isInstalledApp,
+  sortIdeas,
   sortRepeatingByZone,
   validateEnergyCapacity,
 } from "./utils";
@@ -439,8 +446,224 @@ describe("isHardToStart", () => {
     }) as Activity;
 
   it("is true from a start difficulty of 6", () => {
-    expect(isHardToStart(withDifficulty(5))).toBe(false);
-    expect(isHardToStart(withDifficulty(6))).toBe(true);
-    expect(isHardToStart(withDifficulty(10))).toBe(true);
+    expect(isHardToStart(withDifficulty(5), "2026-12-11")).toBe(false);
+    expect(isHardToStart(withDifficulty(6), "2026-12-11")).toBe(true);
+    expect(isHardToStart(withDifficulty(10), "2026-12-11")).toBe(true);
+  });
+
+  it("is true once it has been put off on enough days", () => {
+    const putOff = (days: number) =>
+      ({
+        ...withDifficulty(0),
+        putOffDates: Array.from(
+          { length: days },
+          (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`,
+        ),
+      }) as Activity;
+    expect(isHardToStart(putOff(6), "2026-12-11")).toBe(false);
+    expect(isHardToStart(putOff(7), "2026-12-11")).toBe(true);
+    expect(
+      isHardToStart(putOff(3), "2026-12-11", { windowDays: 60, threshold: 3 }),
+    ).toBe(true);
+  });
+});
+
+describe("countPutOffDays", () => {
+  const base = {
+    factors: {
+      initiationDifficulty: 0,
+      terminationDifficulty: 0,
+      isRestorative: false,
+    },
+  } as Activity;
+
+  it("counts each put-off day once, inside the window", () => {
+    const activity = {
+      ...base,
+      putOffDates: ["2026-10-12", "2026-10-13", "2026-12-01", "2026-12-01"],
+    } as Activity;
+    // A 60-day window ending 2026-12-10 starts on 2026-10-12
+    expect(countPutOffDays(activity, "2026-12-10", 60)).toBe(3);
+    expect(countPutOffDays(activity, "2026-12-11", 60)).toBe(2);
+    expect(countPutOffDays(activity, "2026-12-10", 10)).toBe(1);
+    expect(countPutOffDays(activity, "2026-12-10", 9)).toBe(0);
+  });
+
+  it("counts each day a repeating activity was left overdue, before today", () => {
+    const overdue = {
+      ...base,
+      repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-12-08" },
+    } as Activity;
+    expect(countPutOffDays(overdue, "2026-12-11", 60)).toBe(3);
+    expect(countPutOffDays(overdue, "2026-12-08", 60)).toBe(0);
+    expect(countPutOffDays(overdue, "2026-12-11", 2)).toBe(1);
+  });
+
+  it("counts only the days a less-than-daily activity was due", () => {
+    const weekly = {
+      ...base,
+      repeatConfig: { frequency: 1, unit: "weeks", nextDueDate: "2026-11-27" },
+    } as Activity;
+    // Due 27 Nov, 4 Dec and 11 Dec: only the two before today count
+    expect(countPutOffDays(weekly, "2026-12-11", 60)).toBe(2);
+  });
+
+  it("doesn't count an overdue day twice when it was also skipped or moved", () => {
+    const activity = {
+      ...base,
+      putOffDates: ["2026-12-09", "2026-12-11"],
+      repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-12-08" },
+    } as Activity;
+    expect(countPutOffDays(activity, "2026-12-11", 60)).toBe(4);
+  });
+
+  it("is 0 for an activity never put off", () => {
+    expect(countPutOffDays(base, "2026-12-11", 60)).toBe(0);
+  });
+});
+
+describe("addPutOffDate", () => {
+  it("adds a date once and drops dates over a year old", () => {
+    expect(addPutOffDate(undefined, "2026-12-11")).toEqual(["2026-12-11"]);
+    expect(addPutOffDate(["2026-12-11"], "2026-12-11")).toEqual(["2026-12-11"]);
+    expect(addPutOffDate(["2025-12-11", "2025-12-12"], "2026-12-11")).toEqual([
+      "2025-12-12",
+      "2026-12-11",
+    ]);
+  });
+});
+
+describe("getHelperOptions", () => {
+  it("starts with the default ideas", () => {
+    expect(getHelperOptions([])).toEqual(DEFAULT_HELPERS);
+  });
+
+  it("adds helpers used before after the defaults, once each", () => {
+    expect(
+      getHelperOptions([" Podcast ", "coffee", "podcast", "", "Dog nearby"]),
+    ).toEqual([...DEFAULT_HELPERS, "Podcast", "Dog nearby"]);
+  });
+});
+
+describe("sortIdeas", () => {
+  const idea = (
+    id: string,
+    created: string,
+    energyCost: Record<string, number>,
+    helpers?: string[],
+  ): Activity => ({
+    id,
+    title: id,
+    createdAt: new Date(created),
+    energyCost,
+    factors: {
+      initiationDifficulty: 0,
+      terminationDifficulty: 0,
+      isRestorative: false,
+    },
+    helpers,
+  });
+  const ideas = [
+    idea("old", "2026-01-01", { physical: 10, social: 10 }),
+    idea("mid", "2026-02-01", { physical: 5 }, ["Audiobook"]),
+    idea("new", "2026-03-01", { physical: 40 }),
+    idea("same-energy", "2026-01-15", { executive: 20 }, ["audiobook"]),
+  ];
+  const ids = (list: Activity[]) => list.map((a) => a.id);
+
+  it("sorts newest first", () => {
+    expect(ids(sortIdeas(ideas, "newest"))).toEqual([
+      "new",
+      "mid",
+      "same-energy",
+      "old",
+    ]);
+  });
+
+  it("sorts oldest first", () => {
+    expect(ids(sortIdeas(ideas, "oldest"))).toEqual([
+      "old",
+      "same-energy",
+      "mid",
+      "new",
+    ]);
+  });
+
+  it("sorts by total energy, newest first on ties", () => {
+    expect(ids(sortIdeas(ideas, "least-energy"))).toEqual([
+      "mid",
+      "same-energy",
+      "old",
+      "new",
+    ]);
+    expect(ids(sortIdeas(ideas, "most-energy"))).toEqual([
+      "new",
+      "same-energy",
+      "old",
+      "mid",
+    ]);
+  });
+
+  it("brings ideas using a helper to the front, ignoring case", () => {
+    expect(ids(sortIdeas(ideas, "helper:Audiobook"))).toEqual([
+      "mid",
+      "same-energy",
+      "new",
+      "old",
+    ]);
+  });
+
+  it("does not change the list it was given", () => {
+    const copy = [...ideas];
+    sortIdeas(ideas, "oldest");
+    expect(ideas).toEqual(copy);
+  });
+});
+
+describe("formatIdeaAge", () => {
+  const now = new Date("2026-06-30T12:00:00");
+  const daysAgo = (n: number) =>
+    new Date(now.getTime() - n * 24 * 60 * 60 * 1000);
+
+  it.each([
+    [0, "Today"],
+    [1, "1 day"],
+    [13, "13 days"],
+    [14, "2 weeks"],
+    [59, "8 weeks"],
+    [60, "2 months"],
+    [729, "24 months"],
+    [730, "2 years"],
+  ])("%i days ago reads %s", (days, label) => {
+    expect(formatIdeaAge(daysAgo(days), now)).toBe(label);
+  });
+
+  it("counts calendar days, not 24-hour periods", () => {
+    expect(
+      formatIdeaAge(
+        new Date("2026-06-29T23:00:00"),
+        new Date("2026-06-30T08:00:00"),
+      ),
+    ).toBe("1 day");
+    expect(
+      formatIdeaAge(
+        new Date("2026-06-30T00:30:00"),
+        new Date("2026-06-30T23:30:00"),
+      ),
+    ).toBe("Today");
+  });
+});
+
+describe("isInstalledApp", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("is true only in the installed app's standalone window", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(display-mode: standalone)",
+    }));
+    expect(isInstalledApp()).toBe(true);
+
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    expect(isInstalledApp()).toBe(false);
   });
 });

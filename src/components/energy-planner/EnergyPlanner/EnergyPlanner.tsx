@@ -3,28 +3,32 @@
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CreateActivity } from "@/components/energy-planner/CreateActivity";
 import { DayPlanner } from "@/components/energy-planner/DayPlanner";
+import { DriveBackup } from "@/components/energy-planner/DriveBackup";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
-import { ImportExport } from "@/components/energy-planner/ImportExport";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { Toggletip } from "@/components/Toggletip";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
+import { usePushReminderSync } from "@/hooks/usePushReminderSync";
 import { isToday } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import type { Activity } from "@/lib/energy-planner/schema";
+import { isInstalledApp } from "@/lib/energy-planner/utils";
 
 export function EnergyPlanner() {
   const {
     currentDate,
     dailyCapacity,
+    dayPlan,
     isLoading,
     oneOffActivities,
     repeatingActivities,
   } = useEnergyPlanner();
   useActivityReminders(oneOffActivities, repeatingActivities);
+  usePushReminderSync(oneOffActivities, repeatingActivities, dayPlan);
 
   const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
   const [editingActivity, setEditingActivity] = useState<Activity | undefined>(
@@ -42,6 +46,18 @@ export function EnergyPlanner() {
   >(undefined);
 
   const [isCapacityModalOpen, setIsCapacityModalOpen] = useState(false);
+  const jotBoxRef = useRef<HTMLInputElement>(null);
+  const capacityAutoOpened = useRef(false);
+
+  // In the installed app the day's first energy prompt often comes before the
+  // idea that prompted opening the app is jotted down
+  const handleCapacityModalCloseFocus = (event: Event) => {
+    const fromDailyPrompt = capacityAutoOpened.current;
+    capacityAutoOpened.current = false;
+    if (!(fromDailyPrompt && isInstalledApp() && jotBoxRef.current)) return;
+    event.preventDefault();
+    jotBoxRef.current.focus();
+  };
 
   const viewingToday = isToday(currentDate);
 
@@ -51,6 +67,7 @@ export function EnergyPlanner() {
 
     const hasCapacities = Object.values(dailyCapacity).some((val) => val > 0);
     if (!hasCapacities) {
+      capacityAutoOpened.current = true;
       setIsCapacityModalOpen(true);
     }
   }, [viewingToday, dailyCapacity, isLoading]);
@@ -89,18 +106,22 @@ export function EnergyPlanner() {
       <PageHeader>
         <PageTitle>Energy Planner</PageTitle>
         <ActionRow>
-          <Toggletip content="Plan your day according to your energy levels. Based on extended Spoon Theory." />
+          <Toggletip
+            content="Plan your day according to your energy levels. Based on extended Spoon Theory."
+            size="sm"
+          />
           <WellnessLink href="/energy-planner/wellness">
             <Heart size={14} />
             Wellness
           </WellnessLink>
-          <ImportExport />
+          <DriveBackup />
         </ActionRow>
       </PageHeader>
 
       <Layout>
         {/* DateSelector is now a property passed down or rendered inside DayPlanner per design */}
         <DayPlanner
+          jotBoxRef={jotBoxRef}
           onEditActivity={handleEditActivity}
           onOpenCapacityModal={() => setIsCapacityModalOpen(true)}
           onOpenCreateActivity={handleOpenCreate}
@@ -120,6 +141,7 @@ export function EnergyPlanner() {
           onClose={() => {
             setIsCapacityModalOpen(false);
           }}
+          onCloseAutoFocus={handleCapacityModalCloseFocus}
         />
       </Layout>
     </MaxWidthWrapper>
@@ -139,7 +161,11 @@ const WellnessLink = styled(Link)`
   align-items: center;
   justify-content: center;
   gap: 8px;
+  /* Matches the small Button beside it: browsers give buttons the system
+     font rather than the page's, and the sm size a 44px touch target. */
+  min-height: 44px;
   padding: 6px 12px;
+  font-family: system-ui, sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   border-radius: 6px;

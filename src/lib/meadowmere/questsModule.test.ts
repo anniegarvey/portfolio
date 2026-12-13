@@ -5,6 +5,7 @@ import {
   ALL_QUEST_IDS,
   ALL_SITE_IDS,
   CROPS,
+  ITEMS,
   MAX_PLOTS,
   QUESTS,
   SITES,
@@ -12,11 +13,14 @@ import {
 } from "./catalog";
 import {
   claimQuest,
+  describeItemSource,
+  describeReward,
   earnedKeepsakes,
   isQuestUnlocked,
   meetsRequirement,
   questProgress,
   questStatus,
+  questsOpenFirst,
   siteUnlockGiver,
   visibleQuests,
 } from "./questsModule";
@@ -104,6 +108,42 @@ describe("questStatus", () => {
   });
 });
 
+describe("questsOpenFirst", () => {
+  it("puts open quests first, then the most recently completed", () => {
+    // Completed out of catalog order: the posy before the harvest table.
+    const state = makeMeadowmereState({
+      completedQuestIds: [
+        "a-bed-for-parsnips",
+        "down-to-the-riverbank",
+        "clay-for-the-kiln",
+        "a-posy-for-the-inn",
+        "sweet-on-you",
+        "the-harvest-table",
+      ],
+    });
+    const ids = questsOpenFirst(state).map((q) => q.id);
+    const open = ids.filter((id) => !state.completedQuestIds.includes(id));
+
+    expect(ids.slice(0, open.length)).toEqual(open);
+    expect(ids.slice(open.length)).toEqual([
+      "the-harvest-table",
+      "sweet-on-you",
+      "a-posy-for-the-inn",
+      "clay-for-the-kiln",
+      "down-to-the-riverbank",
+      "a-bed-for-parsnips",
+    ]);
+  });
+});
+
+describe("describeReward", () => {
+  it("lists everything a quest gives in one short phrase", () => {
+    expect(describeReward(QUESTS["a-bed-for-parsnips"])).toBe(
+      "3 × Cornflower seeds · Cornflower unlocked · +5 friendship",
+    );
+  });
+});
+
 describe("visibleQuests", () => {
   it("shows only the opening quest on a fresh farm", () => {
     expect(visibleQuests(makeMeadowmereState()).map((q) => q.id)).toEqual([
@@ -129,6 +169,7 @@ describe("questProgress", () => {
     expect(questProgress(state, QUESTS["a-bed-for-parsnips"])).toEqual([
       {
         key: "parsnip-root",
+        itemId: "parsnip-root",
         label: "Parsnip",
         glyph: "🥕",
         have: 1,
@@ -390,6 +431,25 @@ describe("friendship from quests", () => {
     }
     for (const [giver, total] of byGiver) {
       expect(total, `${giver} gets ${total} from quests`).toBeLessThan(40);
+    }
+  });
+});
+
+describe("describeItemSource", () => {
+  it("sends produce to the seed stall and the field", () => {
+    expect(describeItemSource("parsnip-root")).toBe(
+      "Grow it: plant Parsnip seeds from the seed stall.",
+    );
+  });
+
+  it("names the wild place a material is foraged at", () => {
+    expect(describeItemSource("acorn")).toBe("Forage it at The Hedgerow.");
+    expect(describeItemSource("amber")).toBe("Forage it at Misty Fen.");
+  });
+
+  it("knows where every item comes from", () => {
+    for (const itemId of Object.keys(ITEMS) as (keyof typeof ITEMS)[]) {
+      expect(describeItemSource(itemId)).toMatch(/^(Grow|Forage) it/);
     }
   });
 });

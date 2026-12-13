@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   description: "Suggest an improvement for this site as a GitHub issue.",
 };
 
-export default function SuggestionsPage() {
+export default async function SuggestionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string | string[] }>;
+}) {
+  const { from } = await searchParams;
+
   return (
     <MaxWidthWrapper>
       <PageHeader>
@@ -21,7 +27,7 @@ export default function SuggestionsPage() {
         GitHub in a new tab with a pre-filled issue for you to submit (a GitHub
         account is required).
       </Intro>
-      <SuggestionForm />
+      <SuggestionForm from={typeof from === "string" ? from : undefined} />
     </MaxWidthWrapper>
   );
 }

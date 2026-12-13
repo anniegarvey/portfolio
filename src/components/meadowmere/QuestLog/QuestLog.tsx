@@ -2,8 +2,8 @@
 
 import { Check } from "lucide-react";
 import { css, styled } from "next-yak";
+import { ItemSource } from "@/components/meadowmere/ItemSource";
 import { getTodayDateString } from "@/lib/date";
-import type { QuestConfig } from "@/lib/meadowmere/catalog";
 import {
   ALL_KEEPSAKE_IDS,
   ALL_QUEST_IDS,
@@ -11,50 +11,19 @@ import {
   ERRAND_FRIENDSHIP,
   ERRAND_SEEDS,
   ITEMS,
-  KEEPSAKES,
   NEIGHBOURS,
-  SITES,
 } from "@/lib/meadowmere/catalog";
 import { useMeadowmere } from "@/lib/meadowmere/context";
 import { errandStatus, todaysErrand } from "@/lib/meadowmere/errandsModule";
 import { itemCount } from "@/lib/meadowmere/inventory";
 import {
+  describeReward,
   earnedKeepsakes,
+  type QuestProgressLine,
   questProgress,
   questStatus,
-  visibleQuests,
+  questsOpenFirst,
 } from "@/lib/meadowmere/questsModule";
-
-/** Turns a quest's reward into a short human phrase for the card. */
-function describeReward(quest: QuestConfig): string {
-  const { reward } = quest;
-  const parts: string[] = [];
-
-  for (const [cropId, count] of Object.entries(reward.seeds ?? {})) {
-    parts.push(`${count} × ${CROPS[cropId as keyof typeof CROPS].name} seeds`);
-  }
-  for (const [itemId, count] of Object.entries(reward.items ?? {})) {
-    parts.push(`${count} × ${ITEMS[itemId as keyof typeof ITEMS].name}`);
-  }
-  if (reward.unlockCropId) {
-    parts.push(`${CROPS[reward.unlockCropId].name} unlocked`);
-  }
-  if (reward.unlockSiteId) {
-    parts.push(`${SITES[reward.unlockSiteId].name} opened`);
-  }
-  if (reward.extraPlots) {
-    parts.push(`${reward.extraPlots} more plots`);
-  }
-  if (reward.keepsakeId) {
-    parts.push(
-      `a ${KEEPSAKES[reward.keepsakeId].name.toLowerCase()} for the farm`,
-    );
-  }
-  if (reward.friendship) {
-    parts.push(`+${reward.friendship} friendship`);
-  }
-  return parts.join(" · ");
-}
 
 /**
  * The day's errand, if there is one: who wants what, and whether it is done.
@@ -86,11 +55,12 @@ function ErrandSummary() {
       </QuestText>
       {status !== "done" && (
         <ChecklistItem $met={status === "ready"}>
-          <span aria-hidden>{item.glyph}</span> {item.name}{" "}
-          <Counts>
-            {have}/{errand.amount}
-          </Counts>
-          {status === "ready" && <Check aria-hidden size={14} />}
+          <ItemSource itemId={errand.itemId}>
+            <Counts>
+              {have}/{errand.amount}
+            </Counts>
+            {status === "ready" && <Check aria-hidden size={14} />}
+          </ItemSource>
         </ChecklistItem>
       )}
       <Reward>
@@ -112,19 +82,34 @@ function ErrandSummary() {
   );
 }
 
+/** A quest line; item lines can say where the item comes from. */
+function LineContent({ line }: { line: QuestProgressLine }) {
+  const rest = (
+    <>
+      <Counts>
+        {Math.min(line.have, line.need)}/{line.need}
+      </Counts>
+      {line.met && <Check aria-hidden size={14} />}
+    </>
+  );
+  if (line.itemId) return <ItemSource itemId={line.itemId}>{rest}</ItemSource>;
+  return (
+    <>
+      <span aria-hidden>{line.glyph}</span> {line.label} {rest}
+    </>
+  );
+}
+
 /**
  * The journal: every quest the neighbours have set and how far along it is.
  * Read-only — a quest is handed in by calling on whoever asked for it. Open
- * quests come first; settled ones sink to the bottom, so the longer the chain
- * gets the less the player has to scroll past to find what is next.
+ * quests come first; settled ones sink to the bottom, newest first, so the
+ * longer the chain gets the less the player has to scroll past to find what
+ * is next.
  */
 export function QuestLog() {
   const { state } = useMeadowmere();
-  const quests = visibleQuests(state);
-  const ordered = [
-    ...quests.filter((quest) => !state.completedQuestIds.includes(quest.id)),
-    ...quests.filter((quest) => state.completedQuestIds.includes(quest.id)),
-  ];
+  const ordered = questsOpenFirst(state);
   const completed = ALL_QUEST_IDS.filter((id) =>
     state.completedQuestIds.includes(id),
   ).length;
@@ -159,11 +144,7 @@ export function QuestLog() {
                 <Checklist>
                   {lines.map((line) => (
                     <ChecklistItem $met={line.met} key={line.key}>
-                      <span aria-hidden>{line.glyph}</span> {line.label}{" "}
-                      <Counts>
-                        {Math.min(line.have, line.need)}/{line.need}
-                      </Counts>
-                      {line.met && <Check aria-hidden size={14} />}
+                      <LineContent line={line} />
                     </ChecklistItem>
                   ))}
                 </Checklist>
@@ -262,6 +243,7 @@ const Checklist = styled.ul`
 
 const ChecklistItem = styled.li<{ $met: boolean }>`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.85rem;

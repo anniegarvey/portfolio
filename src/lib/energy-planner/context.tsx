@@ -1,15 +1,18 @@
 "use client";
 
 import { createContext, type ReactNode, use } from "react";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import { useEnergyPlannerState } from "@/hooks/useEnergyPlannerState";
 import type {
   Activity,
+  CapacityReading,
   DayPlan,
   EnergyCost,
   EnergyTypeConfig,
   ResolvedActivity,
   ZoneConfig,
 } from "./schema";
+import type { HardToStartSettings } from "./utils";
 
 interface EnergyPlannerContextType {
   oneOffActivities: Activity[];
@@ -19,6 +22,8 @@ interface EnergyPlannerContextType {
   removeActivity: (activityId: string) => void;
   dailyCapacity: EnergyCost;
   setDailyCapacity: (capacity: EnergyCost) => void;
+  capacityReadings: CapacityReading[];
+  recordCapacityReading: (capacity: EnergyCost, changedBy?: string[]) => void;
   currentDate: string;
   dayPlan: DayPlan;
   resolvedActivities: ResolvedActivity[];
@@ -36,7 +41,11 @@ interface EnergyPlannerContextType {
   markActivityCompleteOnDate: (instanceId: string, date: string) => void;
   moveActivityToToday: (instanceId: string, fromDate: string) => void;
   moveActivityToUnplanned: (instanceId: string, fromDate: string) => void;
-  moveActivityToDate: (instanceId: string, targetDate: string) => void;
+  moveActivityToDate: (
+    instanceId: string,
+    targetDate: string,
+    options?: MoveOptions,
+  ) => void;
   energyUsage: EnergyCost;
   capacityWarnings: string[];
   uncompletedActivities: {
@@ -60,6 +69,9 @@ interface EnergyPlannerContextType {
   reorderZones: (zones: ZoneConfig[]) => void;
   assignActivityToZone: (instanceId: string, zoneId: string) => void;
   skipActivity: (instanceId: string) => void;
+  hardToStartSettings: HardToStartSettings;
+  setHardToStartSettings: (settings: HardToStartSettings) => void;
+  isHardToStart: (activity: Activity) => boolean;
 }
 
 const EnergyPlannerContext = createContext<

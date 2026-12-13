@@ -17,6 +17,8 @@ interface ToggletipProps {
    * a box that clips what spills out of it, such as a dialog.
    */
   align?: "center" | "start";
+  /** Trigger button size. "md" by default. */
+  size?: "sm" | "md";
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -26,6 +28,7 @@ export function Toggletip({
   label = "About",
   icon = <Info aria-hidden size={16} />,
   align = "center",
+  size = "md",
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -36,7 +39,9 @@ export function Toggletip({
   // The popover is centered on the trigger by default (see `left`/`transform`
   // below). On a narrow viewport that can push it past the screen edge with
   // no way to read the clipped half, so once it's open we nudge it back on
-  // screen by exactly as much as it overflows.
+  // screen by exactly as much as it overflows. The page's width is the edge:
+  // mobile browsers widen window.innerWidth to fit whatever spills past the
+  // screen, this popover included, so it would never look like it overflows.
   useLayoutEffect(() => {
     if (!open) {
       setShift(0);
@@ -44,10 +49,11 @@ export function Toggletip({
     }
     const rect = popoverRef.current?.getBoundingClientRect();
     if (!rect) return;
+    const edge = document.documentElement.clientWidth;
     if (rect.left < VIEWPORT_MARGIN) {
       setShift(VIEWPORT_MARGIN - rect.left);
-    } else if (rect.right > window.innerWidth - VIEWPORT_MARGIN) {
-      setShift(window.innerWidth - VIEWPORT_MARGIN - rect.right);
+    } else if (rect.right > edge - VIEWPORT_MARGIN) {
+      setShift(edge - VIEWPORT_MARGIN - rect.right);
     } else {
       setShift(0);
     }
@@ -84,6 +90,7 @@ export function Toggletip({
         intent="secondary"
         leftIcon={icon}
         onClick={() => setOpen((v) => !v)}
+        size={size}
         variant="outline"
       >
         {label}

@@ -363,3 +363,81 @@ describe("WellnessConfigModal – rename/delete preserves history", () => {
     expect(ctx.entries[0].metrics[0].label).toBe("Overall mood");
   });
 });
+
+describe("WellnessConfigModal – burnout check-in", () => {
+  const burnout = {
+    enabled: true,
+    signs: [{ id: "s1", label: "Brain fog", category: "cognitive" as const }],
+    amberAt: 5,
+    redAt: 11,
+    levels: { daily: [], weekly: [], afterBurnout: [] },
+  };
+
+  it("offers first-time setup, saved with the rest of the settings", async () => {
+    const user = userEvent.setup();
+    const ctx = makeCtx();
+    renderModal(ctx);
+
+    await user.click(
+      screen.getByRole("button", { name: "Set up a burnout check-in" }),
+    );
+    const setup = screen.getByRole("dialog", {
+      name: "Set up a burnout check-in",
+    });
+    await user.click(
+      within(setup).getByRole("button", { name: "Get started" }),
+    );
+    for (let i = 0; i < 3; i++) {
+      await user.click(within(setup).getByRole("button", { name: "Next" }));
+    }
+    await user.click(
+      within(setup).getByRole("button", { name: "Start checking in" }),
+    );
+
+    expect(
+      screen.getByRole("checkbox", {
+        name: "Include burnout warning signs in each check",
+      }),
+    ).toBeChecked();
+    expect(ctx.saveConfig).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(ctx.saveConfig).toHaveBeenCalledWith(
+      expect.objectContaining({
+        burnout: expect.objectContaining({ enabled: true }),
+      }),
+    );
+  });
+
+  it("summarises an existing check-in and can turn it off", async () => {
+    const user = userEvent.setup();
+    const ctx = makeCtx({ config: { ...makeCtx().config, burnout } });
+    renderModal(ctx);
+
+    expect(
+      screen.getByText("1 warning signs. Amber from 5, red from 11."),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("checkbox", {
+        name: "Include burnout warning signs in each check",
+      }),
+    );
+    await user.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(ctx.saveConfig).toHaveBeenCalledWith(
+      expect.objectContaining({
+        burnout: expect.objectContaining({ enabled: false }),
+      }),
+    );
+  });
+
+  it("opens the editor for an existing check-in", async () => {
+    const user = userEvent.setup();
+    renderModal(makeCtx({ config: { ...makeCtx().config, burnout } }));
+    await user.click(
+      screen.getByRole("button", { name: "Edit recovery levels and signs" }),
+    );
+    expect(
+      screen.getByRole("dialog", { name: "Burnout check-in" }),
+    ).toBeInTheDocument();
+  });
+});

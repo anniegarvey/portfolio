@@ -1,14 +1,15 @@
 import type { Page } from "@playwright/test";
-import type { WellnessConfig } from "@/lib/wellness/schema";
+import type { WellnessConfig, WellnessEntry } from "@/lib/wellness/schema";
 
 export async function seedWellnessConfig(
   page: Page,
   config: WellnessConfig,
+  entries?: WellnessEntry[],
 ): Promise<void> {
   await page.goto("/", { waitUntil: "load" });
 
   await page.evaluate(
-    (cfg) => {
+    ([cfg, ents]) => {
       return new Promise<void>((resolve, reject) => {
         const request = indexedDB.open("wellness-db", 1);
 
@@ -19,6 +20,7 @@ export async function seedWellnessConfig(
           const tx = db.transaction("data", "readwrite");
           const store = tx.objectStore("data");
           store.put(cfg, "config");
+          if (ents) store.put(ents, "entries");
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         };
@@ -31,6 +33,6 @@ export async function seedWellnessConfig(
         };
       });
     },
-    config as Parameters<typeof page.evaluate>[1],
+    [config, entries] as Parameters<typeof page.evaluate>[1],
   );
 }

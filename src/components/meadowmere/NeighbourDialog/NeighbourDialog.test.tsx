@@ -14,6 +14,9 @@ import {
 import { NeighbourDialog } from "./NeighbourDialog";
 
 vi.mock("@/lib/meadowmere/context");
+vi.mock("@/lib/points/context", () => ({
+  usePoints: () => ({ points: 100, spendPoints: vi.fn() }),
+}));
 
 const claimQuest = vi.fn();
 const claimErrand = vi.fn();
@@ -92,7 +95,7 @@ describe("NeighbourDialog", () => {
     expect(
       screen.getByRole("button", { name: "Not ready yet" }),
     ).toBeDisabled();
-    expect(screen.getByText(/Parsnip 1\/3/)).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveTextContent(/Parsnip 1\/3/);
   });
 
   it("hands in a quest whose requirements are met", async () => {
@@ -192,6 +195,52 @@ describe("NeighbourDialog", () => {
 
     expect(screen.getByText("Handed in")).toBeInTheDocument();
     expect(screen.getByText(/cornflower seeds/)).toBeInTheDocument();
+  });
+
+  it("lists open asks first, then the most recently handed in", () => {
+    mock({
+      state: makeMeadowmereState({
+        // The posy was handed in before the harvest table.
+        completedQuestIds: [
+          "a-bed-for-parsnips",
+          "down-to-the-riverbank",
+          "clay-for-the-kiln",
+          "a-posy-for-the-inn",
+          "sweet-on-you",
+          "the-harvest-table",
+        ],
+      }),
+    });
+    render(<NeighbourDialog neighbourId="nessa" onClose={onClose} />);
+
+    expect(
+      screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent),
+    ).toEqual([
+      "Lanterns for the Fair",
+      "The Harvest Table",
+      "A Posy for the Inn",
+      "A Bed for Parsnips",
+    ]);
+  });
+
+  it("shows what a handed-in quest gave and, on request, what it asked for", async () => {
+    mock({
+      state: makeMeadowmereState({
+        completedQuestIds: ["a-bed-for-parsnips"],
+      }),
+    });
+    render(<NeighbourDialog neighbourId="nessa" onClose={onClose} />);
+
+    expect(
+      screen.getByText(
+        "Reward: 3 × Cornflower seeds · Cornflower unlocked · +5 friendship",
+      ),
+    ).toBeVisible();
+
+    const asked = screen.getByText("What Nessa asked for");
+    expect(screen.getByText(/Parsnip × 3/)).not.toBeVisible();
+    await userEvent.click(asked);
+    expect(screen.getByText(/Parsnip × 3/)).toBeVisible();
   });
 
   it("closes when asked", async () => {
