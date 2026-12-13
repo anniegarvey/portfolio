@@ -3,6 +3,7 @@ import {
   test,
   violationFingerprints,
 } from "../utils/accessibility-test";
+import { gameStatus } from "../utils/game-status";
 import { goToGladeWithSeed } from "../utils/seed-glade";
 
 test.describe("Creature Glade", () => {
@@ -211,9 +212,7 @@ test.describe("Creature Glade", () => {
       .getByRole("region", { name: "Glade ecosystem" })
       .getByRole("button", { name: /^Rabbit/ });
     await rabbit.click();
-    await expect(page.getByRole("status")).toHaveText(
-      "Rabbit is glad to see you.",
-    );
+    await expect(gameStatus(page)).toHaveText("Rabbit is glad to see you.");
     // A second hello today is welcome, but doesn't count again.
     await rabbit.click();
 

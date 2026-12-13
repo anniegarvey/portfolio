@@ -13,6 +13,7 @@ import {
 import { useActivityForm } from "@/hooks/useActivityForm";
 import { QUERIES } from "@/lib/constants";
 import type { Activity, RepeatUnit } from "@/lib/energy-planner/schema";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
 import { ActivityFactorFields } from "../ActivityFactorFields";
 import { EnergyCostFields } from "../EnergyCostFields";
@@ -144,7 +145,11 @@ export function ActivityForm({
   const wrappedSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     handleSubmit(e);
     if (!initialData && submitBtnRef.current) {
-      awardPoints(5, submitBtnRef.current.getBoundingClientRect());
+      awardPoints(
+        POINTS_FOR.addingActivity,
+        submitBtnRef.current.getBoundingClientRect(),
+        "for adding an activity",
+      );
     }
   };
 
