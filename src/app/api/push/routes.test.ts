@@ -8,7 +8,7 @@ import { POST } from "./send/route";
 vi.mock("@/lib/push/store", () => ({
   saveSchedule: vi.fn(async () => true),
   deleteSchedule: vi.fn(async () => {}),
-  loadAllSchedules: vi.fn(async () => []),
+  loadDueSchedules: vi.fn(async () => []),
   replaceSchedule: vi.fn(async () => true),
 }));
 
@@ -150,7 +150,7 @@ describe("push API", () => {
         raw: "r",
         schedule: { ...schedule, reminders: [due] },
       };
-      vi.mocked(store.loadAllSchedules).mockResolvedValue([entry]);
+      vi.mocked(store.loadDueSchedules).mockResolvedValue([entry]);
       const sender = vi
         .spyOn(webPush, "webPushSender")
         .mockResolvedValue(undefined);

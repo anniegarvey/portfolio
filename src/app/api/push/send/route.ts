@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { sendDueReminders } from "@/lib/push/send";
 import {
   deleteSchedule,
-  loadAllSchedules,
+  loadDueSchedules,
   replaceSchedule,
 } from "@/lib/push/store";
 import { isPushConfigured, webPushSender } from "@/lib/push/webPush";
@@ -28,9 +28,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Push is not set up" }, { status: 503 });
   }
 
+  const now = Date.now();
   const { sent, failed } = await sendDueReminders(
-    await loadAllSchedules(),
-    Date.now(),
+    await loadDueSchedules(now),
+    now,
     { send: webPushSender, replace: replaceSchedule, remove: deleteSchedule },
   );
   // The counts show up in the workflow's log.

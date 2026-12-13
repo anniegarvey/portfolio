@@ -741,6 +741,73 @@ describe("useEnergyPlannerState", () => {
     });
   });
 
+  describe("moving a repeating activity and shifting its schedule", () => {
+    const factors = {
+      initiationDifficulty: 1,
+      terminationDifficulty: 1,
+      isRestorative: false,
+    };
+
+    async function seedWeekly() {
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      const today = result.current.currentDate;
+      await act(async () => {
+        result.current.addActivity({
+          title: "Water plants",
+          energyCost: { physical: 2, social: 0, executive: 1 },
+          factors,
+          repeatConfig: { frequency: 1, unit: "weeks", nextDueDate: today },
+        });
+      });
+      await waitFor(() =>
+        expect(result.current.dayPlan.plannedInstances).toHaveLength(1),
+      );
+      return { result, today };
+    }
+
+    it("keeps the schedule when moved without shifting", async () => {
+      const { result, today } = await seedWeekly();
+      const instanceId = result.current.dayPlan.plannedInstances[0].id;
+
+      await act(async () => {
+        await result.current.moveActivityToDate(instanceId, getNextDay(today));
+      });
+
+      const [plants] = result.current.repeatingActivities;
+      expect(plants.repeatConfig?.nextDueDate).toBe(today);
+    });
+
+    it("restarts the schedule from the new day when shifting later repeats", async () => {
+      const { result, today } = await seedWeekly();
+      const instanceId = result.current.dayPlan.plannedInstances[0].id;
+      const dayAfter = getNextDay(getNextDay(today));
+
+      await act(async () => {
+        await result.current.moveActivityToDate(instanceId, dayAfter, {
+          shiftLaterRepeats: true,
+        });
+      });
+
+      const [plants] = result.current.repeatingActivities;
+      expect(plants.repeatConfig?.nextDueDate).toBe(dayAfter);
+      expect(plants.putOffDates).toEqual([today]);
+      expect(result.current.dayPlan.plannedInstances).toHaveLength(0);
+
+      await act(async () => {
+        result.current.navigateToDate(dayAfter);
+      });
+      await waitFor(() => {
+        expect(result.current.currentDate).toBe(dayAfter);
+        expect(result.current.isLoading).toBe(false);
+      });
+      // One card on the new day: the moved one, not a second projection
+      await waitFor(() =>
+        expect(result.current.dayPlan.plannedInstances).toHaveLength(1),
+      );
+    });
+  });
+
   describe("putting activities off", () => {
     const factors = {
       initiationDifficulty: 1,
