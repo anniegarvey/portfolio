@@ -8,7 +8,9 @@ import { PointsDisplay } from "./PointsDisplay";
 
 vi.mock("@/lib/points/sounds", () => ({
   playCollectSound: vi.fn(),
-  playDepositSound: vi.fn(),
+  playLandSound: vi.fn(),
+  playBigWinSound: vi.fn(),
+  BIG_WIN_POINTS: 10,
 }));
 
 function AwardButton({ amount }: { amount: number }) {

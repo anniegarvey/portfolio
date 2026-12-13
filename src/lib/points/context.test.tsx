@@ -1,10 +1,13 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PointsProvider, usePoints } from "./context";
+import { playBigWinSound, playLandSound } from "./sounds";
 
 vi.mock("./sounds", () => ({
   playCollectSound: vi.fn(),
-  playDepositSound: vi.fn(),
+  playLandSound: vi.fn(),
+  playBigWinSound: vi.fn(),
+  BIG_WIN_POINTS: 10,
 }));
 
 function PointsReadout() {
@@ -100,9 +103,9 @@ describe("PointsProvider", () => {
       screen.getByText("Award").click();
     });
 
-    // Advance past burst (280ms) + max stagger for 5 particles (200ms) + fly (680ms)
+    // Advance past the fall (380ms) + stagger for 5 particles (120ms) + swoop (640ms)
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(280 + 200 + 680 + 100);
+      await vi.advanceTimersByTimeAsync(380 + 120 + 640 + 100);
     });
 
     vi.useRealTimers();
@@ -203,5 +206,43 @@ describe("PointsProvider restart multiplier", () => {
     await waitFor(() =>
       expect(screen.getByTestId("points")).toHaveTextContent("15"),
     );
+  });
+});
+
+describe("landing sounds", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  afterEach(() => {
+    vi.useRealTimers();
+    localStorage.removeItem("energy-planner-points");
+  });
+
+  async function awardAndLand(amount: number) {
+    vi.useFakeTimers();
+    render(
+      <PointsProvider>
+        <AwardButton amount={amount} />
+      </PointsProvider>,
+    );
+    await act(async () => {
+      screen.getByText("Award").click();
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+  }
+
+  it("climbs a note per coin, and rings a chord after a big reward", async () => {
+    await awardAndLand(12);
+    expect(playLandSound).toHaveBeenCalledTimes(12);
+    expect(playLandSound).toHaveBeenNthCalledWith(1, 0, 12);
+    expect(playLandSound).toHaveBeenLastCalledWith(11, 12);
+    expect(playBigWinSound).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the chord out for a small reward", async () => {
+    await awardAndLand(6);
+    expect(playLandSound).toHaveBeenCalledTimes(6);
+    expect(playBigWinSound).not.toHaveBeenCalled();
   });
 });
