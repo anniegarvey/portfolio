@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { CreateActivity } from "@/components/energy-planner/CreateActivity";
 import { DayPlanner } from "@/components/energy-planner/DayPlanner";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
+import { PlannerIntro } from "@/components/energy-planner/PlannerIntro";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
@@ -14,6 +15,11 @@ import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { usePushReminderSync } from "@/hooks/usePushReminderSync";
 import { isToday } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import {
+  INTRO_REPLAY_PARAM,
+  INTRO_SEEN_KEY,
+  shouldShowIntro,
+} from "@/lib/energy-planner/intro";
 import { JOT_AUTOFOCUS_KEY } from "@/lib/energy-planner/preferences";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { isInstalledApp } from "@/lib/energy-planner/utils";
@@ -22,6 +28,7 @@ export function EnergyPlanner() {
   const {
     currentDate,
     dailyCapacity,
+    capacityReadings,
     dayPlan,
     isLoading,
     oneOffActivities,
@@ -49,6 +56,28 @@ export function EnergyPlanner() {
   const jotBoxRef = useRef<HTMLInputElement>(null);
   const capacityAutoOpened = useRef(false);
   const [jotAutofocus] = useLocalPreference(JOT_AUTOFOCUS_KEY, "on");
+  const [introSeen, setIntroSeen] = useLocalPreference(INTRO_SEEN_KEY, "");
+  const [replayIntro, setReplayIntro] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has(INTRO_REPLAY_PARAM)) {
+      setReplayIntro(true);
+    }
+  }, []);
+  const showIntro =
+    !isLoading &&
+    shouldShowIntro({
+      seen: introSeen === "true",
+      replay: replayIntro,
+      activityCount: oneOffActivities.length + repeatingActivities.length,
+      readingCount: capacityReadings.length,
+    });
+  const finishIntro = () => {
+    setIntroSeen("true");
+    setReplayIntro(false);
+    if (window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
 
   // In the installed app the day's first energy prompt often comes before the
   // idea that prompted opening the app is jotted down
@@ -65,14 +94,15 @@ export function EnergyPlanner() {
 
   // Auto-open capacity modal if no capacities have been set yet for today
   useEffect(() => {
-    if (isLoading || !viewingToday) return;
+    // The welcome screens come first, then the day's first energy check
+    if (isLoading || !viewingToday || showIntro) return;
 
     const hasCapacities = Object.values(dailyCapacity).some((val) => val > 0);
     if (!hasCapacities) {
       capacityAutoOpened.current = true;
       setIsCapacityModalOpen(true);
     }
-  }, [viewingToday, dailyCapacity, isLoading]);
+  }, [viewingToday, dailyCapacity, isLoading, showIntro]);
 
   const handleOpenCreate = (
     context?: { date: string; zoneId?: string },
@@ -148,6 +178,7 @@ export function EnergyPlanner() {
           }}
           onCloseAutoFocus={handleCapacityModalCloseFocus}
         />
+        <PlannerIntro isOpen={showIntro} onFinish={finishIntro} />
       </Layout>
     </MaxWidthWrapper>
   );

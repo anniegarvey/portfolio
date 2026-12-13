@@ -35,6 +35,19 @@ export function baseConfig(port: string) {
       baseURL: `http://localhost:${port}`,
       trace: "on-first-retry" as const,
       screenshot: "only-on-failure" as const,
+      // Tests start as someone who has seen the planner's welcome screens;
+      // e2e/energy-planner/intro clears this to see them
+      storageState: {
+        cookies: [],
+        origins: [
+          {
+            origin: `http://localhost:${port}`,
+            localStorage: [
+              { name: "energy-planner-intro-seen", value: "true" },
+            ],
+          },
+        ],
+      },
     },
     projects: [
       {
