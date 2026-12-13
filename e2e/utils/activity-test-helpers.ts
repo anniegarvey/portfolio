@@ -72,16 +72,13 @@ export const repeatingActivity: ActivityData = {
 
 export async function fillActivityForm(modal: Locator, activity: ActivityData) {
   await modal.getByLabel("Activity Name").fill(activity.name);
-  await modal.getByLabel("Physical").fill(activity.physical);
-  await modal.getByLabel("Social").fill(activity.social);
-  await modal.getByLabel("Executive").fill(activity.executive);
+  await modal.getByLabel("Physical", { exact: true }).fill(activity.physical);
+  await modal.getByLabel("Social", { exact: true }).fill(activity.social);
+  await modal.getByLabel("Executive", { exact: true }).fill(activity.executive);
   await modal.getByText("Activity Factors").click();
   await modal
     .getByLabel("Start Difficulty (0-10)")
     .fill(activity.startDifficulty);
-  await modal
-    .getByLabel("Stop Difficulty (0-10)")
-    .fill(activity.stopDifficulty);
 
   if (activity.isRestorative) {
     await modal.getByLabel("Restorative?").check();

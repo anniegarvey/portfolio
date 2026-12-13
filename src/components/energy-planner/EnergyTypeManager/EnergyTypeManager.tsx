@@ -5,6 +5,7 @@ import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
 import {
+  getEnergyTypeDescription,
   getEnergyTypeIcon,
   getSignalQuestions,
 } from "../../../lib/energy-planner/capacityReadings";
@@ -19,8 +20,12 @@ import { EnergyTypeIcon as EnergyTypeIconMark, ICONS } from "../EnergyTypeIcon";
 
 const DEFAULT_ICON: EnergyTypeIcon = "zap";
 
-const presetSignals = (label: string) =>
-  getSignalQuestions({ id: "", label, color: "#000000", isPreset: false });
+const presetType = (label: string) => ({
+  id: "",
+  label,
+  color: "#000000",
+  isPreset: false,
+});
 
 /** One signal per line; blank lines and stray spaces are dropped. */
 const parseSignals = (text: string) =>
@@ -42,6 +47,8 @@ function EnergyTypeDialog({
   setIcon,
   signals,
   setSignals,
+  description,
+  setDescription,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -55,16 +62,20 @@ function EnergyTypeDialog({
   setIcon: (icon: EnergyTypeIcon) => void;
   signals: string;
   setSignals: (signals: string) => void;
+  description: string;
+  setDescription: (description: string) => void;
 }) {
   const labelId = useId();
   const colorId = useId();
   const signalsId = useId();
+  const descriptionId = useId();
 
   const handlePresetClick = (preset: (typeof PRESET_ENERGY_TYPES)[number]) => {
     setLabel(preset.label);
     setColor(preset.color);
     setIcon(preset.icon);
-    setSignals(presetSignals(preset.label).join("\n"));
+    setSignals(getSignalQuestions(presetType(preset.label)).join("\n"));
+    setDescription(getEnergyTypeDescription(presetType(preset.label)));
   };
 
   return (
@@ -145,6 +156,21 @@ function EnergyTypeDialog({
       </IconFieldset>
 
       <FormField>
+        <Label htmlFor={descriptionId}>Description</Label>
+        <Hint>
+          What this energy covers and what drains it. Shown from the info button
+          beside its name.
+        </Hint>
+        <TextArea
+          id={descriptionId}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="e.g., Noise, light and busy places. Runs low after a crowded day."
+          rows={3}
+          value={description}
+        />
+      </FormField>
+
+      <FormField>
         <Label htmlFor={signalsId}>Signals to notice (one per line)</Label>
         <Hint>
           Shown as &ldquo;Not sure? Notice signals&rdquo; when you rate this
@@ -183,6 +209,7 @@ function EnergyTypeManagerContent() {
   const [color, setColor] = useState("#14b8a6");
   const [icon, setIcon] = useState<EnergyTypeIcon>(DEFAULT_ICON);
   const [signals, setSignals] = useState("");
+  const [description, setDescription] = useState("");
 
   const handleOpenDialog = (typeId?: string) => {
     if (typeId) {
@@ -193,6 +220,7 @@ function EnergyTypeManagerContent() {
         setColor(type.color);
         setIcon(getEnergyTypeIcon(type));
         setSignals(getSignalQuestions(type).join("\n"));
+        setDescription(getEnergyTypeDescription(type));
       }
     } else {
       setEditingType(null);
@@ -200,6 +228,7 @@ function EnergyTypeManagerContent() {
       setColor("#14b8a6");
       setIcon(DEFAULT_ICON);
       setSignals("");
+      setDescription("");
     }
     setIsOpen(true);
   };
@@ -211,6 +240,7 @@ function EnergyTypeManagerContent() {
     setColor("#14b8a6");
     setIcon(DEFAULT_ICON);
     setSignals("");
+    setDescription("");
   };
 
   const handleSave = () => {
@@ -225,6 +255,7 @@ function EnergyTypeManagerContent() {
           color,
           icon,
           signals: parseSignals(signals),
+          description: description.trim(),
         });
       }
     } else {
@@ -233,6 +264,7 @@ function EnergyTypeManagerContent() {
         color,
         icon,
         signals: parseSignals(signals),
+        description: description.trim(),
       });
     }
     handleClose();
@@ -295,6 +327,7 @@ function EnergyTypeManagerContent() {
 
       <EnergyTypeDialog
         color={color}
+        description={description}
         editingType={editingType}
         icon={icon}
         isOpen={isOpen}
@@ -302,6 +335,7 @@ function EnergyTypeManagerContent() {
         onClose={handleClose}
         onSave={handleSave}
         setColor={setColor}
+        setDescription={setDescription}
         setIcon={setIcon}
         setLabel={setLabel}
         setSignals={setSignals}

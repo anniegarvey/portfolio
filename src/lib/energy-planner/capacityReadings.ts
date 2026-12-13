@@ -36,11 +36,14 @@ export const CHANGE_REASONS = [
 const PRESET_DETAILS: {
   match: RegExp;
   icon: EnergyTypeIcon;
+  description: string;
   questions: string[];
 }[] = [
   {
     match: /physical|body/i,
     icon: "activity",
+    description:
+      "Moving, chores, travel and being on your feet. Runs low with pain, poor sleep, hunger or illness.",
     questions: [
       "Am I hungry, shaky, heavy, tense or in pain?",
       "Does standing or moving feel restoring or effortful?",
@@ -50,6 +53,8 @@ const PRESET_DETAILS: {
   {
     match: /social/i,
     icon: "users",
+    description:
+      "Talking, meetings and being around people. Runs low after lots of conversation, masking or busy places.",
     questions: [
       "Does the thought of talking to someone feel neutral, effortful or aversive?",
       "Could I manage back-and-forth conversation?",
@@ -59,6 +64,8 @@ const PRESET_DETAILS: {
   {
     match: /exec/i,
     icon: "brain",
+    description:
+      "Planning, deciding, starting and switching tasks. Runs low after lots of small decisions, interruptions or juggling.",
     questions: [
       "Can I choose between two options?",
       "Can I begin a familiar task?",
@@ -77,6 +84,11 @@ function presetFor(type: EnergyTypeConfig) {
 /** The type's own signals once edited, otherwise its preset's. */
 export function getSignalQuestions(type: EnergyTypeConfig): string[] {
   return type.signals ?? presetFor(type)?.questions ?? [];
+}
+
+/** What the type covers: its own description once edited, else its preset's. */
+export function getEnergyTypeDescription(type: EnergyTypeConfig): string {
+  return type.description ?? presetFor(type)?.description ?? "";
 }
 
 export function getEnergyTypeIcon(type: EnergyTypeConfig): EnergyTypeIcon {

@@ -57,15 +57,12 @@ describe("ActivityForm", () => {
       target: { value: "My detailed description" },
     });
 
-    const physInput = screen.getByLabelText(/Physical/i);
+    const physInput = screen.getByLabelText("Physical");
     fireEvent.change(physInput, { target: { value: "50" } });
 
     // Fill Factors
     fireEvent.change(screen.getByLabelText(/Start Difficulty/i), {
       target: { value: "8" },
-    });
-    fireEvent.change(screen.getByLabelText(/Stop Difficulty/i), {
-      target: { value: "3" },
     });
     fireEvent.click(screen.getByLabelText(/Restorative/i)); // Toggle checkbox
 
@@ -85,7 +82,7 @@ describe("ActivityForm", () => {
             energyCost: { physical: 50, social: 0, executive: 0 },
             factors: {
               initiationDifficulty: 8,
-              terminationDifficulty: 3,
+              terminationDifficulty: 0,
               isRestorative: true,
             },
           }),

@@ -1,6 +1,14 @@
 "use client";
 
-import { Coins, Leaf, Pencil, Plus, TreePine, X as XIcon } from "lucide-react";
+import {
+  Coins,
+  Leaf,
+  Pencil,
+  Plus,
+  TreePine,
+  Wheat,
+  X as XIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
 import { type RefObject, use, useEffect, useState } from "react";
@@ -186,7 +194,24 @@ function RewardDestinationsTip() {
           </TipCardDesc>
           <TipCardCta aria-hidden>Visit →</TipCardCta>
         </TipCard>
+        <TipCard
+          $accent="orange"
+          aria-label="Visit Meadowmere"
+          href="/meadowmere"
+        >
+          <TipCardTitle>
+            <Wheat aria-hidden size={14} />
+            Meadowmere
+          </TipCardTitle>
+          <TipCardDesc>
+            Farm a valley, sell at the market stall, and befriend neighbours.
+          </TipCardDesc>
+          <TipCardCta aria-hidden>Visit →</TipCardCta>
+        </TipCard>
       </TipCards>
+      <TipFoot>
+        <Link href="/drift">Drift</Link> is free, for when you just want calm.
+      </TipFoot>
     </TipRoot>
   );
 }
@@ -314,8 +339,8 @@ export function DayPlanner({
 
       {viewingToday && capacityWarnings.length > 0 ? (
         <Warning>
-          Warning: You have exceeded your {capacityWarnings.join(", ")} energy
-          capacity!
+          Over today&apos;s {capacityWarnings.join(", ")} energy. Try moving
+          something to tomorrow, or swapping in something restorative.
         </Warning>
       ) : null}
 
@@ -479,11 +504,24 @@ const TipIntro = styled.div`
 
 const TipCards = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: 10px;
 `;
 
-const TipCard = styled(Link)<{ $accent: "secondary" | "teal" }>`
+const TipFoot = styled.p`
+  margin: 0;
+  font-size: 0.8rem;
+  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+
+  a {
+    color: inherit;
+    font-weight: 600;
+  }
+`;
+
+type TipAccent = "secondary" | "teal" | "orange";
+
+const TipCard = styled(Link)<{ $accent: TipAccent }>`
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -494,15 +532,21 @@ const TipCard = styled(Link)<{ $accent: "secondary" | "teal" }>`
     ${({ $accent }) =>
       $accent === "secondary"
         ? "color-mix(in oklch, var(--color-secondary-500) 30%, transparent)"
-        : "color-mix(in oklch, var(--color-teal-500) 30%, transparent)"};
+        : $accent === "teal"
+          ? "color-mix(in oklch, var(--color-teal-500) 30%, transparent)"
+          : "color-mix(in oklch, var(--color-orange-500) 30%, transparent)"};
   background: ${({ $accent }) =>
     $accent === "secondary"
       ? "color-mix(in oklch, var(--color-secondary-500) 7%, transparent)"
-      : "color-mix(in oklch, var(--color-teal-500) 7%, transparent)"};
+      : $accent === "teal"
+        ? "color-mix(in oklch, var(--color-teal-500) 7%, transparent)"
+        : "color-mix(in oklch, var(--color-orange-500) 7%, transparent)"};
   color: ${({ $accent }) =>
     $accent === "secondary"
       ? "light-dark(var(--color-secondary-900), var(--color-secondary-300))"
-      : "light-dark(var(--color-teal-900), var(--color-teal-300))"};
+      : $accent === "teal"
+        ? "light-dark(var(--color-teal-900), var(--color-teal-300))"
+        : "light-dark(var(--color-orange-900), var(--color-orange-300))"};
   @media (prefers-reduced-motion: no-preference) {
     transition: opacity 0.15s;
   }

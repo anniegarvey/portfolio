@@ -431,6 +431,17 @@ describe("PlannedActivityCard", () => {
       expect(onMove.mock.calls[0]).toHaveLength(2);
     });
 
+    it("labels each group of choices for a repeating activity", async () => {
+      const user = userEvent.setup();
+      renderWith(weekly);
+
+      await user.click(screen.getByLabelText("Move activity"));
+
+      expect(screen.getByText("Move just this one")).toBeVisible();
+      expect(screen.getByText("Move and shift later repeats")).toBeVisible();
+      expect(screen.getByText("Wait for the next repeat")).toBeVisible();
+    });
+
     it("isn't offered for an activity that repeats every day", async () => {
       const user = userEvent.setup();
       renderWith({

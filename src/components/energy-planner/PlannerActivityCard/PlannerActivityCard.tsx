@@ -274,6 +274,9 @@ function MoveDropdown({
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent align="end">
+          {canShiftLaterRepeats(activity) ? (
+            <DropdownMenuLabel>Move just this one</DropdownMenuLabel>
+          ) : null}
           <DropdownMenuItem
             onClick={(e) => {
               rewardEasingOff(e);
@@ -317,6 +320,7 @@ function MoveDropdown({
           {activity.repeatConfig ? (
             <>
               <DropdownMenuSeparator />
+              <DropdownMenuLabel>Wait for the next repeat</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={(e) => {
                   rewardEasingOff(e);

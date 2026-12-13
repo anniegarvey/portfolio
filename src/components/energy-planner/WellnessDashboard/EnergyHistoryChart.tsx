@@ -7,6 +7,7 @@ import type {
 } from "@/lib/energy-planner/energyHistory";
 import type { EnergyTypeConfig } from "@/lib/energy-planner/schema";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
+import { EnergyTypeInfo } from "../EnergyTypeInfo";
 import { ChartCard, ChartHeader, MetricLabel } from "./chartStyles";
 import { formatShortDate } from "./format";
 
@@ -86,6 +87,7 @@ export function EnergyHistoryChart({ history, type }: EnergyHistoryChartProps) {
           <TypeName>
             <EnergyTypeIcon size={16} type={type} />
             {type.label}
+            <EnergyTypeInfo type={type} />
           </TypeName>
         </MetricLabel>
       </ChartHeader>
