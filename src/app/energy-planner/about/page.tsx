@@ -48,6 +48,9 @@ export default function AboutPage() {
         <LinkCard href="/privacy" title="Privacy">
           What stays on your device, and what doesn&apos;t
         </LinkCard>
+        <LinkCard href="/energy-planner?intro" title="Watch the intro again">
+          The welcome screens
+        </LinkCard>
       </LinkCards>
 
       {/* biome-ignore lint/correctness/useUniqueElementIds: a page used once, and the link card above jumps here */}

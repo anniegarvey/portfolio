@@ -65,6 +65,20 @@ vi.mock("@/components/energy-planner/DayPlanner", () => ({
     </div>
   ),
 }));
+vi.mock("@/components/energy-planner/PlannerIntro", () => ({
+  PlannerIntro: ({
+    isOpen,
+    onFinish,
+  }: {
+    isOpen: boolean;
+    onFinish: () => void;
+  }) =>
+    isOpen ? (
+      <button onClick={onFinish} type="button">
+        Finish intro
+      </button>
+    ) : null,
+}));
 let closeFocusEvent = new Event("focusout", { cancelable: true });
 vi.mock("@/components/energy-planner/EnergyCapacityModal", () => ({
   EnergyCapacityModal: ({
@@ -159,12 +173,16 @@ describe("EnergyPlanner", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.setItem("energy-planner-intro-seen", "true");
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
       currentDate: new Date().toISOString().split("T")[0],
       dailyCapacity: { physical: 100, social: 100, executive: 100 },
       goToToday: mockGoToToday,
       goToNextDay: mockGoToNextDay,
       goToPreviousDay: mockGoToPreviousDay,
+      oneOffActivities: [],
+      repeatingActivities: [],
+      capacityReadings: [],
     });
   });
 
@@ -194,12 +212,48 @@ describe("EnergyPlanner", () => {
       goToToday: mockGoToToday,
       goToNextDay: mockGoToNextDay,
       goToPreviousDay: mockGoToPreviousDay,
+      oneOffActivities: [],
+      repeatingActivities: [],
+      capacityReadings: [],
     });
 
     render(<EnergyPlanner />);
 
     // If it auto opens, modal should be in the document
     expect(screen.getByTestId("energy-capacity-modal")).toBeInTheDocument();
+  });
+
+  test("someone new sees the welcome screens before the energy check", () => {
+    localStorage.removeItem("energy-planner-intro-seen");
+    (useEnergyPlanner as unknown as Mock).mockReturnValue({
+      currentDate: new Date().toISOString().split("T")[0],
+      dailyCapacity: {},
+      goToToday: mockGoToToday,
+      goToNextDay: mockGoToNextDay,
+      goToPreviousDay: mockGoToPreviousDay,
+      oneOffActivities: [],
+      repeatingActivities: [],
+      capacityReadings: [],
+    });
+
+    render(<EnergyPlanner />);
+    expect(
+      screen.queryByTestId("energy-capacity-modal"),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Finish intro" }));
+
+    expect(screen.getByTestId("energy-capacity-modal")).toBeInTheDocument();
+    expect(localStorage.getItem("energy-planner-intro-seen")).toBe("true");
+  });
+
+  test("?intro shows the welcome screens again", () => {
+    window.history.replaceState(null, "", "/energy-planner?intro");
+    render(<EnergyPlanner />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Finish intro" }));
+
+    expect(window.location.search).toBe("");
   });
 
   test("opens and closes capacity modal manually", () => {
@@ -221,6 +275,9 @@ describe("EnergyPlanner", () => {
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
       currentDate: new Date().toISOString().split("T")[0],
       dailyCapacity: { physical: 0, social: 0, executive: 0 },
+      oneOffActivities: [],
+      repeatingActivities: [],
+      capacityReadings: [],
     });
     render(<EnergyPlanner />);
 
@@ -248,6 +305,9 @@ describe("EnergyPlanner", () => {
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
       currentDate: new Date().toISOString().split("T")[0],
       dailyCapacity: { physical: 0, social: 0, executive: 0 },
+      oneOffActivities: [],
+      repeatingActivities: [],
+      capacityReadings: [],
     });
     render(<EnergyPlanner />);
 
