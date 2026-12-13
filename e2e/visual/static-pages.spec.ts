@@ -13,6 +13,7 @@ const ROUTES = [
   { name: "project-one-anthem", path: "/projects/one-anthem" },
   { name: "project-windtp", path: "/projects/windtp" },
   { name: "sound-check", path: "/sound-check" },
+  { name: "privacy", path: "/privacy" },
 ] as const;
 
 for (const { name, path } of ROUTES) {
