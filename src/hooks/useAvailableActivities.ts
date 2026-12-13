@@ -1,11 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Activity } from "@/lib/energy-planner/schema";
+import type { Activity, DayPlan } from "@/lib/energy-planner/schema";
+import { lastDueDateBefore, projectedInstanceId } from "./dayPlanUtils";
 import { fetchDayPlanForDate, getAllStoredDates } from "./utils";
 
+export interface UncompletedActivity {
+  activity: Activity;
+  instanceId: string;
+  fromDate: string;
+  /** A missed repeat that carries over, rather than a left-undone one-off */
+  carriedOver?: boolean;
+}
+
 interface OneOffPlanningState {
-  uncompleted: { activity: Activity; instanceId: string; fromDate: string }[];
+  uncompleted: UncompletedActivity[];
   /** Source activity IDs with a concrete instance in any day plan */
   scheduledOneOffIds: Set<string>;
   /** Source activity IDs whose instance is marked completed in any day plan */
@@ -44,6 +53,31 @@ function processInstance(
   }
 }
 
+// A repeat set to carry over was missed if its last due day before today
+// has neither a completed instance nor a skip (moving it off records a skip)
+function findCarriedOver(
+  activity: Activity,
+  today: string,
+  planByDate: Map<string, DayPlan | null>,
+): UncompletedActivity | undefined {
+  if (!activity.repeatConfig?.carryOver) return undefined;
+  const dueDate = lastDueDateBefore(activity, today);
+  if (!dueDate) return undefined;
+  const plan = planByDate.get(dueDate);
+  const handled =
+    plan?.skippedSourceActivityIds?.includes(activity.id) ||
+    plan?.plannedInstances.some(
+      (i) => i.sourceActivityId === activity.id && i.completed,
+    );
+  if (handled) return undefined;
+  return {
+    activity,
+    instanceId: projectedInstanceId(activity.id, dueDate),
+    fromDate: dueDate,
+    carriedOver: true,
+  };
+}
+
 async function fetchOneOffPlanningState(
   today: string,
   activityMap: Map<string, Activity>,
@@ -67,6 +101,12 @@ async function fetchOneOffPlanningState(
     for (const instance of dayPlan.plannedInstances) {
       processInstance(instance, date, today, activityMap, state);
     }
+  }
+
+  const planByDate = new Map(storedDates.map((d, i) => [d, dayPlans[i]]));
+  for (const activity of activityMap.values()) {
+    const carried = findCarriedOver(activity, today, planByDate);
+    if (carried) state.uncompleted.push(carried);
   }
 
   return state;

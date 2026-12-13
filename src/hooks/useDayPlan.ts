@@ -9,7 +9,7 @@ import type {
   PlannedInstance,
   ResolvedActivity,
 } from "@/lib/energy-planner/schema";
-import { mergeInstancesWithOrder } from "./dayPlanUtils";
+import { calculateNextDueDate, mergeInstancesWithOrder } from "./dayPlanUtils";
 import { useProjectedActivities } from "./useProjectedActivities";
 import {
   createEmptyDayPlan,
@@ -53,6 +53,38 @@ async function appendNewInstanceToDatePlan(
     ...targetPlan,
     plannedInstances: [...targetPlan.plannedInstances, newInstance],
   });
+}
+
+function markCompleted(
+  plan: DayPlan,
+  activity: Activity,
+  existing: PlannedInstance | undefined,
+): DayPlan {
+  if (existing) {
+    return {
+      ...plan,
+      plannedInstances: plan.plannedInstances.map((i) =>
+        i === existing ? { ...i, completed: true } : i,
+      ),
+    };
+  }
+  const instance: PlannedInstance = {
+    id: uuidv4(),
+    sourceActivityId: activity.id,
+    zoneId: activity.repeatConfig?.defaultZoneId,
+    completed: true,
+  };
+  return { ...plan, plannedInstances: [...plan.plannedInstances, instance] };
+}
+
+function markSkipped(plan: DayPlan, sourceActivityId: string): DayPlan {
+  return {
+    ...plan,
+    skippedSourceActivityIds: [
+      ...(plan.skippedSourceActivityIds ?? []),
+      sourceActivityId,
+    ],
+  };
 }
 
 export interface MoveOptions {
@@ -343,6 +375,57 @@ export function useDayPlan(
     [currentDate, removeFromPlan],
   );
 
+  // Deals with a missed repeat that carries over. Each choice settles its due
+  // day (completed, or skipped when moved to today or skipped), and the
+  // schedule carries on from that day as if it had been dealt with on time.
+  const resolveCarriedOver = useCallback(
+    async (
+      activity: Activity,
+      dueDate: string,
+      action: "complete" | "moveToToday" | "skip",
+    ) => {
+      const duePlan =
+        (await fetchDayPlanForDate(dueDate)) || createEmptyDayPlan(dueDate);
+      const existing = duePlan.plannedInstances.find(
+        (i) => i.sourceActivityId === activity.id,
+      );
+      await saveDayPlanForDate(
+        dueDate,
+        action === "complete"
+          ? markCompleted(duePlan, activity, existing)
+          : markSkipped(duePlan, activity.id),
+      );
+
+      if (action === "moveToToday") {
+        const instance: PlannedInstance = {
+          id: uuidv4(),
+          sourceActivityId: activity.id,
+          zoneId: existing?.zoneId ?? activity.repeatConfig?.defaultZoneId,
+          completed: false,
+        };
+        const today = getTodayDateString();
+        if (currentDate === today) {
+          setBasePlan((prev) => appendInstanceIfAbsent(prev, instance));
+        } else {
+          await appendNewInstanceToDatePlan(today, instance);
+        }
+      }
+
+      const config = activity.repeatConfig;
+      if (config?.nextDueDate && config.nextDueDate <= dueDate) {
+        onUpdateActivityRef.current?.({
+          ...activity,
+          repeatConfig: {
+            ...config,
+            nextDueDate: calculateNextDueDate(dueDate, config),
+          },
+        });
+      }
+      storeDayPlanVersion((v) => v + 1);
+    },
+    [currentDate],
+  );
+
   const repeatingActivitiesRef = useRef(repeatingActivities);
   repeatingActivitiesRef.current = repeatingActivities;
 
@@ -490,6 +573,7 @@ export function useDayPlan(
     moveActivityToToday,
     moveActivityToUnplanned,
     moveActivityToDate,
+    resolveCarriedOver,
     reorderPlannedActivities: reorderPlannedActivitiesWithIds,
     assignActivityToZone,
     deleteFromPlan,

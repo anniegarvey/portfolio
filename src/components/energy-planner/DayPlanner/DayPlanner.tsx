@@ -27,6 +27,7 @@ import { AvailableActivitiesModal } from "../AvailableActivitiesModal";
 import { CapacityRecheck } from "../CapacityRecheck";
 import { DateSelector } from "../DateSelector";
 import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
+import { InstallTip } from "../InstallTip";
 import { JotBox } from "../JotBox";
 import { RestorativeNudge } from "../RestorativeNudge";
 import { ZoneManagerModal } from "../ZoneManagerModal";
@@ -323,6 +324,8 @@ export function DayPlanner({
       </Header>
 
       <JotBox inputRef={jotBoxRef} />
+
+      <InstallTip />
 
       <EnergyUsageTable
         dailyCapacity={dailyCapacity}
