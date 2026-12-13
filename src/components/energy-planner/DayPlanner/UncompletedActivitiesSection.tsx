@@ -13,7 +13,13 @@ export function UncompletedActivitiesSection({
 
   return (
     <Section data-testid="uncompleted-activities">
-      <Heading>Uncompleted Activities ({activities.length})</Heading>
+      <Heading>
+        Still waiting from earlier days, no rush ({activities.length})
+      </Heading>
+      <Hint>
+        Complete it if you did it, move it to today, or unplan it to keep it for
+        another day.
+      </Hint>
       <List>
         {activities.map(({ activity, instanceId, fromDate }) => (
           <UncompletedActivityCard
@@ -40,6 +46,12 @@ const Heading = styled.h3`
   color: light-dark(var(--color-orange-900), var(--color-orange-100));
   margin-bottom: 12px;
   font-size: 0.95rem;
+`;
+
+const Hint = styled.p`
+  color: light-dark(var(--color-orange-900), var(--color-orange-100));
+  font-size: 0.85rem;
+  margin: -6px 0 12px;
 `;
 
 const List = styled.div`

@@ -64,9 +64,6 @@ describe("ActivityForm", () => {
     fireEvent.change(screen.getByLabelText(/Start Difficulty/i), {
       target: { value: "8" },
     });
-    fireEvent.change(screen.getByLabelText(/Stop Difficulty/i), {
-      target: { value: "3" },
-    });
     fireEvent.click(screen.getByLabelText(/Restorative/i)); // Toggle checkbox
 
     // Submit
@@ -85,7 +82,7 @@ describe("ActivityForm", () => {
             energyCost: { physical: 50, social: 0, executive: 0 },
             factors: {
               initiationDifficulty: 8,
-              terminationDifficulty: 3,
+              terminationDifficulty: 0,
               isRestorative: true,
             },
           }),

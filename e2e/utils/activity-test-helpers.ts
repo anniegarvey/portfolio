@@ -79,9 +79,6 @@ export async function fillActivityForm(modal: Locator, activity: ActivityData) {
   await modal
     .getByLabel("Start Difficulty (0-10)")
     .fill(activity.startDifficulty);
-  await modal
-    .getByLabel("Stop Difficulty (0-10)")
-    .fill(activity.stopDifficulty);
 
   if (activity.isRestorative) {
     await modal.getByLabel("Restorative?").check();
