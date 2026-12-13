@@ -48,7 +48,7 @@ export function useEnergyPlannerState() {
     addActivityToDayPlan,
     removeFromPlan: removeFromPlanBase,
     toggleActivityCompletion,
-    markActivityCompleteOnDate,
+    markActivityCompleteOnDate: markActivityCompleteOnDateBase,
     moveActivityToToday: moveActivityToTodayBase,
     moveActivityToUnplanned: moveActivityToUnplannedBase,
     reorderPlannedActivities,
@@ -57,6 +57,7 @@ export function useEnergyPlannerState() {
     resolveActivities,
     moveActivityToDate: moveActivityToDateBase,
     skipActivity: skipActivityBase,
+    resolveCarriedOver,
   } = useDayPlan(repeatingActivities, updateActivityBase);
 
   const {
@@ -144,8 +145,36 @@ export function useEnergyPlannerState() {
     ],
   );
 
+  const carriedOverItem = useCallback(
+    (instanceId: string) =>
+      uncompletedActivities.find(
+        (u) => u.carriedOver && u.instanceId === instanceId,
+      ),
+    [uncompletedActivities],
+  );
+
+  const markActivityCompleteOnDate = useCallback(
+    async (instanceId: string, date: string) => {
+      const carried = carriedOverItem(instanceId);
+      if (carried) {
+        await resolveCarriedOver(carried.activity, date, "complete");
+        return;
+      }
+      await markActivityCompleteOnDateBase(instanceId, date);
+    },
+    [carriedOverItem, resolveCarriedOver, markActivityCompleteOnDateBase],
+  );
+
   const moveActivityToUnplanned = useCallback(
     async (instanceId: string, fromDate: string) => {
+      // For a missed repeat, "unplan" skips it until it is next due
+      const carried = carriedOverItem(instanceId);
+      if (carried) {
+        await resolveCarriedOver(carried.activity, fromDate, "skip");
+        recordPutOff(carried.activity.id, fromDate);
+        return;
+      }
+
       let sourceActivityId: string | undefined;
 
       if (fromDate === currentDate) {
@@ -176,6 +205,8 @@ export function useEnergyPlannerState() {
       }
     },
     [
+      carriedOverItem,
+      resolveCarriedOver,
       moveActivityToUnplannedBase,
       uncompletedActivities,
       dayPlan.plannedInstances,
@@ -219,13 +250,22 @@ export function useEnergyPlannerState() {
   // Bringing a left-undone activity forward from a past day puts it off
   const moveActivityToToday = useCallback(
     async (instanceId: string, fromDate: string) => {
-      const sourceActivityId = uncompletedActivities.find(
+      const item = uncompletedActivities.find(
         (u) => u.instanceId === instanceId,
-      )?.activity.id;
-      await moveActivityToTodayBase(instanceId, fromDate);
-      if (sourceActivityId) recordPutOff(sourceActivityId, fromDate);
+      );
+      if (item?.carriedOver) {
+        await resolveCarriedOver(item.activity, fromDate, "moveToToday");
+      } else {
+        await moveActivityToTodayBase(instanceId, fromDate);
+      }
+      if (item) recordPutOff(item.activity.id, fromDate);
     },
-    [uncompletedActivities, moveActivityToTodayBase, recordPutOff],
+    [
+      uncompletedActivities,
+      resolveCarriedOver,
+      moveActivityToTodayBase,
+      recordPutOff,
+    ],
   );
 
   const { settings: hardToStartSettings, setSettings: setHardToStartSettings } =

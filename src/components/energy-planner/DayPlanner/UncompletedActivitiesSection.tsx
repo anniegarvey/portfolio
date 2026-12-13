@@ -1,9 +1,9 @@
 import { styled } from "next-yak";
-import type { Activity } from "../../../lib/energy-planner/schema";
+import type { UncompletedActivity } from "@/hooks/useAvailableActivities";
 import { UncompletedActivityCard } from "../UncompletedActivityCard";
 
 interface UncompletedActivitiesSectionProps {
-  activities: { activity: Activity; instanceId: string; fromDate: string }[];
+  activities: UncompletedActivity[];
 }
 
 export function UncompletedActivitiesSection({
@@ -15,9 +15,10 @@ export function UncompletedActivitiesSection({
     <Section data-testid="uncompleted-activities">
       <Heading>Uncompleted Activities ({activities.length})</Heading>
       <List>
-        {activities.map(({ activity, instanceId, fromDate }) => (
+        {activities.map(({ activity, instanceId, fromDate, carriedOver }) => (
           <UncompletedActivityCard
             activity={activity}
+            carriedOver={carriedOver}
             fromDate={fromDate}
             instanceId={instanceId}
             key={`${instanceId}-${fromDate}`}
