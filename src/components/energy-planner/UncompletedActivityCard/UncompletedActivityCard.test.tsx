@@ -140,6 +140,22 @@ describe("UncompletedActivityCard", () => {
     expect(screen.getByLabelText("Return to unplanned")).toBeInTheDocument();
   });
 
+  it("offers Skip instead of Unplan for a missed repeat", () => {
+    render(
+      <Wrapper>
+        <UncompletedActivityCard
+          activity={mockActivity}
+          carriedOver
+          fromDate="2026-01-13"
+          instanceId="instance-test-1"
+        />
+      </Wrapper>,
+    );
+
+    expect(screen.getByLabelText("Skip this time")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Return to unplanned")).toBeNull();
+  });
+
   it("handles Complete button click", async () => {
     const user = userEvent.setup();
 

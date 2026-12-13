@@ -279,4 +279,69 @@ describe("useAvailableActivities", () => {
       expect(result.current.availableActivities).toHaveLength(1);
     });
   });
+
+  describe("carried-over repeats", () => {
+    const weeklyCarry = (carryOver = true): Activity => ({
+      ...makeOneOff("w1", "Water plants"),
+      repeatConfig: {
+        frequency: 1,
+        unit: "weeks",
+        nextDueDate: "2026-01-12",
+        carryOver,
+      },
+    });
+    const render = (activity: Activity) =>
+      renderHook(() =>
+        useAvailableActivities(
+          defaultOptions([], new Map([[activity.id, activity]])),
+        ),
+      );
+
+    it("lists a missed repeat that carries over, from its due day", async () => {
+      const { result } = render(weeklyCarry());
+
+      await waitFor(() =>
+        expect(result.current.uncompletedActivities).toEqual([
+          expect.objectContaining({
+            fromDate: "2026-01-12",
+            carriedOver: true,
+          }),
+        ]),
+      );
+    });
+
+    it("leaves out a missed repeat that doesn't carry over", async () => {
+      const { result } = render(weeklyCarry(false));
+
+      await waitFor(() =>
+        expect(result.current.planningStateLoaded).toBe(true),
+      );
+      expect(result.current.uncompletedActivities).toEqual([]);
+    });
+
+    it.each([
+      [
+        "completed on its day",
+        {
+          plannedInstances: [
+            { id: "i1", sourceActivityId: "w1", completed: true },
+          ],
+        },
+      ],
+      ["skipped or moved", { skippedSourceActivityIds: ["w1"] }],
+    ])("leaves it out when it was %s", async (_label, plan) => {
+      await saveDayPlanForDate("2026-01-12", {
+        date: "2026-01-12",
+        plannedInstances: [],
+        dailyCapacity: defaultCapacity,
+        ...plan,
+      });
+      const { result } = render(weeklyCarry());
+
+      await waitFor(() =>
+        expect(result.current.planningStateLoaded).toBe(true),
+      );
+      expect(result.current.uncompletedActivities).toEqual([]);
+    });
+  });
 });

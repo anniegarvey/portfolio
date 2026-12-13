@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, use } from "react";
+import type { UncompletedActivity } from "@/hooks/useAvailableActivities";
 import { useEnergyPlannerState } from "@/hooks/useEnergyPlannerState";
 import type {
   Activity,
@@ -43,11 +44,7 @@ interface EnergyPlannerContextType {
   moveActivityToDate: (instanceId: string, targetDate: string) => void;
   energyUsage: EnergyCost;
   capacityWarnings: string[];
-  uncompletedActivities: {
-    activity: Activity;
-    instanceId: string;
-    fromDate: string;
-  }[];
+  uncompletedActivities: UncompletedActivity[];
   availableActivities: Activity[];
   isLoading: boolean;
   energyTypes: EnergyTypeConfig[];

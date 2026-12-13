@@ -646,6 +646,101 @@ describe("useEnergyPlannerState", () => {
     });
   });
 
+  describe("a missed repeat that carries over", () => {
+    const yesterday = getPreviousDay(getTodayDateString());
+    const nextWeek = (() => {
+      let d = yesterday;
+      for (let i = 0; i < 7; i++) d = getNextDay(d);
+      return d;
+    })();
+
+    async function seedMissed() {
+      // Weekly, due yesterday and not done
+      const activity: Activity = {
+        id: "33333333-3333-4333-8333-333333333333",
+        title: "Water plants",
+        energyCost: { physical: 2, social: 0, executive: 1 },
+        factors: {
+          initiationDifficulty: 1,
+          terminationDifficulty: 1,
+          isRestorative: false,
+        },
+        createdAt: new Date(),
+        repeatConfig: {
+          frequency: 1,
+          unit: "weeks",
+          nextDueDate: yesterday,
+          carryOver: true,
+        },
+      };
+      await storageMock.storeActivities([activity]);
+      const { result } = renderHook(() => useEnergyPlannerState());
+      await waitFor(() => {
+        expect(result.current.isLoading).toBe(false);
+        expect(result.current.uncompletedActivities).toHaveLength(1);
+      });
+      return result;
+    }
+
+    it("shows under uncompleted activities from the day it was due", async () => {
+      const result = await seedMissed();
+      expect(result.current.uncompletedActivities[0]).toMatchObject({
+        fromDate: yesterday,
+        carriedOver: true,
+      });
+    });
+
+    it("completing it late keeps the original schedule", async () => {
+      const result = await seedMissed();
+      const { instanceId, fromDate } = result.current.uncompletedActivities[0];
+
+      await act(async () => {
+        await result.current.markActivityCompleteOnDate(instanceId, fromDate);
+      });
+
+      await waitFor(() =>
+        expect(result.current.uncompletedActivities).toHaveLength(0),
+      );
+      const [plants] = result.current.repeatingActivities;
+      expect(plants.repeatConfig?.nextDueDate).toBe(nextWeek);
+      expect(plants.putOffDates).toBeUndefined();
+    });
+
+    it("moving it to today plans it today and records the put-off day", async () => {
+      const result = await seedMissed();
+      const { instanceId, fromDate } = result.current.uncompletedActivities[0];
+
+      await act(async () => {
+        await result.current.moveActivityToToday(instanceId, fromDate);
+      });
+
+      await waitFor(() => {
+        expect(result.current.uncompletedActivities).toHaveLength(0);
+        expect(result.current.dayPlan.plannedInstances).toHaveLength(1);
+      });
+      const [plants] = result.current.repeatingActivities;
+      expect(plants.repeatConfig?.nextDueDate).toBe(nextWeek);
+      expect(plants.putOffDates).toEqual([yesterday]);
+    });
+
+    it("skipping it drops it until it is next due", async () => {
+      const result = await seedMissed();
+      const { instanceId, fromDate } = result.current.uncompletedActivities[0];
+
+      await act(async () => {
+        await result.current.moveActivityToUnplanned(instanceId, fromDate);
+      });
+
+      await waitFor(() =>
+        expect(result.current.uncompletedActivities).toHaveLength(0),
+      );
+      expect(result.current.dayPlan.plannedInstances).toHaveLength(0);
+      const [plants] = result.current.repeatingActivities;
+      expect(plants.repeatConfig?.nextDueDate).toBe(nextWeek);
+      expect(plants.putOffDates).toEqual([yesterday]);
+    });
+  });
+
   describe("putting activities off", () => {
     const factors = {
       initiationDifficulty: 1,

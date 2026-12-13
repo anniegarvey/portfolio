@@ -75,6 +75,9 @@ The list of every **Idea** under the zones on today's and future day plans, show
 **Uncompleted activity**
 A one-off activity that was planned on a past date but never marked complete. Surfaced across all stored day plans by `fetchOneOffPlanningState`.
 
+**Carried-over repeat**
+A **Repeating activity** with `repeatConfig.carryOver` whose last due day before today has no completed instance and no skip. It shows with the **Uncompleted activities** from that day, and completing, moving to today or skipping it settles that day, so the schedule carries on unchanged.
+
 **Reminder**
 An optional time of day (`reminderTime`) set on an **Activity**. On any day the activity is planned (concrete or projected) and not yet completed or skipped, a notification is sent at that time, at most once per activity per day and not more than an hour late. While the planner is open the page sends it itself. On a device subscribed to push, the planner also hands the server its upcoming reminders (as fixed times, for the next 30 days), and a scheduled job sends them while the planner is closed; reopening the planner refreshes that list.
 

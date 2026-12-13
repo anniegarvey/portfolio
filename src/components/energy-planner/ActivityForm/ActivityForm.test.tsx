@@ -390,6 +390,31 @@ describe("ActivityForm", () => {
     });
   });
 
+  it("saves whether a missed repeat carries over", async () => {
+    render(<ActivityForm />, { wrapper });
+
+    expect(screen.queryByLabelText(/Carry over if missed/i)).toBeNull();
+    fireEvent.click(screen.getByLabelText(/Repeat this activity/i));
+    fireEvent.click(await screen.findByLabelText(/Carry over if missed/i));
+    fireEvent.change(screen.getByPlaceholderText(/Do Laundry/i), {
+      target: { value: "Water plants" },
+    });
+    const submit = screen.getByRole("button", { name: /Add Activity/i });
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
+
+    await waitFor(() => {
+      expect(storageMock.storeActivities).toHaveBeenCalledWith(
+        expect.arrayContaining([
+          expect.objectContaining({
+            title: "Water plants",
+            repeatConfig: expect.objectContaining({ carryOver: true }),
+          }),
+        ]),
+      );
+    });
+  });
+
   const seedActivity: Activity = {
     id: "seed-1",
     createdAt: new Date("2024-01-01"),
