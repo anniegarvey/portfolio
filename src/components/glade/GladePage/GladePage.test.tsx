@@ -66,6 +66,7 @@ beforeEach(() => {
     points: 0,
     spendPoints: vi.fn().mockReturnValue(false),
     awardPoints: vi.fn(),
+    lastAward: null,
   });
   mockGlade();
 });
@@ -162,6 +163,7 @@ describe("GladePage inviting a visitor", () => {
       points: 500,
       spendPoints: vi.fn().mockReturnValue(true),
       awardPoints: vi.fn(),
+      lastAward: null,
     });
     const inviteVisitor = vi.fn();
     mockGlade({ inviteVisitor });

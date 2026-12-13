@@ -125,10 +125,22 @@ function Particle({
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
+/** The latest award, for the points toast. */
+export interface PointsAward {
+  /** Counts up with each award, so two equal awards in a row still differ. */
+  id: number;
+  /** Points earned, after the restart multiplier. */
+  amount: number;
+  /** What earned them, finishing "for …", such as `for finishing "Walk"`. */
+  reason?: string;
+  multiplier: number;
+}
+
 export interface PointsContextType {
   points: number;
-  awardPoints: (amount: number, rect: DOMRect) => void;
+  awardPoints: (amount: number, rect: DOMRect, reason?: string) => void;
   spendPoints: (amount: number) => boolean;
+  lastAward: PointsAward | null;
 }
 
 const PointsContext = createContext<PointsContextType | undefined>(undefined);
@@ -139,6 +151,7 @@ export function PointsProvider({ children }: { children: ReactNode }) {
   const [points, setPoints] = useState(0);
   const [particles, setParticles] = useState<ParticleData[]>([]);
   const [mounted, setMounted] = useState(false);
+  const [lastAward, setLastAward] = useState<PointsAward | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -179,63 +192,75 @@ export function PointsProvider({ children }: { children: ReactNode }) {
 
   // Every award is scaled by the restart multiplier, read fresh each time so
   // a restart in another tab or game counts straight away (ADR 0009).
-  const awardPoints = useCallback((baseAmount: number, rect: DOMRect) => {
-    if (typeof window === "undefined") return;
-    const amount = multiplyAward(baseAmount, loadPointsMultiplier());
-    localStorage.setItem(LAST_ACTIVE_DATE_KEY, getTodayDateString());
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+  const awardPoints = useCallback(
+    (baseAmount: number, rect: DOMRect, reason?: string) => {
+      if (typeof window === "undefined") return;
+      const multiplier = loadPointsMultiplier();
+      const amount = multiplyAward(baseAmount, multiplier);
+      localStorage.setItem(LAST_ACTIVE_DATE_KEY, getTodayDateString());
+      setLastAward((prev) => ({
+        id: (prev?.id ?? 0) + 1,
+        amount,
+        reason,
+        multiplier,
+      }));
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
 
-    // Skip animation for users who prefer reduced motion — just add points
-    if (
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setPoints((pts) => {
-        const next = pts + amount;
-        localStorage.setItem(POINTS_STORAGE_KEY, String(next));
-        return next;
-      });
-      return;
-    }
+      // Skip animation for users who prefer reduced motion — just add points
+      if (
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        setPoints((pts) => {
+          const next = pts + amount;
+          localStorage.setItem(POINTS_STORAGE_KEY, String(next));
+          return next;
+        });
+        return;
+      }
 
-    playCollectSound();
+      playCollectSound();
 
-    const particleCount = Math.min(amount, MAX_PARTICLE_COUNT);
-    // Stagger window scales from 0 (1 particle) up to MAX_STAGGER_MS (MAX_PARTICLE_COUNT),
-    // with ~50ms per particle so small rewards feel snappy and large ones feel full.
-    const staggerWindow = Math.min((particleCount - 1) * 50, MAX_STAGGER_MS);
+      const particleCount = Math.min(amount, MAX_PARTICLE_COUNT);
+      // Stagger window scales from 0 (1 particle) up to MAX_STAGGER_MS (MAX_PARTICLE_COUNT),
+      // with ~50ms per particle so small rewards feel snappy and large ones feel full.
+      const staggerWindow = Math.min((particleCount - 1) * 50, MAX_STAGGER_MS);
 
-    const newParticles: ParticleData[] = Array.from(
-      { length: particleCount },
-      (_, i) => {
-        const angle =
-          (i / particleCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
-        const radius = BURST_RADIUS * (0.55 + Math.random() * 0.6);
-        // Each particle carries 1 point; the last carries any remainder
-        const particleAmount =
-          i === particleCount - 1 ? amount - (particleCount - 1) : 1;
-        const flyDelay =
-          particleCount > 1
-            ? Math.round((i / (particleCount - 1)) * staggerWindow)
-            : 0;
-        return {
-          id: `p-${++particleSeq}`,
-          originX: x,
-          originY: y,
-          burstDx: Math.cos(angle) * radius,
-          burstDy: Math.sin(angle) * radius,
-          amount: particleAmount,
-          flyDelay,
-        };
-      },
-    );
+      const newParticles: ParticleData[] = Array.from(
+        { length: particleCount },
+        (_, i) => {
+          const angle =
+            (i / particleCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
+          const radius = BURST_RADIUS * (0.55 + Math.random() * 0.6);
+          // Each particle carries 1 point; the last carries any remainder
+          const particleAmount =
+            i === particleCount - 1 ? amount - (particleCount - 1) : 1;
+          const flyDelay =
+            particleCount > 1
+              ? Math.round((i / (particleCount - 1)) * staggerWindow)
+              : 0;
+          return {
+            id: `p-${++particleSeq}`,
+            originX: x,
+            originY: y,
+            burstDx: Math.cos(angle) * radius,
+            burstDy: Math.sin(angle) * radius,
+            amount: particleAmount,
+            flyDelay,
+          };
+        },
+      );
 
-    setParticles((prev) => [...prev, ...newParticles]);
-  }, []);
+      setParticles((prev) => [...prev, ...newParticles]);
+    },
+    [],
+  );
 
   return (
-    <PointsContext.Provider value={{ points, awardPoints, spendPoints }}>
+    <PointsContext.Provider
+      value={{ points, awardPoints, spendPoints, lastAward }}
+    >
       {children}
       {mounted && particles.length > 0
         ? createPortal(

@@ -4,6 +4,7 @@ import {
   test,
   violationFingerprints,
 } from "../utils/accessibility-test";
+import { gameStatus } from "../utils/game-status";
 import { goToMeadowmereWithSeed } from "../utils/seed-meadowmere";
 
 /**
@@ -54,10 +55,8 @@ test.describe("Meadowmere on a phone", () => {
 
     await tapTile(page, 5, 2);
 
-    await expect(page.getByRole("status")).toContainText(
-      "Browse the seed stall",
-    );
-    await expect(page.getByRole("status")).toBeInViewport();
+    await expect(gameStatus(page)).toContainText("Browse the seed stall");
+    await expect(gameStatus(page)).toBeInViewport();
   });
 
   test("has the valley answer for itself when a tap can't land", async ({
@@ -69,10 +68,8 @@ test.describe("Meadowmere on a phone", () => {
     // to do nothing whatsoever — the tile has no button to say otherwise.
     await tapTile(page, 0, 3);
 
-    await expect(page.getByRole("status")).toContainText(
-      "The river runs quick",
-    );
-    await expect(page.getByRole("status")).toBeInViewport();
+    await expect(gameStatus(page)).toContainText("The river runs quick");
+    await expect(gameStatus(page)).toBeInViewport();
   });
 
   test("finds a cat somewhere in the valley and pets it", async ({ page }) => {
@@ -83,8 +80,8 @@ test.describe("Meadowmere on a phone", () => {
     await cat.scrollIntoViewIfNeeded();
     await cat.tap();
 
-    await expect(page.getByRole("status")).toContainText(/cat|Purring|rumble/);
-    await expect(page.getByRole("status")).toBeInViewport();
+    await expect(gameStatus(page)).toContainText(/cat|Purring|rumble/);
+    await expect(gameStatus(page)).toBeInViewport();
   });
 
   test("says why a tap did nothing, where the player can actually see it", async ({
@@ -100,8 +97,8 @@ test.describe("Meadowmere on a phone", () => {
 
     // The answer was in the DOM all along; the bug was that it sat under a map
     // taller than the screen, so it never reached the player.
-    await expect(page.getByRole("status")).toBeInViewport();
-    await expect(page.getByRole("status")).toHaveText(
+    await expect(gameStatus(page)).toBeInViewport();
+    await expect(gameStatus(page)).toHaveText(
       "Plot 1 — bare soil, needs a seed in hand",
     );
   });
@@ -119,9 +116,7 @@ test.describe("Meadowmere on a phone", () => {
     ).toBeVisible();
     // The prompt moves on to what the plot wants next, so a tap visibly landed
     // rather than sitting on the label it was tapped under.
-    await expect(page.getByRole("status")).toHaveText(
-      "Water Parsnip in Plot 1",
-    );
+    await expect(gameStatus(page)).toHaveText("Water Parsnip in Plot 1");
   });
 
   test("reaches the neighbours once the map is scrolled east", async ({

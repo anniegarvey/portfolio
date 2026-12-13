@@ -7,6 +7,7 @@ import { QUERIES } from "@/lib/constants";
 import { formatDateForDisplay } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import type { Activity } from "@/lib/energy-planner/schema";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
 import { EnergyCostBadges } from "../PlannerActivityCard";
 
@@ -33,7 +34,11 @@ export function UncompletedActivityCard({
       (sum, cost) => sum + cost,
       0,
     );
-    awardPoints(3 + energySum, e.currentTarget.getBoundingClientRect());
+    awardPoints(
+      POINTS_FOR.finishingActivity + energySum,
+      e.currentTarget.getBoundingClientRect(),
+      `for finishing "${activity.title}"`,
+    );
     markActivityCompleteOnDate(instanceId, fromDate);
   };
 

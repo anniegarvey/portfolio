@@ -11,6 +11,7 @@ import {
   recheckDueAt,
 } from "@/lib/energy-planner/capacityReadings";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
 
 interface CapacityRecheckProps {
@@ -81,7 +82,11 @@ export function CapacityRecheck({ onRecheck }: CapacityRecheckProps) {
           intent="secondary"
           onClick={(e) => {
             recordCapacityReading(dailyCapacity);
-            awardPoints(3, e.currentTarget.getBoundingClientRect());
+            awardPoints(
+              POINTS_FOR.checkingEnergy,
+              e.currentTarget.getBoundingClientRect(),
+              "for checking in on your energy",
+            );
           }}
           size="sm"
           variant="outline"

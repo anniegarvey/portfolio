@@ -19,6 +19,17 @@ interface ToggletipProps {
   align?: "center" | "start";
   /** Trigger button size. "md" by default. */
   size?: "sm" | "md";
+  /**
+   * Draws a custom trigger in place of the labelled button. Spread the props
+   * onto a <button>.
+   */
+  trigger?: (props: TriggerProps) => React.ReactNode;
+}
+
+interface TriggerProps {
+  "aria-controls": string;
+  "aria-expanded": boolean;
+  onClick: () => void;
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -29,6 +40,7 @@ export function Toggletip({
   icon = <Info aria-hidden size={16} />,
   align = "center",
   size = "md",
+  trigger,
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -84,17 +96,25 @@ export function Toggletip({
 
   return (
     <Wrapper ref={wrapperRef}>
-      <Button
-        aria-controls={id}
-        aria-expanded={open}
-        intent="secondary"
-        leftIcon={icon}
-        onClick={() => setOpen((v) => !v)}
-        size={size}
-        variant="outline"
-      >
-        {label}
-      </Button>
+      {trigger ? (
+        trigger({
+          "aria-controls": id,
+          "aria-expanded": open,
+          onClick: () => setOpen((v) => !v),
+        })
+      ) : (
+        <Button
+          aria-controls={id}
+          aria-expanded={open}
+          intent="secondary"
+          leftIcon={icon}
+          onClick={() => setOpen((v) => !v)}
+          size={size}
+          variant="outline"
+        >
+          {label}
+        </Button>
+      )}
       <Popover
         data-align={align}
         hidden={!open}
