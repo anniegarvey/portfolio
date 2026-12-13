@@ -20,6 +20,7 @@ import {
   SLIDER_START_KEY,
 } from "@/lib/energy-planner/preferences";
 import type { EnergyCost } from "@/lib/energy-planner/schema";
+import { POINTS_FOR } from "@/lib/points/awards";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import { usePoints } from "../../../lib/points/context";
 import { Modal } from "../../Modal";
@@ -137,7 +138,13 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
   const handleSave = (rect: DOMRect) => {
     if (mode === "plan") setDailyCapacity(draft);
     else recordCapacityReading(draft, changedBy);
-    awardPoints(3, rect);
+    awardPoints(
+      POINTS_FOR.checkingEnergy,
+      rect,
+      mode === "plan"
+        ? "for setting your energy"
+        : "for checking in on your energy",
+    );
     onClose();
   };
 

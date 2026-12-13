@@ -3,6 +3,7 @@ import { Lexend, Tangerine } from "next/font/google";
 import "./globals.css";
 
 import { Navigation } from "@/components/Navigation";
+import { PointsToast } from "@/components/PointsToast";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { PointsProvider } from "@/lib/points/context";
@@ -90,6 +91,7 @@ export default function RootLayout({
           <PointsProvider>
             <Navigation />
             {children}
+            <PointsToast />
           </PointsProvider>
         </ThemeProvider>
       </body>

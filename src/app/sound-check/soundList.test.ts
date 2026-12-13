@@ -40,4 +40,17 @@ describe("SOUND_GROUPS", () => {
     }
     vi.unstubAllGlobals();
   });
+
+  it("plays a reward's coins landing one after another, without throwing", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", undefined);
+    const landings = SOUND_GROUPS.flatMap((g) => g.sounds).filter((s) =>
+      /^\+\d+ lands$/.test(s.label),
+    );
+    expect(landings.map((s) => s.label)).toEqual(["+6 lands", "+40 lands"]);
+    for (const sound of landings) sound.play();
+    expect(() => vi.runAllTimers()).not.toThrow();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 });
