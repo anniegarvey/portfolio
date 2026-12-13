@@ -19,6 +19,15 @@ describe("Toggletip", () => {
     expect(screen.getByRole("button", { name: "About" })).toBeInTheDocument();
   });
 
+  it("can show only its icon, keeping the label as the button's name", async () => {
+    const user = userEvent.setup();
+    render(<Toggletip content={CONTENT} iconOnly label="About Social" />);
+    const trigger = screen.getByRole("button", { name: "About Social" });
+    expect(trigger).not.toHaveTextContent("About Social");
+    await user.click(trigger);
+    expect(screen.getByText(CONTENT)).toBeVisible();
+  });
+
   it("hides the popover by default", () => {
     render(<Toggletip content={CONTENT} />);
     expect(screen.getByRole("status", { hidden: true })).not.toBeVisible();

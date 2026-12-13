@@ -57,7 +57,7 @@ describe("ActivityForm", () => {
       target: { value: "My detailed description" },
     });
 
-    const physInput = screen.getByLabelText(/Physical/i);
+    const physInput = screen.getByLabelText("Physical");
     fireEvent.change(physInput, { target: { value: "50" } });
 
     // Fill Factors

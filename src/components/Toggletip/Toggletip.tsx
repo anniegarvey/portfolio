@@ -19,6 +19,8 @@ interface ToggletipProps {
   align?: "center" | "start";
   /** Trigger button size. "md" by default. */
   size?: "sm" | "md";
+  /** Show only the icon, with the label as the button's accessible name. */
+  iconOnly?: boolean;
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -29,6 +31,7 @@ export function Toggletip({
   icon = <Info aria-hidden size={16} />,
   align = "center",
   size = "md",
+  iconOnly = false,
 }: ToggletipProps) {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -84,17 +87,32 @@ export function Toggletip({
 
   return (
     <Wrapper ref={wrapperRef}>
-      <Button
-        aria-controls={id}
-        aria-expanded={open}
-        intent="secondary"
-        leftIcon={icon}
-        onClick={() => setOpen((v) => !v)}
-        size={size}
-        variant="outline"
-      >
-        {label}
-      </Button>
+      {iconOnly ? (
+        <Button
+          aria-controls={id}
+          aria-expanded={open}
+          aria-label={label}
+          intent="secondary"
+          onClick={() => setOpen((v) => !v)}
+          size="icon"
+          title={label}
+          variant="ghost"
+        >
+          {icon}
+        </Button>
+      ) : (
+        <Button
+          aria-controls={id}
+          aria-expanded={open}
+          intent="secondary"
+          leftIcon={icon}
+          onClick={() => setOpen((v) => !v)}
+          size={size}
+          variant="outline"
+        >
+          {label}
+        </Button>
+      )}
       <Popover
         data-align={align}
         hidden={!open}
