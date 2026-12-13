@@ -1,0 +1,1 @@
+export { InstallTip } from "./InstallTip";
