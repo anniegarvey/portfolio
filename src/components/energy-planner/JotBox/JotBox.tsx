@@ -3,7 +3,9 @@
 import { Lightbulb } from "lucide-react";
 import { styled } from "next-yak";
 import { type RefObject, useEffect, useRef, useState } from "react";
+import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import { JOT_AUTOFOCUS_KEY } from "@/lib/energy-planner/preferences";
 import { isInstalledApp } from "@/lib/energy-planner/utils";
 
 // One field, one key: an idea is saved as a one-off with only a name, and the
@@ -19,11 +21,12 @@ export function JotBox({
   const [saved, setSaved] = useState({ name: "", count: 0 });
   const ownRef = useRef<HTMLInputElement>(null);
   const inputRef = givenRef ?? ownRef;
+  const [autofocus] = useLocalPreference(JOT_AUTOFOCUS_KEY, "on");
 
   // Opening or returning to the installed app (from the home or lock screen)
   // is usually to jot something down, so start there.
   useEffect(() => {
-    if (!isInstalledApp()) return;
+    if (autofocus === "off" || !isInstalledApp()) return;
     const focus = () => inputRef.current?.focus();
     focus();
     // Coming back shouldn't pull focus out of a dialog or another field
@@ -37,7 +40,7 @@ export function JotBox({
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [inputRef]);
+  }, [inputRef, autofocus]);
 
   useEffect(() => {
     if (!saved.name) return;

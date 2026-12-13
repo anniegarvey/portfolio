@@ -1,9 +1,11 @@
 "use client";
 
 import { Check, Settings } from "lucide-react";
+import Link from "next/link";
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
+import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { formatDateForDisplay, isToday } from "@/lib/date";
 import {
   CHANGE_REASONS,
@@ -12,6 +14,11 @@ import {
   MIN_MINUTES_BEFORE_RECHECK,
   RECHECK_AFTER_MINUTES,
 } from "@/lib/energy-planner/capacityReadings";
+import {
+  DEFAULT_SLIDER_START,
+  parseSliderStart,
+  SLIDER_START_KEY,
+} from "@/lib/energy-planner/preferences";
 import type { EnergyCost } from "@/lib/energy-planner/schema";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import { usePoints } from "../../../lib/points/context";
@@ -90,7 +97,21 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
     energyTypes,
   } = useEnergyPlanner();
   const { awardPoints } = usePoints();
-  const [draft, setDraft] = useState<EnergyCost>(dailyCapacity);
+  const [sliderStartSetting] = useLocalPreference(
+    SLIDER_START_KEY,
+    String(DEFAULT_SLIDER_START),
+  );
+  const sliderStart = parseSliderStart(sliderStartSetting);
+  // Before today's first reading, the sliders sit where Settings says. At 0
+  // the draft stays as stored, since saving explicit zeros would count as "no
+  // capacity yet" and reopen the daily prompt
+  const [draft, setDraft] = useState<EnergyCost>(() =>
+    mode === "start" &&
+    sliderStart > 0 &&
+    !Object.values(dailyCapacity).some((v) => v > 0)
+      ? Object.fromEntries(energyTypes.map((t) => [t.id, sliderStart]))
+      : dailyCapacity,
+  );
   const [changedBy, setChangedBy] = useState<string[]>([]);
   const [isManagerOpen, setIsManagerOpen] = useState(false);
   const reasonsTitleId = useId();
@@ -127,7 +148,11 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
           Low is fine. This is a provisional reading, and the planner will offer
           a recheck after your first finished activity or{" "}
           {RECHECK_AFTER_MINUTES} minutes, though not within the first{" "}
-          {MIN_MINUTES_BEFORE_RECHECK}.
+          {MIN_MINUTES_BEFORE_RECHECK}.{" "}
+          {sliderStart === 0
+            ? "The sliders start at 0, so you're not nudged towards a higher number than you feel."
+            : `The sliders start at ${sliderStart}%.`}{" "}
+          <Link href="/energy-planner/settings">Change where they start</Link>
         </Provisional>
       )}
 
@@ -261,6 +286,10 @@ const Provisional = styled.p`
   background-color: light-dark(var(--color-primary-50), oklch(18% 0.03 270));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
   color: light-dark(var(--color-grey-700), var(--color-grey-300));
+
+  a {
+    color: light-dark(var(--color-primary-700), var(--color-primary-300));
+  }
 `;
 
 const Grid = styled.div`

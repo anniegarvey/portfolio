@@ -23,6 +23,7 @@ describe("JotBox", () => {
     // biome-ignore lint/suspicious/noExplicitAny: test mock
     vi.mocked(useEnergyPlanner).mockReturnValue({ addActivity } as any);
     mockInstalledApp(false);
+    localStorage.clear();
   });
 
   afterEach(() => {
@@ -86,6 +87,19 @@ describe("JotBox", () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
     expect(input).toHaveFocus();
+  });
+
+  it("leaves focus alone in the installed app once that's switched off", () => {
+    localStorage.setItem("energy-planner-jot-autofocus", "off");
+    mockInstalledApp(true);
+    render(<JotBox />);
+    const input = screen.getByRole("textbox");
+    expect(input).not.toHaveFocus();
+
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(input).not.toHaveFocus();
   });
 
   it("restarts the saved message when the same idea is saved again", () => {

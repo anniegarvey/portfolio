@@ -11,9 +11,6 @@ vi.mock("@/hooks/useActivityReminders", () => ({
 }));
 
 vi.mock("@/lib/energy-planner/context");
-vi.mock("@/components/energy-planner/DriveBackup", () => ({
-  DriveBackup: () => <div data-testid="drive-backup">DriveBackup</div>,
-}));
 vi.mock("@/components/energy-planner/DateSelector", () => ({
   DateSelector: () => <div data-testid="date-selector">Date Selector</div>,
 }));
@@ -175,7 +172,10 @@ describe("EnergyPlanner", () => {
     render(<EnergyPlanner />);
 
     expect(screen.getByText("Energy Planner")).toBeInTheDocument();
-    expect(screen.getByTestId("drive-backup")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Settings" })).toHaveAttribute(
+      "href",
+      "/energy-planner/settings",
+    );
     expect(screen.getByTestId("day-planner")).toBeInTheDocument();
     expect(
       screen.queryByTestId("energy-capacity-modal"),

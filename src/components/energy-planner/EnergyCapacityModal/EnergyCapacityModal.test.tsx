@@ -28,6 +28,7 @@ describe("EnergyCapacityModal", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
     (useEnergyPlanner as unknown as Mock).mockReturnValue({
       energyTypes: [
         { id: "physical", label: "Physical", color: "#6366f1" },
@@ -54,6 +55,38 @@ describe("EnergyCapacityModal", () => {
     expect(screen.getByText("Social")).toBeInTheDocument();
     expect(screen.getByText("Executive")).toBeInTheDocument();
     expect(screen.queryByText("What changed it?")).not.toBeInTheDocument();
+  });
+
+  test("starts a fresh day's sliders at 0, and says why", () => {
+    (useEnergyPlanner as unknown as Mock).mockReturnValue({
+      ...(useEnergyPlanner as unknown as Mock)(),
+      dailyCapacity: {},
+    });
+    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+
+    for (const slider of screen.getAllByRole("slider")) {
+      expect(slider).toHaveValue("0");
+    }
+    expect(
+      screen.getByText(/not nudged towards a higher number/),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Change where they start" }),
+    ).toHaveAttribute("href", "/energy-planner/settings");
+  });
+
+  test("starts a fresh day's sliders where Settings says", () => {
+    localStorage.setItem("energy-planner-slider-start", "50");
+    (useEnergyPlanner as unknown as Mock).mockReturnValue({
+      ...(useEnergyPlanner as unknown as Mock)(),
+      dailyCapacity: {},
+    });
+    render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
+
+    for (const slider of screen.getAllByRole("slider")) {
+      expect(slider).toHaveValue("50");
+    }
+    expect(screen.getByText(/sliders start at 50%/)).toBeVisible();
   });
 
   test("does not render when closed", () => {
