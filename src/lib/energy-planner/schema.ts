@@ -29,6 +29,7 @@ export const EnergyTypeConfigSchema = z.object({
   // ones fall back to the preset match in capacityReadings.ts
   icon: z.enum(ENERGY_TYPE_ICONS).optional(),
   signals: z.array(z.string()).optional(),
+  description: z.string().optional(),
 });
 
 export type EnergyTypeConfig = z.infer<typeof EnergyTypeConfigSchema>;

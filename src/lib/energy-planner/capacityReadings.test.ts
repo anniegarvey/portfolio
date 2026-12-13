@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  getEnergyTypeDescription,
   getEnergyTypeIcon,
   getSignalQuestions,
   isRecheckDue,
@@ -97,6 +98,36 @@ describe("getEnergyTypeIcon", () => {
 
   test("falls back to a generic icon for a custom type", () => {
     expect(getEnergyTypeIcon(type("creative", "Creative"))).toBe("zap");
+  });
+});
+
+describe("getEnergyTypeDescription", () => {
+  const type = (id: string, label = "x") => ({
+    id,
+    label,
+    color: "#000000",
+    isPreset: false,
+  });
+
+  test("describes each preset type, renamed or not", () => {
+    expect(getEnergyTypeDescription(type("physical"))).toMatch(/^Moving/);
+    expect(getEnergyTypeDescription(type("social"))).toMatch(/^Talking/);
+    expect(
+      getEnergyTypeDescription(type("ef", "Executive Functioning")),
+    ).toMatch(/^Planning, deciding/);
+  });
+
+  test("uses the type's own description once set, even an empty one", () => {
+    expect(
+      getEnergyTypeDescription({ ...type("social"), description: "Mine" }),
+    ).toBe("Mine");
+    expect(
+      getEnergyTypeDescription({ ...type("social"), description: "" }),
+    ).toBe("");
+  });
+
+  test("has nothing to say about a custom type with no description", () => {
+    expect(getEnergyTypeDescription(type("creative", "Creative"))).toBe("");
   });
 });
 

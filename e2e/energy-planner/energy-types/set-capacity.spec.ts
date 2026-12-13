@@ -22,7 +22,7 @@ test.describe("Energy Types - Set Capacity", () => {
 
     // The physical slider in Daily Energy Capacity section
     // Use first() since there may be multiple "Physical" labels in forms
-    const physicalSlider = page.getByLabel("Physical").first();
+    const physicalSlider = page.getByLabel("Physical", { exact: true }).first();
 
     // Set slider value (range inputs accept string values)
     await physicalSlider.fill("50");

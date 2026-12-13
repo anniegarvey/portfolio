@@ -1,6 +1,7 @@
 import { styled } from "next-yak";
 import type { ReasonShift } from "@/lib/energy-planner/energyHistory";
 import type { EnergyTypeConfig } from "@/lib/energy-planner/schema";
+import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { ChartCard, ChartHeader, MetricLabel } from "./chartStyles";
 
 interface ReasonTallyProps {
@@ -36,7 +37,10 @@ export function ReasonTally({ reasons, types }: ReasonTallyProps) {
               <NumHead scope="col">Times</NumHead>
               {types.map((t) => (
                 <th key={t.id} scope="col">
-                  {t.label}
+                  <TypeHead>
+                    <EnergyTypeIcon size={14} type={t} />
+                    {t.label}
+                  </TypeHead>
                 </th>
               ))}
             </tr>
@@ -126,4 +130,10 @@ const Bar = styled.span`
   display: inline-block;
   height: 8px;
   border-radius: 4px;
+`;
+
+const TypeHead = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 `;

@@ -97,13 +97,13 @@ test.describe("Activity Name Suggestions", () => {
     await expect(modal.getByLabel("Activity Name")).toHaveValue(
       mockOneOffActivity.title,
     );
-    await expect(modal.getByLabel("Physical")).toHaveValue(
+    await expect(modal.getByLabel("Physical", { exact: true })).toHaveValue(
       mockOneOffActivity.energyCost.physical.toString(),
     );
-    await expect(modal.getByLabel("Social")).toHaveValue(
+    await expect(modal.getByLabel("Social", { exact: true })).toHaveValue(
       mockOneOffActivity.energyCost.social.toString(),
     );
-    await expect(modal.getByLabel("Executive")).toHaveValue(
+    await expect(modal.getByLabel("Executive", { exact: true })).toHaveValue(
       mockOneOffActivity.energyCost.executive.toString(),
     );
     await expect(modal.getByRole("listbox")).not.toBeVisible();
@@ -124,7 +124,7 @@ test.describe("Activity Name Suggestions", () => {
     await nameInput.press("Enter");
 
     await expect(nameInput).toHaveValue(mockOneOffActivity.title);
-    await expect(modal.getByLabel("Physical")).toHaveValue(
+    await expect(modal.getByLabel("Physical", { exact: true })).toHaveValue(
       mockOneOffActivity.energyCost.physical.toString(),
     );
     await expect(modal.getByRole("listbox")).not.toBeVisible();
@@ -165,13 +165,13 @@ test.describe("Activity Name Suggestions", () => {
 
     // Selecting it should populate with the newer activity's data
     await modal.getByRole("option").click();
-    await expect(modal.getByLabel("Physical")).toHaveValue(
+    await expect(modal.getByLabel("Physical", { exact: true })).toHaveValue(
       newerDuplicateActivity.energyCost.physical.toString(),
     );
-    await expect(modal.getByLabel("Social")).toHaveValue(
+    await expect(modal.getByLabel("Social", { exact: true })).toHaveValue(
       newerDuplicateActivity.energyCost.social.toString(),
     );
-    await expect(modal.getByLabel("Executive")).toHaveValue(
+    await expect(modal.getByLabel("Executive", { exact: true })).toHaveValue(
       newerDuplicateActivity.energyCost.executive.toString(),
     );
   });
