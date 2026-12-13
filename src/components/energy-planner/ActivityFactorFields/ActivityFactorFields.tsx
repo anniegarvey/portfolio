@@ -19,6 +19,7 @@ export function ActivityFactorFields({
       <Field>
         <Label htmlFor={`${idPrefix}-start`}>Start Difficulty (0-10)</Label>
         <NumberInput
+          aria-describedby={`${idPrefix}-start-hint`}
           id={`${idPrefix}-start`}
           max="10"
           min="0"
@@ -35,30 +36,14 @@ export function ActivityFactorFields({
               : factors.initiationDifficulty
           }
         />
-      </Field>
-      <Field>
-        <Label htmlFor={`${idPrefix}-stop`}>Stop Difficulty (0-10)</Label>
-        <NumberInput
-          id={`${idPrefix}-stop`}
-          max="10"
-          min="0"
-          onChange={(e) =>
-            onChange({
-              ...factors,
-              terminationDifficulty: Number(e.target.value),
-            })
-          }
-          type="number"
-          value={
-            factors.terminationDifficulty === 0
-              ? ""
-              : factors.terminationDifficulty
-          }
-        />
+        <Hint id={`${idPrefix}-start-hint`}>
+          6 or more marks it hard to start, with tips to begin.
+        </Hint>
       </Field>
       <Field>
         <CheckboxLabel htmlFor={`${idPrefix}-restorative`}>
           <CheckboxInput
+            aria-describedby={`${idPrefix}-restorative-hint`}
             checked={factors.isRestorative}
             id={`${idPrefix}-restorative`}
             onChange={(e) =>
@@ -68,6 +53,9 @@ export function ActivityFactorFields({
           />
           Restorative?
         </CheckboxLabel>
+        <Hint id={`${idPrefix}-restorative-hint`}>
+          Gives energy back. Suggested when you&apos;re running low.
+        </Hint>
       </Field>
     </Grid>
   );
@@ -89,6 +77,12 @@ const Label = styled.label`
     text-transform: capitalize;
     font-size: 0.875rem;
     font-weight: 500;
+`;
+
+const Hint = styled.p`
+    margin: 0;
+    font-size: 0.75rem;
+    color: light-dark(var(--color-grey-600), var(--color-grey-400));
 `;
 
 const NumberInput = styled.input`
