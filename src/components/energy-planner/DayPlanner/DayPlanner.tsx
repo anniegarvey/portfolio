@@ -10,6 +10,7 @@ import {
   WellnessCheckDone,
 } from "@/components/energy-planner/WellnessCheckCard";
 import { WellnessConfigModal } from "@/components/energy-planner/WellnessConfigModal";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import { QUERIES } from "@/lib/constants";
 import { WellnessCheckContext } from "@/lib/wellness/context";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
@@ -248,9 +249,13 @@ export function DayPlanner({
   // Kept here, not stored, so it survives changing day but not a reload
   const [ideasMinimised, setIdeasMinimised] = useState(false);
 
-  const handleMove = (instanceId: string, date: string) => {
+  const handleMove = (
+    instanceId: string,
+    date: string,
+    options?: MoveOptions,
+  ) => {
     const moved = resolvedActivities.find((r) => r.instance.id === instanceId);
-    moveActivityToDate(instanceId, date);
+    moveActivityToDate(instanceId, date, options);
     setMovedActivity(
       moved && isHardToStart(moved.activity) ? moved.activity : null,
     );

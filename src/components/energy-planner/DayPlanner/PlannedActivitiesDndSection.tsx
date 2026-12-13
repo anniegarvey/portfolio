@@ -12,6 +12,7 @@ import {
 } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { styled } from "next-yak";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import type {
   Activity,
   ResolvedActivity,
@@ -41,7 +42,7 @@ interface PlannedActivitiesDndSectionProps {
   onAddActivity: (zoneId: string) => void;
   onEditActivity: (activity: Activity) => void;
   onManageZones: () => void;
-  onMove: (instanceId: string, date: string) => void;
+  onMove: (instanceId: string, date: string, options?: MoveOptions) => void;
   onRemove: (instanceId: string) => void;
   onToggleCompletion: (instanceId: string) => void;
 }
