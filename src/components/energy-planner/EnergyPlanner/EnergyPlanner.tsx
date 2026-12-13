@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Settings } from "lucide-react";
+import { Heart, Info, Settings } from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +9,6 @@ import { DayPlanner } from "@/components/energy-planner/DayPlanner";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
-import { Toggletip } from "@/components/Toggletip";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { usePushReminderSync } from "@/hooks/usePushReminderSync";
@@ -109,10 +108,10 @@ export function EnergyPlanner() {
       <PageHeader>
         <PageTitle>Energy Planner</PageTitle>
         <ActionRow>
-          <Toggletip
-            content="Plan your day according to your energy levels. Based on extended Spoon Theory."
-            size="sm"
-          />
+          <WellnessLink href="/energy-planner/about">
+            <Info size={14} />
+            About
+          </WellnessLink>
           <WellnessLink href="/energy-planner/wellness">
             <Heart size={14} />
             Wellness

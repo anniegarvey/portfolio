@@ -176,6 +176,10 @@ describe("EnergyPlanner", () => {
       "href",
       "/energy-planner/settings",
     );
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
+      "href",
+      "/energy-planner/about",
+    );
     expect(screen.getByTestId("day-planner")).toBeInTheDocument();
     expect(
       screen.queryByTestId("energy-capacity-modal"),
