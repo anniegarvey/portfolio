@@ -18,11 +18,11 @@ export default function PrivacyPage() {
         <PageTitle>Privacy</PageTitle>
       </PageHeader>
       <Content>
-        <Updated>Last updated 12 December 2026</Updated>
+        <Updated>Last updated 13 December 2026</Updated>
         <p>
           The Energy Planner and the games on this site keep your data in your
-          own browser. There are no accounts, no analytics and no tracking
-          cookies.
+          own browser. There are no accounts and no tracking cookies, and the
+          only analytics is an anonymous count of planner visits.
         </p>
 
         <h2>What stays on your device</h2>
@@ -67,6 +67,23 @@ export default function PrivacyPage() {
           any account. Each reminder is deleted once it&apos;s sent, and the
           rest are deleted automatically 35 days after you last opened the
           planner.
+        </p>
+
+        <h2>Visit counts</h2>
+        <p>
+          Each time you open the planner, your browser sends this site&apos;s
+          server a short note so it can count visits. The note says whether
+          you&apos;ve opened the planner before in this browser, whether
+          it&apos;s installed as an app, your device type (phone, tablet or
+          desktop), your browser&apos;s name and language, and the website you
+          came from, if any (just its domain). Your browser keeps a small marker
+          so it can tell a first visit from a return one.
+        </p>
+        <p>
+          The note has no identifier, no IP address and nothing you&apos;ve
+          entered, so visits can&apos;t be linked to you or to each other.
+          It&apos;s written to the server&apos;s logs, which are kept only for a
+          short time.
         </p>
 
         <h2>Hosting</h2>
