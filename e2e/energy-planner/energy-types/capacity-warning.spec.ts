@@ -39,7 +39,7 @@ test.describe("Energy Types - Capacity Warning", () => {
   }) => {
     await expect(
       page.getByText(
-        "Warning: You have exceeded your Physical energy capacity!",
+        "Over today's Physical energy. Try moving something to tomorrow, or swapping in something restorative.",
       ),
     ).toBeVisible();
 

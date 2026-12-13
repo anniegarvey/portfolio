@@ -16,7 +16,7 @@ describe("ActivityFactorFields", () => {
     expect(
       screen.getByLabelText("Start Difficulty (0-10)"),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Stop Difficulty (0-10)")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Stop Difficulty/)).not.toBeInTheDocument();
     expect(screen.getByLabelText("Restorative?")).toBeInTheDocument();
   });
 
@@ -31,7 +31,6 @@ describe("ActivityFactorFields", () => {
     render(<ActivityFactorFields factors={factors} onChange={mockOnChange} />);
 
     expect(screen.getByLabelText("Start Difficulty (0-10)")).toHaveValue(7);
-    expect(screen.getByLabelText("Stop Difficulty (0-10)")).toHaveValue(3);
     expect(screen.getByLabelText("Restorative?")).toBeChecked();
   });
 
@@ -46,7 +45,6 @@ describe("ActivityFactorFields", () => {
     render(<ActivityFactorFields factors={factors} onChange={mockOnChange} />);
 
     expect(screen.getByLabelText("Start Difficulty (0-10)")).toHaveValue(null);
-    expect(screen.getByLabelText("Stop Difficulty (0-10)")).toHaveValue(null);
   });
 
   it("calls onChange when initiation difficulty is updated", () => {
@@ -69,24 +67,26 @@ describe("ActivityFactorFields", () => {
     });
   });
 
-  it("calls onChange when termination difficulty is updated", () => {
-    const mockOnChange = vi.fn();
-    const factors = {
-      initiationDifficulty: 5,
-      terminationDifficulty: 5,
-      isRestorative: false,
-    };
+  it("says what start difficulty and restorative change", () => {
+    render(
+      <ActivityFactorFields
+        factors={{
+          initiationDifficulty: 0,
+          terminationDifficulty: 0,
+          isRestorative: false,
+        }}
+        onChange={vi.fn()}
+      />,
+    );
 
-    render(<ActivityFactorFields factors={factors} onChange={mockOnChange} />);
-
-    const input = screen.getByLabelText("Stop Difficulty (0-10)");
-    fireEvent.change(input, { target: { value: "9" } });
-
-    expect(mockOnChange).toHaveBeenCalledWith({
-      initiationDifficulty: 5,
-      terminationDifficulty: 9,
-      isRestorative: false,
-    });
+    expect(
+      screen.getByLabelText("Start Difficulty (0-10)"),
+    ).toHaveAccessibleDescription(
+      "6 or more marks it hard to start, with tips to begin.",
+    );
+    expect(screen.getByLabelText("Restorative?")).toHaveAccessibleDescription(
+      "Gives energy back. Suggested when you're running low.",
+    );
   });
 
   it("calls onChange when isRestorative is toggled", () => {

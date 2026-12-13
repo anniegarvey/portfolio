@@ -129,7 +129,7 @@ export const RepeatConfigSchema = z.object({
   unit: RepeatUnitSchema,
   nextDueDate: z.string().optional(),
   defaultZoneId: z.string().optional(), // Zone to auto-assign new projected instances
-  // A missed due day shows under Uncompleted Activities until dealt with
+  // A missed due day shows under "Still waiting from earlier days" until dealt with
   carryOver: z.boolean().optional(),
 });
 export type RepeatConfig = z.infer<typeof RepeatConfigSchema>;

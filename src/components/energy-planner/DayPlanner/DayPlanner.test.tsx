@@ -303,7 +303,7 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Warning:/)).toBeInTheDocument();
+      expect(screen.getByText(/Over today's/)).toBeInTheDocument();
     });
 
     expect(
@@ -472,7 +472,9 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Uncompleted Activities/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/Still waiting from earlier days/),
+      ).toBeInTheDocument();
     });
 
     expect(screen.getByText("Uncompleted From Yesterday")).toBeInTheDocument();

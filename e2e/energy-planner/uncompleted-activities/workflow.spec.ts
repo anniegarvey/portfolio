@@ -30,7 +30,9 @@ test.describe("Uncompleted Activities Workflow", () => {
     page,
     makeAxeBuilder,
   }) => {
-    await expect(page.getByText("Uncompleted Activities (1)")).toBeVisible();
+    await expect(
+      page.getByText("Still waiting from earlier days, no rush (1)"),
+    ).toBeVisible();
     const uncompletedSection = page.getByTestId("uncompleted-activities");
     await expect(
       uncompletedSection.getByText(mockOneOffActivity.title),
