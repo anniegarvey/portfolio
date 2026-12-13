@@ -38,7 +38,8 @@ async function openBackup(
     },
     [theme, connected],
   );
-  await page.goto("/energy-planner");
+  // Backup lives on the planner's settings page
+  await page.goto("/energy-planner/settings");
   await page.getByRole("button", { name: "Backup" }).click();
   await page.waitForLoadState("networkidle");
   return page.getByRole("status").filter({ hasText: "Google Drive" });
@@ -58,9 +59,14 @@ for (const theme of ["light", "dark"] as const) {
 
   test(`planner header on a phone, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await openBackup(page, theme, false);
-    // Close the panel: this shot is the row of buttons under the title.
-    await page.getByRole("button", { name: "Backup" }).click();
+    await page.clock.setFixedTime(new Date(`${PINNED_DAY}T10:00:00`));
+    await seedEnergyPlannerStorage(page, {
+      dayPlans: { [PINNED_DAY]: mockStoredDayPlan([]) },
+    });
+    await page.evaluate((t) => localStorage.setItem("theme", t), theme);
+    await page.goto("/energy-planner");
+    await page.waitForLoadState("networkidle");
+    // The row of links under the title
     const title = page.getByRole("heading", {
       name: "Energy Planner",
       level: 1,

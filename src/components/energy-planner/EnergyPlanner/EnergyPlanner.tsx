@@ -1,20 +1,21 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import { Heart, Settings } from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
 import { useEffect, useRef, useState } from "react";
 import { CreateActivity } from "@/components/energy-planner/CreateActivity";
 import { DayPlanner } from "@/components/energy-planner/DayPlanner";
-import { DriveBackup } from "@/components/energy-planner/DriveBackup";
 import { EnergyCapacityModal } from "@/components/energy-planner/EnergyCapacityModal";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { Toggletip } from "@/components/Toggletip";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
+import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { usePushReminderSync } from "@/hooks/usePushReminderSync";
 import { isToday } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import { JOT_AUTOFOCUS_KEY } from "@/lib/energy-planner/preferences";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { isInstalledApp } from "@/lib/energy-planner/utils";
 
@@ -48,12 +49,14 @@ export function EnergyPlanner() {
   const [isCapacityModalOpen, setIsCapacityModalOpen] = useState(false);
   const jotBoxRef = useRef<HTMLInputElement>(null);
   const capacityAutoOpened = useRef(false);
+  const [jotAutofocus] = useLocalPreference(JOT_AUTOFOCUS_KEY, "on");
 
   // In the installed app the day's first energy prompt often comes before the
   // idea that prompted opening the app is jotted down
   const handleCapacityModalCloseFocus = (event: Event) => {
     const fromDailyPrompt = capacityAutoOpened.current;
     capacityAutoOpened.current = false;
+    if (jotAutofocus === "off") return;
     if (!(fromDailyPrompt && isInstalledApp() && jotBoxRef.current)) return;
     event.preventDefault();
     jotBoxRef.current.focus();
@@ -114,7 +117,10 @@ export function EnergyPlanner() {
             <Heart size={14} />
             Wellness
           </WellnessLink>
-          <DriveBackup />
+          <WellnessLink href="/energy-planner/settings">
+            <Settings size={14} />
+            Settings
+          </WellnessLink>
         </ActionRow>
       </PageHeader>
 
