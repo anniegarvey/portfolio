@@ -6,16 +6,55 @@ import { PlannerSettings } from ".";
 vi.mock("@/lib/energy-planner/context");
 vi.mock("../DriveBackup", () => ({ DriveBackup: () => <div>Backup</div> }));
 vi.mock("../EnergyTypeManager", () => ({
-  EnergyTypeManagerModal: ({ isOpen }: { isOpen: boolean }) =>
-    isOpen ? <div>Energy types dialog</div> : null,
+  EnergyTypeManagerModal: ({
+    isOpen,
+    onClose,
+  }: {
+    isOpen: boolean;
+    onClose: () => void;
+  }) =>
+    isOpen ? (
+      <div>
+        Energy types dialog
+        <button onClick={onClose} type="button">
+          Close
+        </button>
+      </div>
+    ) : null,
 }));
 vi.mock("../ZoneManagerModal", () => ({
-  ZoneManagerModal: ({ isOpen }: { isOpen: boolean }) =>
-    isOpen ? <div>Zones dialog</div> : null,
+  ZoneManagerModal: ({
+    isOpen,
+    onClose,
+  }: {
+    isOpen: boolean;
+    onClose: () => void;
+  }) =>
+    isOpen ? (
+      <div>
+        Zones dialog
+        <button onClick={onClose} type="button">
+          Close
+        </button>
+      </div>
+    ) : null,
 }));
 vi.mock("../WellnessConfigModal", () => ({
-  WellnessConfigModal: ({ isOpen }: { isOpen: boolean }) =>
-    isOpen ? <div>Check-ins dialog</div> : null,
+  WellnessConfigModal: ({
+    isOpen,
+    onClose,
+  }: {
+    isOpen: boolean;
+    onClose: () => void;
+  }) =>
+    isOpen ? (
+      <div>
+        Check-ins dialog
+        <button onClick={onClose} type="button">
+          Close
+        </button>
+      </div>
+    ) : null,
 }));
 
 const setHardToStartSettings = vi.fn();
@@ -52,6 +91,9 @@ describe("PlannerSettings", () => {
     render(<PlannerSettings />);
     fireEvent.click(screen.getByRole("button", { name: button }));
     expect(screen.getByText(dialog)).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByText(dialog)).not.toBeInTheDocument();
   });
 
   it("keeps the sliders' starting point", () => {
@@ -76,5 +118,37 @@ describe("PlannerSettings", () => {
 
     expect(toggle).not.toBeChecked();
     expect(localStorage.getItem("energy-planner-jot-autofocus")).toBe("off");
+
+    fireEvent.click(toggle);
+    expect(toggle).toBeChecked();
+    expect(localStorage.getItem("energy-planner-jot-autofocus")).toBe("on");
+  });
+
+  it("switches the points note off and on", () => {
+    render(<PlannerSettings />);
+    const toggle = screen.getByRole("switch", {
+      name: "Show a note each time you earn points",
+    });
+    expect(toggle).toBeChecked();
+
+    fireEvent.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(localStorage.getItem("points-toast")).toBe("off");
+
+    fireEvent.click(toggle);
+    expect(toggle).toBeChecked();
+    expect(localStorage.getItem("points-toast")).toBe("on");
+  });
+
+  it("changes the hard-to-start settings", () => {
+    render(<PlannerSettings />);
+    const threshold = screen.getByLabelText("Put off on");
+    fireEvent.change(threshold, { target: { value: "5" } });
+    fireEvent.blur(threshold);
+
+    expect(setHardToStartSettings).toHaveBeenCalledWith({
+      windowDays: 60,
+      threshold: 5,
+    });
   });
 });

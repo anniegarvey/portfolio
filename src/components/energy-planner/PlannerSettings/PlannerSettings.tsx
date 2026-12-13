@@ -12,6 +12,7 @@ import {
   SLIDER_START_KEY,
   SLIDER_START_OPTIONS,
 } from "@/lib/energy-planner/preferences";
+import { usePointsToast } from "@/lib/points/toastPreference";
 import { DriveBackup } from "../DriveBackup";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { EnergyTypeManagerModal } from "../EnergyTypeManager";
@@ -42,6 +43,9 @@ export function PlannerSettings() {
     JOT_AUTOFOCUS_KEY,
     "on",
   );
+  const [pointsToast, setPointsToast] = usePointsToast();
+  const pointsToastId = useId();
+  const pointsToastHintId = useId();
   const sliderStartId = useId();
   const sliderStartHintId = useId();
   const jotId = useId();
@@ -128,6 +132,24 @@ export function PlannerSettings() {
             checked={jotAutofocus !== "off"}
             id={jotId}
             onChange={(e) => setJotAutofocus(e.target.checked ? "on" : "off")}
+            role="switch"
+            type="checkbox"
+          />
+        </Row>
+        <Row>
+          <RowText>
+            <FieldLabel htmlFor={pointsToastId}>
+              Show a note each time you earn points
+            </FieldLabel>
+            <Hint id={pointsToastHintId}>
+              The points still count with this off.
+            </Hint>
+          </RowText>
+          <Switch
+            aria-describedby={pointsToastHintId}
+            checked={pointsToast}
+            id={pointsToastId}
+            onChange={(e) => setPointsToast(e.target.checked)}
             role="switch"
             type="checkbox"
           />
