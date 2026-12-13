@@ -384,6 +384,75 @@ describe("PlannedActivityCard", () => {
     expect(mockOnMove).toHaveBeenCalledWith("instance-1", expect.any(String));
   });
 
+  describe("shifting later repeats", () => {
+    const weekly: Activity = {
+      ...mockActivity,
+      repeatConfig: { frequency: 1, unit: "weeks" },
+    };
+    const renderWith = (activity: Activity, onMove = vi.fn()) =>
+      render(
+        <PlannedActivityCard
+          activity={activity}
+          dayContext="today"
+          instance={mockInstance}
+          onEdit={vi.fn()}
+          onMove={onMove}
+        />,
+        { wrapper },
+      );
+
+    it.each([
+      "Tomorrow onwards",
+      "Day after tomorrow onwards",
+    ])("moves and shifts the schedule with %s", async (option) => {
+      const user = userEvent.setup();
+      const onMove = vi.fn();
+      renderWith(weekly, onMove);
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText(option));
+
+      expect(onMove).toHaveBeenCalledWith("instance-1", expect.any(String), {
+        shiftLaterRepeats: true,
+      });
+    });
+
+    it("moves to the same day as the plain option", async () => {
+      const user = userEvent.setup();
+      const onMove = vi.fn();
+      renderWith(weekly, onMove);
+
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow"));
+      await user.click(screen.getByLabelText("Move activity"));
+      await user.click(screen.getByText("Tomorrow onwards"));
+
+      expect(onMove.mock.calls[0][1]).toBe(onMove.mock.calls[1][1]);
+      expect(onMove.mock.calls[0]).toHaveLength(2);
+    });
+
+    it("isn't offered for an activity that repeats every day", async () => {
+      const user = userEvent.setup();
+      renderWith({
+        ...mockActivity,
+        repeatConfig: { frequency: 1, unit: "days" },
+      });
+
+      await user.click(screen.getByLabelText("Move activity"));
+
+      expect(screen.queryByText("Tomorrow onwards")).not.toBeInTheDocument();
+    });
+
+    it("isn't offered for a one-off activity", async () => {
+      const user = userEvent.setup();
+      renderWith(mockActivity);
+
+      await user.click(screen.getByLabelText("Move activity"));
+
+      expect(screen.queryByText("Tomorrow onwards")).not.toBeInTheDocument();
+    });
+  });
+
   describe("easing off rewards", () => {
     // Reduced motion adds points straight away, so the total can be read back
     const renderMovable = (

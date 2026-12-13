@@ -8,6 +8,7 @@ import {
 import { Plus, Settings } from "lucide-react";
 import { styled } from "next-yak";
 import { Button } from "@/components/Button";
+import type { MoveOptions } from "@/hooks/useDayPlan";
 import type {
   Activity,
   ResolvedActivity,
@@ -23,7 +24,7 @@ interface ZoneSectionProps {
   onAddActivity: () => void;
   onEditActivity: (activity: Activity) => void;
   onRemove: (instanceId: string) => void;
-  onMove: (instanceId: string, date: string) => void;
+  onMove: (instanceId: string, date: string, options?: MoveOptions) => void;
   onToggleCompletion: (instanceId: string) => void;
   onManageZones: () => void;
 }
