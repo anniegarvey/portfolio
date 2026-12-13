@@ -3,6 +3,7 @@ import {
   test,
   violationFingerprints,
 } from "../utils/accessibility-test";
+import { gameStatus } from "../utils/game-status";
 import { goToMeadowmereWithSeed } from "../utils/seed-meadowmere";
 
 /**
@@ -62,12 +63,12 @@ test.describe("Meadowmere", () => {
     await page
       .getByRole("button", { name: "Stonewood — you don’t know the way yet" })
       .click();
-    await expect(page.getByRole("status")).toContainText(
+    await expect(gameStatus(page)).toContainText(
       "Marigold will show you the way.",
     );
 
     await page.getByRole("button", { name: /^Forage The Hedgerow/ }).click();
-    await expect(page.getByRole("status")).toContainText(
+    await expect(gameStatus(page)).toContainText(
       "Acorn, Bramble Berry or Feather — gifts, and what quests ask for.",
     );
   });

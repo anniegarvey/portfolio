@@ -1,12 +1,16 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PointsProvider, usePoints } from "@/lib/points/context";
 import { recordRestart } from "@/lib/points/prestige";
+import { setPointsToastEnabled } from "@/lib/points/toastPreference";
 import { PointsDisplay } from "./PointsDisplay";
 
 vi.mock("@/lib/points/sounds", () => ({
   playCollectSound: vi.fn(),
-  playDepositSound: vi.fn(),
+  playLandSound: vi.fn(),
+  playBigWinSound: vi.fn(),
+  BIG_WIN_POINTS: 10,
 }));
 
 function AwardButton({ amount }: { amount: number }) {
@@ -93,5 +97,80 @@ describe("PointsDisplay multiplier", () => {
       </PointsProvider>,
     );
     expect(screen.getByText("×1.52")).toBeVisible();
+  });
+});
+
+describe("PointsDisplay explainer", () => {
+  afterEach(() => {
+    localStorage.removeItem("points-toast");
+    localStorage.removeItem("points-prestige");
+    cleanup();
+    setPointsToastEnabled(true);
+  });
+
+  it("reads as a number of points to screen readers", async () => {
+    render(
+      <PointsProvider>
+        <PointsDisplay />
+      </PointsProvider>,
+    );
+    expect(
+      await screen.findByRole("button", { name: "0 points" }),
+    ).toBeInTheDocument();
+  });
+
+  it("lists what earns points, with the numbers", async () => {
+    const user = userEvent.setup();
+    render(
+      <PointsProvider>
+        <PointsDisplay />
+      </PointsProvider>,
+    );
+    const trigger = screen.getByRole("button", { name: "0 points" });
+    await user.click(trigger);
+
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/spend them in/i)).toBeVisible();
+    expect(screen.getByText("Finish an activity")).toBeVisible();
+    expect(screen.getByText("3 + its energy")).toBeVisible();
+    expect(
+      screen.getByText("Add a new activity").nextSibling,
+    ).toHaveTextContent("5");
+    expect(screen.queryByText(/restarting a game/i)).not.toBeInTheDocument();
+  });
+
+  it("explains the restart bonus once there is one", async () => {
+    const user = userEvent.setup();
+    recordRestart("glade", 50);
+    render(
+      <PointsProvider>
+        <PointsDisplay />
+      </PointsProvider>,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "0 points, restart bonus ×1.5" }),
+    );
+    expect(screen.getByText(/multiplied by ×1.5/)).toBeVisible();
+  });
+
+  it("switches the points note off and on", async () => {
+    const user = userEvent.setup();
+    render(
+      <PointsProvider>
+        <PointsDisplay />
+      </PointsProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: "0 points" }));
+    const toggle = screen.getByRole("checkbox", {
+      name: "Show a note each time you earn points",
+    });
+    expect(toggle).toBeChecked();
+
+    await user.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(localStorage.getItem("points-toast")).toBe("off");
+
+    await user.click(toggle);
+    expect(localStorage.getItem("points-toast")).toBe("on");
   });
 });

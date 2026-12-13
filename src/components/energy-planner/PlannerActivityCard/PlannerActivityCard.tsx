@@ -27,12 +27,9 @@ import type {
   Activity,
   PlannedInstance,
 } from "../../../lib/energy-planner/schema";
+import { POINTS_FOR } from "../../../lib/points/awards";
 import { usePoints } from "../../../lib/points/context";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
-
-// Choosing to skip or move today's activity is a kind act when recovering
-// from burnout, so it earns a small reward
-const EASE_OFF_POINTS = 1;
 
 export type DragHandleProps = {
   listeners: DraggableSyntheticListeners;
@@ -122,8 +119,9 @@ export function PlannedActivityCard({
                   0,
                 );
                 awardPoints(
-                  3 + energySum,
+                  POINTS_FOR.finishingActivity + energySum,
                   e.currentTarget.getBoundingClientRect(),
+                  `for finishing "${activity.title}"`,
                 );
               }
               onToggleCompletion(instance.id);
@@ -253,7 +251,11 @@ function MoveDropdown({
   // again and again can't farm points
   const rewardEasingOff = (e: MouseEvent<HTMLElement>) => {
     if (isToday) {
-      awardPoints(EASE_OFF_POINTS, e.currentTarget.getBoundingClientRect());
+      awardPoints(
+        POINTS_FOR.easingOff,
+        e.currentTarget.getBoundingClientRect(),
+        "for easing off",
+      );
     }
   };
 
@@ -416,7 +418,11 @@ export function AvailableActivityCard({
           <Button
             aria-label="Add to day"
             onClick={(e) => {
-              awardPoints(3, e.currentTarget.getBoundingClientRect());
+              awardPoints(
+                POINTS_FOR.planningActivity,
+                e.currentTarget.getBoundingClientRect(),
+                `for planning "${activity.title}"`,
+              );
               onAdd(activity.id);
             }}
             size="icon"

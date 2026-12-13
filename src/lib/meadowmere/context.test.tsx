@@ -47,6 +47,7 @@ function setupMockPoints(spendResult = true) {
     points: 200,
     spendPoints: mockSpend,
     awardPoints: vi.fn(),
+    lastAward: null,
   });
   return mockSpend;
 }

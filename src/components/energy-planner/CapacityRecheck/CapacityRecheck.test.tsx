@@ -105,7 +105,11 @@ describe("CapacityRecheck", () => {
     setup({ readings: [start()], completed: 1 });
     fireEvent.click(screen.getByRole("button", { name: "Still the same" }));
     expect(recordCapacityReading).toHaveBeenCalledWith({ physical: 20 });
-    expect(awardPoints).toHaveBeenCalledWith(3, expect.any(Object));
+    expect(awardPoints).toHaveBeenCalledWith(
+      3,
+      expect.any(Object),
+      "for checking in on your energy",
+    );
   });
 
   test("goes away after a recheck", () => {

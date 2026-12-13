@@ -249,7 +249,11 @@ describe("WellnessCheckCard", () => {
       await user.click(screen.getByRole("button", { name: "Save" }));
 
       expect(mockAwardPoints).toHaveBeenCalledOnce();
-      expect(mockAwardPoints).toHaveBeenCalledWith(5, expect.any(Object));
+      expect(mockAwardPoints).toHaveBeenCalledWith(
+        5,
+        expect.any(Object),
+        "for your wellness check",
+      );
     });
 
     it("awards points when saving a note-only check", async () => {
@@ -263,7 +267,11 @@ describe("WellnessCheckCard", () => {
       await user.click(screen.getByRole("button", { name: "Save" }));
 
       expect(mockAwardPoints).toHaveBeenCalledOnce();
-      expect(mockAwardPoints).toHaveBeenCalledWith(5, expect.any(Object));
+      expect(mockAwardPoints).toHaveBeenCalledWith(
+        5,
+        expect.any(Object),
+        "for your wellness check",
+      );
     });
 
     it("awarded points amount does not vary with rating value", async () => {
@@ -274,7 +282,11 @@ describe("WellnessCheckCard", () => {
       await user.click(screen.getByRole("button", { name: "1 – Low" }));
       await user.click(screen.getByRole("button", { name: "Save" }));
 
-      expect(mockAwardPoints).toHaveBeenCalledWith(5, expect.any(Object));
+      expect(mockAwardPoints).toHaveBeenCalledWith(
+        5,
+        expect.any(Object),
+        "for your wellness check",
+      );
     });
   });
 

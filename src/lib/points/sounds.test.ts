@@ -17,16 +17,30 @@ describe("sounds", () => {
       }),
     );
 
-    const { playCollectSound, playDepositSound } = await import("./sounds");
+    const { playBigWinSound, playCollectSound, playLandSound } = await import(
+      "./sounds"
+    );
     expect(() => playCollectSound()).not.toThrow();
-    expect(() => playDepositSound()).not.toThrow();
+    expect(() => playLandSound(3, 40)).not.toThrow();
+    expect(() => playBigWinSound()).not.toThrow();
   });
 
   it("does not throw when AudioContext is unavailable", async () => {
     vi.stubGlobal("AudioContext", undefined);
 
-    const { playCollectSound, playDepositSound } = await import("./sounds");
+    const { playBigWinSound, playCollectSound, playLandSound } = await import(
+      "./sounds"
+    );
     expect(() => playCollectSound()).not.toThrow();
-    expect(() => playDepositSound()).not.toThrow();
+    expect(() => playLandSound(3, 40)).not.toThrow();
+    expect(() => playBigWinSound()).not.toThrow();
+  });
+
+  it("climbs one step per coin, spreading big rewards over the ladder", async () => {
+    const { ladderStep } = await import("./sounds");
+    expect([0, 1, 2, 5].map((i) => ladderStep(i, 6))).toEqual([0, 1, 2, 5]);
+    expect(ladderStep(0, 40)).toBe(0);
+    expect(ladderStep(39, 40)).toBe(14);
+    expect(ladderStep(20, 40)).toBe(7);
   });
 });
