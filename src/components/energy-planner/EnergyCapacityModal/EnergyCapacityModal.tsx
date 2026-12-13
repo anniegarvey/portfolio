@@ -57,7 +57,7 @@ export function EnergyCapacityModal({
     start: {
       title: "Starting pace",
       description:
-        "What is true right now, and what's still uncertain? Choose a starting pace, not a forecast.",
+        "What is true right now, and what's still uncertain? Choose a starting pace, not a forecast. First readings are often low; a recheck later shows how the day really is.",
     },
     recheck: {
       title: "Recheck your energy",

@@ -56,8 +56,10 @@ export function RestartGame({
         <Sparkles aria-hidden size={16} /> Start afresh
       </Heading>
       <Body>
-        Energy Planner points are worth {formatMultiplier(multiplier)} right
-        now.{restartedLine(restarts)} Restarting here would make them{" "}
+        Restarting any game makes every point you earn in the Energy Planner
+        worth more, in all games. They&apos;re worth{" "}
+        {formatMultiplier(multiplier)} right now.{restartedLine(restarts)}{" "}
+        Restarting here would make them{" "}
         <strong>{formatMultiplier(after)}</strong> for good.
       </Body>
       {stillNeeded === null ? (
