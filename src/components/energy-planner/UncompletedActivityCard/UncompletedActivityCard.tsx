@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Undo2 } from "lucide-react";
+import { ArrowRight, Check, SkipForward, Undo2 } from "lucide-react";
 import { styled } from "next-yak";
 import { Button } from "@/components/Button";
 import { QUERIES } from "@/lib/constants";
@@ -15,12 +15,14 @@ interface UncompletedActivityCardProps {
   activity: Activity;
   instanceId: string;
   fromDate: string;
+  carriedOver?: boolean;
 }
 
 export function UncompletedActivityCard({
   activity,
   instanceId,
   fromDate,
+  carriedOver,
 }: UncompletedActivityCardProps) {
   const {
     markActivityCompleteOnDate,
@@ -83,15 +85,27 @@ export function UncompletedActivityCard({
         >
           <ResponsiveSpan>Move to Today</ResponsiveSpan>
         </Button>
-        <Button
-          aria-label="Return to unplanned"
-          intent="secondary"
-          leftIcon={<Undo2 size={16} />}
-          onClick={handleReturnToUnplanned}
-          title="Return to unplanned"
-        >
-          <ResponsiveSpan>Unplan</ResponsiveSpan>
-        </Button>
+        {carriedOver ? (
+          <Button
+            aria-label="Skip this time"
+            intent="secondary"
+            leftIcon={<SkipForward size={16} />}
+            onClick={handleReturnToUnplanned}
+            title="Skip this time"
+          >
+            <ResponsiveSpan>Skip</ResponsiveSpan>
+          </Button>
+        ) : (
+          <Button
+            aria-label="Return to unplanned"
+            intent="secondary"
+            leftIcon={<Undo2 size={16} />}
+            onClick={handleReturnToUnplanned}
+            title="Return to unplanned"
+          >
+            <ResponsiveSpan>Unplan</ResponsiveSpan>
+          </Button>
+        )}
       </Actions>
     </Card>
   );

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as device from "@/lib/energy-planner/device";
 import * as push from "@/lib/energy-planner/pushReminders";
 import { ReminderTimeField } from "./ReminderTimeField";
 
@@ -150,5 +151,42 @@ describe("ReminderTimeField", () => {
     expect(
       await screen.findByText(/This browser can't show notifications/),
     ).toBeVisible();
+  });
+
+  it("tells iPhone and iPad users to add the planner to the Home Screen first", async () => {
+    vi.stubGlobal("Notification", undefined);
+    vi.spyOn(device, "currentDevice").mockReturnValue("ios");
+    render(
+      <ReminderTimeField id={FIELD_ID} onChange={vi.fn()} value={undefined} />,
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText("Remind me at")).toHaveAccessibleDescription(
+        /reminders need the planner on your Home Screen/,
+      ),
+    );
+  });
+
+  it("doesn't send the installed app back to the Home Screen", async () => {
+    vi.stubGlobal("Notification", undefined);
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    vi.spyOn(device, "currentDevice").mockReturnValue("ios");
+    render(
+      <ReminderTimeField id={FIELD_ID} onChange={vi.fn()} value={undefined} />,
+    );
+    expect(
+      await screen.findByText(/This browser can't show notifications/),
+    ).toBeVisible();
+  });
+
+  it("lists every device's steps in a toggletip", () => {
+    render(
+      <ReminderTimeField id={FIELD_ID} onChange={vi.fn()} value={undefined} />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Reminders on each device" }),
+    );
+    expect(screen.getByText("iPhone and iPad:")).toBeVisible();
+    expect(screen.getByText("Android:")).toBeVisible();
+    expect(screen.getByText("Computer:")).toBeVisible();
   });
 });

@@ -62,6 +62,8 @@ export function ActivityForm({
     setUnit,
     nextDueDate,
     setNextDueDate,
+    carryOver,
+    setCarryOver,
     handleSubmit,
     formId,
     isLoading,
@@ -329,6 +331,14 @@ export function ActivityForm({
               value={nextDueDate}
             />
           </RepeatNextDate>
+          <CheckboxLabel>
+            <CheckboxInput
+              checked={carryOver}
+              onChange={(e) => setCarryOver(e.target.checked)}
+              type="checkbox"
+            />
+            Carry over if missed
+          </CheckboxLabel>
         </RepeatConfigRow>
       )}
 
