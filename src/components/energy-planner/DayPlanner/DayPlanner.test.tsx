@@ -1139,6 +1139,9 @@ describe("DayPlanner – wellness integration", () => {
       metrics: DEFAULT_WELLNESS_METRICS,
     });
     vi.clearAllMocks();
+    // A returning visitor: the first day shows a note instead of the check
+    localStorage.setItem("energy-planner-visit-count", "1");
+    localStorage.setItem("energy-planner-last-visit", "2000-01-01");
   });
 
   function renderWithWellness() {
@@ -1162,6 +1165,20 @@ describe("DayPlanner – wellness integration", () => {
     await waitFor(() => {
       expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
     });
+  });
+
+  it("on the first day, says the check starts tomorrow and links to its setup", async () => {
+    localStorage.clear();
+    const user = userEvent.setup();
+    renderWithWellness();
+
+    const setup = await screen.findByRole("button", {
+      name: "Set up check-ins",
+    });
+    expect(screen.queryByLabelText("Wellness check")).not.toBeInTheDocument();
+
+    await user.click(setup);
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("gear button on wellness card opens the config modal", async () => {

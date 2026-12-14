@@ -20,6 +20,8 @@ import {
 import { WellnessConfigModal } from "@/components/energy-planner/WellnessConfigModal";
 import type { MoveOptions } from "@/hooks/useDayPlan";
 import { QUERIES } from "@/lib/constants";
+import { getTodayDateString } from "@/lib/date";
+import { recordVisit } from "@/lib/energy-planner/installTip";
 import { WellnessCheckContext } from "@/lib/wellness/context";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { Activity } from "../../../lib/energy-planner/schema";
@@ -30,6 +32,7 @@ import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
 import { InstallTip } from "../InstallTip";
 import { JotBox } from "../JotBox";
 import { RestorativeNudge } from "../RestorativeNudge";
+import { TipCard as VisitTip } from "../TipCard";
 import { ZoneManagerModal } from "../ZoneManagerModal";
 import { EnergyUsageTable } from "./EnergyUsageTable";
 import { PlannedActivitiesDndSection } from "./PlannedActivitiesDndSection";
@@ -51,6 +54,11 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
   const ctx = use(WellnessCheckContext);
   const [isAmending, setIsAmending] = useState(false);
   const [showUndo, setShowUndo] = useState(false);
+  // 0 until read. The first day has enough going on, so the check waits.
+  const [visitCount, setVisitCount] = useState(0);
+  useEffect(() => {
+    setVisitCount(recordVisit(getTodayDateString()));
+  }, []);
 
   useEffect(() => {
     if (!showUndo) return;
@@ -59,6 +67,21 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
   }, [showUndo]);
 
   if (!ctx || ctx.isLoading) return null;
+
+  if (ctx.isPending && visitCount <= 1) {
+    if (visitCount === 0) return null;
+    return (
+      <WellnessUndoBanner role="status">
+        <span>
+          A short wellness check will start here tomorrow. You can choose what
+          it asks, or turn it off, now.
+        </span>
+        <Button onClick={onOpenConfig} size="sm" variant="outline">
+          Set up check-ins
+        </Button>
+      </WellnessUndoBanner>
+    );
+  }
 
   if (ctx.isPending) {
     return (
@@ -326,6 +349,7 @@ export function DayPlanner({
       <JotBox inputRef={jotBoxRef} />
 
       <InstallTip />
+      <VisitTip />
 
       <EnergyUsageTable
         dailyCapacity={dailyCapacity}
