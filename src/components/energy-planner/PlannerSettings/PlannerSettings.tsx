@@ -12,6 +12,7 @@ import {
   SLIDER_START_KEY,
   SLIDER_START_OPTIONS,
 } from "@/lib/energy-planner/preferences";
+import { TIPS_KEY } from "@/lib/energy-planner/tips";
 import { usePointsToast } from "@/lib/points/toastPreference";
 import { DriveBackup } from "../DriveBackup";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
@@ -48,6 +49,9 @@ export function PlannerSettings() {
   const pointsToastHintId = useId();
   const sliderStartId = useId();
   const sliderStartHintId = useId();
+  const [tips, setTips] = useLocalPreference(TIPS_KEY, "on");
+  const tipsId = useId();
+  const tipsHintId = useId();
   const jotId = useId();
   const jotHintId = useId();
 
@@ -150,6 +154,22 @@ export function PlannerSettings() {
             checked={pointsToast}
             id={pointsToastId}
             onChange={(e) => setPointsToast(e.target.checked)}
+            role="switch"
+            type="checkbox"
+          />
+        </Row>
+        <Row>
+          <RowText>
+            <FieldLabel htmlFor={tipsId}>Show a tip each visit</FieldLabel>
+            <Hint id={tipsHintId}>
+              One short tip under the jot box, with a link to try it.
+            </Hint>
+          </RowText>
+          <Switch
+            aria-describedby={tipsHintId}
+            checked={tips !== "off"}
+            id={tipsId}
+            onChange={(e) => setTips(e.target.checked ? "on" : "off")}
             role="switch"
             type="checkbox"
           />

@@ -140,6 +140,21 @@ describe("PlannerSettings", () => {
     expect(localStorage.getItem("points-toast")).toBe("on");
   });
 
+  it("switches tips off and on", () => {
+    render(<PlannerSettings />);
+    const toggle = screen.getByRole("switch", {
+      name: "Show a tip each visit",
+    });
+    expect(toggle).toBeChecked();
+
+    fireEvent.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(localStorage.getItem("energy-planner-tips")).toBe("off");
+
+    fireEvent.click(toggle);
+    expect(localStorage.getItem("energy-planner-tips")).toBe("on");
+  });
+
   it("changes the hard-to-start settings", () => {
     render(<PlannerSettings />);
     const threshold = screen.getByLabelText("Put off on");

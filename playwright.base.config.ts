@@ -44,6 +44,12 @@ export function baseConfig(port: string) {
             origin: `http://localhost:${port}`,
             localStorage: [
               { name: "energy-planner-intro-seen", value: "true" },
+              // A returning visitor, so the day-one wellness note stays out
+              // of the way, with tips off (e2e/energy-planner/tips turns
+              // them on)
+              { name: "energy-planner-visit-count", value: "1" },
+              { name: "energy-planner-last-visit", value: "2000-01-01" },
+              { name: "energy-planner-tips", value: "off" },
             ],
           },
         ],

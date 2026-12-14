@@ -1,0 +1,57 @@
+import {
+  expect,
+  test,
+  violationFingerprints,
+} from "../../utils/accessibility-test";
+import { DEFAULT_CAPACITY, TODAY } from "../../utils/mocks";
+import { goToEnergyPlannerWithSeed } from "../../utils/seed-storage";
+
+test.describe("A tip each visit", () => {
+  test.beforeEach(async ({ page }) => {
+    // Tests start with tips off; turn them on as they are by default
+    await page.goto("/");
+    await page.evaluate(() =>
+      localStorage.setItem("energy-planner-tips", "on"),
+    );
+    await goToEnergyPlannerWithSeed(page, {
+      dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
+    });
+  });
+
+  test("shows under the jot box and links to what it's about", async ({
+    page,
+  }) => {
+    const tip = page.getByRole("note", { name: "Tip" });
+    await expect(tip).toContainText("Low energy readings are fine");
+    await tip.getByRole("link", { name: "How a day works" }).click();
+    await expect(
+      page.getByRole("heading", { name: "How a day works" }),
+    ).toBeVisible();
+  });
+
+  test("can be hidden for the day, or switched off in settings", async ({
+    page,
+  }) => {
+    const tip = page.getByRole("note", { name: "Tip" });
+    await tip.getByRole("button", { name: "Next tip" }).click();
+    await expect(tip).toContainText("tiny first step");
+
+    await tip.getByRole("button", { name: "Hide tips for today" }).click();
+    await expect(tip).toHaveCount(0);
+
+    await page.goto("/energy-planner/settings");
+    await page.getByRole("switch", { name: "Show a tip each visit" }).click();
+    await expect(
+      page.getByRole("switch", { name: "Show a tip each visit" }),
+    ).not.toBeChecked();
+  });
+
+  test("has no automatically detectable accessibility issues", async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await expect(page.getByRole("note", { name: "Tip" })).toBeVisible();
+    const results = await makeAxeBuilder().analyze();
+    expect(violationFingerprints(results)).toMatchSnapshot();
+  });
+});
