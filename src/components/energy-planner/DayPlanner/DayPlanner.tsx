@@ -291,8 +291,7 @@ export function DayPlanner({
     handleDragEnd,
   } = useDayPlannerState({ onOpenCreateActivity });
 
-  const { isHardToStart, hardToStartSettings, setHardToStartSettings } =
-    useEnergyPlanner();
+  const { isHardToStart } = useEnergyPlanner();
   const [isWellnessConfigOpen, setIsWellnessConfigOpen] = useState(false);
   const [movedActivity, setMovedActivity] = useState<Activity | null>(null);
   // Kept here, not stored, so it survives changing day but not a reload
@@ -404,10 +403,8 @@ export function DayPlanner({
 
       <AvailableActivitiesModal
         availableActivities={availableActivities}
-        hardToStartSettings={hardToStartSettings}
         isOpen={isModalOpen}
         onAddActivity={handleAddToPlanForZone}
-        onChangeHardToStartSettings={setHardToStartSettings}
         onClose={handleCloseModal}
         onDeleteActivity={removeActivity}
         onEditActivity={onEditActivity}

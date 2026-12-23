@@ -24,11 +24,9 @@ import {
   applyRepeatingDrag,
   filterActivities,
   getReorderedItems,
-  type HardToStartSettings as HardToStartSettingsValue,
   sortRepeatingByZone,
 } from "@/lib/energy-planner/utils";
 import { Modal } from "../../Modal";
-import { HardToStartSettings } from "../HardToStartSettings";
 import { AvailableActivityCard } from "../PlannerActivityCard";
 import { SortableItem } from "../SortableItem";
 
@@ -46,8 +44,6 @@ interface AvailableActivitiesModalProps {
   onReorderActivities: (activities: Activity[]) => void;
   onReorderRepeatingActivities: (activities: Activity[]) => void;
   onDeleteActivity: (activityId: string) => void;
-  hardToStartSettings?: HardToStartSettingsValue;
-  onChangeHardToStartSettings?: (settings: HardToStartSettingsValue) => void;
 }
 
 export function AvailableActivitiesModal({
@@ -62,8 +58,6 @@ export function AvailableActivitiesModal({
   onReorderActivities,
   onReorderRepeatingActivities,
   onDeleteActivity,
-  hardToStartSettings,
-  onChangeHardToStartSettings,
 }: AvailableActivitiesModalProps) {
   const [activeTab, setActiveTab] = useState<"one-off" | "repeating">(
     "one-off",
@@ -267,13 +261,6 @@ export function AvailableActivitiesModal({
               </SortableContext>
             </DndContext>
           )}
-
-          {hardToStartSettings && onChangeHardToStartSettings ? (
-            <HardToStartSettings
-              onChange={onChangeHardToStartSettings}
-              settings={hardToStartSettings}
-            />
-          ) : null}
         </ModalContent>
       </Modal>
 
