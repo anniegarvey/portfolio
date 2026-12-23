@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import {
   createBurnoutCheckIn,
   DEFAULT_WARNING_SIGNS,
@@ -7,6 +7,7 @@ import type { WellnessConfig, WellnessEntry } from "@/lib/wellness/schema";
 import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
 import { seedWellnessConfig } from "../utils/seed-wellness";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 

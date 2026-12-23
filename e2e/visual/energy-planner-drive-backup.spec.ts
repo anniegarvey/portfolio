@@ -1,13 +1,9 @@
-import { expect, type Page, test } from "@playwright/test";
-import { mockStoredDayPlan } from "../utils/mocks";
+import type { Page } from "@playwright/test";
+import { mockStoredDayPlan, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
-import { getDevToolsMask } from "./reveal-all";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
-
-// The planner behind the panel shows today's date, which peeks past the
-// panel's edge, so the day is pinned or the shots change with the calendar.
-const PINNED_DAY = "2026-06-20";
 
 async function openBackup(
   page: Page,
@@ -19,9 +15,8 @@ async function openBackup(
     route.fulfill({ json: { enabled: true, clientId: "test-client" } }),
   );
   await page.route("https://accounts.google.com/**", (route) => route.abort());
-  await page.clock.setFixedTime(new Date(`${PINNED_DAY}T10:00:00`));
   await seedEnergyPlannerStorage(page, {
-    dayPlans: { [PINNED_DAY]: mockStoredDayPlan([]) },
+    dayPlans: { [TODAY]: mockStoredDayPlan([]) },
   });
   await page.evaluate(
     ([t, c]) => {
@@ -59,9 +54,8 @@ for (const theme of ["light", "dark"] as const) {
 
   test(`planner header on a phone, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.clock.setFixedTime(new Date(`${PINNED_DAY}T10:00:00`));
     await seedEnergyPlannerStorage(page, {
-      dayPlans: { [PINNED_DAY]: mockStoredDayPlan([]) },
+      dayPlans: { [TODAY]: mockStoredDayPlan([]) },
     });
     await page.evaluate((t) => localStorage.setItem("theme", t), theme);
     await page.goto("/energy-planner");
@@ -94,11 +88,7 @@ test.describe("on a phone", () => {
         () => document.documentElement.clientWidth,
       );
       expect(box && box.x + box.width).toBeLessThanOrEqual(pageWidth);
-      // Just the header and the panel, not the planner further down.
-      await expect(page).toHaveScreenshot(`backup-panel-phone-${theme}.png`, {
-        clip: { x: 0, y: 0, width: 412, height: 480 },
-        mask: getDevToolsMask(page),
-      });
+      await expect(panel).toHaveScreenshot(`backup-panel-phone-${theme}.png`);
     });
   }
 });

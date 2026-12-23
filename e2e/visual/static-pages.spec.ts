@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { getDevToolsMask, revealAll } from "./reveal-all";
+import { revealAll } from "./reveal-all";
+import { expect, test } from "./visual-test";
 
 // Visual snapshot tests are sensitive to concurrent server load; run this
 // file sequentially so renders are stable across the full suite.
@@ -27,7 +27,6 @@ for (const { name, path } of ROUTES) {
         await revealAll(page);
         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, {
           fullPage: true,
-          mask: getDevToolsMask(page),
         });
       });
     }

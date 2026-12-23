@@ -1,0 +1,18 @@
+/* Applied by Playwright while it takes each screenshot (playwright.base.config.ts). */
+
+/* Next's dev badge, whose issue count changes between server restarts */
+nextjs-portal {
+  display: none;
+}
+
+/* When one element is being captured (visual-test.ts marks it), hide the rest
+   of the page, so nothing shows behind rounded corners or over the edges. */
+:root:has([data-snapshot-target])
+  body
+  *:not(
+    [data-snapshot-target],
+    [data-snapshot-target] *,
+    :has([data-snapshot-target])
+  ) {
+  visibility: hidden;
+}

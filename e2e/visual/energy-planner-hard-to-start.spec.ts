@@ -1,8 +1,8 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { mockPlannedInstance, mockStoredDayPlan, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
-import { getDevToolsMask } from "./reveal-all";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
@@ -38,7 +38,6 @@ async function openPlanner(
   theme: "light" | "dark",
   activities = ACTIVITIES,
 ) {
-  await page.clock.setFixedTime(new Date(`${TODAY}T10:00:00`));
   await seedEnergyPlannerStorage(page, {
     activities,
     dayPlans: {
@@ -80,6 +79,5 @@ test("hints fit on one line on a phone", async ({ page }) => {
   ]);
   await expect(page.getByTestId("selected-activities")).toHaveScreenshot(
     "hard-to-start-day-plan-phone.png",
-    { mask: getDevToolsMask(page) },
   );
 });

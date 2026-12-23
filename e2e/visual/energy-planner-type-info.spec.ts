@@ -1,11 +1,11 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
 async function openPlanner(page: Page, theme: "light" | "dark") {
-  await page.clock.setFixedTime(new Date(`${TODAY}T10:00:00`));
   await seedEnergyPlannerStorage(page, {
     dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
   });
