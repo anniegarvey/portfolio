@@ -13,7 +13,7 @@ test.describe("One-off Activities - Create with Zone Context", () => {
     });
   });
 
-  test("should immediately plan activity and close all modals when created from a zone", async ({
+  test("should open the new activity form from a zone when nothing is saved yet, and plan it there", async ({
     page,
   }) => {
     // Click "Add Activity" directly on the zone (not "Manage Activities")
@@ -22,25 +22,19 @@ test.describe("One-off Activities - Create with Zone Context", () => {
       .first()
       .click();
 
-    const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
-    });
-    await expect(availableModal).toBeVisible();
-
-    // Click New Activity from within the available activities modal
-    await availableModal.getByRole("button", { name: "New Activity" }).click();
-
+    // No list to pick from yet, so the form opens straight away
     const createModal = page.getByRole("dialog", {
       name: "Create New Activity",
     });
     await expect(createModal).toBeVisible();
+    await expect(
+      page.getByRole("dialog", { name: "Available Activities" }),
+    ).not.toBeVisible();
 
     await fillActivityForm(createModal, testActivity);
     await page.getByRole("button", { name: "Add Activity" }).click();
 
-    // Both modals should be gone — no manual close needed
     await expect(createModal).not.toBeVisible();
-    await expect(availableModal).not.toBeVisible();
 
     // Activity should be immediately visible in the day plan
     await expect(page.getByText("Your Day Plan (1)")).toBeVisible();

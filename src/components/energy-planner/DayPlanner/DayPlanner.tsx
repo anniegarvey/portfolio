@@ -54,6 +54,8 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
   const ctx = use(WellnessCheckContext);
   const [isAmending, setIsAmending] = useState(false);
   const [showUndo, setShowUndo] = useState(false);
+  // Folded to one line until tapped, so the day's plan stays near the top
+  const [isCheckOpen, setIsCheckOpen] = useState(false);
   // 0 until read. The first day has enough going on, so the check waits.
   const [visitCount, setVisitCount] = useState(0);
   useEffect(() => {
@@ -78,6 +80,21 @@ function WellnessSection({ onOpenConfig }: { onOpenConfig: () => void }) {
         </span>
         <Button onClick={onOpenConfig} size="sm" variant="outline">
           Set up check-ins
+        </Button>
+      </WellnessUndoBanner>
+    );
+  }
+
+  if (ctx.isPending && !isCheckOpen) {
+    return (
+      <WellnessUndoBanner aria-label="Wellness check" role="region">
+        <span>Wellness check ready.</span>
+        <Button
+          onClick={() => setIsCheckOpen(true)}
+          size="sm"
+          variant="outline"
+        >
+          Open
         </Button>
       </WellnessUndoBanner>
     );

@@ -6,7 +6,11 @@ import {
   WellnessCheckContext,
   type WellnessCheckContextType,
 } from "@/lib/wellness/context";
-import { DEFAULT_WELLNESS_METRICS } from "@/lib/wellness/schema";
+import {
+  DEFAULT_WELLNESS_METRICS,
+  type WellnessConfig,
+  type WellnessEntry,
+} from "@/lib/wellness/schema";
 import { WellnessCheckCard } from "./WellnessCheckCard";
 
 vi.mock("@/lib/points/context");
@@ -18,6 +22,14 @@ beforeEach(() => {
   (usePoints as unknown as Mock).mockReturnValue({
     awardPoints: mockAwardPoints,
   });
+});
+
+const baseConfig = (): WellnessConfig => ({
+  enabled: true,
+  anchorDate: "2024-01-01",
+  frequency: 1,
+  unit: "weeks",
+  metrics: DEFAULT_WELLNESS_METRICS,
 });
 
 function renderCard(
@@ -32,13 +44,7 @@ function renderCard(
   const saveEntry = vi.fn().mockResolvedValue(undefined);
   const amendEntry = vi.fn().mockResolvedValue(undefined);
   const ctx: WellnessCheckContextType = {
-    config: {
-      enabled: true,
-      anchorDate: "2024-01-01",
-      frequency: 1,
-      unit: "weeks",
-      metrics: DEFAULT_WELLNESS_METRICS,
-    },
+    config: baseConfig(),
     entries: [],
     isPending: true,
     isLoading: false,
@@ -62,6 +68,27 @@ function renderCard(
 }
 
 describe("WellnessCheckCard", () => {
+  it("explains the first check: how often it comes back and where answers go", () => {
+    renderCard();
+    expect(
+      screen.getByText(
+        "A quick check of how you've been. It comes back every week, and your answers make the trends on the Wellness page.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says every N units when the check isn't weekly", () => {
+    renderCard({ config: { ...baseConfig(), frequency: 3, unit: "days" } });
+    expect(screen.getByText(/comes back every 3 days/)).toBeInTheDocument();
+  });
+
+  it("asks about the time since the last check once there's been one", () => {
+    renderCard({ entries: [{} as WellnessEntry] });
+    expect(
+      screen.getByText("How have things been since your last check?"),
+    ).toBeInTheDocument();
+  });
+
   it("renders the metric label", () => {
     renderCard();
     expect(screen.getByText("Overall mood")).toBeInTheDocument();

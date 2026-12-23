@@ -55,6 +55,21 @@ describe("PlannedActivityCard", () => {
     expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
     expect(screen.getByTitle("20 Social")).toBeInTheDocument();
     expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
+    expect(screen.queryByText("No cost yet")).not.toBeInTheDocument();
+  });
+
+  it("asks for an energy cost when the activity has none", () => {
+    render(
+      <PlannedActivityCard
+        activity={{ ...mockActivity, energyCost: { physical: 0 } }}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(screen.getByText("No cost yet")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {

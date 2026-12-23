@@ -150,6 +150,10 @@ export function PlannedActivityCard({
 // Icon and number, with the type's full name for screen readers and on hover
 export function EnergyCostBadges({ activity }: { activity: Activity }) {
   const { energyTypes } = useEnergyPlanner();
+  // Without a cost the usage table undercounts, so ask for one
+  if (!energyTypes.some((type) => (activity.energyCost[type.id] || 0) > 0)) {
+    return <NoCostBadge>No cost yet</NoCostBadge>;
+  }
   return energyTypes.map((type) => {
     const value = activity.energyCost[type.id] || 0;
     if (value === 0) return null;
@@ -665,6 +669,17 @@ const Badge = styled.span<{ $color: string }>`
   background-color: ${({ $color }) => `${$color}30`};
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
   border: 1px solid ${({ $color }) => `${$color}50`};
+`;
+
+const NoCostBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px dashed light-dark(var(--color-orange-700), var(--color-orange-300));
+  color: light-dark(var(--color-orange-800), var(--color-orange-200));
 `;
 
 // On touch screens a tapped button keeps its hover background, which made

@@ -209,25 +209,28 @@ export function PointsProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Kept beside the state so landing a coin can read it outside an updater:
+  // dev mode runs updaters twice, which counted every coin twice
+  const particlesRef = useRef<ParticleData[]>([]);
+
   const handleParticleComplete = useCallback((id: string) => {
-    setParticles((prev) => {
-      const particle = prev.find((p) => p.id === id);
-      if (particle && particle.amount > 0) {
-        setPoints((pts) => {
-          const next = pts + particle.amount;
-          localStorage.setItem(POINTS_STORAGE_KEY, String(next));
-          return next;
-        });
-        playLandSound(particle.index, particle.count);
-        if (
-          particle.index === particle.count - 1 &&
-          particle.total >= BIG_WIN_POINTS
-        ) {
-          playBigWinSound();
-        }
+    const particle = particlesRef.current.find((p) => p.id === id);
+    particlesRef.current = particlesRef.current.filter((p) => p.id !== id);
+    setParticles(particlesRef.current);
+    if (particle && particle.amount > 0) {
+      setPoints((pts) => {
+        const next = pts + particle.amount;
+        localStorage.setItem(POINTS_STORAGE_KEY, String(next));
+        return next;
+      });
+      playLandSound(particle.index, particle.count);
+      if (
+        particle.index === particle.count - 1 &&
+        particle.total >= BIG_WIN_POINTS
+      ) {
+        playBigWinSound();
       }
-      return prev.filter((p) => p.id !== id);
-    });
+    }
   }, []);
 
   const spendPoints = useCallback(
@@ -307,7 +310,8 @@ export function PointsProvider({ children }: { children: ReactNode }) {
         },
       );
 
-      setParticles((prev) => [...prev, ...newParticles]);
+      particlesRef.current = [...particlesRef.current, ...newParticles];
+      setParticles(particlesRef.current);
     },
     [],
   );

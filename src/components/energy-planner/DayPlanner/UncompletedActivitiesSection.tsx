@@ -17,7 +17,7 @@ export function UncompletedActivitiesSection({
         Still waiting from earlier days, no rush ({activities.length})
       </Heading>
       <Hint>
-        Complete it if you did it, move it to today, or unplan it to keep it for
+        Done if you did it, Today to move it here, or Later to keep it for
         another day.
       </Hint>
       <List>

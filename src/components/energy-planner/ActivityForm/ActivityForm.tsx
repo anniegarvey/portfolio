@@ -212,6 +212,8 @@ export function ActivityForm({
         />
       </Field>
 
+      <EnergyCostFields energyCost={energyCost} onChange={setEnergyCost} />
+
       <Field>
         <Label htmlFor={`${formId}-firstStep`}>First tiny step</Label>
         <TextInput
@@ -236,8 +238,6 @@ export function ActivityForm({
         />
       </Field>
 
-      <EnergyCostFields energyCost={energyCost} onChange={setEnergyCost} />
-
       <Field>
         <Label htmlFor={`${formId}-defaultZoneId`}>Default Zone</Label>
         <Select
@@ -246,7 +246,10 @@ export function ActivityForm({
           }
           value={defaultZoneId || "none"}
         >
-          <SelectTrigger id={`${formId}-defaultZoneId`}>
+          <SelectTrigger
+            aria-describedby={`${formId}-defaultZoneId-hint`}
+            id={`${formId}-defaultZoneId`}
+          >
             <SelectValue placeholder="Select a default zone..." />
           </SelectTrigger>
           <SelectContent>
@@ -258,6 +261,9 @@ export function ActivityForm({
             ))}
           </SelectContent>
         </Select>
+        <Hint id={`${formId}-defaultZoneId-hint`}>
+          Where it goes when you plan it from your list.
+        </Hint>
       </Field>
 
       <Field>
@@ -331,14 +337,21 @@ export function ActivityForm({
               value={nextDueDate}
             />
           </RepeatNextDate>
-          <CheckboxLabel>
-            <CheckboxInput
-              checked={carryOver}
-              onChange={(e) => setCarryOver(e.target.checked)}
-              type="checkbox"
-            />
-            Carry over if missed
-          </CheckboxLabel>
+          <CarryOverField>
+            <CheckboxLabel>
+              <CheckboxInput
+                aria-describedby={`${formId}-carryOver-hint`}
+                checked={carryOver}
+                onChange={(e) => setCarryOver(e.target.checked)}
+                type="checkbox"
+              />
+              Carry over if missed
+            </CheckboxLabel>
+            <Hint id={`${formId}-carryOver-hint`}>
+              A missed repeat waits with yesterday&apos;s leftovers instead of
+              vanishing.
+            </Hint>
+          </CarryOverField>
         </RepeatConfigRow>
       )}
 
@@ -518,6 +531,13 @@ const TextArea = styled.textarea`
 const StickyBottom = styled.div`
   position: sticky;
   bottom: 0;
+`;
+
+const CarryOverField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-basis: 100%;
 `;
 
 const RepeatLabel = styled.span`

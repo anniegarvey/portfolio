@@ -14,6 +14,7 @@ import type {
   BurnoutCheckIn,
   WellnessEntry,
   WellnessMetric,
+  WellnessUnit,
 } from "@/lib/wellness/schema";
 import { RecoveryPlan } from "./RecoveryPlan";
 
@@ -30,8 +31,9 @@ export function WellnessCheckCard({
   initialEntry,
   onSave,
 }: WellnessCheckCardProps) {
-  const { config, saveEntry, amendEntry, disableCheck, saveConfig } =
+  const { config, entries, saveEntry, amendEntry, disableCheck, saveConfig } =
     useWellnessCheck();
+  const isFirstCheck = !initialEntry && entries.length === 0;
   const { awardPoints } = usePoints();
   const [ratings, setRatings] = useState<Record<string, number | null>>(() => {
     const base: Record<string, number | null> = Object.fromEntries(
@@ -74,7 +76,9 @@ export function WellnessCheckCard({
         <div>
           <CardTitle>Wellness check</CardTitle>
           <CardSubtitle>
-            How have things been since your last check?
+            {isFirstCheck
+              ? `A quick check of how you've been. It comes back ${describeFrequency(config.frequency, config.unit)}, and your answers make the trends on the Wellness page.`
+              : "How have things been since your last check?"}
           </CardSubtitle>
         </div>
         <HeaderActions>
@@ -193,6 +197,12 @@ export function WellnessCheckCard({
       />
     </Card>
   );
+}
+
+function describeFrequency(frequency: number, unit: WellnessUnit) {
+  return frequency === 1
+    ? `every ${unit.slice(0, -1)}`
+    : `every ${frequency} ${unit}`;
 }
 
 function BurnoutSigns({

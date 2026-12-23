@@ -97,7 +97,7 @@ async function seed(
   await page.evaluate((t) => localStorage.setItem("theme", t), theme);
 }
 
-async function openCard(page: Page) {
+async function foldedCard(page: Page) {
   await page.goto("/energy-planner");
   const card = page.getByRole("region", {
     name: "Wellness check",
@@ -108,7 +108,26 @@ async function openCard(page: Page) {
   return card;
 }
 
+async function openCard(page: Page) {
+  const card = await foldedCard(page);
+  await card.getByRole("button", { name: "Open" }).click();
+  await card.getByRole("button", { name: "Save" }).waitFor();
+  return card;
+}
+
 for (const theme of ["light", "dark"] as const) {
+  test(`wellness check folded, ${theme}`, async ({ page }) => {
+    await seed(page, theme, config("2026-01-01"));
+    const card = await foldedCard(page);
+    await expect(card).toHaveScreenshot(`wellness-folded-${theme}.png`);
+  });
+
+  test(`first wellness check, ${theme}`, async ({ page }) => {
+    await seed(page, theme, config("2026-01-01", false));
+    const card = await openCard(page);
+    await expect(card).toHaveScreenshot(`wellness-first-${theme}.png`);
+  });
+
   test(`wellness check with burnout signs, ${theme}`, async ({ page }) => {
     // Anchored in the past with no entries, so the check is due
     await seed(page, theme, config("2026-01-01"));

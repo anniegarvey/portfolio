@@ -729,6 +729,36 @@ describe("DayPlanner with populated data", () => {
     });
   });
 
+  it("opens the new activity form from a zone when there's nothing to pick", async () => {
+    const user = userEvent.setup();
+    const mockOnOpenCreateActivity = vi.fn();
+
+    render(
+      <PointsProvider>
+        <EnergyPlannerProvider>
+          <DayPlanner
+            onEditActivity={vi.fn()}
+            onOpenCreateActivity={mockOnOpenCreateActivity}
+          />
+        </EnergyPlannerProvider>
+      </PointsProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+    });
+
+    await user.click(screen.getAllByText("Add Activity")[1]);
+
+    expect(mockOnOpenCreateActivity).toHaveBeenCalledWith({
+      date: expect.any(String),
+      zoneId: "afternoon",
+    });
+    expect(
+      screen.queryByRole("heading", { name: "Available Activities" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("handles adding activity to specific zone", async () => {
     const user = userEvent.setup();
     const mockOnEditActivity = vi.fn();
@@ -1159,12 +1189,14 @@ describe("DayPlanner – wellness integration", () => {
     );
   }
 
-  it("shows wellness check card when check is pending", async () => {
+  it("shows the pending wellness check folded to one line until opened", async () => {
+    const user = userEvent.setup();
     renderWithWellness();
 
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
+    expect(
+      screen.getByText(/A quick check of how you've been/),
+    ).toBeInTheDocument();
   });
 
   it("on the first day, says the check starts tomorrow and links to its setup", async () => {
@@ -1184,12 +1216,7 @@ describe("DayPlanner – wellness integration", () => {
   it("gear button on wellness card opens the config modal", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(
-        screen.getByRole("button", { name: "Configure wellness check" }),
-      ).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Configure wellness check" }),
@@ -1205,10 +1232,7 @@ describe("DayPlanner – wellness integration", () => {
   it("shows undo toast after clicking opt-out on the wellness card", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),
@@ -1226,10 +1250,7 @@ describe("DayPlanner – wellness integration", () => {
   it("clicking Undo re-enables the wellness card", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),
@@ -1249,10 +1270,7 @@ describe("DayPlanner – wellness integration", () => {
   it("dismiss button on the undo banner hides the banner", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),

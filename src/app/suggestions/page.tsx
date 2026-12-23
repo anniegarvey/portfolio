@@ -27,6 +27,10 @@ export default async function SuggestionsPage({
         GitHub in a new tab with a pre-filled issue for you to submit (a GitHub
         account is required).
       </Intro>
+      <Intro>
+        <strong>GitHub issues are public,</strong> so anyone can read what you
+        write. Leave out anything personal.
+      </Intro>
       <SuggestionForm from={typeof from === "string" ? from : undefined} />
     </MaxWidthWrapper>
   );

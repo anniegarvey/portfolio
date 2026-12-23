@@ -33,7 +33,9 @@ test.describe("Repeating Activities - Carry over if missed", () => {
     const uncompleted = page.getByTestId("uncompleted-activities");
     await expect(uncompleted.getByText("Water plants")).toBeVisible();
 
-    await uncompleted.getByRole("button", { name: "Move to today" }).click();
+    await uncompleted
+      .getByRole("button", { name: "Today", exact: true })
+      .click();
 
     await expect(uncompleted).not.toBeVisible();
     await expect(

@@ -49,7 +49,7 @@ test.describe("Uncompleted Activities Workflow", () => {
     ).toBeVisible();
 
     await uncompletedSection
-      .getByRole("button", { name: "Mark as complete", exact: true })
+      .getByRole("button", { name: "Done", exact: true })
       .click();
 
     await expect(
@@ -64,7 +64,7 @@ test.describe("Uncompleted Activities Workflow", () => {
     ).toBeVisible();
 
     await uncompletedSection
-      .getByRole("button", { name: "Move to today", exact: true })
+      .getByRole("button", { name: "Today", exact: true })
       .click();
 
     await expect(
@@ -84,7 +84,7 @@ test.describe("Uncompleted Activities Workflow", () => {
     ).toBeVisible();
 
     await uncompletedSection
-      .getByRole("button", { name: "Return to unplanned", exact: true })
+      .getByRole("button", { name: "Later", exact: true })
       .click();
 
     await expect(
