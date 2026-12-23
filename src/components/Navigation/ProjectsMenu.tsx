@@ -9,8 +9,12 @@ import {
   CASE_STUDIES,
   CASE_STUDIES_TAGLINE,
   LIVE_APPS,
+  NEURODIVERSITY,
+  NEURODIVERSITY_LABEL,
+  NEURODIVERSITY_TAGLINE,
   PLAYGROUND_LABEL,
   PLAYGROUND_TAGLINE,
+  type ProjectLink,
 } from "./projects";
 
 const CLOSE_DELAY_MS = 140;
@@ -20,6 +24,7 @@ export function ProjectsMenu() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const playgroundId = useId();
+  const neurodiversityId = useId();
   const caseStudiesId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const suppressNextFocusOpen = useRef(false);
@@ -109,31 +114,33 @@ export function ProjectsMenu() {
           <Tagline>{PLAYGROUND_TAGLINE}</Tagline>
           <LiveList aria-labelledby={playgroundId}>
             {LIVE_APPS.map((app) => (
-              <li key={app.slug}>
-                <LiveLink
-                  aria-current={pathname === app.href ? "page" : undefined}
-                  href={app.href}
-                  onClick={() => setOpen(false)}
-                  style={{ "--row-accent": app.accent } as React.CSSProperties}
-                >
-                  <Swatch
-                    aria-hidden="true"
-                    style={{ background: app.accent }}
-                  />
-                  <span>
-                    <Name>{app.title}</Name>
-                    <Blurb>{app.blurb}</Blurb>
-                  </span>
-                  <Cta>
-                    Open <ArrowRight aria-hidden="true" size={14} />
-                  </Cta>
-                </LiveLink>
-              </li>
+              <MenuRow
+                cta="Open"
+                key={app.slug}
+                link={app}
+                onSelect={() => setOpen(false)}
+              />
             ))}
           </LiveList>
         </Column>
 
         <Column>
+          <Eyebrow>In my words</Eyebrow>
+          <Heading id={neurodiversityId}>{NEURODIVERSITY_LABEL}</Heading>
+          <Tagline>{NEURODIVERSITY_TAGLINE}</Tagline>
+          <LiveList aria-labelledby={neurodiversityId}>
+            {NEURODIVERSITY.map((doc) => (
+              <MenuRow
+                cta="Read"
+                key={doc.slug}
+                link={doc}
+                onSelect={() => setOpen(false)}
+              />
+            ))}
+          </LiveList>
+
+          <Divider />
+
           <Eyebrow>Read</Eyebrow>
           <Heading id={caseStudiesId}>Case Studies</Heading>
           <Tagline>{CASE_STUDIES_TAGLINE}</Tagline>
@@ -156,6 +163,38 @@ export function ProjectsMenu() {
         </Column>
       </Mega>
     </NavItem>
+  );
+}
+
+/** The larger menu row, for the sections that come before Case Studies. */
+function MenuRow({
+  link,
+  cta,
+  onSelect,
+}: {
+  link: ProjectLink;
+  cta: string;
+  onSelect: () => void;
+}) {
+  const pathname = usePathname();
+  return (
+    <li>
+      <LiveLink
+        aria-current={pathname === link.href ? "page" : undefined}
+        href={link.href}
+        onClick={onSelect}
+        style={{ "--row-accent": link.accent } as React.CSSProperties}
+      >
+        <Swatch aria-hidden="true" style={{ background: link.accent }} />
+        <span>
+          <Name>{link.title}</Name>
+          <Blurb>{link.blurb}</Blurb>
+        </span>
+        <Cta>
+          {cta} <ArrowRight aria-hidden="true" size={14} />
+        </Cta>
+      </LiveLink>
+    </li>
   );
 }
 
@@ -258,6 +297,12 @@ const Column = styled.div`
     border-left: 1px solid light-dark(var(--color-grey-200), oklch(40% 0.01 286 / 0.3));
     padding-left: 24px;
   }
+`;
+
+const Divider = styled.hr`
+  border: 0;
+  border-top: 1px solid light-dark(var(--color-grey-200), oklch(40% 0.01 286 / 0.3));
+  margin-block: 18px;
 `;
 
 const Eyebrow = styled.div`
