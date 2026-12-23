@@ -174,6 +174,26 @@ describe("Navigation", () => {
     );
   });
 
+  it("mobile menu expands and collapses the Neurodiversity group", async () => {
+    vi.mocked(usePathname).mockReturnValue("/neurodiversity/work-boundaries");
+    const user = userEvent.setup();
+    renderWithTheme();
+
+    await user.click(
+      screen.getByRole("button", { name: "Toggle navigation menu" }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    const group = screen.getByRole("button", { name: "Neurodiversity" });
+
+    expect(group).toHaveAttribute("aria-expanded", "true");
+    expect(
+      dialog.querySelector('a[href="/neurodiversity/work-boundaries"]'),
+    ).toHaveAttribute("aria-current", "page");
+
+    await user.click(group);
+    expect(group).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("mobile menu highlights the parent app on a nested route", async () => {
     vi.mocked(usePathname).mockReturnValue("/energy-planner/wellness");
     const user = userEvent.setup();

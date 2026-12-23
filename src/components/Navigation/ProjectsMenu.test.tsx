@@ -3,7 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { usePathname } from "next/navigation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectsMenu } from "./ProjectsMenu";
-import { CASE_STUDIES, LIVE_APPS, PLAYGROUND_LABEL } from "./projects";
+import {
+  CASE_STUDIES,
+  LIVE_APPS,
+  NEURODIVERSITY,
+  NEURODIVERSITY_LABEL,
+  PLAYGROUND_LABEL,
+} from "./projects";
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn().mockReturnValue("/"),
@@ -172,6 +178,23 @@ describe("ProjectsMenu", () => {
     expect(screen.getByText("Case Studies")).toBeInTheDocument();
     for (const cs of CASE_STUDIES) {
       expect(screen.getByText(cs.blurb)).toBeInTheDocument();
+    }
+  });
+
+  it("lists Neurodiversity after Playground and before Case Studies", () => {
+    const { navItem } = renderMenu();
+    const text = navItem.textContent ?? "";
+    expect(text.indexOf(NEURODIVERSITY_LABEL)).toBeGreaterThan(
+      text.indexOf(PLAYGROUND_LABEL),
+    );
+    expect(text.indexOf(NEURODIVERSITY_LABEL)).toBeLessThan(
+      text.indexOf("Case Studies"),
+    );
+    for (const doc of NEURODIVERSITY) {
+      expect(screen.getByText(doc.blurb).closest("a")).toHaveAttribute(
+        "href",
+        doc.href,
+      );
     }
   });
 

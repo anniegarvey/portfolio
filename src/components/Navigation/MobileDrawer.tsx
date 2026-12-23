@@ -9,7 +9,14 @@ import { styled } from "next-yak";
 import { useState } from "react";
 import { PointsDisplay } from "@/components/PointsDisplay";
 import { QUERIES } from "@/lib/constants";
-import { CASE_STUDIES, LIVE_APPS, PLAYGROUND_LABEL } from "./projects";
+import {
+  CASE_STUDIES,
+  LIVE_APPS,
+  NEURODIVERSITY,
+  NEURODIVERSITY_LABEL,
+  PLAYGROUND_LABEL,
+  type ProjectLink,
+} from "./projects";
 import { SoundToggle } from "./SoundToggle";
 import { SuggestionButton } from "./SuggestionButton";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,6 +25,7 @@ export function MobileDrawer() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [playgroundOpen, setPlaygroundOpen] = useState(false);
+  const [neurodiversityOpen, setNeurodiversityOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
 
   const isCurrent = (href: string) =>
@@ -27,6 +35,7 @@ export function MobileDrawer() {
   const handleOpenChange = (next: boolean) => {
     if (next) {
       setPlaygroundOpen(LIVE_APPS.some((app) => isCurrent(app.href)));
+      setNeurodiversityOpen(NEURODIVERSITY.some((doc) => isCurrent(doc.href)));
       setProjectsOpen(CASE_STUDIES.some((cs) => isCurrent(cs.href)));
     }
     setOpen(next);
@@ -66,77 +75,30 @@ export function MobileDrawer() {
                   </MobileNavLink>
                 </MobileNavItem>
 
-                <MobileSection>
-                  <MobileToggle
-                    aria-expanded={playgroundOpen}
-                    onClick={() => setPlaygroundOpen((v) => !v)}
-                    type="button"
-                  >
-                    {PLAYGROUND_LABEL}
-                    <ChevronDown
-                      aria-hidden="true"
-                      data-open={playgroundOpen || undefined}
-                      size={18}
-                    />
-                  </MobileToggle>
-                  <MobileSub data-open={playgroundOpen || undefined}>
-                    <MobileSubInner>
-                      {LIVE_APPS.map((app) => (
-                        <li key={app.slug}>
-                          <MobileSubLink
-                            aria-current={
-                              isCurrent(app.href) ? "page" : undefined
-                            }
-                            href={app.href}
-                            onClick={handleLinkClick}
-                          >
-                            <MobileSwatch
-                              aria-hidden="true"
-                              style={{ background: app.accent }}
-                            />
-                            {app.title}
-                          </MobileSubLink>
-                        </li>
-                      ))}
-                    </MobileSubInner>
-                  </MobileSub>
-                </MobileSection>
-
-                <MobileSection>
-                  <MobileToggle
-                    aria-expanded={projectsOpen}
-                    onClick={() => setProjectsOpen((v) => !v)}
-                    type="button"
-                  >
-                    Case Studies
-                    <ChevronDown
-                      aria-hidden="true"
-                      data-open={projectsOpen || undefined}
-                      size={18}
-                    />
-                  </MobileToggle>
-                  <MobileSub data-open={projectsOpen || undefined}>
-                    <MobileSubInner>
-                      {CASE_STUDIES.map((cs) => (
-                        <li key={cs.slug}>
-                          <MobileSubLink
-                            aria-current={
-                              isCurrent(cs.href) ? "page" : undefined
-                            }
-                            href={cs.href}
-                            onClick={handleLinkClick}
-                          >
-                            <MobileSwatch
-                              aria-hidden="true"
-                              style={{ background: cs.accent }}
-                            />
-                            {cs.title}
-                          </MobileSubLink>
-                        </li>
-                      ))}
-                    </MobileSubInner>
-                  </MobileSub>
-                </MobileSection>
+                <MobileGroup
+                  isCurrent={isCurrent}
+                  label={PLAYGROUND_LABEL}
+                  links={LIVE_APPS}
+                  onSelect={handleLinkClick}
+                  onToggle={() => setPlaygroundOpen((v) => !v)}
+                  open={playgroundOpen}
+                />
+                <MobileGroup
+                  isCurrent={isCurrent}
+                  label={NEURODIVERSITY_LABEL}
+                  links={NEURODIVERSITY}
+                  onSelect={handleLinkClick}
+                  onToggle={() => setNeurodiversityOpen((v) => !v)}
+                  open={neurodiversityOpen}
+                />
+                <MobileGroup
+                  isCurrent={isCurrent}
+                  label="Case Studies"
+                  links={CASE_STUDIES}
+                  onSelect={handleLinkClick}
+                  onToggle={() => setProjectsOpen((v) => !v)}
+                  open={projectsOpen}
+                />
               </MobileNavList>
 
               <MobileThemeSection>
@@ -150,6 +112,54 @@ export function MobileDrawer() {
         </Dialog.Portal>
       </Dialog.Root>
     </MobileNav>
+  );
+}
+
+function MobileGroup({
+  label,
+  links,
+  open,
+  isCurrent,
+  onToggle,
+  onSelect,
+}: {
+  label: string;
+  links: readonly ProjectLink[];
+  open: boolean;
+  isCurrent: (href: string) => boolean;
+  onToggle: () => void;
+  onSelect: () => void;
+}) {
+  return (
+    <MobileSection>
+      <MobileToggle aria-expanded={open} onClick={onToggle} type="button">
+        {label}
+        <ChevronDown
+          aria-hidden="true"
+          data-open={open || undefined}
+          size={18}
+        />
+      </MobileToggle>
+      <MobileSub data-open={open || undefined}>
+        <MobileSubInner>
+          {links.map((link) => (
+            <li key={link.slug}>
+              <MobileSubLink
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+                href={link.href}
+                onClick={onSelect}
+              >
+                <MobileSwatch
+                  aria-hidden="true"
+                  style={{ background: link.accent }}
+                />
+                {link.title}
+              </MobileSubLink>
+            </li>
+          ))}
+        </MobileSubInner>
+      </MobileSub>
+    </MobileSection>
   );
 }
 
