@@ -134,6 +134,6 @@ describe("EnergyCostFields", () => {
       { wrapper },
     );
 
-    expect(screen.getByText("Energy Cost (0-100)")).toBeInTheDocument();
+    expect(screen.getByText("Energy cost, in spoons")).toBeInTheDocument();
   });
 });
