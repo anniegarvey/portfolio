@@ -157,7 +157,9 @@ describe("PlannerSettings", () => {
 
   it("changes the hard-to-start settings", () => {
     render(<PlannerSettings />);
+    expect(screen.getByText("Hard-to-start nudges")).toBeVisible();
     const threshold = screen.getByLabelText("Put off on");
+    expect(threshold).toBeVisible();
     fireEvent.change(threshold, { target: { value: "5" } });
     fireEvent.blur(threshold);
 

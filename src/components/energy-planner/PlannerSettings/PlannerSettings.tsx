@@ -175,10 +175,13 @@ export function PlannerSettings() {
           />
         </Row>
         <Row>
-          <HardToStartSettings
-            onChange={setHardToStartSettings}
-            settings={hardToStartSettings}
-          />
+          <RowText>
+            <RowLabel>Hard-to-start nudges</RowLabel>
+            <HardToStartSettings
+              onChange={setHardToStartSettings}
+              settings={hardToStartSettings}
+            />
+          </RowText>
         </Row>
       </Section>
 

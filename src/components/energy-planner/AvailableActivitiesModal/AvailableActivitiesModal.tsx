@@ -269,10 +269,13 @@ export function AvailableActivitiesModal({
           )}
 
           {hardToStartSettings && onChangeHardToStartSettings ? (
-            <HardToStartSettings
-              onChange={onChangeHardToStartSettings}
-              settings={hardToStartSettings}
-            />
+            <Details>
+              <summary>Hard-to-start nudges</summary>
+              <HardToStartSettings
+                onChange={onChangeHardToStartSettings}
+                settings={hardToStartSettings}
+              />
+            </Details>
           ) : null}
         </ModalContent>
       </Modal>
@@ -314,6 +317,18 @@ export function AvailableActivitiesModal({
     </>
   );
 }
+
+const Details = styled.details`
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+
+  & > summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+`;
 
 const ModalContent = styled.div`
   min-height: 200px;

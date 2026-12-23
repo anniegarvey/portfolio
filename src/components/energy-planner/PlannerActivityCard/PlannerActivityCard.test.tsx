@@ -132,24 +132,28 @@ describe("PlannedActivityCard", () => {
       expect(screen.queryByText(/Hard to start\?/)).not.toBeInTheDocument();
     });
 
-    it("asks for a first step on a hard-to-start activity, opening the editor", async () => {
+    it.each([
+      [{}, "Hard to start? Add a step or helper"],
+      [{ helpers: ["Coffee"] }, "Hard to start? Add a tiny first step"],
+      [{ firstStep: "Sit down" }, "Hard to start? Add a helper or time"],
+      [
+        { firstStep: "Sit down", helpers: ["Coffee"] },
+        "Hard to start? Pick a time to begin",
+      ],
+    ])("hints only at what is missing, given %o", (extra, hint) => {
+      renderCard({ ...hardActivity, ...extra });
+      expect(screen.getByRole("button", { name: hint })).toBeVisible();
+    });
+
+    it("opens the editor from the hint on a hard-to-start activity", async () => {
       const user = userEvent.setup();
       const onEdit = renderCard(hardActivity);
       await user.click(
         screen.getByRole("button", {
-          name: "Hard to start? Add a tiny first step",
+          name: "Hard to start? Add a step or helper",
         }),
       );
       expect(onEdit).toHaveBeenCalledWith(hardActivity);
-    });
-
-    it("asks for a start time once a first step exists", () => {
-      renderCard({ ...hardActivity, firstStep: "Open the folder" });
-      expect(
-        screen.getByRole("button", {
-          name: "Hard to start? Pick a time to begin",
-        }),
-      ).toBeInTheDocument();
     });
 
     it("stops hinting once it has a first step and a time", () => {
