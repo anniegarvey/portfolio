@@ -12,6 +12,7 @@ import {
   SLIDER_START_KEY,
   SLIDER_START_OPTIONS,
 } from "@/lib/energy-planner/preferences";
+import { spoons } from "@/lib/energy-planner/spoons";
 import { TIPS_KEY } from "@/lib/energy-planner/tips";
 import { usePointsToast } from "@/lib/points/toastPreference";
 import { DriveBackup } from "../DriveBackup";
@@ -99,7 +100,7 @@ export function PlannerSettings() {
           >
             {SLIDER_START_OPTIONS.map((n) => (
               <option key={n} value={n}>
-                {n}%
+                {spoons(n)}
               </option>
             ))}
           </Select>

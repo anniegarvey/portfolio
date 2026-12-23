@@ -28,7 +28,7 @@ test.describe("Energy Types - Set Capacity", () => {
     await physicalSlider.fill("50");
 
     // Verify the value is displayed in the capacity section
-    await expect(page.getByText("50%").first()).toBeVisible();
+    await expect(page.getByText("50 spoons").first()).toBeVisible();
 
     // Close the modal
     await page.getByRole("button", { name: "Save" }).click();

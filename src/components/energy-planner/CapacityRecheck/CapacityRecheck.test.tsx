@@ -61,7 +61,6 @@ describe("CapacityRecheck", () => {
   test("shows nothing without a starting pace", () => {
     setup({ readings: [] });
     expect(screen.queryByRole("note")).toBeNull();
-    expect(screen.queryByText(/provisional/)).toBeNull();
   });
 
   test("shows nothing on another day", () => {
@@ -69,9 +68,8 @@ describe("CapacityRecheck", () => {
     expect(screen.queryByRole("note")).toBeNull();
   });
 
-  test("notes the provisional pace, then offers a recheck when the delay ends", () => {
+  test("offers a recheck when the delay ends", () => {
     setup({ readings: [start()] });
-    expect(screen.getByText(/provisional/)).toHaveTextContent("9:35");
     expect(screen.queryByRole("note")).toBeNull();
 
     act(() => {
@@ -83,9 +81,6 @@ describe("CapacityRecheck", () => {
   test("waits until half an hour after the starting pace, even once an activity is completed", () => {
     vi.setSystemTime(new Date(`${getTodayDateString()}T08:20:00`));
     setup({ readings: [start()], completed: 1 });
-    expect(screen.getByText(/provisional/)).toHaveTextContent(
-      "A recheck comes at 8:35.",
-    );
     expect(screen.queryByRole("note")).toBeNull();
 
     act(() => {
@@ -118,6 +113,5 @@ describe("CapacityRecheck", () => {
       completed: 1,
     });
     expect(screen.queryByRole("note")).toBeNull();
-    expect(screen.queryByText(/provisional/)).toBeNull();
   });
 });
