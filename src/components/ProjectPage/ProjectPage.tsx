@@ -6,6 +6,13 @@ import type React from "react";
 import { FadeIn } from "@/components/FadeIn";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { QUERIES } from "@/lib/constants";
+import {
+  HeaderText,
+  ProjectHeader,
+  ProjectSubtitle,
+  ProjectTagline,
+  ProjectTitle,
+} from "./ProjectHeader";
 
 export interface ProjectPageProps {
   title: string;
@@ -186,13 +193,6 @@ export function ProjectPage({
 
 // ─── Header ───────────────────────────────────────────────────────────────────
 
-const ProjectHeader = styled.div`
-  background-color: var(--project-header-bg, var(--color-primary-950));
-  color: var(--color-primary-100);
-  padding-top: 56px;
-  padding-bottom: 56px;
-`;
-
 const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
@@ -205,50 +205,6 @@ const BackLink = styled(Link)`
 
   &:hover {
     color: var(--color-primary-200);
-  }
-`;
-
-const HeaderText = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 65ch;
-`;
-
-const ProjectSubtitle = styled.p`
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--project-accent, var(--color-primary-400));
-  animation: fadeSlideUp 0.5s var(--ease-out) 0ms both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const ProjectTitle = styled.h1`
-  font-family: var(--font-tangerine), cursive;
-  font-size: clamp(3rem, 7vw, 5rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-primary-100);
-  animation: fadeSlideUp 0.5s var(--ease-out) 80ms both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const ProjectTagline = styled.p`
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--color-primary-200);
-  animation: fadeSlideUp 0.5s var(--ease-out) 160ms both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 `;
 

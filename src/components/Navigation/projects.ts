@@ -46,6 +46,16 @@ export const LIVE_APPS: readonly ProjectLink[] = [
   },
 ] as const;
 
+export const NEURODIVERSITY: readonly ProjectLink[] = [
+  {
+    slug: "work-boundaries",
+    title: "Work Boundaries",
+    blurb: "What helps me work well, and why",
+    href: "/neurodiversity/work-boundaries",
+    accent: "var(--color-primary-400)",
+  },
+] as const;
+
 export const CASE_STUDIES: readonly ProjectLink[] = [
   {
     slug: "energy-planner",
@@ -79,4 +89,6 @@ export const CASE_STUDIES: readonly ProjectLink[] = [
 
 export const PLAYGROUND_LABEL = "Playground";
 export const PLAYGROUND_TAGLINE = "Gamified energy management — play to plan.";
+export const NEURODIVERSITY_LABEL = "Neurodiversity";
+export const NEURODIVERSITY_TAGLINE = "How my brain works, and what helps.";
 export const CASE_STUDIES_TAGLINE = "Process, decisions, and what I learned.";

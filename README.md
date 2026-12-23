@@ -47,3 +47,14 @@ Mutation tests (Stryker, moved out of agent instructions for now because it kept
 
 [Deployed site](https://portfolio-g818.onrender.com/energy-planner)
 
+
+### Preview a pull request
+
+Previews are off by default. To get one, do either of these on the PR, at any time while it's open:
+
+- put `[render preview]` in the PR title (a commit message doesn't count), or
+- add the label `render-preview`.
+
+Once it's built, open it with **View deployment** on the PR, or find it under Previews on the Render service. New pushes update it.
+
+It bills at the same rate as the live site, by the second, until the PR is merged or closed, or you take the title text or label off. See [Render's docs](https://render.com/docs/service-previews).

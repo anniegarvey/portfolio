@@ -15,6 +15,7 @@ const ROUTES = [
   { name: "sound-check", path: "/sound-check" },
   { name: "privacy", path: "/privacy" },
   { name: "suggestions", path: "/suggestions" },
+  { name: "work-boundaries", path: "/neurodiversity/work-boundaries" },
 ] as const;
 
 for (const { name, path } of ROUTES) {
