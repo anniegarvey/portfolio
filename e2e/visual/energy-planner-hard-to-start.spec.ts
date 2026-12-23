@@ -2,6 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
 import { mockPlannedInstance, mockStoredDayPlan, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { getDevToolsMask } from "./reveal-all";
 
 test.describe.configure({ mode: "serial" });
 
@@ -32,13 +33,17 @@ const ACTIVITIES = [
   activity(2, "Sort the recycling", { putOffDates: putOffDates.slice(0, 2) }),
 ];
 
-async function openPlanner(page: Page, theme: "light" | "dark") {
+async function openPlanner(
+  page: Page,
+  theme: "light" | "dark",
+  activities = ACTIVITIES,
+) {
   await page.clock.setFixedTime(new Date(`${TODAY}T10:00:00`));
   await seedEnergyPlannerStorage(page, {
-    activities: ACTIVITIES,
+    activities,
     dayPlans: {
       [TODAY]: mockStoredDayPlan(
-        ACTIVITIES.map((a) =>
+        activities.map((a) =>
           mockPlannedInstance(a.id, { zoneId: a.defaultZoneId }),
         ),
       ),
@@ -55,23 +60,26 @@ for (const theme of ["light", "dark"] as const) {
     await openPlanner(page, theme);
     await expect(
       page.getByRole("button", {
-        name: "Hard to start? Add a tiny first step",
+        name: "Hard to start? Add a step or helper",
       }),
     ).toHaveCount(1);
     await expect(page.getByTestId("selected-activities")).toHaveScreenshot(
       `hard-to-start-day-plan-${theme}.png`,
     );
   });
-
-  test(`hard-to-start settings, ${theme}`, async ({ page }) => {
-    await openPlanner(page, theme);
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const dialog = page.getByRole("dialog", { name: "Available Activities" });
-    await dialog.getByText("Hard-to-start nudges").click();
-    const details = dialog.locator("details");
-    await details.scrollIntoViewIfNeeded();
-    await expect(details).toHaveScreenshot(
-      `hard-to-start-settings-${theme}.png`,
-    );
-  });
 }
+
+test("hints fit on one line on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPlanner(page, "light", [
+    ACTIVITIES[0],
+    activity(3, "Reply to the letter", {
+      putOffDates,
+      firstStep: "Find a pen",
+    }),
+  ]);
+  await expect(page.getByTestId("selected-activities")).toHaveScreenshot(
+    "hard-to-start-day-plan-phone.png",
+    { mask: getDevToolsMask(page) },
+  );
+});

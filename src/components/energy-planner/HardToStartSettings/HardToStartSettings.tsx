@@ -31,13 +31,12 @@ export function HardToStartSettings({
     onChange({ threshold: Number(threshold), windowDays: Number(windowDays) });
 
   return (
-    <Details>
-      <summary>Hard-to-start nudges</summary>
+    <>
       <Explainer>
         An activity counts as hard to start once you&apos;ve put it off on
         enough days: skipped it, moved it to a later day, or left it undone. Its
-        card then suggests a tiny first step and a time to begin. Activities
-        rated 6 or more for &quot;How hard to start?&quot; count too.
+        card then suggests a tiny first step, helpers and a time to begin.
+        Activities rated 6 or more for &quot;How hard to start?&quot; count too.
       </Explainer>
       <Fields>
         <label htmlFor={thresholdId}>Put off on</label>
@@ -64,25 +63,14 @@ export function HardToStartSettings({
         />
         <span>days</span>
       </Fields>
-    </Details>
+    </>
   );
 }
 
-const Details = styled.details`
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
-
-  & > summary {
-    cursor: pointer;
-    font-weight: 600;
-  }
-`;
-
 const Explainer = styled.p`
-  margin: 8px 0 12px;
-  font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: light-dark(var(--color-grey-600), var(--color-grey-400));
 `;
 
 const Fields = styled.div`
@@ -90,6 +78,7 @@ const Fields = styled.div`
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  font-size: 0.875rem;
 `;
 
 const NumberInput = styled.input`
