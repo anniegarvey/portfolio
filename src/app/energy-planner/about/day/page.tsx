@@ -26,6 +26,13 @@ export default function DayPage() {
         cost for each kind of energy, and the table at the top of the day adds
         them up against what you have.
       </p>
+      <p>
+        In that table, each row is one kind of energy: tap its icon to see its
+        name and how many spoons are left. The striped part of the bar is the
+        spoons you felt you had at your last check-in, and the solid part is
+        what you&apos;ve planned. The whole bar is 100 spoons, the most of that
+        energy you could ever have in a day, so most days it won&apos;t be full.
+      </p>
 
       <h2>3. Adjust</h2>
       <p>

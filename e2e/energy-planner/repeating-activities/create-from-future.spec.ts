@@ -29,14 +29,9 @@ test.describe("Repeating Activities - Create From Future", () => {
       .locator("> div")
       .first(); // First child is first zone usually
     const addBtn = firstZone.getByRole("button", { name: "Add Activity" });
+    // With nothing saved yet, the zone opens the new activity form directly
     await addBtn.click();
 
-    const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
-    });
-    await expect(availableModal).toBeVisible();
-
-    await page.getByRole("button", { name: "New Activity" }).click();
     const createModal = page.getByRole("dialog", {
       name: "Create New Activity",
     });
@@ -47,7 +42,6 @@ test.describe("Repeating Activities - Create From Future", () => {
       name: "Future Repeated Activity",
     });
     await page.getByRole("button", { name: "Add Activity" }).click();
-    await page.getByRole("button", { name: "Close modal" }).click();
 
     // Should be visible on THIS future day
     await expect(

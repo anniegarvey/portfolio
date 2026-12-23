@@ -15,7 +15,6 @@ import { QUERIES } from "@/lib/constants";
 import type { Activity, RepeatUnit } from "@/lib/energy-planner/schema";
 import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
-import { ActivityFactorFields } from "../ActivityFactorFields";
 import { EnergyCostFields } from "../EnergyCostFields";
 import { HelpersField } from "./HelpersField";
 import { ReminderTimeField } from "./ReminderTimeField";
@@ -52,8 +51,6 @@ export function ActivityForm({
     setDescription,
     energyCost,
     setEnergyCost,
-    factors,
-    setFactors,
     isRepeating,
     setIsRepeating,
     frequency,
@@ -212,6 +209,8 @@ export function ActivityForm({
         />
       </Field>
 
+      <EnergyCostFields energyCost={energyCost} onChange={setEnergyCost} />
+
       <Field>
         <Label htmlFor={`${formId}-firstStep`}>First tiny step</Label>
         <TextInput
@@ -236,8 +235,6 @@ export function ActivityForm({
         />
       </Field>
 
-      <EnergyCostFields energyCost={energyCost} onChange={setEnergyCost} />
-
       <Field>
         <Label htmlFor={`${formId}-defaultZoneId`}>Default Zone</Label>
         <Select
@@ -246,7 +243,10 @@ export function ActivityForm({
           }
           value={defaultZoneId || "none"}
         >
-          <SelectTrigger id={`${formId}-defaultZoneId`}>
+          <SelectTrigger
+            aria-describedby={`${formId}-defaultZoneId-hint`}
+            id={`${formId}-defaultZoneId`}
+          >
             <SelectValue placeholder="Select a default zone..." />
           </SelectTrigger>
           <SelectContent>
@@ -258,6 +258,9 @@ export function ActivityForm({
             ))}
           </SelectContent>
         </Select>
+        <Hint id={`${formId}-defaultZoneId-hint`}>
+          Where it goes when you plan it from your list.
+        </Hint>
       </Field>
 
       <Field>
@@ -331,21 +334,23 @@ export function ActivityForm({
               value={nextDueDate}
             />
           </RepeatNextDate>
-          <CheckboxLabel>
-            <CheckboxInput
-              checked={carryOver}
-              onChange={(e) => setCarryOver(e.target.checked)}
-              type="checkbox"
-            />
-            Carry over if missed
-          </CheckboxLabel>
+          <CarryOverField>
+            <CheckboxLabel>
+              <CheckboxInput
+                aria-describedby={`${formId}-carryOver-hint`}
+                checked={carryOver}
+                onChange={(e) => setCarryOver(e.target.checked)}
+                type="checkbox"
+              />
+              Carry over if missed
+            </CheckboxLabel>
+            <Hint id={`${formId}-carryOver-hint`}>
+              A missed repeat waits with yesterday&apos;s leftovers instead of
+              vanishing.
+            </Hint>
+          </CarryOverField>
         </RepeatConfigRow>
       )}
-
-      <FactorsDisclosure>
-        <FactorsSummary>Activity Factors</FactorsSummary>
-        <ActivityFactorFields factors={factors} onChange={setFactors} />
-      </FactorsDisclosure>
 
       <StickyBottom>
         <Button
@@ -520,21 +525,14 @@ const StickyBottom = styled.div`
   bottom: 0;
 `;
 
+const CarryOverField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-basis: 100%;
+`;
+
 const RepeatLabel = styled.span`
   font-size: 0.875rem;
   font-weight: 500;
-`;
-
-const FactorsDisclosure = styled.details`
-  &[open] > summary {
-    margin-bottom: 0.5rem;
-  }
-`;
-
-const FactorsSummary = styled.summary`
-  font-size: 0.875rem;
-  font-weight: bold;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
-  cursor: pointer;
-  user-select: none;
 `;

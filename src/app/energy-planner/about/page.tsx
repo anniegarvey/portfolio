@@ -39,6 +39,12 @@ export default function AboutPage() {
         >
           First steps, helpers and reminders
         </LinkCard>
+        <LinkCard
+          href="/energy-planner/about/ideas-repeats-trends"
+          title="Ideas, repeats and trends"
+        >
+          Jotting ideas, repeating activities and the Wellness page
+        </LinkCard>
         <LinkCard href="/energy-planner/about/points" title="Points and games">
           What earns points and where to spend them
         </LinkCard>

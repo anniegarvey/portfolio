@@ -6,9 +6,7 @@ export interface ActivityData {
   physical: string;
   social: string;
   executive: string;
-  startDifficulty: string;
   stopDifficulty: string;
-  isRestorative: boolean;
   repeatConfig?: {
     frequency: number;
     unit: string;
@@ -51,9 +49,7 @@ export const testActivity: ActivityData = {
   physical: "30",
   social: "5",
   executive: "10",
-  startDifficulty: "7",
   stopDifficulty: "3",
-  isRestorative: true,
 };
 
 export const repeatingActivity: ActivityData = {
@@ -61,9 +57,7 @@ export const repeatingActivity: ActivityData = {
   physical: "20",
   social: "0",
   executive: "5",
-  startDifficulty: "3",
   stopDifficulty: "1",
-  isRestorative: true,
   repeatConfig: {
     frequency: 1,
     unit: "days",
@@ -75,14 +69,6 @@ export async function fillActivityForm(modal: Locator, activity: ActivityData) {
   await modal.getByLabel("Physical", { exact: true }).fill(activity.physical);
   await modal.getByLabel("Social", { exact: true }).fill(activity.social);
   await modal.getByLabel("Executive", { exact: true }).fill(activity.executive);
-  await modal.getByText("Activity Factors").click();
-  await modal
-    .getByLabel("Start Difficulty (0-10)")
-    .fill(activity.startDifficulty);
-
-  if (activity.isRestorative) {
-    await modal.getByLabel("Restorative?").check();
-  }
 
   if (activity.repeatConfig) {
     await modal.getByText("Repeat this activity").click();

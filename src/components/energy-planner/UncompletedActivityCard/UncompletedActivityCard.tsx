@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight, Check, SkipForward, Undo2 } from "lucide-react";
 import { styled } from "next-yak";
 import { Button } from "@/components/Button";
 import { QUERIES } from "@/lib/constants";
@@ -68,42 +67,34 @@ export function UncompletedActivityCard({
       </ActivityContent>
       <Actions>
         <Button
-          aria-label="Mark as complete"
           intent="secondary"
-          leftIcon={<Check size={16} />}
           onClick={(e) => handleMarkComplete(e)}
           title="Mark as complete"
         >
-          <ResponsiveSpan>Complete</ResponsiveSpan>
+          Done
         </Button>
         <Button
-          aria-label="Move to today"
           intent="secondary"
-          leftIcon={<ArrowRight size={16} />}
           onClick={handleMoveToToday}
           title="Move to today"
         >
-          <ResponsiveSpan>Move to Today</ResponsiveSpan>
+          Today
         </Button>
         {carriedOver ? (
           <Button
-            aria-label="Skip this time"
             intent="secondary"
-            leftIcon={<SkipForward size={16} />}
             onClick={handleReturnToUnplanned}
             title="Skip this time"
           >
-            <ResponsiveSpan>Skip</ResponsiveSpan>
+            Skip
           </Button>
         ) : (
           <Button
-            aria-label="Return to unplanned"
             intent="secondary"
-            leftIcon={<Undo2 size={16} />}
             onClick={handleReturnToUnplanned}
             title="Return to unplanned"
           >
-            <ResponsiveSpan>Unplan</ResponsiveSpan>
+            Later
           </Button>
         )}
       </Actions>
@@ -173,12 +164,4 @@ const ActivityDescription = styled.p`
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.4;
-`;
-
-const ResponsiveSpan = styled.span`
-  display: none;
-
-  @media (${QUERIES.PHABLET_UP}) {
-    display: inline;
-  }
 `;

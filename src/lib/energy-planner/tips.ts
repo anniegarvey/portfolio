@@ -30,6 +30,10 @@ export const TIPS: Tip[] = [
   {
     id: "jot",
     text: "Jot ideas in the box above. They wait on the ideas shelf until you drag them into a zone.",
+    cta: {
+      label: "Ideas, repeats and trends",
+      href: "/energy-planner/about/ideas-repeats-trends",
+    },
   },
   {
     id: "helpers",

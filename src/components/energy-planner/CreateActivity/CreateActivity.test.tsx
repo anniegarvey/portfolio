@@ -71,11 +71,6 @@ describe("CreateActivity", () => {
         createdAt: new Date("2024-01-01"),
         title: "Do Laundry",
         energyCost: { physical: 10, social: 0, executive: 0 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       },
     ]);
 
@@ -106,11 +101,6 @@ describe("CreateActivity", () => {
       id: "1",
       title: "Existing Activity",
       energyCost: { physical: 10, social: 0, executive: 0 },
-      factors: {
-        initiationDifficulty: 1,
-        terminationDifficulty: 1,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 

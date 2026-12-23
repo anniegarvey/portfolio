@@ -17,11 +17,6 @@ function makeActivity(id: string, overrides?: Partial<Activity>): Activity {
     id,
     title: `Activity ${id}`,
     energyCost: {},
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     createdAt: new Date(),
     reminderTime: "09:00",
     ...overrides,

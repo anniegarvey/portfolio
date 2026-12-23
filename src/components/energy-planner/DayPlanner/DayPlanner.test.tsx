@@ -260,11 +260,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Available Activity",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -272,11 +267,6 @@ describe("DayPlanner with populated data", () => {
       id: "a2",
       title: "Selected Activity",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -321,11 +311,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "First Activity",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -333,11 +318,6 @@ describe("DayPlanner with populated data", () => {
       id: "a2",
       title: "Second Activity",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 3,
-        terminationDifficulty: 2,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -379,11 +359,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Available Activity",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -435,11 +410,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Uncompleted From Yesterday",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -523,11 +493,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -535,11 +500,6 @@ describe("DayPlanner with populated data", () => {
       id: "a2",
       title: "Activity 2",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 3,
-        terminationDifficulty: 2,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -587,22 +547,12 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
     const activity2 = {
       id: "a2",
       title: "Activity 2",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 3,
-        terminationDifficulty: 2,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -651,11 +601,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       zoneId: "morning",
     };
@@ -663,11 +608,6 @@ describe("DayPlanner with populated data", () => {
       id: "a2",
       title: "Activity 2",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 3,
-        terminationDifficulty: 2,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       zoneId: "afternoon",
     };
@@ -729,6 +669,36 @@ describe("DayPlanner with populated data", () => {
     });
   });
 
+  it("opens the new activity form from a zone when there's nothing to pick", async () => {
+    const user = userEvent.setup();
+    const mockOnOpenCreateActivity = vi.fn();
+
+    render(
+      <PointsProvider>
+        <EnergyPlannerProvider>
+          <DayPlanner
+            onEditActivity={vi.fn()}
+            onOpenCreateActivity={mockOnOpenCreateActivity}
+          />
+        </EnergyPlannerProvider>
+      </PointsProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+    });
+
+    await user.click(screen.getAllByText("Add Activity")[1]);
+
+    expect(mockOnOpenCreateActivity).toHaveBeenCalledWith({
+      date: expect.any(String),
+      zoneId: "afternoon",
+    });
+    expect(
+      screen.queryByRole("heading", { name: "Available Activities" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("handles adding activity to specific zone", async () => {
     const user = userEvent.setup();
     const mockOnEditActivity = vi.fn();
@@ -739,11 +709,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Available Activity",
       energyCost: { physical: 5, social: 5, executive: 5 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
       completed: false,
     };
@@ -806,11 +771,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -872,11 +832,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity with Invalid Zone",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -954,11 +909,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -1013,11 +963,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -1070,11 +1015,6 @@ describe("DayPlanner with populated data", () => {
       id: "a1",
       title: "Activity 1",
       energyCost: { physical: 10, social: 10, executive: 10 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 3,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 
@@ -1159,12 +1099,14 @@ describe("DayPlanner – wellness integration", () => {
     );
   }
 
-  it("shows wellness check card when check is pending", async () => {
+  it("shows the pending wellness check folded to one line until opened", async () => {
+    const user = userEvent.setup();
     renderWithWellness();
 
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
+    expect(
+      screen.getByText(/A quick check of how you've been/),
+    ).toBeInTheDocument();
   });
 
   it("on the first day, says the check starts tomorrow and links to its setup", async () => {
@@ -1184,12 +1126,7 @@ describe("DayPlanner – wellness integration", () => {
   it("gear button on wellness card opens the config modal", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(
-        screen.getByRole("button", { name: "Configure wellness check" }),
-      ).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Configure wellness check" }),
@@ -1205,10 +1142,7 @@ describe("DayPlanner – wellness integration", () => {
   it("shows undo toast after clicking opt-out on the wellness card", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),
@@ -1226,10 +1160,7 @@ describe("DayPlanner – wellness integration", () => {
   it("clicking Undo re-enables the wellness card", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),
@@ -1249,10 +1180,7 @@ describe("DayPlanner – wellness integration", () => {
   it("dismiss button on the undo banner hides the banner", async () => {
     const user = userEvent.setup();
     renderWithWellness();
-
-    await waitFor(() => {
-      expect(screen.getByLabelText("Wellness check")).toBeInTheDocument();
-    });
+    await user.click(await screen.findByRole("button", { name: "Open" }));
 
     await user.click(
       screen.getByRole("button", { name: "Turn off wellness checks" }),
@@ -1380,19 +1308,23 @@ describe("DayPlanner – wellness integration", () => {
   });
 
   describe("moving a hard-to-start activity", () => {
-    async function renderWithActivity(initiationDifficulty: number) {
+    // Put off on this many recent days; 7 in the last 60 makes it hard to start
+    async function renderWithActivity(putOffDays: number) {
       const today = new Date().toISOString().split("T")[0];
+      const putOffDates = Array.from(
+        { length: putOffDays },
+        (_, i) =>
+          new Date(Date.now() - (i + 1) * 86_400_000)
+            .toISOString()
+            .split("T")[0],
+      );
       await storeActivities([
         {
           id: "hard-1",
           title: "Tax return",
           energyCost: { physical: 0, social: 0, executive: 5 },
-          factors: {
-            initiationDifficulty,
-            terminationDifficulty: 0,
-            isRestorative: false,
-          },
           createdAt: new Date(),
+          putOffDates,
         },
       ]);
       await storeDayPlan(today, {
@@ -1459,11 +1391,6 @@ describe("DayPlanner – wellness integration", () => {
       id: "idea-1",
       title: "Repot the monstera",
       energyCost: {},
-      factors: {
-        initiationDifficulty: 0,
-        terminationDifficulty: 0,
-        isRestorative: false,
-      },
       createdAt: new Date(),
     };
 

@@ -58,11 +58,6 @@ export function JotBox({
     addActivity({
       title: name,
       energyCost: {},
-      factors: {
-        initiationDifficulty: 0,
-        terminationDifficulty: 0,
-        isRestorative: false,
-      },
     });
     setTitle("");
     setSaved((prev) => ({ name, count: prev.count + 1 }));

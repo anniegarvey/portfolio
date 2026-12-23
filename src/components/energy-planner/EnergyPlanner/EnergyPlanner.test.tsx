@@ -51,11 +51,6 @@ vi.mock("@/components/energy-planner/DayPlanner", () => ({
             title: "Test Activity",
             energyCost: {},
             createdAt: new Date(),
-            factors: {
-              initiationDifficulty: 0,
-              terminationDifficulty: 0,
-              isRestorative: false,
-            },
           })
         }
         type="button"

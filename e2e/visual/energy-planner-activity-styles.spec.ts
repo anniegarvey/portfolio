@@ -18,11 +18,6 @@ const activity = (
   id: `eeeeeeee-0000-0000-0000-00000000000${n}`,
   title,
   energyCost: { physical: 10, social: 0, executive: 15 },
-  factors: {
-    initiationDifficulty: 3,
-    terminationDifficulty: 2,
-    isRestorative: false,
-  },
   createdAt: new Date("2025-01-01T00:00:00.000Z"),
   defaultZoneId: "morning",
   ...extra,

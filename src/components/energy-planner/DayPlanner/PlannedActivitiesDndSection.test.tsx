@@ -24,11 +24,6 @@ const activity = (id: string, title: string): Activity => ({
   id,
   title,
   energyCost: {},
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   createdAt: new Date(),
 });
 

@@ -11,8 +11,6 @@ import {
   CHANGE_REASONS,
   formatReadingTime,
   getSignalQuestions,
-  MIN_MINUTES_BEFORE_RECHECK,
-  RECHECK_AFTER_MINUTES,
 } from "@/lib/energy-planner/capacityReadings";
 import {
   DEFAULT_SLIDER_START,
@@ -65,7 +63,7 @@ export function EnergyCapacityModal({
     start: {
       title: "Starting pace",
       description:
-        "What is true right now, and what's still uncertain? Choose a starting pace, not a forecast. First readings are often low; a recheck later shows how the day really is.",
+        "What is true right now, and what's still uncertain? Choose a starting pace, not a forecast.",
     },
     recheck: {
       title: "Recheck your energy",
@@ -154,10 +152,7 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
     <Container>
       {mode === "start" && (
         <Provisional>
-          Low is fine. This is a provisional reading, and the planner will offer
-          a recheck after your first finished activity or{" "}
-          {RECHECK_AFTER_MINUTES} minutes, though not within the first{" "}
-          {MIN_MINUTES_BEFORE_RECHECK}.{" "}
+          Low is fine; you can recheck later.{" "}
           {sliderStart === 0
             ? "The sliders start at 0, so you're not nudged towards a higher number than you feel."
             : `The sliders start at ${spoons(sliderStart)}.`}{" "}

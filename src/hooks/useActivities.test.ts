@@ -9,11 +9,6 @@ vi.mock("@/lib/energy-planner/storage");
 const newRepeatingActivity = {
   title: "Rep Activity",
   energyCost: {},
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   repeatConfig: { frequency: 1, unit: "days" },
 } as const;
 
@@ -65,11 +60,6 @@ describe("useActivities", () => {
       addedActivity = result.current.addActivity({
         title: "One-Off",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
       });
     });
 
@@ -97,11 +87,6 @@ describe("useActivities", () => {
       addedActivity = result.current.addActivity({
         title: "Repeating",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
         repeatConfig: { frequency: 1, unit: "days" },
       });
     });
@@ -126,20 +111,10 @@ describe("useActivities", () => {
       result.current.addActivity({
         title: "One-off",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
       });
       result.current.addActivity({
         title: "Repeating",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
         repeatConfig: { frequency: 1, unit: "days" },
       });
     });
@@ -168,20 +143,10 @@ describe("useActivities", () => {
       oneOff = result.current.addActivity({
         title: "O",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
       });
       repeating = result.current.addActivity({
         title: "R",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
         repeatConfig: { frequency: 1, unit: "days" },
       });
     });
@@ -203,30 +168,15 @@ describe("useActivities", () => {
       result.current.addActivity({
         title: "One-off A",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
       });
       result.current.addActivity({
         title: "Repeating A",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
         repeatConfig: { frequency: 1, unit: "days" },
       });
       result.current.addActivity({
         title: "One-off B",
         energyCost: {},
-        factors: {
-          initiationDifficulty: 0,
-          terminationDifficulty: 0,
-          isRestorative: false,
-        },
       });
     });
 

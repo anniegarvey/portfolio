@@ -55,7 +55,7 @@ A named time-of-day slot (e.g. Morning, Afternoon, Evening). Activities and proj
 An optional `firstStep` on an **Activity**: the smallest action that counts as starting it (e.g. "Open the folder"). Shown on the activity's card in the day plan until it is completed.
 
 **Hard to start**
-An **Activity** whose start difficulty (`factors.initiationDifficulty`) is 6 or more, or that was **Put off** on 7 or more days in the last 60 (both numbers set in the Available Activities modal) (`isHardToStart`). Its card nudges the user to add a **First step**, then a **Reminder** time, and moving it to another day shows a kind note instead of nothing.
+An **Activity** that was **Put off** on 7 or more days in the last 60 (both numbers set in Settings) (`isHardToStart`). Its card nudges the user to add a **First step**, then a **Reminder** time, and moving it to another day shows a kind note instead of nothing.
 
 **Put off**
 A day an **Activity** was skipped, moved to a later day, or left undone (brought forward or unplanned from a past day), kept in `putOffDates`. A **Repeating activity** left overdue also counts each day it was due (every 7th day for a weekly one). Each day counts once.

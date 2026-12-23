@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PointsProvider, usePoints } from "./context";
 import { playBigWinSound, playLandSound } from "./sounds";
@@ -113,6 +114,38 @@ describe("PointsProvider", () => {
     await waitFor(() =>
       expect(screen.getByTestId("points")).toHaveTextContent("5"),
     );
+  });
+});
+
+describe("PointsProvider in StrictMode", () => {
+  afterEach(() => {
+    localStorage.removeItem("energy-planner-points");
+  });
+
+  // Dev mode runs state updaters twice, which used to count each coin twice
+  it("counts each landed coin once", async () => {
+    vi.useFakeTimers();
+    render(
+      <StrictMode>
+        <PointsProvider>
+          <PointsReadout />
+          <AwardButton amount={3} />
+        </PointsProvider>
+      </StrictMode>,
+    );
+
+    await act(async () => {
+      screen.getByText("Award").click();
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(380 + 120 + 640 + 100);
+    });
+    vi.useRealTimers();
+
+    await waitFor(() =>
+      expect(screen.getByTestId("points")).toHaveTextContent("3"),
+    );
+    expect(localStorage.getItem("energy-planner-points")).toBe("3");
   });
 });
 

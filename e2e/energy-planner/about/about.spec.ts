@@ -70,6 +70,7 @@ test.describe("About Energy Planner", () => {
     "/energy-planner/about/day",
     "/energy-planner/about/energy-types",
     "/energy-planner/about/hard-to-start",
+    "/energy-planner/about/ideas-repeats-trends",
     "/energy-planner/about/points",
   ]) {
     test(`${path} has no automatically detectable accessibility issues`, async ({

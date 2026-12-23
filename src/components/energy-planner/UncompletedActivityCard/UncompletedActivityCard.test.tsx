@@ -19,11 +19,6 @@ const mockActivity: Activity = {
   title: "Test Uncompleted Activity",
   description: "An activity from yesterday",
   energyCost: { physical: 10, social: 5, executive: 15 },
-  factors: {
-    initiationDifficulty: 5,
-    terminationDifficulty: 3,
-    isRestorative: false,
-  },
   createdAt: new Date(),
 };
 
@@ -109,7 +104,7 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByLabelText("Mark as complete")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
   });
 
   it("renders Move to Today button", () => {
@@ -123,7 +118,7 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByLabelText("Move to today")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
   });
 
   it("renders Unplan button", () => {
@@ -137,7 +132,7 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByLabelText("Return to unplanned")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Later" })).toBeInTheDocument();
   });
 
   it("offers Skip instead of Unplan for a missed repeat", () => {
@@ -152,8 +147,8 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    expect(screen.getByLabelText("Skip this time")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Return to unplanned")).toBeNull();
+    expect(screen.getByRole("button", { name: "Skip" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Later" })).toBeNull();
   });
 
   it("handles Complete button click", async () => {
@@ -180,9 +175,9 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    await user.click(screen.getByLabelText("Mark as complete"));
+    await user.click(screen.getByRole("button", { name: "Done" }));
     // Button should be clickable without errors
-    expect(screen.getByLabelText("Mark as complete")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
   });
 
   it("handles Move to Today button click", async () => {
@@ -209,9 +204,9 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    await user.click(screen.getByLabelText("Move to today"));
+    await user.click(screen.getByRole("button", { name: "Today" }));
     // Button should be clickable without errors
-    expect(screen.getByLabelText("Move to today")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
   });
 
   it("handles Unplan button click", async () => {
@@ -238,8 +233,8 @@ describe("UncompletedActivityCard", () => {
       </Wrapper>,
     );
 
-    await user.click(screen.getByLabelText("Return to unplanned"));
+    await user.click(screen.getByRole("button", { name: "Later" }));
     // Button should be clickable without errors
-    expect(screen.getByLabelText("Return to unplanned")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Later" })).toBeInTheDocument();
   });
 });

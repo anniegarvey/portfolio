@@ -52,8 +52,8 @@ test.describe("Wellness Check", () => {
       name: "Wellness check",
       exact: true,
     });
-    await expect(checkCard).toBeVisible();
-
+    // Folded to one line until opened
+    await checkCard.getByRole("button", { name: "Open" }).click();
     await checkCard.getByRole("button", { name: "5 – Great" }).click();
 
     await checkCard.getByRole("button", { name: "Save" }).click();
@@ -100,6 +100,7 @@ test.describe("Burnout check-in", () => {
       name: "Wellness check",
       exact: true,
     });
+    await checkCard.getByRole("button", { name: "Open" }).click();
 
     await checkCard
       .getByRole("button", { name: "Add a burnout check-in" })

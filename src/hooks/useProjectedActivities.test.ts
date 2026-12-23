@@ -14,11 +14,6 @@ const makeActivity = (
   title: `Activity ${id}`,
   createdAt: new Date(),
   energyCost: { physical: 10, social: 10, executive: 10 },
-  factors: {
-    initiationDifficulty: 2,
-    terminationDifficulty: 2,
-    isRestorative: false,
-  },
   ...overrides,
 });
 

@@ -46,13 +46,6 @@ export function useActivityForm({
   const [energyCost, setEnergyCost] = useState<EnergyCost>(
     initialData?.energyCost || { physical: 0, social: 0, executive: 0 },
   );
-  const [factors, setFactors] = useState(
-    initialData?.factors || {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
-  );
   const [defaultZoneId, setDefaultZoneId] = useState(
     initialData?.defaultZoneId ||
       initialData?.repeatConfig?.defaultZoneId ||
@@ -118,7 +111,6 @@ export function useActivityForm({
       setTitle(activity.title);
       setDescription(activity.description || "");
       setEnergyCost(activity.energyCost);
-      setFactors(activity.factors);
       setReminderTime(activity.reminderTime);
       setFirstStep(activity.firstStep || "");
       setHelpers(activity.helpers ?? []);
@@ -159,7 +151,6 @@ export function useActivityForm({
       title,
       description,
       energyCost,
-      factors,
       defaultZoneId,
       reminderTime,
       firstStep: trimmedFirstStep,
@@ -241,11 +232,6 @@ export function useActivityForm({
     setTitle("");
     setDescription("");
     setEnergyCost({ physical: 0, social: 0, executive: 0 });
-    setFactors({
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    });
     setReminderTime(undefined);
     setFirstStep("");
     setHelpers([]);
@@ -264,8 +250,6 @@ export function useActivityForm({
     setDescription,
     energyCost,
     setEnergyCost,
-    factors,
-    setFactors,
     isRepeating,
     setIsRepeating,
     frequency,

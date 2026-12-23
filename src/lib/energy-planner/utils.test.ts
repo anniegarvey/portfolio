@@ -33,33 +33,18 @@ const mockActivities: Activity[] = [
     title: "Activity 1",
     createdAt: new Date(),
     energyCost: { physical: 10, social: 20, executive: 5 },
-    factors: {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    },
   },
   {
     id: "activity-2",
     title: "Activity 2",
     createdAt: new Date(),
     energyCost: { physical: 5, social: 0, executive: 15 },
-    factors: {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    },
   },
   {
     id: "activity-3",
     title: "Activity 3",
     createdAt: new Date(),
     energyCost: { physical: 50, social: 50, executive: 50 },
-    factors: {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    },
   },
 ];
 
@@ -84,11 +69,6 @@ describe("filterActivities", () => {
     description,
     createdAt: new Date(),
     energyCost: { physical: 0, social: 0, executive: 0 },
-    factors: {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    },
   });
 
   const activities = [
@@ -281,11 +261,6 @@ describe("sortRepeatingByZone", () => {
     title,
     createdAt: new Date(),
     energyCost: {},
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     repeatConfig: {
       frequency: 1,
       unit: "days",
@@ -366,11 +341,6 @@ describe("applyRepeatingDrag", () => {
     title,
     createdAt: new Date(),
     energyCost: {},
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     repeatConfig: {
       frequency: 1,
       unit: "days",
@@ -436,25 +406,16 @@ describe("applyRepeatingDrag", () => {
 });
 
 describe("isHardToStart", () => {
-  const withDifficulty = (initiationDifficulty: number) =>
-    ({
-      factors: {
-        initiationDifficulty,
-        terminationDifficulty: 0,
-        isRestorative: false,
-      },
-    }) as Activity;
+  const activity = () => ({}) as Activity;
 
-  it("is true from a start difficulty of 6", () => {
-    expect(isHardToStart(withDifficulty(5), "2026-12-11")).toBe(false);
-    expect(isHardToStart(withDifficulty(6), "2026-12-11")).toBe(true);
-    expect(isHardToStart(withDifficulty(10), "2026-12-11")).toBe(true);
+  it("is false for an activity never put off", () => {
+    expect(isHardToStart(activity(), "2026-12-11")).toBe(false);
   });
 
   it("is true once it has been put off on enough days", () => {
     const putOff = (days: number) =>
       ({
-        ...withDifficulty(0),
+        ...activity(),
         putOffDates: Array.from(
           { length: days },
           (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`,
@@ -469,13 +430,7 @@ describe("isHardToStart", () => {
 });
 
 describe("countPutOffDays", () => {
-  const base = {
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
-  } as Activity;
+  const base = {} as Activity;
 
   it("counts each put-off day once, inside the window", () => {
     const activity = {
@@ -556,11 +511,6 @@ describe("sortIdeas", () => {
     title: id,
     createdAt: new Date(created),
     energyCost,
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     helpers,
   });
   const ideas = [

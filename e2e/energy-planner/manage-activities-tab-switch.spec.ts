@@ -84,18 +84,12 @@ test.describe("Manage Activities modal - tab auto-switch after creation", () => 
 });
 
 test.describe("Manage Activities modal - search", () => {
-  const baseFactors = {
-    initiationDifficulty: 3,
-    terminationDifficulty: 3,
-    isRestorative: false,
-  };
   const searchSeedOneOff: Activity[] = [
     {
       id: "dddddddd-0000-0000-0000-000000000001",
       title: "Morning Exercise",
       description: "A brisk run around the park",
       energyCost: { physical: 20, social: 0, executive: 5 },
-      factors: baseFactors,
       createdAt: new Date("2025-01-01T00:00:00.000Z"),
     },
     {
@@ -103,7 +97,6 @@ test.describe("Manage Activities modal - search", () => {
       title: "Reply to emails",
       description: "Clear the inbox backlog",
       energyCost: { physical: 0, social: 5, executive: 15 },
-      factors: baseFactors,
       createdAt: new Date("2025-01-02T00:00:00.000Z"),
     },
   ];
@@ -112,7 +105,6 @@ test.describe("Manage Activities modal - search", () => {
     title: "Daily stretch",
     description: "Loosen up the shoulders",
     energyCost: { physical: 10, social: 0, executive: 0 },
-    factors: baseFactors,
     createdAt: new Date("2025-01-03T00:00:00.000Z"),
     repeatConfig: { frequency: 1, unit: "days", nextDueDate: TODAY },
   };

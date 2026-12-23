@@ -9,11 +9,6 @@ const mockActivity: Activity = {
   title: "Test Activity",
   createdAt: new Date(),
   energyCost: { physical: 10, social: 20, executive: 5 },
-  factors: {
-    initiationDifficulty: 3,
-    terminationDifficulty: 7,
-    isRestorative: true,
-  },
 };
 
 // Mock the context hook
@@ -49,11 +44,6 @@ describe("useActivityForm", () => {
       social: 0,
       executive: 0,
     });
-    expect(result.current.factors).toEqual({
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    });
   });
 
   it("initializes with initial data when provided", () => {
@@ -66,11 +56,6 @@ describe("useActivityForm", () => {
       physical: 10,
       social: 20,
       executive: 5,
-    });
-    expect(result.current.factors).toEqual({
-      initiationDifficulty: 3,
-      terminationDifficulty: 7,
-      isRestorative: true,
     });
   });
 
@@ -98,24 +83,6 @@ describe("useActivityForm", () => {
     });
   });
 
-  it("updates factors when setFactors is called", () => {
-    const { result } = renderHook(() => useActivityForm({}));
-
-    act(() => {
-      result.current.setFactors({
-        initiationDifficulty: 8,
-        terminationDifficulty: 2,
-        isRestorative: true,
-      });
-    });
-
-    expect(result.current.factors).toEqual({
-      initiationDifficulty: 8,
-      terminationDifficulty: 2,
-      isRestorative: true,
-    });
-  });
-
   it("calls onClose when form is submitted with initial data", () => {
     const mockOnClose = vi.fn();
     const { result } = renderHook(() =>
@@ -139,11 +106,6 @@ describe("useActivityForm", () => {
     act(() => {
       result.current.setTitle("Test");
       result.current.setEnergyCost({ physical: 50, social: 60, executive: 70 });
-      result.current.setFactors({
-        initiationDifficulty: 8,
-        terminationDifficulty: 2,
-        isRestorative: true,
-      });
     });
 
     // Submit
@@ -159,11 +121,6 @@ describe("useActivityForm", () => {
       physical: 0,
       social: 0,
       executive: 0,
-    });
-    expect(result.current.factors).toEqual({
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
     });
   });
 
@@ -323,11 +280,6 @@ describe("useActivityForm", () => {
       title: "Populate Me",
       description: "Some description",
       energyCost: { physical: 30, social: 40, executive: 50 },
-      factors: {
-        initiationDifficulty: 5,
-        terminationDifficulty: 2,
-        isRestorative: true,
-      },
       defaultZoneId: "morning",
     };
 
@@ -344,11 +296,6 @@ describe("useActivityForm", () => {
       social: 40,
       executive: 50,
     });
-    expect(result.current.factors).toEqual({
-      initiationDifficulty: 5,
-      terminationDifficulty: 2,
-      isRestorative: true,
-    });
     expect(result.current.defaultZoneId).toBe("morning");
     expect(result.current.isRepeating).toBe(false);
     expect(result.current.frequency).toBe(1);
@@ -361,11 +308,6 @@ describe("useActivityForm", () => {
       createdAt: new Date(),
       title: "Weekly Jog",
       energyCost: { physical: 60, social: 0, executive: 10 },
-      factors: {
-        initiationDifficulty: 4,
-        terminationDifficulty: 1,
-        isRestorative: true,
-      },
       repeatConfig: { frequency: 1, unit: "weeks", nextDueDate: "2024-03-01" },
     };
 

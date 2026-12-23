@@ -27,11 +27,6 @@ const idea = (
   title,
   createdAt: new Date(Date.now() - daysAgo * DAY),
   energyCost,
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   helpers,
 });
 

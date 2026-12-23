@@ -13,11 +13,6 @@ const idea = (n: number, title: string, daysAgo: number): Activity => ({
   id: `aaaaaaaa-0000-0000-0000-00000000000${n}`,
   title,
   energyCost: { physical: 10 * n },
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   createdAt: new Date(Date.now() - daysAgo * DAY),
 });
 

@@ -12,11 +12,6 @@ function makeRepeating(id: string, reminderTime?: string): Activity {
     id,
     title: `Activity ${id}`,
     energyCost: {},
-    factors: {
-      initiationDifficulty: 0,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     createdAt: new Date(),
     reminderTime,
     repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-09-27" },

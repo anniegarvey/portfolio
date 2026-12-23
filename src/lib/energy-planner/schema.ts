@@ -103,25 +103,6 @@ export const EnergyCostSchema = z.record(z.string(), EnergyLevelSchema);
 
 export type EnergyCost = z.infer<typeof EnergyCostSchema>;
 
-export const ActivityFactorSchema = z.object({
-  initiationDifficulty: z
-    .number()
-    .min(0)
-    .max(10)
-    .describe("How hard it is to start (0-10)"),
-  terminationDifficulty: z
-    .number()
-    .min(0)
-    .max(10)
-    .describe("How hard it is to stop (0-10)"),
-  isRestorative: z
-    .boolean()
-    .default(false)
-    .describe("Does this activity restore energy?"),
-});
-
-export type ActivityFactor = z.infer<typeof ActivityFactorSchema>;
-
 export const RepeatUnitSchema = z.enum(["days", "weeks", "months", "years"]);
 export type RepeatUnit = z.infer<typeof RepeatUnitSchema>;
 
@@ -140,7 +121,6 @@ export const ActivitySchema = z.object({
   title: z.string().min(1, "Title is required"),
   description: z.string().optional(),
   energyCost: EnergyCostSchema,
-  factors: ActivityFactorSchema,
   createdAt: z.date(),
   repeatConfig: RepeatConfigSchema.optional(),
   defaultZoneId: z.string().optional(),
@@ -204,7 +184,6 @@ export const LegacyPlannedActivitySchema = z.object({
   title: z.string(),
   description: z.string().optional(),
   energyCost: EnergyCostSchema,
-  factors: ActivityFactorSchema,
   createdAt: z.date(),
   repeatConfig: RepeatConfigSchema.optional(),
   completed: z.boolean().default(false),

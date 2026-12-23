@@ -115,6 +115,11 @@ export function useDayPlannerState({
   };
 
   const handleOpenModalForZone = (zoneId: string) => {
+    // An empty list is a dead end, so go straight to the new activity form
+    if (availableActivities.length === 0) {
+      onOpenCreateActivity({ date: currentDate, zoneId });
+      return;
+    }
     setActiveZoneId(zoneId);
     setIsModalOpen(true);
   };

@@ -15,11 +15,6 @@ const mockActivity1: Activity = {
   title: "Test One-Off",
   createdAt: new Date("2024-01-01"),
   energyCost: { physical: 10 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
 };
 
 const mockActivity2: Activity = {
@@ -27,11 +22,6 @@ const mockActivity2: Activity = {
   title: "Test Repeating",
   createdAt: new Date("2024-01-02"),
   energyCost: { social: 20 },
-  factors: {
-    initiationDifficulty: 2,
-    terminationDifficulty: 2,
-    isRestorative: false,
-  },
   repeatConfig: { frequency: 1, unit: "days" },
 };
 

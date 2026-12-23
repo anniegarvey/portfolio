@@ -47,11 +47,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -71,11 +66,6 @@ describe("useEnergyPlannerState", () => {
         title: "Original Title",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -104,11 +94,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -175,11 +160,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -213,11 +193,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -261,11 +236,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -322,11 +292,6 @@ describe("useEnergyPlannerState", () => {
         title: "Heavy Activity",
         description: "",
         energyCost: { physical: 10, social: 10, executive: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -364,11 +329,6 @@ describe("useEnergyPlannerState", () => {
         title: "Test Activity",
         description: "",
         energyCost: { physical: 10, social: 20, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -426,11 +386,6 @@ describe("useEnergyPlannerState", () => {
         title: "Available Activity",
         description: "",
         energyCost: { physical: 10, social: 10, executive: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -477,11 +432,6 @@ describe("useEnergyPlannerState", () => {
         title: "Small Activity",
         description: "",
         energyCost: { physical: 10, social: 10, executive: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -507,11 +457,6 @@ describe("useEnergyPlannerState", () => {
         title: "Daily Standup",
         description: "",
         energyCost: { physical: 5, social: 10, executive: 5 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
         repeatConfig: {
           frequency: 1,
           unit: "days",
@@ -594,11 +539,6 @@ describe("useEnergyPlannerState", () => {
         title: "To Be Moved",
         description: "",
         energyCost: { physical: 10, social: 10, executive: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       });
     });
 
@@ -660,11 +600,6 @@ describe("useEnergyPlannerState", () => {
         id: "33333333-3333-4333-8333-333333333333",
         title: "Water plants",
         energyCost: { physical: 2, social: 0, executive: 1 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
         createdAt: new Date(),
         repeatConfig: {
           frequency: 1,
@@ -742,12 +677,6 @@ describe("useEnergyPlannerState", () => {
   });
 
   describe("moving a repeating activity and shifting its schedule", () => {
-    const factors = {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    };
-
     async function seedWeekly() {
       const { result } = renderHook(() => useEnergyPlannerState());
       await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -756,7 +685,6 @@ describe("useEnergyPlannerState", () => {
         result.current.addActivity({
           title: "Water plants",
           energyCost: { physical: 2, social: 0, executive: 1 },
-          factors,
           repeatConfig: { frequency: 1, unit: "weeks", nextDueDate: today },
         });
       });
@@ -809,11 +737,6 @@ describe("useEnergyPlannerState", () => {
   });
 
   describe("putting activities off", () => {
-    const factors = {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    };
     const yesterday = getPreviousDay(getTodayDateString());
 
     async function seedLeftUndone() {
@@ -821,7 +744,6 @@ describe("useEnergyPlannerState", () => {
         id: "11111111-1111-4111-8111-111111111111",
         title: "Tax return",
         energyCost: { physical: 1, social: 0, executive: 5 },
-        factors,
         createdAt: new Date(),
       };
       await storageMock.storeActivities([activity]);
@@ -851,7 +773,6 @@ describe("useEnergyPlannerState", () => {
         result.current.addActivity({
           title: "Call the bank",
           energyCost: { physical: 0, social: 5, executive: 5 },
-          factors,
         });
       });
       const activityId = result.current.oneOffActivities[0].id;
@@ -874,7 +795,6 @@ describe("useEnergyPlannerState", () => {
         result.current.addActivity({
           title: "Stretch",
           energyCost: { physical: 3, social: 0, executive: 1 },
-          factors,
           repeatConfig: { frequency: 1, unit: "days", nextDueDate: today },
         });
       });
@@ -928,7 +848,6 @@ describe("useEnergyPlannerState", () => {
         id: "33333333-3333-4333-8333-333333333333",
         title: "Dentist",
         energyCost: {},
-        factors,
         createdAt: new Date(),
         putOffDates: [yesterday, result.current.currentDate],
       } as Activity;

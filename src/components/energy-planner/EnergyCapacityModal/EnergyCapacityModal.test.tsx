@@ -50,7 +50,9 @@ describe("EnergyCapacityModal", () => {
     render(<EnergyCapacityModal isOpen={true} onClose={vi.fn()} />);
     expect(screen.getByText("Starting pace")).toBeInTheDocument();
     expect(screen.getByText(/not a forecast/)).toBeInTheDocument();
-    expect(screen.getByText(/provisional reading/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Low is fine; you can recheck later/),
+    ).toBeInTheDocument();
     expect(screen.getByText("Physical")).toBeInTheDocument();
     expect(screen.getByText("Social")).toBeInTheDocument();
     expect(screen.getByText("Executive")).toBeInTheDocument();

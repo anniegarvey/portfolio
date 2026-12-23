@@ -20,10 +20,7 @@ test.describe("Activity helpers", () => {
       .getByRole("button", { name: /Add activity to/i })
       .first()
       .click();
-    const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
-    });
-    await availableModal.getByRole("button", { name: "New Activity" }).click();
+    // With nothing saved yet, the zone opens the new activity form directly
     const createModal = page.getByRole("dialog", {
       name: "Create New Activity",
     });

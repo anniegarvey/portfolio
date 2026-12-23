@@ -24,11 +24,6 @@ const mockActivity: Activity = {
   title: "Test Activity",
   createdAt: new Date(),
   energyCost: { physical: 10, social: 20, executive: 5 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
 };
 
 const mockInstance: PlannedInstance = {
@@ -55,6 +50,21 @@ describe("PlannedActivityCard", () => {
     expect(screen.getByTitle("10 Physical")).toBeInTheDocument();
     expect(screen.getByTitle("20 Social")).toBeInTheDocument();
     expect(screen.getByTitle("5 Executive")).toBeInTheDocument();
+    expect(screen.queryByText("No cost yet")).not.toBeInTheDocument();
+  });
+
+  it("asks for an energy cost when the activity has none", () => {
+    render(
+      <PlannedActivityCard
+        activity={{ ...mockActivity, energyCost: { physical: 0 } }}
+        dayContext="today"
+        instance={mockInstance}
+        onEdit={vi.fn()}
+      />,
+      { wrapper },
+    );
+
+    expect(screen.getByText("No cost yet")).toBeInTheDocument();
   });
 
   it("calls onEdit when title is clicked", async () => {
@@ -75,10 +85,16 @@ describe("PlannedActivityCard", () => {
   });
 
   describe("getting-started help", () => {
-    const hardActivity: Activity = {
-      ...mockActivity,
-      factors: { ...mockActivity.factors, initiationDifficulty: 6 },
-    };
+    // Put off on 7 recent days, which makes it hard to start
+    const putOff = (days: number) =>
+      Array.from(
+        { length: days },
+        (_, i) =>
+          new Date(Date.now() - (i + 1) * 86_400_000)
+            .toISOString()
+            .split("T")[0],
+      );
+    const hardActivity: Activity = { ...mockActivity, putOffDates: putOff(7) };
 
     function renderCard(
       activity: Activity,
@@ -125,10 +141,7 @@ describe("PlannedActivityCard", () => {
     });
 
     it("offers no hint for an activity that is easy to start", () => {
-      renderCard({
-        ...mockActivity,
-        factors: { ...mockActivity.factors, initiationDifficulty: 5 },
-      });
+      renderCard({ ...mockActivity, putOffDates: putOff(6) });
       expect(screen.queryByText(/Hard to start\?/)).not.toBeInTheDocument();
     });
 

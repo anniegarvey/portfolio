@@ -14,6 +14,7 @@ const ROUTES = [
   { name: "project-windtp", path: "/projects/windtp" },
   { name: "sound-check", path: "/sound-check" },
   { name: "privacy", path: "/privacy" },
+  { name: "suggestions", path: "/suggestions" },
   { name: "work-boundaries", path: "/neurodiversity/work-boundaries" },
 ] as const;
 
