@@ -88,10 +88,7 @@ test.describe("on a phone", () => {
         () => document.documentElement.clientWidth,
       );
       expect(box && box.x + box.width).toBeLessThanOrEqual(pageWidth);
-      // Just the header and the panel, not the planner further down.
-      await expect(page).toHaveScreenshot(`backup-panel-phone-${theme}.png`, {
-        clip: { x: 0, y: 0, width: 412, height: 480 },
-      });
+      await expect(panel).toHaveScreenshot(`backup-panel-phone-${theme}.png`);
     });
   }
 });
