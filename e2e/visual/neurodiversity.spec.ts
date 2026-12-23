@@ -40,6 +40,15 @@ for (const theme of ["light", "dark"] as const) {
         });
       });
 
+      test("menu", async ({ page }) => {
+        await page
+          .getByRole("button", { name: "Toggle navigation menu" })
+          .tap();
+        await expect(page).toHaveScreenshot(`phone-menu-${theme}.png`, {
+          mask: getDevToolsMask(page),
+        });
+      });
+
       test("preview sheet", async ({ page }) => {
         await page
           .getByRole("link", { name: "special interests" })

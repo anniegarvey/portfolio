@@ -213,10 +213,11 @@ const StyledContent = styled.div`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   position: absolute;
   top: 0;
-  right: -1.5rem;
+  right: 0;
   bottom: 0;
   height: 100vh;
-  width: 75%;
+  /* 18rem fits the longest section name on the narrowest phones. */
+  width: max(75%, 18rem);
   padding: 2rem;
   box-shadow: var(--elevation-lg);
   overscroll-behavior: contain;
@@ -334,11 +335,11 @@ const MobileToggle = styled.button`
   }
   & > svg[data-open] {
     transform: rotate(180deg);
-    color: var(--color-primary-400);
+    color: light-dark(var(--color-primary-600), var(--color-primary-400));
   }
 
   &[aria-expanded="true"] {
-    color: var(--color-primary-400);
+    color: light-dark(var(--color-primary-600), var(--color-primary-400));
   }
 
   &:focus-visible {
@@ -391,7 +392,7 @@ const MobileSubLink = styled(Link)`
   &:hover,
   &:focus-visible,
   &[aria-current="page"] {
-    color: var(--color-primary-400);
+    color: light-dark(var(--color-primary-600), var(--color-primary-400));
   }
 
   &:focus-visible {

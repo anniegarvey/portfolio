@@ -114,6 +114,23 @@ test.describe("Work boundaries on a phone", () => {
     await expect(term).toBeFocused();
   });
 
+  test("the menu has no accessibility violations and fits a narrow phone", async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+    await page.goto(PATH);
+    await page.getByRole("button", { name: "Toggle navigation menu" }).tap();
+
+    const group = page.getByRole("button", { name: "Neurodiversity" });
+    expect(await group.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(
+      0,
+    );
+    const results = await makeAxeBuilder().include('[role="dialog"]').analyze();
+    expect(results.violations).toEqual([]);
+  });
+
   test("closing the sheet keeps the reader's place", async ({ page }) => {
     await page.goto(PATH);
     const link = page.getByRole("link", { name: "special interests" }).first();
