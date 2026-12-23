@@ -322,7 +322,8 @@ const MobileToggle = styled.button`
   background: none;
   border: 0;
   cursor: pointer;
-  padding: 0.5rem 0.5rem;
+  /* No right padding, so the arrow sits under the close button. */
+  padding: 0.5rem 0 0.5rem 0.5rem;
   font-family: inherit;
   font-weight: 600;
   font-size: 1.6rem;
