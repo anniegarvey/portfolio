@@ -11,11 +11,6 @@ const activity: Activity = {
   id: "r",
   title: "Take meds",
   energyCost: {},
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   createdAt: new Date(),
   reminderTime: "09:00",
   repeatConfig: { frequency: 1, unit: "days", nextDueDate: "2026-09-27" },

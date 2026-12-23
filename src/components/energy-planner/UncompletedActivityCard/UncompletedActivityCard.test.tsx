@@ -19,11 +19,6 @@ const mockActivity: Activity = {
   title: "Test Uncompleted Activity",
   description: "An activity from yesterday",
   energyCost: { physical: 10, social: 5, executive: 15 },
-  factors: {
-    initiationDifficulty: 5,
-    terminationDifficulty: 3,
-    isRestorative: false,
-  },
   createdAt: new Date(),
 };
 

@@ -153,9 +153,6 @@ export function applyRepeatingDrag(
   );
 }
 
-// Start difficulty (0-10) at or above which the planner offers getting-started help
-export const HARD_TO_START_THRESHOLD = 6;
-
 export interface HardToStartSettings {
   windowDays: number; // How far back put-off days count
   threshold: number; // Put-off days in that window that make it hard to start
@@ -216,7 +213,6 @@ export function isHardToStart(
   settings: HardToStartSettings = DEFAULT_HARD_TO_START_SETTINGS,
 ): boolean {
   return (
-    activity.factors.initiationDifficulty >= HARD_TO_START_THRESHOLD ||
     countPutOffDays(activity, today, settings.windowDays) >= settings.threshold
   );
 }

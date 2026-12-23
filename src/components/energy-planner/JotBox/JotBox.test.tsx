@@ -40,11 +40,6 @@ describe("JotBox", () => {
     expect(addActivity).toHaveBeenCalledWith({
       title: "Book the boiler service",
       energyCost: {},
-      factors: {
-        initiationDifficulty: 0,
-        terminationDifficulty: 0,
-        isRestorative: false,
-      },
     });
     expect(input).toHaveValue("");
     expect(

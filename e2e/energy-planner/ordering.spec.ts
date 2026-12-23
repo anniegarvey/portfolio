@@ -11,11 +11,6 @@ const baseActivity = (
   id,
   title,
   energyCost: { physical: 5, social: 5, executive: 5 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
   createdAt: new Date("2025-01-01T00:00:00.000Z"),
   repeatConfig: {
     frequency: 1,
@@ -29,11 +24,6 @@ const oneOffActivity = (id: string, title: string): Activity => ({
   id,
   title,
   energyCost: { physical: 5, social: 5, executive: 5 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
   createdAt: new Date("2025-01-01T00:00:00.000Z"),
 });
 

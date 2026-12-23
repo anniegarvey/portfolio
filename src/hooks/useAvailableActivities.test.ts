@@ -12,11 +12,6 @@ const makeOneOff = (id: string, title = id): Activity => ({
   id,
   title,
   energyCost: { physical: 10, social: 10, executive: 10 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
   createdAt: new Date(),
 });
 

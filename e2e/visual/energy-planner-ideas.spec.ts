@@ -18,11 +18,6 @@ const idea = (
   id: `bbbbbbbb-0000-0000-0000-00000000000${n}`,
   title,
   energyCost,
-  factors: {
-    initiationDifficulty: 0,
-    terminationDifficulty: 0,
-    isRestorative: false,
-  },
   // Midday, so the age reads the same whenever the test runs
   createdAt: new Date(new Date(`${TODAY}T12:00:00`).getTime() - daysAgo * DAY),
   helpers,

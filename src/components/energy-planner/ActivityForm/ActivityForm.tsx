@@ -15,7 +15,6 @@ import { QUERIES } from "@/lib/constants";
 import type { Activity, RepeatUnit } from "@/lib/energy-planner/schema";
 import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
-import { ActivityFactorFields } from "../ActivityFactorFields";
 import { EnergyCostFields } from "../EnergyCostFields";
 import { HelpersField } from "./HelpersField";
 import { ReminderTimeField } from "./ReminderTimeField";
@@ -52,8 +51,6 @@ export function ActivityForm({
     setDescription,
     energyCost,
     setEnergyCost,
-    factors,
-    setFactors,
     isRepeating,
     setIsRepeating,
     frequency,
@@ -355,11 +352,6 @@ export function ActivityForm({
         </RepeatConfigRow>
       )}
 
-      <FactorsDisclosure>
-        <FactorsSummary>Activity Factors</FactorsSummary>
-        <ActivityFactorFields factors={factors} onChange={setFactors} />
-      </FactorsDisclosure>
-
       <StickyBottom>
         <Button
           disabled={isLoading}
@@ -543,18 +535,4 @@ const CarryOverField = styled.div`
 const RepeatLabel = styled.span`
   font-size: 0.875rem;
   font-weight: 500;
-`;
-
-const FactorsDisclosure = styled.details`
-  &[open] > summary {
-    margin-bottom: 0.5rem;
-  }
-`;
-
-const FactorsSummary = styled.summary`
-  font-size: 0.875rem;
-  font-weight: bold;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
-  cursor: pointer;
-  user-select: none;
 `;

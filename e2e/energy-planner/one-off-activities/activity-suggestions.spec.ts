@@ -14,11 +14,6 @@ const olderActivity: Activity = {
   id: "dddddddd-0000-0000-0000-000000000001",
   title: "Morning Exercise",
   energyCost: { physical: 10, social: 5, executive: 3 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
   createdAt: new Date("2024-01-01T00:00:00.000Z"),
 };
 
@@ -26,11 +21,6 @@ const newerDuplicateActivity: Activity = {
   id: "eeeeeeee-0000-0000-0000-000000000001",
   title: "morning exercise",
   energyCost: { physical: 99, social: 88, executive: 77 },
-  factors: {
-    initiationDifficulty: 8,
-    terminationDifficulty: 8,
-    isRestorative: true,
-  },
   createdAt: new Date("2025-06-01T00:00:00.000Z"),
 };
 

@@ -16,11 +16,6 @@ const activity = (n: number, title: string, physical: number) =>
     id: `ffffffff-0000-0000-0000-00000000000${n}`,
     title,
     energyCost: { physical, social: 0, executive: 5 },
-    factors: {
-      initiationDifficulty: 2,
-      terminationDifficulty: 0,
-      isRestorative: false,
-    },
     createdAt: new Date("2025-01-01T00:00:00.000Z"),
     defaultZoneId: "morning",
   }) as Activity;
@@ -62,18 +57,5 @@ for (const theme of ["light", "dark"] as const) {
     const games = page.getByText("Earn points here").locator("..");
     await games.scrollIntoViewIfNeeded();
     await expect(games).toHaveScreenshot(`games-${theme}.png`);
-  });
-
-  test(`activity factor hints, ${theme}`, async ({ page }) => {
-    await openPlanner(page, theme);
-    await page
-      .getByRole("button", { name: "Move the furniture", exact: true })
-      .click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByText("Activity Factors").click();
-    const factors = dialog.getByText("Activity Factors").locator("..");
-    // Clear of the sticky submit button at the bottom of the form
-    await factors.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(factors).toHaveScreenshot(`factors-${theme}.png`);
   });
 }

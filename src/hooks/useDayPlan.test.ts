@@ -13,11 +13,6 @@ const mockActivity = (id: string, title: string): Activity => ({
   title,
   createdAt: new Date(),
   energyCost: { physical: 10, social: 10, executive: 10 },
-  factors: {
-    initiationDifficulty: 3,
-    terminationDifficulty: 3,
-    isRestorative: false,
-  },
 });
 
 describe("useDayPlan", () => {

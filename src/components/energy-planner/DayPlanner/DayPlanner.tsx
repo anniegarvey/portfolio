@@ -31,7 +31,6 @@ import { DateSelector } from "../DateSelector";
 import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
 import { InstallTip } from "../InstallTip";
 import { JotBox } from "../JotBox";
-import { RestorativeNudge } from "../RestorativeNudge";
 import { TipCard as VisitTip } from "../TipCard";
 import { ZoneManagerModal } from "../ZoneManagerModal";
 import { EnergyUsageTable } from "./EnergyUsageTable";
@@ -387,8 +386,6 @@ export function DayPlanner({
       <UncompletedActivitiesSection activities={viewedUncompletedActivities} />
 
       <WellnessSection onOpenConfig={() => setIsWellnessConfigOpen(true)} />
-
-      <RestorativeNudge onOpenManageActivities={handleOpenManageActivities} />
 
       {movedActivity ? (
         <MovedKindlyBanner

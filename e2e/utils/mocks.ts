@@ -24,11 +24,6 @@ export const mockOneOffActivity: Activity = {
   id: "aaaaaaaa-0000-0000-0000-000000000001",
   title: "Morning Exercise",
   energyCost: { physical: 30, social: 5, executive: 10 },
-  factors: {
-    initiationDifficulty: 7,
-    terminationDifficulty: 3,
-    isRestorative: true,
-  },
   createdAt: new Date("2025-01-01T00:00:00.000Z"),
 };
 
@@ -36,11 +31,6 @@ export const mockRepeatingActivity: Activity = {
   id: "bbbbbbbb-0000-0000-0000-000000000001",
   title: "Daily Yoga",
   energyCost: { physical: 20, social: 0, executive: 5 },
-  factors: {
-    initiationDifficulty: 3,
-    terminationDifficulty: 1,
-    isRestorative: true,
-  },
   createdAt: new Date("2025-01-01T00:00:00.000Z"),
   repeatConfig: {
     frequency: 1,

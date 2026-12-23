@@ -13,11 +13,6 @@ const baseActivity = (overrides: Partial<Activity> = {}): Activity => ({
   title: "Test",
   createdAt: new Date(),
   energyCost: { physical: 0, social: 0, executive: 0 },
-  factors: {
-    initiationDifficulty: 1,
-    terminationDifficulty: 1,
-    isRestorative: false,
-  },
   ...overrides,
 });
 

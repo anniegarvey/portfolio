@@ -42,11 +42,6 @@ describe("EnergyPlannerContext", () => {
           title: "Test Activity",
           description: "Description",
           energyCost: { physical: 10, social: 10, executive: 10 },
-          factors: {
-            initiationDifficulty: 5,
-            terminationDifficulty: 5,
-            isRestorative: false,
-          },
         });
       });
 
@@ -65,11 +60,6 @@ describe("EnergyPlannerContext", () => {
         result.current.addActivity({
           title: "Activity to Remove",
           energyCost: { physical: 10, social: 10, executive: 10 },
-          factors: {
-            initiationDifficulty: 5,
-            terminationDifficulty: 5,
-            isRestorative: false,
-          },
         });
       });
 
@@ -116,11 +106,6 @@ describe("EnergyPlannerContext", () => {
           title: "Heavy Activity",
           description: "",
           energyCost: { physical: 50, social: 0, executive: 0 },
-          factors: {
-            initiationDifficulty: 5,
-            terminationDifficulty: 5,
-            isRestorative: false,
-          },
         });
       });
 
@@ -166,11 +151,6 @@ describe("EnergyPlannerContext", () => {
           title: "Too Heavy",
           description: "",
           energyCost: { physical: 50, social: 0, executive: 0 },
-          factors: {
-            initiationDifficulty: 5,
-            terminationDifficulty: 5,
-            isRestorative: false,
-          },
         });
       });
 
@@ -206,11 +186,6 @@ describe("EnergyPlannerContext", () => {
         result.current.addActivity({
           title: "Exact Activity",
           energyCost: { physical: 10, social: 10, executive: 10 },
-          factors: {
-            initiationDifficulty: 1,
-            terminationDifficulty: 1,
-            isRestorative: false,
-          },
         });
       });
 
@@ -239,11 +214,6 @@ describe("EnergyPlannerContext", () => {
         result.current.addActivity({
           title: "Activity",
           energyCost: { physical: 10, social: 10, executive: 10 },
-          factors: {
-            initiationDifficulty: 1,
-            terminationDifficulty: 1,
-            isRestorative: false,
-          },
         });
       });
       const activity = result.current.oneOffActivities[0];
@@ -277,11 +247,6 @@ describe("EnergyPlannerContext", () => {
         result.current.addActivity({
           title: "Activity",
           energyCost: { physical: 10, social: 10, executive: 10 },
-          factors: {
-            initiationDifficulty: 5,
-            terminationDifficulty: 5,
-            isRestorative: false,
-          },
         });
       });
 

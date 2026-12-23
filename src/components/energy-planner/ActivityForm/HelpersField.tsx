@@ -142,7 +142,9 @@ const Trigger = styled.button`
 
 const TriggerText = styled.span<{ $placeholder: boolean }>`
   color: ${({ $placeholder }) =>
-    $placeholder ? "var(--color-grey-500)" : "inherit"};
+    $placeholder
+      ? "light-dark(var(--color-grey-600), var(--color-grey-300))"
+      : "inherit"};
 `;
 
 const Content = styled(DropdownMenuPrimitive.Content)`

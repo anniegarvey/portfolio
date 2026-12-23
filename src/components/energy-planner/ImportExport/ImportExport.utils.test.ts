@@ -63,11 +63,6 @@ describe("exportEnergyPlannerData", () => {
         title: "Test",
         createdAt: new Date(),
         energyCost: { physical: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
       },
     ]);
     await storeEnergyTypes([
@@ -212,11 +207,6 @@ describe("importEnergyPlannerData", () => {
             title: "Imported Activity",
             createdAt: new Date().toISOString(),
             energyCost: { physical: 10 },
-            factors: {
-              initiationDifficulty: 1,
-              terminationDifficulty: 1,
-              isRestorative: false,
-            },
           },
         ],
         repeatingActivities: [
@@ -225,11 +215,6 @@ describe("importEnergyPlannerData", () => {
             title: "Repeating Activity",
             createdAt: new Date().toISOString(),
             energyCost: { physical: 10 },
-            factors: {
-              initiationDifficulty: 1,
-              terminationDifficulty: 1,
-              isRestorative: false,
-            },
             repeatConfig: {
               frequency: 1,
               unit: "days",
@@ -350,11 +335,6 @@ describe("importEnergyPlannerData - data handling", () => {
             title: "Activity",
             createdAt: new Date().toISOString(),
             energyCost: { physical: 10 },
-            factors: {
-              initiationDifficulty: 1,
-              terminationDifficulty: 1,
-              isRestorative: false,
-            },
           },
         ],
         repeatingActivities: null,

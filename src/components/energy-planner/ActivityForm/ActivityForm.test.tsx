@@ -30,7 +30,7 @@ describe("ActivityForm", () => {
     expect(screen.getByText("Add Activity")).toBeDefined();
   });
 
-  it("adds a new activity with factors and energy costs", async () => {
+  it("adds a new activity with energy costs", async () => {
     const onClose = vi.fn();
     render(<ActivityForm onClose={onClose} />, { wrapper });
 
@@ -60,12 +60,6 @@ describe("ActivityForm", () => {
     const physInput = screen.getByLabelText("Physical");
     fireEvent.change(physInput, { target: { value: "50" } });
 
-    // Fill Factors
-    fireEvent.change(screen.getByLabelText(/Start Difficulty/i), {
-      target: { value: "8" },
-    });
-    fireEvent.click(screen.getByLabelText(/Restorative/i)); // Toggle checkbox
-
     // Submit
     fireEvent.click(screen.getByRole("button", { name: /Add Activity/i }));
 
@@ -80,11 +74,6 @@ describe("ActivityForm", () => {
             title: "New Chore",
             description: "My detailed description",
             energyCost: { physical: 50, social: 0, executive: 0 },
-            factors: {
-              initiationDifficulty: 8,
-              terminationDifficulty: 0,
-              isRestorative: true,
-            },
           }),
         ]),
       );
@@ -159,11 +148,6 @@ describe("ActivityForm", () => {
         createdAt: new Date(),
         title: "Ironing",
         energyCost: { physical: 10 },
-        factors: {
-          initiationDifficulty: 1,
-          terminationDifficulty: 1,
-          isRestorative: false,
-        },
         helpers: ["Podcast"],
       },
     ]);
@@ -214,11 +198,6 @@ describe("ActivityForm", () => {
       title: "Existing Activity",
       description: "",
       energyCost: { physical: 20, social: 0, executive: 0 },
-      factors: {
-        initiationDifficulty: 1,
-        terminationDifficulty: 1,
-        isRestorative: false,
-      },
     };
 
     // Initialize mock state
@@ -417,11 +396,6 @@ describe("ActivityForm", () => {
     createdAt: new Date("2024-01-01"),
     title: "Do Laundry",
     energyCost: { physical: 10, social: 0, executive: 0 },
-    factors: {
-      initiationDifficulty: 1,
-      terminationDifficulty: 1,
-      isRestorative: false,
-    },
   };
 
   it("shows suggestions dropdown when typing matching text", async () => {
