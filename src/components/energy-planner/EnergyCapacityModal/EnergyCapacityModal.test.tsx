@@ -86,7 +86,7 @@ describe("EnergyCapacityModal", () => {
     for (const slider of screen.getAllByRole("slider")) {
       expect(slider).toHaveValue("50");
     }
-    expect(screen.getByText(/sliders start at 50%/)).toBeVisible();
+    expect(screen.getByText(/sliders start at 50 spoons/)).toBeVisible();
   });
 
   test("does not render when closed", () => {
@@ -144,7 +144,7 @@ describe("EnergyCapacityModal", () => {
     expect(screen.getByText(/not your worth/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole("slider"), { target: { value: "45" } });
-    expect(screen.getByText(/was 20%/)).toBeInTheDocument();
+    expect(screen.getByText(/was 20 ·/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText("Coffee or food"));
     fireEvent.click(screen.getByLabelText("Moved around"));

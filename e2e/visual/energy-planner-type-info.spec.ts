@@ -16,6 +16,7 @@ async function openPlanner(page: Page, theme: "light" | "dark") {
 
 for (const theme of ["light", "dark"] as const) {
   test(`what an energy type covers, ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 1200 });
     await openPlanner(page, theme);
     const table = page.getByRole("table", { name: "Energy Usage vs Capacity" });
     await table.getByRole("button", { name: "About Executive" }).click();
@@ -24,7 +25,20 @@ for (const theme of ["light", "dark"] as const) {
     const box = await table.boundingBox();
     if (!box) throw new Error("usage table not laid out");
     await expect(page).toHaveScreenshot(`type-info-${theme}.png`, {
-      clip: { x: box.x, y: box.y, width: box.width, height: box.height + 120 },
+      clip: { x: box.x, y: box.y, width: box.width, height: box.height + 200 },
+    });
+  });
+
+  test(`usage key opened on a phone, ${theme}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openPlanner(page, theme);
+    await page.getByRole("button", { name: "More" }).click();
+    const table = page.getByRole("table", { name: "Energy Usage vs Capacity" });
+    await expect(page.getByText(/whole bar is 100 spoons/)).toBeVisible();
+    const box = await table.boundingBox();
+    if (!box) throw new Error("usage table not laid out");
+    await expect(page).toHaveScreenshot(`usage-key-phone-${theme}.png`, {
+      clip: { x: 0, y: box.y - 8, width: 390, height: box.height + 160 },
     });
   });
 

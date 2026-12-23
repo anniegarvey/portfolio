@@ -33,7 +33,7 @@ test.describe("Planner settings", () => {
     await expect(modal.getByRole("slider", { name: "Physical" })).toHaveValue(
       "25",
     );
-    await expect(modal.getByText(/sliders start at 25%/)).toBeVisible();
+    await expect(modal.getByText(/sliders start at 25 spoons/)).toBeVisible();
   });
 
   test("has no automatically detectable accessibility issues", async ({

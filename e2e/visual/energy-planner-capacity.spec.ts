@@ -90,7 +90,8 @@ for (const theme of ["light", "dark"] as const) {
     await page.evaluate((t) => localStorage.setItem("theme", t), theme);
     await page.goto("/energy-planner");
     await page.waitForLoadState("networkidle");
-    const note = page.getByText(/Starting pace from .*provisional/);
+    await page.getByRole("button", { name: "More" }).click();
+    const note = page.getByText(/was a provisional starting pace/);
     await expect(note).toContainText("A recheck comes at 10:50.");
     await expect(note).toHaveScreenshot(
       `capacity-recheck-waiting-${theme}.png`,
