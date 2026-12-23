@@ -2,67 +2,28 @@
 
 import { RefreshCw } from "lucide-react";
 import { styled } from "next-yak";
-import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
-import { isToday } from "@/lib/date";
-import {
-  formatReadingTime,
-  isRecheckDue,
-  recheckDueAt,
-} from "@/lib/energy-planner/capacityReadings";
+import { formatReadingTime } from "@/lib/energy-planner/capacityReadings";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
+import { useStartingPace } from "./useStartingPace";
 
 interface CapacityRecheckProps {
   onRecheck: () => void;
 }
 
 /**
- * Today's starting pace is provisional: this notes when it was set and, once
- * an activity is done or enough time has passed, offers a recheck.
+ * Today's starting pace is provisional: once an activity is done or enough
+ * time has passed, this offers a recheck. Until then, the usage key says when
+ * it comes.
  */
 export function CapacityRecheck({ onRecheck }: CapacityRecheckProps) {
-  const {
-    capacityReadings,
-    dailyCapacity,
-    recordCapacityReading,
-    resolvedActivities,
-    currentDate,
-  } = useEnergyPlanner();
+  const { dailyCapacity, recordCapacityReading } = useEnergyPlanner();
   const { awardPoints } = usePoints();
-  const [now, setNow] = useState(() => new Date());
+  const { start, isDue } = useStartingPace();
 
-  const start =
-    isToday(currentDate) && capacityReadings.length === 1
-      ? capacityReadings[0]
-      : null;
-  const completedCount = resolvedActivities.filter(
-    (r) => r.instance.completed,
-  ).length;
-  const isDue = isRecheckDue(capacityReadings, completedCount, now);
-
-  // Re-render when the delay runs out, so the offer appears on its own
-  useEffect(() => {
-    if (!start || isDue) return;
-    const wait = recheckDueAt(start, completedCount).getTime() - Date.now();
-    const timer = setTimeout(() => setNow(new Date()), Math.max(0, wait));
-    return () => clearTimeout(timer);
-  }, [start, isDue, completedCount]);
-
-  if (!start) return null;
-
-  if (!isDue) {
-    return (
-      <Note>
-        Starting pace from {formatReadingTime(start.at)}, provisional. A recheck
-        comes{" "}
-        {completedCount === 0 ? "after your first finished activity or " : ""}
-        at{" "}
-        {formatReadingTime(recheckDueAt(start, completedCount).toISOString())}.
-      </Note>
-    );
-  }
+  if (!(start && isDue)) return null;
 
   return (
     <Card aria-label="Energy recheck" role="note">
@@ -97,12 +58,6 @@ export function CapacityRecheck({ onRecheck }: CapacityRecheckProps) {
     </Card>
   );
 }
-
-const Note = styled.p`
-  margin: -8px 0 0;
-  font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
-`;
 
 const Card = styled.section`
   display: flex;

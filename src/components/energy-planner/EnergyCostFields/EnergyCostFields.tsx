@@ -21,7 +21,11 @@ export function EnergyCostFields({
 
   return (
     <>
-      <SectionTitle>Energy Cost (0-100)</SectionTitle>
+      <SectionTitle>Energy cost, in spoons</SectionTitle>
+      <Hint>
+        100 is the most of this energy you could ever have in a day. Most days
+        you&apos;ll have less, and that&apos;s fine.
+      </Hint>
       <Grid>
         {energyTypes.map((type) => (
           <Field key={type.id}>
@@ -65,6 +69,13 @@ const SectionTitle = styled.div`
     font-weight: bold;
     margin-top: 0.5rem;
     color: light-dark(var(--color-grey-700), var(--color-grey-300));
+`;
+
+const Hint = styled.p`
+    margin: -0.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: light-dark(var(--color-grey-600), var(--color-grey-400));
 `;
 
 const Field = styled.div`

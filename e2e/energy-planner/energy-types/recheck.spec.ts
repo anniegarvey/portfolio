@@ -17,8 +17,9 @@ test.describe("Energy Types - Starting pace and recheck", () => {
     ).toBeVisible();
     await modal.getByRole("button", { name: "Save starting pace" }).click();
 
+    await page.getByRole("button", { name: "More" }).click();
     await expect(
-      page.getByText(/Starting pace from .*provisional/),
+      page.getByText(/was a provisional starting pace/),
     ).toBeVisible();
   });
 
@@ -41,7 +42,7 @@ test.describe("Energy Types - Starting pace and recheck", () => {
 
     const modal = page.getByRole("dialog", { name: "Recheck your energy" });
     await modal.getByRole("slider", { name: "Physical" }).fill("90");
-    await expect(modal.getByText(/was \d+%/)).toBeVisible();
+    await expect(modal.getByText(/was \d+ ·/)).toBeVisible();
     await modal.getByText("Coffee or food").click();
     await modal.getByRole("button", { name: "Save recheck" }).click();
 

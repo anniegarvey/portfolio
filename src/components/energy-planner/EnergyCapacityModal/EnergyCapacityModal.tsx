@@ -20,6 +20,7 @@ import {
   SLIDER_START_KEY,
 } from "@/lib/energy-planner/preferences";
 import type { EnergyCost } from "@/lib/energy-planner/schema";
+import { spoons } from "@/lib/energy-planner/spoons";
 import { POINTS_FOR } from "@/lib/points/awards";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import { usePoints } from "../../../lib/points/context";
@@ -159,7 +160,7 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
           {MIN_MINUTES_BEFORE_RECHECK}.{" "}
           {sliderStart === 0
             ? "The sliders start at 0, so you're not nudged towards a higher number than you feel."
-            : `The sliders start at ${sliderStart}%.`}{" "}
+            : `The sliders start at ${spoons(sliderStart)}.`}{" "}
           <Link href="/energy-planner/settings">Change where they start</Link>
         </Provisional>
       )}
@@ -179,9 +180,9 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
               </LabelRow>
               <Value>
                 {earlier !== undefined && earlier !== draft[type.id] && (
-                  <Earlier>was {earlier}% · </Earlier>
+                  <Earlier>was {earlier} · </Earlier>
                 )}
-                {draft[type.id] || 0}%
+                {spoons(draft[type.id] || 0)}
               </Value>
               <Input
                 $energyColor={type.color}
