@@ -1,12 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
-import {
-  mockRepeatingActivity,
-  mockStoredDayPlan,
-  TODAY,
-  YESTERDAY,
-} from "../utils/mocks";
+import { mockRepeatingActivity, mockStoredDayPlan } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { pinDay, TODAY, YESTERDAY } from "./pinned-day";
 
 test.describe.configure({ mode: "serial" });
 
@@ -22,6 +18,7 @@ const weekly: Activity = {
 };
 
 async function openPlanner(page: Page, theme: "light" | "dark") {
+  await pinDay(page);
   await seedEnergyPlannerStorage(page, {
     activities: [weekly],
     dayPlans: { [TODAY]: mockStoredDayPlan([]) },

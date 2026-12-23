@@ -164,11 +164,22 @@ export function EnergyCostBadges({ activity }: { activity: Activity }) {
 }
 
 // Hard-to-start activities get one nudge at a time: a tiny first step makes
-// starting smaller, then a set time turns it into an if-then plan.
+// starting smaller, then a set time turns it into an if-then plan. Helpers
+// share the line until some are chosen. Kept short enough to fit one line on a
+// phone.
 function getStartHint(activity: Activity, done: boolean, hardToStart: boolean) {
   if (done || !hardToStart) return null;
-  if (!activity.firstStep) return "Hard to start? Add a tiny first step";
-  if (!activity.reminderTime) return "Hard to start? Pick a time to begin";
+  const noHelpers = !activity.helpers?.length;
+  if (!activity.firstStep) {
+    return noHelpers
+      ? "Hard to start? Add a step or helper"
+      : "Hard to start? Add a tiny first step";
+  }
+  if (!activity.reminderTime) {
+    return noHelpers
+      ? "Hard to start? Add a helper or time"
+      : "Hard to start? Pick a time to begin";
+  }
   return null;
 }
 
