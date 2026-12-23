@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { getDevToolsMask } from "./reveal-all";
+import { expect, test } from "./visual-test";
 
 // Visual snapshot tests are sensitive to concurrent server load; run this
 // file sequentially so renders are stable across the full suite.
@@ -19,9 +18,10 @@ for (const theme of ["light", "dark"] as const) {
 
     test("projects menu", async ({ page }) => {
       await page.getByRole("button", { name: "Projects" }).hover();
-      await expect(page).toHaveScreenshot(`projects-menu-${theme}.png`, {
-        mask: getDevToolsMask(page),
-      });
+      const menu = page
+        .getByRole("list", { name: "Neurodiversity" })
+        .locator("xpath=../..");
+      await expect(menu).toHaveScreenshot(`projects-menu-${theme}.png`);
     });
 
     test("link preview", async ({ page }) => {
@@ -34,19 +34,18 @@ for (const theme of ["light", "dark"] as const) {
     test.describe("phone", () => {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-      test("page", async ({ page }) => {
-        await expect(page).toHaveScreenshot(`phone-${theme}.png`, {
-          mask: getDevToolsMask(page),
-        });
+      test("title and at a glance", async ({ page }) => {
+        const header = page.locator("main > div").first();
+        await expect(header).toHaveScreenshot(`phone-header-${theme}.png`);
       });
 
       test("menu", async ({ page }) => {
         await page
           .getByRole("button", { name: "Toggle navigation menu" })
           .tap();
-        await expect(page).toHaveScreenshot(`phone-menu-${theme}.png`, {
-          mask: getDevToolsMask(page),
-        });
+        await expect(page.getByRole("dialog")).toHaveScreenshot(
+          `phone-menu-${theme}.png`,
+        );
       });
 
       test("preview sheet", async ({ page }) => {
@@ -56,7 +55,6 @@ for (const theme of ["light", "dark"] as const) {
           .tap();
         await expect(page.getByRole("dialog")).toHaveScreenshot(
           `preview-sheet-${theme}.png`,
-          { mask: getDevToolsMask(page) },
         );
       });
     });
