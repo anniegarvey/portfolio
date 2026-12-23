@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import {
   mockOneOffActivity,
   mockPlannedInstance,
@@ -6,6 +6,7 @@ import {
   TODAY,
 } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
@@ -61,8 +62,6 @@ for (const theme of ["light", "dark"] as const) {
     ).toBeVisible();
     await toggle.click();
     await dialog.getByText("Computer:").scrollIntoViewIfNeeded();
-    // Next's dev badge sits over the dialog's corner on a phone
-    await page.addStyleTag({ content: "nextjs-portal { display: none; }" });
     // The field, its hint and the open toggletip
     await expect(dialog).toHaveScreenshot(`reminder-hint-${theme}.png`);
   });

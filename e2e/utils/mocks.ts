@@ -1,9 +1,15 @@
 import type { Activity, PlannedInstance } from "@/lib/energy-planner/schema";
 import type { StoredDayPlan } from "@/lib/energy-planner/storage";
 
-export const TODAY = new Date().toISOString().split("T")[0];
+// Visual snapshots are always taken on the same day (visual-test.ts sets the
+// browser's clock to it), so no date in them moves.
+const NOW = process.env.PLAYWRIGHT_PINNED_IMAGE
+  ? new Date("2026-06-20T10:00:00Z")
+  : new Date();
+
+export const TODAY = NOW.toISOString().split("T")[0];
 export const YESTERDAY = (() => {
-  const d = new Date();
+  const d = new Date(NOW);
   d.setDate(d.getDate() - 1);
   return d.toISOString().split("T")[0];
 })();

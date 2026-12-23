@@ -29,6 +29,15 @@ export function baseConfig(port: string) {
       ignoreSnapshots: true,
       grepInvert: /@pinned-browser/,
     }),
+    expect: {
+      toHaveScreenshot: {
+        stylePath: "e2e/visual/screenshot.css",
+        // Absorbs a stray antialiased pixel or two. Measured on past PRs:
+        // rendering noise was up to 16 pixels, and the smallest real change
+        // (one icon) was about 100. Don't raise it to get a snapshot passing.
+        maxDiffPixels: 20,
+      },
+    },
     fullyParallel: true,
     reporter: [["html", { open: "never" }]] as [["html", { open: string }]],
     use: {

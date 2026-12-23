@@ -1,14 +1,9 @@
-import { expect, test } from "@playwright/test";
 import { goToMeadowmereWithSeed } from "../utils/seed-meadowmere";
-
-// Today's errand goes to a different neighbour each day, so the clock is
-// pinned or the asks shown would change with the calendar.
-const PINNED_DAY = new Date("2026-06-20T10:00:00");
+import { expect, test } from "./visual-test";
 
 for (const theme of ["light", "dark"] as const) {
   test(`how to play lists the forage sites, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 1400 });
-    await page.clock.setFixedTime(PINNED_DAY);
     await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
     await goToMeadowmereWithSeed(page);
 
@@ -22,7 +17,6 @@ for (const theme of ["light", "dark"] as const) {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 1400 });
-    await page.clock.setFixedTime(PINNED_DAY);
     await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
     await goToMeadowmereWithSeed(page, {
       completedQuestIds: ["a-bed-for-parsnips"],

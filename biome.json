@@ -51,6 +51,26 @@
   },
   "overrides": [
     {
+      "includes": ["e2e/visual/*.spec.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@playwright/test": {
+                    "importNames": ["expect", "test"],
+                    "message": "Import test and expect from ./visual-test, which pins the date and steadies snapshots. See e2e/visual/README.md."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.test.tsx"],
       "linter": {
         "rules": {

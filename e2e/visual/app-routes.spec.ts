@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import {
   DEFAULT_CAPACITY,
   mockOneOffActivity,
@@ -10,7 +10,7 @@ import { makeBonsaiGameState } from "../utils/seed-bonsai";
 import { makeGladeGameState } from "../utils/seed-glade";
 import { makeMeadowmereGameState } from "../utils/seed-meadowmere";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
-import { getDevToolsMask } from "./reveal-all";
+import { expect, test } from "./visual-test";
 
 // Visual snapshot tests are sensitive to concurrent server load; run this
 // file sequentially so renders are stable across the full suite.
@@ -68,20 +68,11 @@ const MEADOWMERE_KEY = "meadowmere-game-state";
 const MEADOWMERE_INSTRUCTIONS_SEEN_KEY = "meadowmere-instructions-seen";
 
 /**
- * The Vale draws one thing that depends on the calendar rather than on the save:
- * the barn cat takes a new perch each morning, chosen from the date the day last
- * advanced. So the clock is pinned before the page renders, or this snapshot
- * would only match on about one day in seven.
- */
-const MEADOWMERE_PINNED_DAY = new Date("2026-06-20T10:00:00");
-
-/**
- * Pins the clock, seeds the farm and loads the Vale. Planting dates are redone
- * against the pinned day: they are seeded relative to the real today, which is
+ * Seeds the farm and loads the Vale. Planting dates are redone against the
+ * pinned day: they are seeded relative to the real today, which is
  * months away from it, and a crop planted in the future has no growth stage.
  */
-async function goToValeAtPinnedTime(page: Page, theme: "light" | "dark") {
-  await page.clock.setFixedTime(MEADOWMERE_PINNED_DAY);
+async function goToVale(page: Page, theme: "light" | "dark") {
   await page.goto("/meadowmere", { waitUntil: "domcontentloaded" });
   await page.evaluate(
     ({ stateJson, key, plots, themeValue, instructionsSeenKey }) => {
@@ -115,9 +106,8 @@ async function goToValeAtPinnedTime(page: Page, theme: "light" | "dark") {
     },
   );
   await page.reload();
-  await page
-    .getByRole("application", { name: "The Vale — Meadowmere's map" })
-    .waitFor({ state: "visible" });
+  // The map is server-rendered empty; plots appear once the save has loaded
+  await page.getByRole("button", { name: /Plot 1/ }).waitFor();
 }
 
 // ─── Energy Planner ────────────────────────────────────────────────────────────
@@ -136,19 +126,8 @@ test.describe("Energy Planner", () => {
         .getByTestId("selected-activities")
         .waitFor({ state: "visible" });
       await page.waitForLoadState("networkidle");
-
-      // Mask the date selector (changes daily) and the Next.js dev toolbar
-      // (issue count varies between server restarts).
-      const dateSelector = page
-        .getByRole("button", { name: "Previous day" })
-        .locator("xpath=..");
-      // maxDiffPixels: the EP page renders under varying server load when
-      // other e2e suites run concurrently; 200px (≈0.003% of image area)
-      // absorbs sub-pixel font-hinting noise without hiding real regressions.
       await expect(page).toHaveScreenshot(`energy-planner-${theme}.png`, {
         fullPage: true,
-        mask: [dateSelector, ...getDevToolsMask(page)],
-        maxDiffPixels: 200,
       });
     });
   }
@@ -180,7 +159,6 @@ test.describe("Bonsai", () => {
         .waitFor({ state: "visible" });
       await expect(page).toHaveScreenshot(`bonsai-${theme}.png`, {
         fullPage: true,
-        mask: getDevToolsMask(page),
       });
     });
   }
@@ -215,7 +193,6 @@ test.describe("Glade", () => {
         .waitFor({ state: "visible" });
       await expect(page).toHaveScreenshot(`glade-${theme}.png`, {
         fullPage: true,
-        mask: getDevToolsMask(page),
       });
     });
   }
@@ -226,10 +203,9 @@ test.describe("Glade", () => {
 test.describe("Meadowmere", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`${theme} theme`, async ({ page }) => {
-      await goToValeAtPinnedTime(page, theme);
+      await goToVale(page, theme);
       await expect(page).toHaveScreenshot(`meadowmere-${theme}.png`, {
         fullPage: true,
-        mask: getDevToolsMask(page),
       });
     });
   }
@@ -239,7 +215,7 @@ test.describe("Meadowmere", () => {
   // it survives a viewport the map is taller than.
   test("phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await goToValeAtPinnedTime(page, "light");
+    await goToVale(page, "light");
     // What the player sees once they have scrolled to play, and viewport-only:
     // a full-page shot stretches the viewport, which moves the sticky prompt.
     // Scrolled to the very bottom rather than to the map — clamping to the
@@ -247,11 +223,14 @@ test.describe("Meadowmere", () => {
     // font metric shifts the page's height by a few pixels.
     await page.evaluate(async () => {
       await document.fonts.ready;
+      // Painted once before scrolling, or the sticky prompt's text sometimes
+      // lands half a pixel out
+      await new Promise((r) =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
       window.scrollTo(0, document.documentElement.scrollHeight);
     });
 
-    await expect(page).toHaveScreenshot("meadowmere-phone.png", {
-      mask: getDevToolsMask(page),
-    });
+    await expect(page).toHaveScreenshot("meadowmere-phone.png");
   });
 });

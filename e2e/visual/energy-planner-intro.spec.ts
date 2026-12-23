@@ -1,5 +1,6 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { goToEnergyPlannerWithSeed } from "../utils/seed-storage";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 // Someone new, who hasn't seen the welcome screens

@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test";
 import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
 import { goToEnergyPlannerWithSeed } from "../utils/seed-storage";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
