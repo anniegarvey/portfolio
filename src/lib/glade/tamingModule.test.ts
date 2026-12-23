@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { HABITAT_Y_RANGE, RECIPES, SPECIES, tameThresholdFor } from "./catalog";
+import {
+  HABITAT_Y_RANGE,
+  POND_X_RANGE,
+  RECIPES,
+  SPECIES,
+  tameThresholdFor,
+} from "./catalog";
 import {
   approachTrustGain,
   approachVisitor,
@@ -556,6 +562,28 @@ describe("taming", () => {
       const { min, max } = HABITAT_Y_RANGE[habitat];
       expect(result.state.residents[0].position.y).toBeGreaterThanOrEqual(min);
       expect(result.state.residents[0].position.y).toBeLessThanOrEqual(max);
+    }
+  });
+
+  it("settles the pond's creatures beside the pond", () => {
+    for (const speciesId of ["duckling", "kingfisher", "lilyback"] as const) {
+      const visitor = makeVisitor({
+        speciesId,
+        trust: tameThresholdFor(speciesId) - 1,
+      });
+      const state = makeGladeState({ visitors: [visitor] });
+      for (const roll of [0, 1]) {
+        const { residents } = petVisitor(
+          state,
+          visitor.id,
+          "back",
+          TODAY,
+          () => roll,
+        ).state;
+        expect(residents[0].position.x).toBe(
+          roll === 0 ? POND_X_RANGE.min : POND_X_RANGE.max,
+        );
+      }
     }
   });
 

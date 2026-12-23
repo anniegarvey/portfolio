@@ -322,7 +322,7 @@ The once-per-calendar-day tick: forage trips refill and the digest reports what 
 A speedup bought with points inside a Playground game. Its price climbs with each one bought that day and stops at a daily cap; the record of what was bought (`extrasBought`) counts as nothing once its date has passed (see ADR 0009).
 
 **Restart**
-Trading a Meadowmere or Creature Glade game's progress for a **Restart bonus**. Offered from halfway (13 quests, or 11 residents). What was learned stays: Meadowmere's gift hints, Glade's discovered and tried preferences. Points are never touched.
+Trading a Meadowmere or Creature Glade game's progress for a **Restart bonus**. Offered from 13 quests (halfway) or 11 residents. What was learned stays: Meadowmere's gift hints, Glade's discovered and tried preferences. Points are never touched.
 
 **Restart bonus**
 What a **Restart** adds to the **Points multiplier**, in whole percent: 4 per Meadowmere quest completed; 3, 5, 10, 15 or 25 per Glade resident by rarity.

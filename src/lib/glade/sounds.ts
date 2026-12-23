@@ -212,6 +212,145 @@ export const CREATURE_CALLS: Record<SpeciesId, Tone[]> = {
     gain: 0.07,
     vibrato: 4,
   }),
+  // Three hopeful peeps, each a little higher.
+  duckling: [0, 1, 2].map((i) => ({
+    at: i * 0.13,
+    dur: 0.09,
+    from: 1750 + i * 120,
+    to: 2500 + i * 120,
+    wave: "triangle" as const,
+    gain: 0.06,
+  })),
+  // One long, unhurried slide and a small pop.
+  snail: [
+    {
+      at: 0,
+      dur: 0.42,
+      from: 240,
+      to: 430,
+      wave: "sine",
+      gain: 0.09,
+      attack: 0.12,
+    },
+    { at: 0.46, dur: 0.06, from: 500, to: 900, wave: "sine", gain: 0.08 },
+  ],
+  // A flicker of echo-finding clicks, then a squeak.
+  pipistrelle: [
+    ...[0, 0.05, 0.1, 0.15, 0.2].map((at) => ({
+      at,
+      dur: 0.03,
+      from: 5200,
+      to: 3400,
+      wave: "sine" as const,
+      gain: 0.05,
+    })),
+    { at: 0.32, dur: 0.09, from: 2600, to: 3600, wave: "triangle", gain: 0.04 },
+  ],
+  // Three sharp whistles, then a plop and its splash.
+  kingfisher: [
+    { at: 0, dur: 0.12, from: 3600, to: 4100, wave: "sine", gain: 0.06 },
+    { at: 0.15, dur: 0.12, from: 3700, to: 4200, wave: "sine", gain: 0.06 },
+    { at: 0.3, dur: 0.09, from: 3500, to: 4300, wave: "sine", gain: 0.05 },
+    { at: 0.52, dur: 0.1, from: 900, to: 350, wave: "sine", gain: 0.09 },
+    { at: 0.54, dur: 0.2, from: 1800, to: 900, wave: "noise", gain: 0.04 },
+  ],
+  // A breath in, and a tiny whistling snore out.
+  dormouse: [
+    {
+      at: 0,
+      dur: 0.34,
+      from: 500,
+      to: 900,
+      wave: "noise",
+      gain: 0.05,
+      attack: 0.18,
+      q: 2,
+    },
+    {
+      at: 0.4,
+      dur: 0.4,
+      from: 1250,
+      to: 820,
+      wave: "sine",
+      gain: 0.045,
+      attack: 0.06,
+      vibrato: 8,
+    },
+  ],
+  // Two rolling croaks, the second more certain.
+  toad: [
+    {
+      at: 0,
+      dur: 0.3,
+      from: 105,
+      to: 125,
+      wave: "sawtooth",
+      gain: 0.12,
+      vibrato: 28,
+      vibratoDepth: 0.2,
+      filter: 480,
+      filterTo: 700,
+      q: 2,
+    },
+    {
+      at: 0.38,
+      dur: 0.36,
+      from: 100,
+      to: 118,
+      wave: "sawtooth",
+      gain: 0.12,
+      vibrato: 28,
+      vibratoDepth: 0.2,
+      filter: 460,
+      filterTo: 760,
+      q: 2,
+    },
+  ],
+  // Two bubbles rising, and a flower opening (G5, B5, D6, G6).
+  lilyback: [
+    { at: 0, dur: 0.14, from: 190, to: 330, wave: "sine", gain: 0.13 },
+    { at: 0.17, dur: 0.14, from: 230, to: 400, wave: "sine", gain: 0.11 },
+    ...run(
+      [784, 988, 1175, 1568],
+      0.09,
+      { dur: 0.3, wave: "sine", gain: 0.045 },
+      0.36,
+    ),
+  ],
+  // A small, low growl with stars falling out of it (up C major to E7).
+  starcub: [
+    {
+      at: 0,
+      dur: 0.3,
+      from: 165,
+      to: 220,
+      wave: "triangle",
+      gain: 0.11,
+      vibrato: 10,
+    },
+    ...run(
+      [1047, 1319, 1568, 2093, 2637],
+      0.08,
+      { dur: 0.4, wave: "sine", gain: 0.04 },
+      0.26,
+    ),
+  ],
+  // Three springy steps and a puff of spores.
+  capling: [
+    { at: 0, dur: 0.12, from: 330, to: 392, wave: "triangle", gain: 0.11 },
+    { at: 0.13, dur: 0.12, from: 440, to: 523, wave: "triangle", gain: 0.1 },
+    { at: 0.26, dur: 0.16, from: 659, to: 784, wave: "triangle", gain: 0.09 },
+    {
+      at: 0.4,
+      dur: 0.4,
+      from: 3000,
+      to: 5000,
+      wave: "noise",
+      gain: 0.018,
+      attack: 0.12,
+    },
+    { at: 0.44, dur: 0.4, from: 2093, wave: "sine", gain: 0.03 },
+  ],
 };
 
 // ─── Rewards ──────────────────────────────────────────────────────────────────
