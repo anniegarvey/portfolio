@@ -107,20 +107,22 @@ function recordAttempt<K extends PreferenceKind>(
 const PLACEMENT_CANDIDATES = 12;
 
 /**
- * Picks a spot within the habitat band that is as far as possible from every
- * existing resident (best-candidate sampling), so the glade fills out evenly
- * instead of clumping or lining up by chance.
+ * Picks a spot within the species' own part of the glade that is as far as
+ * possible from every existing resident (best-candidate sampling), so the
+ * glade fills out evenly instead of clumping or lining up by chance.
  */
 function pickResidentPosition(
   residents: GladeState["residents"],
-  band: { min: number; max: number },
+  speciesId: SpeciesId,
   rng: () => number,
 ): { x: number; y: number } {
+  const { habitat, xRange = { min: 10, max: 90 } } = SPECIES[speciesId];
+  const band = HABITAT_Y_RANGE[habitat];
   let best = { x: 0, y: 0 };
   let bestDistance = -1;
   for (let i = 0; i < PLACEMENT_CANDIDATES; i++) {
     const candidate = {
-      x: 10 + rng() * 80,
+      x: xRange.min + rng() * (xRange.max - xRange.min),
       y: band.min + rng() * (band.max - band.min),
     };
     const nearest = Math.min(
@@ -168,7 +170,7 @@ function applyTrust(
             tamedDate: today,
             position: pickResidentPosition(
               state.residents,
-              HABITAT_Y_RANGE[SPECIES[visitor.speciesId].habitat],
+              visitor.speciesId,
               rng,
             ),
           },

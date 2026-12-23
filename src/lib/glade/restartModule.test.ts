@@ -56,7 +56,7 @@ describe("friendship in the restart bonus", () => {
 });
 
 describe("when a restart is offered", () => {
-  it("waits for half the species to settle", () => {
+  it("waits for enough residents to settle", () => {
     const short = makeGladeState({
       residents: COMMONS.map(resident).slice(0, RESTART_MIN_RESIDENTS - 4),
     });

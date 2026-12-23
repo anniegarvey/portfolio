@@ -60,6 +60,15 @@ const IDLE_MOTIONS: Record<
   thornwhisper: { motion: "sway", duration: 6.2 },
   mirewing: { motion: "bob", duration: 3.2 },
   fernmother: { motion: "breathe", duration: 6.8 },
+  duckling: { motion: "waddle", duration: 3.6 },
+  snail: { motion: "breathe", duration: 5.4 },
+  pipistrelle: { motion: "bob", duration: 2.4 },
+  kingfisher: { motion: "hop", duration: 4 },
+  dormouse: { motion: "breathe", duration: 4.6 },
+  toad: { motion: "hop", duration: 5 },
+  lilyback: { motion: "breathe", duration: 5.8 },
+  starcub: { motion: "sway", duration: 5 },
+  capling: { motion: "sway", duration: 4.2 },
 };
 
 /** Phase-shifts a resident's idle loop by where it stands, so neighbours

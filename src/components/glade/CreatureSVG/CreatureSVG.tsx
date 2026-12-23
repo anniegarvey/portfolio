@@ -1594,6 +1594,544 @@ function Fernmother() {
   );
 }
 
+// ─── Pond, night and woodland creatures ───────────────────────────────────────
+
+/** A small, damp yellow fluffball with its tail in the air. */
+function Duckling() {
+  return (
+    <>
+      <g data-part="tail" style={pivot(17, 44)}>
+        <path d="M19 48Q9 45 8 35Q15 37 23 40Z" fill="#eebf3f" />
+      </g>
+      <ellipse cx="30" cy="46" fill="#f9d65c" rx="16" ry="10.5" />
+      <ellipse cx="33" cy="50" fill="#fdeaa0" rx="10" ry="5.6" />
+      <g data-part="sway" style={pivot(34, 43)}>
+        <path d="M35 41Q24 37 16 43Q18 52 27 51Q34 49 35 41Z" fill="#eebf3f" />
+        <path
+          d="M20 45Q23 47 27 46M23 48Q26 49 29 47.6"
+          fill="none"
+          stroke="#d9a52c"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.1"
+        />
+      </g>
+      <path
+        d="M37 14Q35 8 38 6M39 14Q40 8 44 8"
+        fill="none"
+        stroke="#eebf3f"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+      <circle cx="40" cy="25.5" fill="#f9d65c" r="12.5" />
+      <path
+        d="M50 24.6Q56 23.4 60 26.4Q60.6 28.4 58 29.4Q53 31.6 49 30Z"
+        fill="#f2963d"
+      />
+      <path
+        d="M51 28Q55 28.6 59 27.4"
+        fill="none"
+        stroke="#c96f22"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1"
+      />
+      <Eye r={2.6} x={44.5} y={23} />
+      <Blush fill="#ff9f7a" x={41.4} y={29.4} />
+      <path
+        d="M26 56V58.4M36 56V58.4"
+        fill="none"
+        stroke="#f2963d"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <ellipse cx="28" cy="59" fill="#f2963d" rx="4" ry="1.7" />
+      <ellipse cx="38" cy="59" fill="#f2963d" rx="4" ry="1.7" />
+    </>
+  );
+}
+
+/** All beak and blue, keeping watch from its own bit of branch. */
+function Kingfisher() {
+  return (
+    <>
+      <path
+        d="M10 58.5Q32 55 56 58"
+        fill="none"
+        stroke="#7a5a3c"
+        strokeLinecap="round"
+        strokeWidth="3"
+      />
+      <path d="M50 57.6Q54 53 57 53Q56 57.4 50 57.6Z" fill="#7cb356" />
+      <g data-part="tail" style={pivot(21, 48)}>
+        <path d="M23 44L11 56L17 57.4L28 51Z" fill="#12638f" />
+      </g>
+      <ellipse cx="29" cy="42" fill="#ee8a3c" rx="12" ry="14.5" />
+      <ellipse cx="33" cy="46" fill="#f7a95f" rx="7" ry="8.6" />
+      <path d="M27 28Q14 34 16 52Q26 51 29 40Q30 33 27 28Z" fill="#1d8fc2" />
+      <path
+        d="M19.6 41L22 42.4M19 46L21.6 47M22.4 36.4L24.8 38"
+        fill="none"
+        stroke="#8fe0f0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+      <path d="M43 20.4L62 26L43 29.6Z" fill="#5a6272" />
+      <path
+        d="M44 25.6L58 26"
+        fill="none"
+        stroke="#8c94a3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M18 26Q17 11 31 10Q45 10 46 23Q46 34 33 34Q20 35 18 26Z"
+        fill="#1d8fc2"
+      />
+      <path d="M20 15L13 14.4L18 19L12 20.4L19 24Z" fill="#12638f" />
+      <path
+        d="M25 14.4L26.4 15.6M30 12.6L31 14.2M35.6 12.6L36 14.4M23 19L24.4 20"
+        fill="none"
+        stroke="#8fe0f0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+      <path d="M34 24Q41 22 45 26Q44 32 37 32.6Q32 30 34 24Z" fill="#ee8a3c" />
+      <path d="M24 26Q31 27 33 33Q27 36 22 31Z" fill="#fbf6ec" />
+      <Eye r={2.6} x={38.4} y={21.4} />
+      <path
+        d="M27 55.4V57.4M32.4 55.4V57.4"
+        fill="none"
+        stroke="#d8552f"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </>
+  );
+}
+
+/** A pond-turtle whose lily-pad shell has come into flower. */
+function Lilyback() {
+  return (
+    <>
+      <Halo fill="#d6f7c8" r={24} x={28} y={30} />
+      <path d="M9 49Q4 50 3 53.4Q8 54.6 12 52.6Z" fill="#7fb98a" />
+      <ellipse cx="18" cy="54" fill="#6aa677" rx="5" ry="4.4" />
+      <ellipse cx="38" cy="54" fill="#6aa677" rx="5" ry="4.4" />
+      <path d="M40 50Q47 50 47 42L55 44Q54 55 42 55Z" fill="#7fb98a" />
+      <ellipse cx="51" cy="37.5" fill="#8fcb99" rx="10" ry="9.4" />
+      <ellipse cx="54" cy="41.4" fill="#bfe6bf" rx="5.8" ry="4" />
+      <path d="M6 50Q6 27 27 27Q46 27 47 50Q27 55 6 50Z" fill="#3f8f5a" />
+      <path d="M10 47Q11 31 27 30.6Q42 31 43 47Q27 51 10 47Z" fill="#5db26e" />
+      <path
+        d="M27 49V32M27 48Q18 44 14 36M27 48Q36 44 40 36"
+        fill="none"
+        stroke="#3f8f5a"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.3"
+      />
+      <path
+        d="M5 50Q27 56.4 48 50Q48 53.4 44 53.8Q27 57.4 9 53.8Q5 53.4 5 50Z"
+        fill="#a9d77f"
+      />
+      <g data-part="sway" style={pivot(27, 28)}>
+        <g fill="#f3a6cf">
+          <path d="M27 28Q13 27 11 17Q21 17 27 28Z" />
+          <path d="M27 28Q41 27 43 17Q33 17 27 28Z" />
+        </g>
+        <g fill="#fbc6e0">
+          <path d="M27 28Q16 20 18 9Q26 15 27 28Z" />
+          <path d="M27 28Q38 20 36 9Q28 15 27 28Z" />
+        </g>
+        <path d="M27 28Q20 16 27 5Q34 16 27 28Z" fill="#ffe3f1" />
+        <circle cx="27" cy="25.4" fill="#ffd166" r="2.6" />
+      </g>
+      <Eye r={2.5} x={54} y={35.4} />
+      <Eye r={2.5} x={46.4} y={35.4} />
+      <Smile stroke="#2f5f3f" w={2} x={51} y={40.6} />
+      <Blush x={44.6} y={40} />
+      <Blush x={57.4} y={39.6} />
+      <circle cx="8" cy="33" data-part="drip" fill="#a8dcf5" r="2" />
+      <Sparkle delay={-0.6} fill="#fff6c4" s={2.6} x={45} y={12} />
+      <Sparkle delay={-1.8} fill="#fff" s={2} x={8} y={14} />
+    </>
+  );
+}
+
+/** Ears first, wings second, and one small fang. */
+function Pipistrelle() {
+  const wing = (
+    <g data-part="wing">
+      <path
+        d="M28 32Q20 18 5 17Q8 23 3 30Q8 29 10 36Q15 32 18 39Q22 35 28 42Z"
+        fill="#6f5a78"
+      />
+      <path
+        d="M27 33Q19 22 9 19.6Q11 25 8 28.4Q12 29 13 33Q17 31 20 36Q23 34 27 38Z"
+        fill="#927a9c"
+      />
+      <path
+        d="M27 34Q18 25 6 18M27 35Q19 30 11 35M27 37Q22 34 18 38"
+        fill="none"
+        stroke="#5a4763"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1"
+      />
+    </g>
+  );
+  return (
+    <>
+      {wing}
+      <Mirror>{wing}</Mirror>
+      <g data-part="ear" style={pivot(26, 24)}>
+        <path d="M23 27Q15 17 19 8Q28 11 30 22Z" fill="#7a5a48" />
+        <path d="M23.6 23Q18.6 17 20.6 11.6Q26 14.4 27.6 21Z" fill="#f3b6bd" />
+      </g>
+      <g data-part="ear" style={pivot(38, 24, -1.2)}>
+        <path d="M41 27Q49 17 45 8Q36 11 34 22Z" fill="#7a5a48" />
+        <path d="M40.4 23Q45.4 17 43.4 11.6Q38 14.4 36.4 21Z" fill="#f3b6bd" />
+      </g>
+      <ellipse cx="32" cy="42" fill="#8d6a55" rx="9" ry="10" />
+      <ellipse cx="32" cy="43.4" fill="#c9a88e" rx="5.6" ry="7" />
+      <circle cx="32" cy="29" fill="#8d6a55" r="10.6" />
+      <ellipse cx="32" cy="33" fill="#c9a88e" rx="6.4" ry="4.4" />
+      <Eye r={2.7} x={27.4} y={28.4} />
+      <Eye r={2.7} x={36.6} y={28.4} />
+      <ellipse cx="32" cy="31.6" fill="#4d352a" rx="1.9" ry="1.3" />
+      <Smile w={1.8} x={32} y={34} />
+      <path d="M33 34.6L34.4 34.4L33.8 36.4Z" fill="#fff" />
+      <Blush x={24.4} y={32.6} />
+      <Blush x={39.6} y={32.6} />
+      <path
+        d="M29.6 51.4V54M34.4 51.4V54"
+        fill="none"
+        stroke="#5a4763"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.6"
+      />
+    </>
+  );
+}
+
+/** Fast asleep on a leaf, tail pulled round like a blanket. */
+function Dormouse() {
+  return (
+    <>
+      <g data-part="zzz">
+        <path
+          d="M49 13H53.6L49 18.4H53.6M55.6 5H58.8L55.6 8.8H58.8"
+          fill="none"
+          stroke="#8fa3c8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.4"
+        />
+      </g>
+      <path
+        d="M4 55Q18 46 32 53Q46 46 60 55Q46 62 32 58Q18 62 4 55Z"
+        fill="#7cb356"
+      />
+      <path
+        d="M8 55Q32 58 56 55"
+        fill="none"
+        stroke="#5b8f3e"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.1"
+      />
+      <circle cx="28" cy="38" fill="#d9974f" r="18" />
+      <path d="M12 45Q14 56 29 56Q42 55 45 46Q28 54 12 45Z" fill="#c07f3c" />
+      <path
+        d="M17 31Q20 25 26 23.4M16 37Q17 34 18 33"
+        fill="none"
+        stroke="#efbd80"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <g data-part="ear" style={pivot(33, 28)}>
+        <circle cx="32" cy="27" fill="#c07f3c" r="5" />
+        <circle cx="32.4" cy="27.4" fill="#f3b6a6" r="3" />
+      </g>
+      <g data-part="ear" style={pivot(49, 29, -1.4)}>
+        <circle cx="50" cy="28" fill="#c07f3c" r="5" />
+        <circle cx="49.6" cy="28.4" fill="#f3b6a6" r="3" />
+      </g>
+      <circle cx="41" cy="38" fill="#e6a961" r="12" />
+      <ellipse cx="42" cy="43" fill="#fbe6c8" rx="6.6" ry="4.6" />
+      <ClosedEye x={36.4} y={37.4} />
+      <ClosedEye x={46.4} y={37.4} />
+      <circle cx="42" cy="40.4" fill="#e58a92" r="1.6" />
+      <path
+        d="M37 42.4L31.6 42M37 44L32.4 45.6M47 42.4L52.4 42M47 44L51.6 45.6"
+        fill="none"
+        stroke="#b07a45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="0.8"
+      />
+      <Blush x={33.6} y={41.4} />
+      <Blush x={49.4} y={41.4} />
+      <g data-part="tail" style={pivot(14, 46)}>
+        <path
+          d="M11 42Q10 57 30 56.4Q42 56 45 50.4Q46 46.6 42 47Q36 51 28 50Q18 49 17.6 41Z"
+          fill="#b0702f"
+        />
+        <path
+          d="M15 46Q18 53.4 30 53.4Q38 53 42 50"
+          fill="none"
+          stroke="#d9974f"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.6"
+        />
+      </g>
+    </>
+  );
+}
+
+/** A bear cub cut from the night sky, its constellation on its tummy. */
+function Starcub() {
+  return (
+    <>
+      <Halo fill="#c3cffb" r={28} x={32} y={34} />
+      <circle cx="20" cy="15.6" fill="#3c4785" r="6" />
+      <circle cx="44" cy="15.6" fill="#3c4785" r="6" />
+      <circle cx="20" cy="15.8" fill="#8f9be0" r="3.2" />
+      <circle cx="44" cy="15.8" fill="#8f9be0" r="3.2" />
+      <circle cx="47.6" cy="50" fill="#5563ad" r="4" />
+      <ellipse cx="32" cy="46.6" fill="#3c4785" rx="15" ry="11.6" />
+      <ellipse cx="32" cy="48.6" fill="#5563ad" rx="9.6" ry="8.6" />
+      <g>
+        <path
+          d="M25.6 45L30 43.4L34 46L38.8 44.6L38 51L33 51.6L34 46"
+          fill="none"
+          stroke="#c9d4ff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="0.8"
+        />
+        <g fill="#fff6c4">
+          <circle cx="25.6" cy="45" r="1.2" />
+          <circle cx="30" cy="43.4" r="1" />
+          <circle cx="34" cy="46" r="1.2" />
+          <circle cx="38.8" cy="44.6" r="1" />
+          <circle cx="38" cy="51" r="1.2" />
+          <circle cx="33" cy="51.6" r="1" />
+        </g>
+      </g>
+      <ellipse cx="32" cy="26" fill="#46539a" rx="15.4" ry="13" />
+      <ellipse cx="32" cy="31.6" fill="#b9c4f5" rx="6.8" ry="5" />
+      <path
+        d="M32 12.6L33.5 16.4L37.4 16.7L34.4 19.2L35.4 23L32 20.9L28.6 23L29.6 19.2L26.6 16.7L30.5 16.4Z"
+        fill="#ffe28a"
+      />
+      <Eye fill="#141a3c" r={2.7} x={25} y={27} />
+      <Eye fill="#141a3c" r={2.7} x={39} y={27} />
+      <ellipse cx="32" cy="29.6" fill="#222a58" rx="2.2" ry="1.5" />
+      <Smile stroke="#222a58" w={2} x={32} y={32.6} />
+      <Blush x={21.6} y={31.4} />
+      <Blush x={42.4} y={31.4} />
+      <ellipse cx="22" cy="56.6" fill="#46539a" rx="5.6" ry="3.4" />
+      <ellipse cx="42" cy="56.6" fill="#46539a" rx="5.6" ry="3.4" />
+      <ellipse cx="22" cy="57" fill="#8f9be0" rx="2.6" ry="1.6" />
+      <ellipse cx="42" cy="57" fill="#8f9be0" rx="2.6" ry="1.6" />
+      <Sparkle delay={0} fill="#ffe28a" s={3} x={8} y={26} />
+      <Sparkle delay={-1} fill="#ffe28a" s={2.6} x={56} y={20} />
+      <Sparkle delay={-1.9} fill="#ffe28a" s={2} x={54} y={40} />
+      <Sparkle delay={-2.4} fill="#ffe28a" s={1.8} x={12} y={44} />
+    </>
+  );
+}
+
+/** Eyes up on stalks, with a sprout growing on its shell. */
+function Snail() {
+  return (
+    <>
+      <path
+        d="M4 58.6H22"
+        fill="none"
+        stroke="#dbe9d2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M7 57Q8 50 20 50H41Q45 48 45 38Q46 30 53 31Q60 33 58 42Q56 57 42 57.6H10Q7 58 7 57Z"
+        fill="#e9c9a0"
+      />
+      <path
+        d="M12 56.6Q30 53 44 55Q52 52 55 44Q55 57 42 57.6H12Z"
+        fill="#d6ad7c"
+      />
+      <g data-part="sway" style={pivot(50, 33)}>
+        <path
+          d="M49 33L46 21M55 34L58 23"
+          fill="none"
+          stroke="#e9c9a0"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2.8"
+        />
+        <circle cx="46" cy="19.6" fill="#fffaf0" r="3.8" />
+        <circle cx="58" cy="21.6" fill="#fffaf0" r="3.8" />
+        <Eye r={2.2} x={46.6} y={19.8} />
+        <Eye r={2.2} x={58.4} y={21.8} />
+      </g>
+      <circle cx="25" cy="36" fill="#b5654a" r="17" />
+      <circle cx="26" cy="37" fill="#d98a63" r="13" />
+      <circle cx="27" cy="38" fill="#f0b78a" r="8.8" />
+      <circle cx="27.6" cy="38.6" fill="#d98a63" r="4.6" />
+      <path
+        d="M14 28Q18 22 25 21.6"
+        fill="none"
+        stroke="#f3cba6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.2"
+      />
+      <path d="M20 20Q15 14 18 9Q24 12 22 19.6Z" fill="#7cb356" />
+      <path d="M22 19.6Q23 12 29 11.6Q30 17 22 19.6Z" fill="#9ccc74" />
+      <Smile stroke="#7a5433" w={2} x={54} y={41} />
+      <Blush x={50.6} y={40.4} />
+    </>
+  );
+}
+
+/** Wide, warty and golden-eyed, with a very long smile. */
+function Toad() {
+  return (
+    <>
+      <path d="M8 52Q3 43 12 40L20 50Z" fill="#7d7f45" />
+      <path d="M56 52Q61 43 52 40L44 50Z" fill="#7d7f45" />
+      <ellipse cx="32" cy="45" fill="#969a55" rx="20" ry="13" />
+      <ellipse cx="32" cy="50" fill="#e3dfae" rx="13" ry="7.6" />
+      <circle cx="20.6" cy="24" fill="#969a55" r="7.6" />
+      <circle cx="43.4" cy="24" fill="#969a55" r="7.6" />
+      <ellipse cx="32" cy="33" fill="#a9ad63" rx="19" ry="11" />
+      <circle cx="20.6" cy="23.4" fill="#f6c445" r="5.4" />
+      <circle cx="43.4" cy="23.4" fill="#f6c445" r="5.4" />
+      <g data-part="eye">
+        <ellipse cx="20.8" cy="23.6" fill={INK} rx="3.6" ry="2.5" />
+        <circle cx="19.6" cy="22.6" fill="#fff" r="1" />
+      </g>
+      <g data-part="eye">
+        <ellipse cx="43.2" cy="23.6" fill={INK} rx="3.6" ry="2.5" />
+        <circle cx="42" cy="22.6" fill="#fff" r="1" />
+      </g>
+      <g fill="#7d7f45">
+        <circle cx="29" cy="25.6" r="1.5" />
+        <circle cx="34.6" cy="24.6" r="1.2" />
+        <circle cx="14.6" cy="43" r="1.6" />
+        <circle cx="49.6" cy="43" r="1.6" />
+        <circle cx="17.6" cy="47" r="1.1" />
+        <circle cx="46.6" cy="47.4" r="1.1" />
+      </g>
+      <circle cx="29.8" cy="31.6" fill="#5c5e30" r="0.7" />
+      <circle cx="34.2" cy="31.6" fill="#5c5e30" r="0.7" />
+      <path
+        d="M19 35.6Q32 43.4 45 35.6"
+        fill="none"
+        stroke="#5c5e30"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+      <Blush x={17.4} y={34} />
+      <Blush x={46.6} y={34} />
+      <path
+        d="M17 58.6L20 54.6L22 58.8M20 54.6L25.4 57.6M47 58.6L44 54.6L42 58.8M44 54.6L38.6 57.6"
+        fill="none"
+        stroke="#7d7f45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.4"
+      />
+    </>
+  );
+}
+
+/** A toadstool with a face, a leaf collar and somewhere to be. */
+function Capling() {
+  return (
+    <>
+      <Halo fill="#ffe3c9" r={27} x={32} y={30} />
+      <ellipse cx="25" cy="58" fill="#d8c4a4" rx="4.6" ry="2.2" />
+      <ellipse cx="39" cy="58" fill="#d8c4a4" rx="4.6" ry="2.2" />
+      <path d="M22 30Q17 57 25 57.4H39Q47 57 42 30Z" fill="#fbf1de" />
+      <path d="M36 57.4H39Q47 57 42 30H38Q42 50 36 57.4Z" fill="#ecdcbf" />
+      <path
+        d="M19.6 48Q25 44 32 49Q39 44 44.4 48Q42 55 36 53.6Q32 56 28 53.6Q22 55 19.6 48Z"
+        fill="#7cb356"
+      />
+      <path
+        d="M32 49V54M25 48.4L27.4 51.6M39 48.4L36.6 51.6"
+        fill="none"
+        stroke="#5b8f3e"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1"
+      />
+      <g data-part="sway" style={pivot(32, 32)}>
+        <path
+          d="M7 31Q8 7 32 6Q56 7 57 31Q45 37 32 36.6Q19 37 7 31Z"
+          fill="#dd4f45"
+        />
+        <path
+          d="M7 31Q19 37 32 36.6Q45 37 57 31Q56 34 52 35.4Q42 39.4 32 39.2Q22 39.4 12 35.4Q8 34 7 31Z"
+          fill="#f6dfc0"
+        />
+        <path
+          d="M14 22Q18 13 27 10.6"
+          fill="none"
+          stroke="#f08f7f"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2.4"
+        />
+        <g fill="#fff6ea">
+          <ellipse cx="32" cy="15" rx="5" ry="3.8" />
+          <ellipse cx="18.6" cy="25" rx="3.8" ry="3.2" />
+          <ellipse cx="45.6" cy="24" rx="4.2" ry="3.4" />
+          <circle cx="43" cy="13.4" r="2" />
+          <circle cx="30.4" cy="28" r="2.2" />
+        </g>
+      </g>
+      <Eye r={2.4} x={27.4} y={43} />
+      <Eye r={2.4} x={36.6} y={43} />
+      <Smile w={1.7} x={32} y={45.4} />
+      <Blush x={24.4} y={46} />
+      <Blush x={39.6} y={46} />
+      <circle cx="54" cy="46" data-part="ember" fill="#ffd166" r="1.5" />
+      <circle
+        cx="10"
+        cy="44"
+        data-part="ember"
+        fill="#ffd166"
+        r="1.3"
+        style={{ animationDelay: "-1.2s" }}
+      />
+      <circle
+        cx="51"
+        cy="55"
+        data-part="ember"
+        fill="#ffe9a8"
+        r="1"
+        style={{ animationDelay: "-2s" }}
+      />
+      <Sparkle delay={-0.8} fill="#fff6c4" s={2.4} x={57} y={12} />
+    </>
+  );
+}
+
 const CREATURES: Record<SpeciesId, () => React.JSX.Element> = {
   robin: Robin,
   rabbit: Rabbit,
@@ -1617,14 +2155,25 @@ const CREATURES: Record<SpeciesId, () => React.JSX.Element> = {
   thornwhisper: Thornwhisper,
   mirewing: Mirewing,
   fernmother: Fernmother,
+  duckling: Duckling,
+  snail: Snail,
+  pipistrelle: Pipistrelle,
+  kingfisher: Kingfisher,
+  dormouse: Dormouse,
+  toad: Toad,
+  lilyback: Lilyback,
+  starcub: Starcub,
+  capling: Capling,
 };
 
 /**
  * How fast each winged species beats its wings, in seconds per beat: a
- * dragonfly's blur, a moth's flutter, and a butterfly that barely stirs.
+ * dragonfly's blur, a bat's flicker, a moth's flutter, and a butterfly that
+ * barely stirs.
  */
 const WINGBEAT: Partial<Record<SpeciesId, number>> = {
   glimmerwing: 0.22,
+  pipistrelle: 0.42,
   emberveil: 0.7,
   mirewing: 3.4,
 };

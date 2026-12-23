@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HABITAT_Y_RANGE } from "@/lib/glade/catalog";
+import { HABITAT_Y_RANGE, POND_X_RANGE } from "@/lib/glade/catalog";
 import {
   createWalker,
   isWalking,
@@ -93,6 +93,23 @@ describe("stepWalker", () => {
     );
     expect(next.targetY).toBeGreaterThanOrEqual(band.min);
     expect(next.targetY).toBeLessThan(band.max);
+  });
+
+  it("keeps the pond's creatures by the pond, however long they wander", () => {
+    // The narrowest glade there is, where a stride covers the most of it.
+    const narrow = { width: 1400, height: 320 };
+    for (const id of ["duckling", "kingfisher", "lilyback"] as const) {
+      const rng = sequence(0, 1, 0.5, 0.9, 0.13, 0.62, 0.99, 0.37);
+      let walker = createWalker(id, { x: 79, y: 75 }, rng);
+      const visited = new Set<number>();
+      for (let i = 0; i < 2000; i++) {
+        walker = stepWalker(walker, id, 0.5, narrow, rng);
+        visited.add(walker.x);
+        expect(walker.x, id).toBeGreaterThanOrEqual(POND_X_RANGE.min);
+        expect(walker.x, id).toBeLessThanOrEqual(POND_X_RANGE.max);
+      }
+      expect(visited.size, id).toBeGreaterThan(20);
+    }
   });
 
   it("walks towards its target at its species' speed", () => {

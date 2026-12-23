@@ -12,8 +12,8 @@ import type {
 
 // ─── Species ──────────────────────────────────────────────────────────────────
 
-/** Where a tamed resident settles in the glade scene: air (top — fantastical
- * fliers), tree (middle — species that perch, like birds and squirrels), or
+/** Where a tamed resident settles in the glade scene: air (top — fliers that
+ * hover or flit), tree (middle — species that perch, like birds and squirrels), or
  * ground (bottom — everything else). */
 export type Habitat = "ground" | "tree" | "air";
 
@@ -27,6 +27,8 @@ export interface SpeciesConfig {
   preferredPosture: Posture;
   preferredPetSpot: PetSpot;
   habitat: Habitat;
+  /** The stretch of the glade it keeps to. Roams the whole width if omitted. */
+  xRange?: { min: number; max: number };
   /** Shown on the visitor card; hints at preferences. */
   blurb: string;
   /** Vague favourite-treat hint, readable from skill tier 1. Shown once the treat is discovered. */
@@ -42,6 +44,12 @@ export interface SpeciesConfig {
   /** Precise pet-spot hint, revealed at higher skill tiers. */
   clearPetSpotHint: string;
 }
+
+/** Where the pond sits, as a percentage of the glade scene's width. */
+export const POND_X = 79;
+
+/** How far along the glade the pond's own creatures stray from it. */
+export const POND_X_RANGE = { min: POND_X - 8, max: POND_X + 8 };
 
 export const SPECIES: Record<SpeciesId, SpeciesConfig> = {
   robin: {
@@ -172,6 +180,63 @@ export const SPECIES: Record<SpeciesId, SpeciesConfig> = {
     clearPostureHint: "Crouch low.",
     vaguePetSpotHint: "Arches slightly at a touch along its spine.",
     clearPetSpotHint: "Smooth its velvet back.",
+  },
+  duckling: {
+    id: "duckling",
+    name: "Duckling",
+    kind: "real",
+    rarity: "common",
+    benefitRole: "soother",
+    favouriteTreat: "oat-cakes",
+    preferredPosture: "slow-blink",
+    preferredPetSpot: "chin",
+    habitat: "ground",
+    xRange: POND_X_RANGE,
+    blurb: "A small, damp optimist who follows whoever seems kindest.",
+    vagueTreatHint: "Paddles over at the first sign of crumbs.",
+    clearTreatHint: "Loves oat cakes.",
+    vaguePostureHint: "Looks up to see whether your eyes are friendly.",
+    clearPostureHint: "Blink slowly.",
+    vaguePetSpotHint: "Stretches its fluffy neck up toward your hand.",
+    clearPetSpotHint: "Rub under the chin.",
+  },
+  snail: {
+    id: "snail",
+    name: "Snail",
+    kind: "real",
+    rarity: "common",
+    benefitRole: "soother",
+    favouriteTreat: "mint-crisps",
+    preferredPosture: "crouch-low",
+    preferredPetSpot: "chin",
+    habitat: "ground",
+    blurb: "Never late, because it never says when it will arrive.",
+    vagueTreatHint: "Turns, eventually, toward anything green and fresh.",
+    clearTreatHint: "Loves mint crisps.",
+    vaguePostureHint: "Draws in its eyes at anything tall.",
+    clearPostureHint: "Crouch low.",
+    vaguePetSpotHint: "Lifts its head to meet a fingertip coming from below.",
+    clearPetSpotHint: "Tickle under the chin.",
+  },
+  pipistrelle: {
+    id: "pipistrelle",
+    name: "Pipistrelle",
+    kind: "real",
+    rarity: "common",
+    benefitRole: "forager",
+    favouriteTreat: "berry-bites",
+    preferredPosture: "sit-still",
+    preferredPetSpot: "behind-ears",
+    habitat: "air",
+    blurb:
+      "A thimble-sized bat who knows where everything is, even in the dark.",
+    vagueTreatHint: "Swoops low over anything ripe and juicy.",
+    clearTreatHint: "Loves berry bites.",
+    vaguePostureHint:
+      "Finds its way by echoes, and prefers ones that stay put.",
+    clearPostureHint: "Sit still.",
+    vaguePetSpotHint: "Swivels its enormous ears toward the smallest touch.",
+    clearPetSpotHint: "Scratch behind those enormous ears.",
   },
   fox: {
     id: "fox",
@@ -322,6 +387,64 @@ export const SPECIES: Record<SpeciesId, SpeciesConfig> = {
     vaguePetSpotHint: "Tilts upward toward the gentlest touch.",
     clearPetSpotHint: "Tickle under its chin.",
   },
+  kingfisher: {
+    id: "kingfisher",
+    name: "Kingfisher",
+    kind: "real",
+    rarity: "uncommon",
+    benefitRole: "beacon",
+    favouriteTreat: "berry-bites",
+    preferredPosture: "sit-still",
+    preferredPetSpot: "back",
+    habitat: "tree",
+    xRange: POND_X_RANGE,
+    blurb: "A flash of blue over the water that makes everyone look up.",
+    vagueTreatHint: "Eyes anything small, round and bright as a bead.",
+    clearTreatHint: "Loves berry bites.",
+    vaguePostureHint: "A patient watcher that trusts other patient watchers.",
+    clearPostureHint: "Sit still.",
+    vaguePetSpotHint:
+      "Smooths its bright feathers flat when a hand passes over them.",
+    clearPetSpotHint: "Stroke its bright blue back.",
+  },
+  dormouse: {
+    id: "dormouse",
+    name: "Dormouse",
+    kind: "real",
+    rarity: "uncommon",
+    benefitRole: "soother",
+    favouriteTreat: "nut-clusters",
+    preferredPosture: "sit-still",
+    preferredPetSpot: "back",
+    habitat: "ground",
+    blurb: "Asleep for most of the year, and very good at it.",
+    vagueTreatHint: "Its nose twitches in its sleep when a shell cracks.",
+    clearTreatHint: "Loves nut clusters.",
+    vaguePostureHint: "Any fidgeting nearby makes it tuck in tighter.",
+    clearPostureHint: "Sit still.",
+    vaguePetSpotHint: "Uncurls a little when its golden fur is smoothed.",
+    clearPetSpotHint: "Stroke its back.",
+  },
+  toad: {
+    id: "toad",
+    name: "Toad",
+    kind: "real",
+    rarity: "uncommon",
+    benefitRole: "muse",
+    favouriteTreat: "nut-clusters",
+    preferredPosture: "slow-blink",
+    preferredPetSpot: "back",
+    habitat: "ground",
+    blurb: "A golden-eyed old thinker with an opinion on everything.",
+    vagueTreatHint: "Gulps at the thought of something with a proper crunch.",
+    clearTreatHint: "Loves nut clusters.",
+    vaguePostureHint:
+      "Holds your gaze for a long time, then shuts its eyes at you.",
+    clearPostureHint: "Blink slowly.",
+    vaguePetSpotHint:
+      "Settles lower with a sigh when its warty length is patted.",
+    clearPetSpotHint: "Pat its back.",
+  },
   glimmerwing: {
     id: "glimmerwing",
     name: "Glimmerwing",
@@ -376,6 +499,69 @@ export const SPECIES: Record<SpeciesId, SpeciesConfig> = {
     clearPostureHint: "Blink slowly.",
     vaguePetSpotHint: "Shimmers when fingers stray near the base of its ears.",
     clearPetSpotHint: "Tickle behind its ears.",
+  },
+  lilyback: {
+    id: "lilyback",
+    name: "Lilyback",
+    kind: "fantastical",
+    rarity: "rare",
+    benefitRole: "forager",
+    favouriteTreat: "mint-crisps",
+    preferredPosture: "crouch-low",
+    preferredPetSpot: "chin",
+    habitat: "ground",
+    xRange: POND_X_RANGE,
+    blurb:
+      "A pond-turtle whose shell has rooted, budded and burst into flower.",
+    vagueTreatHint:
+      "Its petals open a little wider near anything leafy and cool.",
+    clearTreatHint: "Loves mint crisps.",
+    vaguePostureHint:
+      "Lives at the height of the lily pads, and likes visitors who join it.",
+    clearPostureHint: "Crouch low.",
+    vaguePetSpotHint: "Slides its head out and up, waiting.",
+    clearPetSpotHint: "Rub under the chin.",
+  },
+  starcub: {
+    id: "starcub",
+    name: "Starcub",
+    kind: "fantastical",
+    rarity: "rare",
+    benefitRole: "muse",
+    favouriteTreat: "honey-drops",
+    preferredPosture: "slow-blink",
+    preferredPetSpot: "behind-ears",
+    habitat: "ground",
+    blurb: "A little bear who fell out of a constellation and kept the stars.",
+    vagueTreatHint: "It is still a bear, and bears have a sweet tooth.",
+    clearTreatHint: "Loves honey drops.",
+    vaguePostureHint:
+      "Its stars twinkle slowly, and it looks for the same in your eyes.",
+    clearPostureHint: "Blink slowly.",
+    vaguePetSpotHint:
+      "Tips its round head so a star-dusted ear is within reach.",
+    clearPetSpotHint: "Scratch behind the ears.",
+  },
+  capling: {
+    id: "capling",
+    name: "Capling",
+    kind: "fantastical",
+    rarity: "rare",
+    benefitRole: "forager",
+    favouriteTreat: "cream-puffs",
+    preferredPosture: "sit-still",
+    preferredPetSpot: "back",
+    habitat: "ground",
+    blurb:
+      "The toadstool that got up and left the ring to see the rest of the glade.",
+    vagueTreatHint:
+      "Wobbles over to anything as soft and round as its own cap.",
+    clearTreatHint: "Loves cream puffs.",
+    vaguePostureHint:
+      "Freezes and pretends to be a toadstool when anything moves.",
+    clearPostureHint: "Sit still.",
+    vaguePetSpotHint: "Leans back into a hand resting behind its leaf collar.",
+    clearPetSpotHint: "Stroke its back.",
   },
   emberveil: {
     id: "emberveil",
@@ -695,7 +881,10 @@ export const RESTART_BONUS_PER_FRIENDSHIP_LEVEL = 1;
 
 // ─── Restarts ─────────────────────────────────────────────────────────────────
 
-/** Residents needed before the glade can be restarted: half the species. */
+/**
+ * Residents needed before the glade can be restarted. Set as half of the
+ * original 22 species, and left there as more joined so it never recedes.
+ */
 export const RESTART_MIN_RESIDENTS = 11;
 
 /**

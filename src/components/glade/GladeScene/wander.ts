@@ -39,6 +39,17 @@ export const WANDER_TRAITS: Record<SpeciesId, WanderTraits> = {
   thornwhisper: { speed: 12, stride: 160, rest: [9, 18] },
   mirewing: { speed: 50, stride: 300, rest: [2, 6] },
   fernmother: { speed: 10, stride: 140, rest: [10, 20] },
+  // Short strides for the pond's three, which have only its banks to roam: any
+  // longer and they would keep stopping at the ends of POND_X_RANGE.
+  duckling: { speed: 34, stride: 110, rest: [2, 7] },
+  kingfisher: { speed: 100, stride: 110, rest: [8, 18] },
+  lilyback: { speed: 11, stride: 80, rest: [7, 15] },
+  snail: { speed: 6, stride: 60, rest: [6, 14] },
+  pipistrelle: { speed: 85, stride: 340, rest: [1.5, 5] },
+  dormouse: { speed: 14, stride: 100, rest: [16, 30] },
+  toad: { speed: 40, stride: 140, rest: [8, 18] },
+  starcub: { speed: 28, stride: 260, rest: [4, 10] },
+  capling: { speed: 24, stride: 240, rest: [3, 9] },
 };
 
 /** Where a resident is and what it is doing, in scene percentages. */
@@ -90,7 +101,8 @@ export function createWalker(
 /**
  * Picks the next spot to head for: somewhere within a stride of where the
  * resident stands, kept inside the scene and inside its habitat's band, so
- * birds stay up in the trees and ground creatures stay on the meadow.
+ * birds stay up in the trees and ground creatures stay on the meadow. A species
+ * with an `xRange` keeps to that stretch: the pond's creatures by the pond.
  */
 function pickTarget(
   walker: Walker,
@@ -99,13 +111,15 @@ function pickTarget(
   rng: () => number,
 ): Walker {
   const { stride } = WANDER_TRAITS[speciesId];
-  const band = HABITAT_Y_RANGE[SPECIES[speciesId].habitat];
+  const { habitat, xRange = { min: EDGE_MARGIN, max: 100 - EDGE_MARGIN } } =
+    SPECIES[speciesId];
+  const band = HABITAT_Y_RANGE[habitat];
   const angle = rng() * Math.PI * 2;
   // At least a third of a stride, so an outing always reads as going somewhere.
   const distance = stride * (1 / 3 + (rng() * 2) / 3);
   const dx = (Math.cos(angle) * distance * 100) / size.width;
   const dy = (Math.sin(angle) * distance * 100) / size.height;
-  const targetX = bounce(walker.x, dx, EDGE_MARGIN, 100 - EDGE_MARGIN);
+  const targetX = bounce(walker.x, dx, xRange.min, xRange.max);
   const targetY = bounce(walker.y, dy, band.min, band.max);
   return {
     ...walker,
