@@ -1,8 +1,13 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import type { Activity } from "@/lib/energy-planner/schema";
-import { mockRepeatingActivity, mockStoredDayPlan } from "../utils/mocks";
+import {
+  mockRepeatingActivity,
+  mockStoredDayPlan,
+  TODAY,
+  YESTERDAY,
+} from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
-import { pinDay, TODAY, YESTERDAY } from "./pinned-day";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
@@ -18,7 +23,6 @@ const weekly: Activity = {
 };
 
 async function openPlanner(page: Page, theme: "light" | "dark") {
-  await pinDay(page);
   await seedEnergyPlannerStorage(page, {
     activities: [weekly],
     dayPlans: { [TODAY]: mockStoredDayPlan([]) },
@@ -34,11 +38,8 @@ for (const theme of ["light", "dark"] as const) {
     page,
   }) => {
     await openPlanner(page, theme);
-    // The due date moves every day, so it is masked
     const section = page.getByTestId("uncompleted-activities");
-    await expect(section).toHaveScreenshot(`carry-over-card-${theme}.png`, {
-      mask: [section.getByText(/^from /)],
-    });
+    await expect(section).toHaveScreenshot(`carry-over-card-${theme}.png`);
   });
 
   test(`carry over toggle in the activity form, ${theme}`, async ({ page }) => {
@@ -52,8 +53,6 @@ for (const theme of ["light", "dark"] as const) {
     const row = toggle.locator("xpath=../..");
     // Centred, so the form's sticky submit button doesn't cover it
     await row.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(row).toHaveScreenshot(`carry-over-toggle-${theme}.png`, {
-      mask: [form.getByLabel("Next Due Date")],
-    });
+    await expect(row).toHaveScreenshot(`carry-over-toggle-${theme}.png`);
   });
 }

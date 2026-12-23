@@ -1,17 +1,4 @@
-import type { Locator, Page } from "@playwright/test";
-
-/**
- * Returns locators for elements that should always be masked in visual regression
- * screenshots to prevent non-deterministic pixels. Currently: the Next.js dev
- * toolbar, whose issue-count badge changes between server restarts.
- */
-export function getDevToolsMask(page: Page): Locator[] {
-  return [
-    page
-      .getByRole("button", { name: "Open Next.js Dev Tools" })
-      .locator("xpath=.."),
-  ];
-}
+import type { Page } from "@playwright/test";
 
 /**
  * Scrolls through the full page to trigger IntersectionObserver-based reveals

@@ -1,6 +1,7 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
 import { seedEnergyPlannerStorage } from "../utils/seed-storage";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 

@@ -1,14 +1,12 @@
-import { expect, test } from "@playwright/test";
-import { DEFAULT_CAPACITY } from "../utils/mocks";
+import { DEFAULT_CAPACITY, TODAY } from "../utils/mocks";
 import { goToEnergyPlannerWithSeed } from "../utils/seed-storage";
-import { pinDay, TODAY } from "./pinned-day";
+import { expect, test } from "./visual-test";
 
 test.describe.configure({ mode: "serial" });
 
 for (const theme of ["light", "dark"] as const) {
   test(`tip card, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await pinDay(page);
     await page.goto("/");
     await page.evaluate((t) => {
       localStorage.setItem("theme", t);
@@ -25,7 +23,6 @@ for (const theme of ["light", "dark"] as const) {
 
 test("wellness note on the first day", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await pinDay(page);
   await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem("theme", "light");
