@@ -67,18 +67,6 @@ for (const theme of ["light", "dark"] as const) {
       `hard-to-start-day-plan-${theme}.png`,
     );
   });
-
-  test(`hard-to-start settings, ${theme}`, async ({ page }) => {
-    await openPlanner(page, theme);
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const dialog = page.getByRole("dialog", { name: "Available Activities" });
-    await dialog.getByText("Hard-to-start nudges").click();
-    const details = dialog.locator("details");
-    await details.scrollIntoViewIfNeeded();
-    await expect(details).toHaveScreenshot(
-      `hard-to-start-settings-${theme}.png`,
-    );
-  });
 }
 
 test("hints fit on one line on a phone", async ({ page }) => {
