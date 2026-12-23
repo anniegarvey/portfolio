@@ -11,7 +11,7 @@ export const Script = styled.blockquote`
   padding: 14px 18px;
   border-left: 4px solid var(--color-primary-500);
   border-radius: 0 10px 10px 0;
-  background: light-dark(var(--color-primary-50), var(--color-primary-950));
+  background: light-dark(var(--color-primary-200), var(--color-primary-950));
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
 
   em {

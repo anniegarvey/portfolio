@@ -353,7 +353,7 @@ const FloatingJump = styled.a`
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 
   &:hover {
-    background: light-dark(var(--color-primary-50), var(--color-primary-950));
+    background: light-dark(var(--color-primary-200), var(--color-primary-950));
   }
 `;
 
