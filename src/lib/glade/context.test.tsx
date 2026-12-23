@@ -917,7 +917,7 @@ describe("restart", () => {
     });
   });
 
-  it("does nothing before half the species have settled", async () => {
+  it("does nothing before enough residents have settled", async () => {
     seedLocalStorage({ residents: residents.slice(1) });
     const user = userEvent.setup();
     renderGlade();

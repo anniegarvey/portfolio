@@ -13,10 +13,10 @@ function draw(speciesId: SpeciesId, silhouette = false) {
 }
 
 /** Species that are asleep or serene, and so drawn with their eyes shut. */
-const EYES_SHUT: SpeciesId[] = ["puffloaf", "fernmother"];
+const EYES_SHUT: SpeciesId[] = ["puffloaf", "fernmother", "dormouse"];
 
 /** Species seen from the side, which show one eye. */
-const SIDE_ON: SpeciesId[] = ["hedgehog", "wren"];
+const SIDE_ON: SpeciesId[] = ["hedgehog", "wren", "duckling", "kingfisher"];
 
 describe("CreatureSVG", () => {
   it("draws every species as its own picture, hidden from assistive technology", () => {
@@ -49,7 +49,7 @@ describe("CreatureSVG", () => {
     expect(new Set(delays).size).toBe(ALL_SPECIES_IDS.length);
   });
 
-  it("beats the wings of the three winged species, each at its own speed", () => {
+  it("beats the wings of the three insect-winged species, each at its own speed", () => {
     const beats = (["glimmerwing", "emberveil", "mirewing"] as const).map(
       (id) => {
         const svg = draw(id);
@@ -62,6 +62,15 @@ describe("CreatureSVG", () => {
     expect(beats[0]).toBeLessThan(beats[1]);
     expect(beats[1]).toBeLessThan(beats[2]);
     expect(draw("rabbit").querySelector('[data-part="wing"]')).toBeNull();
+  });
+
+  it("gives the bat one wing a side, beating at a pace of their own", () => {
+    const bat = draw("pipistrelle");
+    expect(bat.querySelectorAll('[data-part="wing"]')).toHaveLength(2);
+    const beat = (id: SpeciesId) =>
+      Number.parseFloat(draw(id).style.getPropertyValue("--wingbeat"));
+    expect(beat("pipistrelle")).toBeGreaterThan(beat("glimmerwing"));
+    expect(beat("pipistrelle")).toBeLessThan(beat("emberveil"));
   });
 
   it("draws the details each description promises", () => {
@@ -86,6 +95,18 @@ describe("CreatureSVG", () => {
     expect(
       draw("fernmother").querySelectorAll('[data-part="sway"]'),
     ).toHaveLength(5);
+    // The dormouse is asleep, the Starcub kept its stars, the Lilyback is in
+    // flower, and the Capling sheds spores.
+    expect(draw("dormouse").querySelector('[data-part="zzz"]')).not.toBeNull();
+    expect(
+      draw("starcub").querySelectorAll('[data-part="sparkle"]'),
+    ).toHaveLength(4);
+    expect(
+      draw("lilyback").querySelectorAll('[data-part="sway"]'),
+    ).toHaveLength(1);
+    expect(
+      draw("capling").querySelectorAll('[data-part="ember"]'),
+    ).toHaveLength(3);
   });
 
   it("marks a silhouette, and only a silhouette", () => {

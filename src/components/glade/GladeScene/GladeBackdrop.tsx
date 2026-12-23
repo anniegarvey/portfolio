@@ -17,6 +17,7 @@ import {
   vars,
   Wander,
 } from "@/components/Scenery";
+import { POND_X } from "@/lib/glade/catalog";
 
 // ─── Glade backdrop ───────────────────────────────────────────────────────────
 //
@@ -176,7 +177,7 @@ export function GladeBackdrop() {
       <Prop left={63} top={232} width={54}>
         <Beehive />
       </Prop>
-      <Prop left={79} top={272} width={210}>
+      <Prop left={POND_X} top={272} width={210}>
         <Pond />
       </Prop>
       {ROCKS.map((r) => (
