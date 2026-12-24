@@ -177,7 +177,7 @@ describe("DayPlanner", () => {
     });
   });
 
-  it("shows 'Manage Activities' button", async () => {
+  it("shows an 'All activities' button on the shelf", async () => {
     const mockOnEditActivity = vi.fn();
     const mockOnOpenCreateActivity = vi.fn();
     render(
@@ -192,11 +192,11 @@ describe("DayPlanner", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
   });
 
-  it("opens modal when 'Manage Activities' button is clicked", async () => {
+  it("opens the list when 'All activities' is clicked", async () => {
     const user = userEvent.setup();
     const mockOnEditActivity = vi.fn();
     const mockOnOpenCreateActivity = vi.fn();
@@ -212,13 +212,13 @@ describe("DayPlanner", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
 
-    await user.click(screen.getByText("Manage Activities"));
+    await user.click(screen.getByText("All activities"));
 
     expect(
-      screen.getByRole("heading", { name: "Available Activities" }),
+      screen.getByRole("heading", { name: "Your activities" }),
     ).toBeInTheDocument();
   });
 
@@ -378,13 +378,13 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
 
     // Open modal
-    await user.click(screen.getByText("Manage Activities"));
+    await user.click(screen.getByText("All activities"));
     expect(
-      screen.getByRole("heading", { name: "Available Activities" }),
+      screen.getByRole("heading", { name: "Your activities" }),
     ).toBeInTheDocument();
 
     // Wait for the activity to appear in the modal (async state update)
@@ -397,7 +397,7 @@ describe("DayPlanner with populated data", () => {
     // Click Add to day button
     await user.click(screen.getByLabelText("Add to day"));
 
-    // Modal should close - Available Activities title should be gone
+    // Modal should close - Your activities title should be gone
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
@@ -467,13 +467,13 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
 
     // Open modal
-    await user.click(screen.getByText("Manage Activities"));
+    await user.click(screen.getByText("All activities"));
     expect(
-      screen.getByRole("heading", { name: "Available Activities" }),
+      screen.getByRole("heading", { name: "Your activities" }),
     ).toBeInTheDocument();
 
     // Close via close button
@@ -520,9 +520,9 @@ describe("DayPlanner with populated data", () => {
 
     // Open modal to see available activities DndContext
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
-    await user.click(screen.getByText("Manage Activities"));
+    await user.click(screen.getByText("All activities"));
 
     await waitFor(() => {
       expect(
@@ -685,7 +685,7 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
 
     await user.click(screen.getAllByText("Add Activity")[1]);
@@ -695,7 +695,7 @@ describe("DayPlanner with populated data", () => {
       zoneId: "afternoon",
     });
     expect(
-      screen.queryByRole("heading", { name: "Available Activities" }),
+      screen.queryByRole("heading", { name: "Your activities" }),
     ).not.toBeInTheDocument();
   });
 
@@ -726,7 +726,7 @@ describe("DayPlanner with populated data", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Manage Activities")).toBeInTheDocument();
+      expect(screen.getByText("All activities")).toBeInTheDocument();
     });
 
     // Find "Add Activity" button for a specific zone (Afternoon is index 1)
@@ -737,7 +737,7 @@ describe("DayPlanner with populated data", () => {
 
     // Modal opens
     expect(
-      screen.getByRole("heading", { name: "Available Activities" }),
+      screen.getByRole("heading", { name: "Your activities" }),
     ).toBeInTheDocument();
 
     await waitFor(() => {

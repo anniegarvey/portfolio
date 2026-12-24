@@ -8,7 +8,7 @@ import {
 import { DEFAULT_CAPACITY, mockOneOffActivity, TODAY } from "../utils/mocks";
 import { goToEnergyPlannerWithSeed } from "../utils/seed-storage";
 
-test.describe("Manage Activities modal - tab auto-switch after creation", () => {
+test.describe("Your activities list - tab auto-switch after creation", () => {
   test.beforeEach(async ({ page }) => {
     await goToEnergyPlannerWithSeed(page, {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
@@ -18,16 +18,14 @@ test.describe("Manage Activities modal - tab auto-switch after creation", () => 
   test("should stay on one-off tab after creating a one-off activity", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
+      name: "Your activities",
     });
     await expect(availableModal).toBeVisible();
 
     // Switch to repeating tab first to prove the tab switches back
-    await availableModal
-      .getByRole("button", { name: "Repeating Activities" })
-      .click();
+    await availableModal.getByRole("button", { name: "Repeating" }).click();
     await expect(
       availableModal.getByText(/No repeating activities/i),
     ).toBeVisible();
@@ -52,15 +50,15 @@ test.describe("Manage Activities modal - tab auto-switch after creation", () => 
   test("should switch to repeating tab after creating a repeating activity", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
+      name: "Your activities",
     });
     await expect(availableModal).toBeVisible();
 
     // We start on one-off tab
     await expect(
-      availableModal.getByText(/No one-off activities/i),
+      availableModal.getByText(/Nothing waiting to be planned/),
     ).toBeVisible();
 
     // Create a repeating activity
@@ -78,12 +76,12 @@ test.describe("Manage Activities modal - tab auto-switch after creation", () => 
       availableModal.getByText(repeatingActivity.name),
     ).toBeVisible();
     await expect(
-      availableModal.getByText(/No one-off activities/i),
+      availableModal.getByText(/Nothing waiting to be planned/),
     ).not.toBeVisible();
   });
 });
 
-test.describe("Manage Activities modal - search", () => {
+test.describe("Your activities list - search", () => {
   const searchSeedOneOff: Activity[] = [
     {
       id: "dddddddd-0000-0000-0000-000000000001",
@@ -119,9 +117,9 @@ test.describe("Manage Activities modal - search", () => {
   test("filters the active tab by title and description, and applies across tabs", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
+      name: "Your activities",
     });
     await expect(availableModal).toBeVisible();
 
@@ -153,26 +151,24 @@ test.describe("Manage Activities modal - search", () => {
     // A second term matching a different activity yields no results
     await search.fill("morning inbox");
     await expect(
-      availableModal.getByText(/No one-off activities match/i),
+      availableModal.getByText(/Nothing waiting to be planned matches/i),
     ).toBeVisible();
 
     // No-match empty state
     await search.fill("nonexistent");
     await expect(
-      availableModal.getByText(/No one-off activities match/i),
+      availableModal.getByText(/Nothing waiting to be planned matches/i),
     ).toBeVisible();
 
     // Query persists when switching to the repeating tab and applies there
     await search.fill("stretch");
-    await availableModal
-      .getByRole("button", { name: "Repeating Activities" })
-      .click();
+    await availableModal.getByRole("button", { name: "Repeating" }).click();
     await expect(availableModal.getByText("Daily stretch")).toBeVisible();
     await expect(search).toHaveValue("stretch");
   });
 });
 
-test.describe("Manage Activities modal - newest one-off at top", () => {
+test.describe("Your activities list - newest one-off at top", () => {
   test.beforeEach(async ({ page }) => {
     await goToEnergyPlannerWithSeed(page, {
       activities: [mockOneOffActivity],
@@ -183,9 +179,9 @@ test.describe("Manage Activities modal - newest one-off at top", () => {
   test("should show the newest one-off activity at the top of the list", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
+      name: "Your activities",
     });
     await expect(availableModal).toBeVisible();
     await expect(

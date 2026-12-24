@@ -8,7 +8,7 @@ test.describe("Energy Types - Custom signals and icons", () => {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
     });
 
-    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: /^(Recheck|Change)$/ }).click();
     await page.getByRole("button", { name: "Manage Energy Types" }).click();
     await page.getByRole("button", { name: "Edit Social" }).click();
 

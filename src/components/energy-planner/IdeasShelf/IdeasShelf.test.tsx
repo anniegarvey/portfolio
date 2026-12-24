@@ -88,6 +88,99 @@ describe("IdeasShelf", () => {
     } as any);
   });
 
+  it("opens the full list from All activities", async () => {
+    const onOpenAllActivities = vi.fn();
+    render(
+      <DndContext>
+        <IdeasShelf
+          ideas={IDEAS}
+          minimised={false}
+          onEditActivity={vi.fn()}
+          onMinimisedChange={vi.fn()}
+          onOpenAllActivities={onOpenAllActivities}
+        />
+      </DndContext>,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "All activities" }),
+    );
+    expect(onOpenAllActivities).toHaveBeenCalledOnce();
+  });
+
+  describe("pages", () => {
+    // Twelve ideas, newest first: Idea 1 is the newest
+    const MANY = Array.from({ length: 12 }, (_, i) =>
+      idea(`Idea ${i + 1}`, i, { physical: 5 }),
+    );
+    const shownTitles = () =>
+      MANY.map((i) => i.title).filter((t) => screen.queryByText(t));
+
+    it("shows 5 at a time, with next and previous", async () => {
+      const user = userEvent.setup();
+      renderShelf(MANY);
+      expect(shownTitles()).toEqual(MANY.slice(0, 5).map((i) => i.title));
+      expect(screen.getByText("Page 1 of 3")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(screen.getByText("Page 3 of 3")).toBeInTheDocument();
+      expect(shownTitles()).toEqual(["Idea 11", "Idea 12"]);
+      expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "Previous" }));
+      expect(shownTitles()).toEqual(MANY.slice(5, 10).map((i) => i.title));
+    });
+
+    it("changes how many show a page, and remembers it", async () => {
+      const user = userEvent.setup();
+      renderShelf(MANY);
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      await user.click(screen.getByRole("combobox", { name: "Ideas a page" }));
+      await user.click(screen.getByRole("option", { name: "10 a page" }));
+
+      // Back to the first page, so the list doesn't jump to the middle
+      expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
+      expect(shownTitles()).toHaveLength(10);
+      expect(localStorage.getItem("energy-planner-ideas-per-page")).toBe("10");
+
+      await user.click(screen.getByRole("combobox", { name: "Ideas a page" }));
+      await user.click(screen.getByRole("option", { name: "Show all" }));
+      expect(shownTitles()).toHaveLength(12);
+      expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
+    });
+
+    it("starts at a remembered page size", () => {
+      localStorage.setItem("energy-planner-ideas-per-page", "20");
+      renderShelf(MANY);
+      expect(shownTitles()).toHaveLength(12);
+    });
+
+    it("ignores a page size it doesn't offer", () => {
+      localStorage.setItem("energy-planner-ideas-per-page", "7");
+      renderShelf(MANY);
+      expect(shownTitles()).toHaveLength(5);
+    });
+
+    it("needs no pages for 5 or fewer", () => {
+      renderShelf(MANY.slice(0, 5));
+      expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+    });
+
+    it("drops back a page when the last idea on it goes", async () => {
+      const user = userEvent.setup();
+      const { rerender } = renderShelf(MANY.slice(0, 6));
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(shownTitles()).toEqual(["Idea 6"]);
+      rerender(
+        <DndContext>
+          <Shelf ideas={MANY.slice(0, 5)} />
+        </DndContext>,
+      );
+      expect(shownTitles()).toHaveLength(5);
+    });
+  });
+
   it("minimises to its heading and opens again", async () => {
     const user = userEvent.setup();
     renderShelf();

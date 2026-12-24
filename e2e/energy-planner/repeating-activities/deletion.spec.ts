@@ -22,11 +22,11 @@ test.describe("Repeating Activities - Deletion", () => {
     page,
     makeAxeBuilder,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
     await expect(modal).toBeVisible();
 
-    await modal.getByRole("button", { name: "Repeating Activities" }).click();
+    await modal.getByRole("button", { name: "Repeating" }).click();
     await expect(modal.getByText(mockRepeatingActivity.title)).toBeVisible();
 
     await modal.getByLabel("Delete activity").click();

@@ -56,9 +56,9 @@ test.describe("Ordering", () => {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
     });
 
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
-    await modal.getByRole("button", { name: "Repeating Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
+    await modal.getByRole("button", { name: "Repeating" }).click();
 
     // Each card has its title as a button. Assert the visual order of the cards.
     const titleButtons = modal.getByRole("button", {

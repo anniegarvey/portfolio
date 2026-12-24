@@ -86,8 +86,8 @@ test.describe("Points System", () => {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
     });
 
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
     await expect(modal).toBeVisible();
     await modal
       .getByRole("button", { name: "Add to day", exact: true })
