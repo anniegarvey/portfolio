@@ -3,6 +3,7 @@
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
+import { useDriveSyncPaused } from "@/hooks/useDriveSyncPaused";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import {
@@ -45,6 +46,7 @@ export function PlannerSettings() {
     JOT_AUTOFOCUS_KEY,
     "on",
   );
+  const syncPaused = useDriveSyncPaused();
   const [pointsToast, setPointsToast] = usePointsToast();
   const pointsToastId = useId();
   const pointsToastHintId = useId();
@@ -217,6 +219,13 @@ export function PlannerSettings() {
               Back up to your own Google Drive, or save a file you can import
               later.
             </Hint>
+            {syncPaused && (
+              <PausedNote>
+                <PausedDot aria-hidden />
+                Google Drive sync is paused. Open Backup and press Sync now to
+                carry on.
+              </PausedNote>
+            )}
           </RowText>
           <DriveBackup />
         </Row>
@@ -301,6 +310,23 @@ const Hint = styled.p`
   margin: 0;
   font-size: 0.8rem;
   color: light-dark(var(--color-grey-600), var(--color-grey-400));
+`;
+
+const PausedNote = styled.p`
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+`;
+
+const PausedDot = styled.span`
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d97706;
 `;
 
 const Types = styled.span`

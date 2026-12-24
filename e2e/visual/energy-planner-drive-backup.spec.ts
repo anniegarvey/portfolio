@@ -69,6 +69,28 @@ for (const theme of ["light", "dark"] as const) {
       `planner-header-phone-${theme}.png`,
     );
   });
+
+  test(`sync paused, on the planner and in settings, ${theme}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    // Connected, but with no live permission from Google
+    await openBackup(page, theme, true);
+    const row = page.getByText("Google Drive sync is paused").locator("../..");
+    await page.keyboard.press("Escape");
+    await expect(row).toHaveScreenshot(`sync-paused-settings-${theme}.png`);
+
+    await page.goto("/energy-planner");
+    await page.waitForLoadState("networkidle");
+    const settings = page.getByRole("link", { name: "Settings" });
+    await expect(settings).toContainText("Settings");
+    await expect(
+      settings.getByRole("img", { name: "Drive sync is paused" }),
+    ).toBeVisible();
+    await expect(settings.locator("../..")).toHaveScreenshot(
+      `sync-paused-planner-${theme}.png`,
+    );
+  });
 }
 
 // A phone, not a narrow desktop window: only mobile browsers widen the

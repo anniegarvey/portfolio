@@ -11,6 +11,7 @@ import { PlannerIntro } from "@/components/energy-planner/PlannerIntro";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
+import { useDriveSyncPaused } from "@/hooks/useDriveSyncPaused";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { usePushReminderSync } from "@/hooks/usePushReminderSync";
 import { isToday } from "@/lib/date";
@@ -36,6 +37,8 @@ export function EnergyPlanner() {
   } = useEnergyPlanner();
   useActivityReminders(oneOffActivities, repeatingActivities);
   usePushReminderSync(oneOffActivities, repeatingActivities, dayPlan);
+
+  const syncPaused = useDriveSyncPaused();
 
   const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
   const [editingActivity, setEditingActivity] = useState<Activity | undefined>(
@@ -148,7 +151,10 @@ export function EnergyPlanner() {
           </WellnessLink>
           <WellnessLink href="/energy-planner/settings">
             <Settings size={14} />
-            Settings
+            Settings{" "}
+            {syncPaused && (
+              <PausedDot aria-label="Drive sync is paused" role="img" />
+            )}
           </WellnessLink>
         </ActionRow>
       </PageHeader>
@@ -193,6 +199,7 @@ const ActionRow = styled.div`
 `;
 
 const WellnessLink = styled(Link)`
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -222,6 +229,18 @@ const WellnessLink = styled(Link)`
     outline: 2px solid var(--color-primary-500);
     outline-offset: 2px;
   }
+`;
+
+const PausedDot = styled.span`
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #d97706;
+  /* Lifts the dot off the button's border */
+  border: 2px solid light-dark(white, var(--color-grey-900));
 `;
 
 const Layout = styled.div`

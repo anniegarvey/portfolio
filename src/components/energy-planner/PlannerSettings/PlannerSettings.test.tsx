@@ -76,6 +76,19 @@ describe("PlannerSettings", () => {
     });
   });
 
+  it("says when Drive sync is paused and how to carry on", () => {
+    const { unmount } = render(<PlannerSettings />);
+    expect(screen.queryByText(/sync is paused/)).not.toBeInTheDocument();
+    unmount();
+
+    localStorage.setItem("drive-backup", JSON.stringify({ connected: true }));
+    render(<PlannerSettings />);
+    expect(screen.getByText(/sync is paused/)).toHaveTextContent(
+      "Open Backup and press Sync now",
+    );
+    localStorage.removeItem("drive-backup");
+  });
+
   it("lists the energy types and zones in use", () => {
     render(<PlannerSettings />);
     expect(screen.getByText("Physical")).toBeVisible();
