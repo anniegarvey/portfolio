@@ -1,0 +1,138 @@
+import { z } from "zod";
+
+const IdSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase words joined by hyphens");
+
+const TextSchema = z.string().trim().min(1);
+
+const SourceIdsSchema = z.array(IdSchema).default([]);
+
+/** A domain or neurotype: something traits are grouped by. */
+export const GroupSchema = z.strictObject({ id: IdSchema, name: TextSchema });
+
+export const SourceSchema = z.strictObject({
+  id: IdSchema,
+  citation: TextSchema,
+  url: z.url().optional(),
+  type: z.enum([
+    "diagnostic-criteria",
+    "peer-reviewed",
+    "clinical-guidance",
+    "lived-experience",
+  ]),
+  /** When someone confirmed what the source supports. Unset for a lead. */
+  date_checked: z.iso.date().optional(),
+});
+
+const NameVariantSchema = z.strictObject({
+  term: TextSchema,
+  used_by: z
+    .enum(["diagnostic", "research", "clinical", "community"])
+    .optional(),
+  sources: SourceIdsSchema,
+  note: TextSchema.optional(),
+});
+
+const NeurotypeLinkSchema = z
+  .strictObject({
+    id: IdSchema,
+    evidence: z.enum(["diagnostic", "research", "reported"]),
+    /** Criterion numbers only: the DSM's wording is copyrighted. */
+    criteria: z.array(TextSchema).default([]),
+    sources: SourceIdsSchema,
+    /** Shown beside the evidence level, e.g. that findings are mixed. */
+    note: TextSchema.optional(),
+  })
+  .refine((link) => link.evidence !== "diagnostic" || link.criteria.length, {
+    path: ["criteria"],
+    message: "A diagnostic link must cite its criteria",
+  });
+
+const ScaleSchema = z.strictObject({
+  /** Goes up whenever a description changes meaning. */
+  version: z.int().positive(),
+  /** What scores of 0, 2 and 4 look like. */
+  low: TextSchema,
+  mid: TextSchema,
+  high: TextSchema,
+  sources: SourceIdsSchema,
+});
+
+const ExampleSchema = z
+  .strictObject({
+    text: TextSchema,
+    /** Shows the example beside that scale description. */
+    level: z.enum(["low", "mid", "high"]).optional(),
+    kind: z.enum(["illustrative", "lived-experience"]).default("illustrative"),
+    neurotypes: z.array(IdSchema).default([]),
+    source: IdSchema.optional(),
+  })
+  .refine((example) => example.kind === "illustrative" || example.source, {
+    path: ["source"],
+    message: "A lived-experience example must have a source",
+  });
+
+/**
+ * One file in data/trait-map/traits. `to_check` holds open questions for
+ * whoever reviews the trait, so it's dropped here and can't reach a page.
+ */
+export const TraitSchema = z
+  .strictObject({
+    /** Permanent: visitors' saved maps and links rely on it. */
+    id: IdSchema,
+    name: TextSchema,
+    subtitle: TextSchema,
+    /** An overview points to other traits and isn't scored. */
+    kind: z.enum(["trait", "overview", "related-experience"]),
+    names: z.array(NameVariantSchema),
+    domain: IdSchema.optional(),
+    strength: z.boolean(),
+    neurotypes: z.array(NeurotypeLinkSchema),
+    scale: ScaleSchema.optional(),
+    examples: z.array(ExampleSchema).default([]),
+    status: z.enum(["draft", "reviewed"]),
+    last_reviewed: z.iso.date().optional(),
+    to_check: z.array(TextSchema).default([]),
+    description: TextSchema,
+  })
+  .superRefine((trait, ctx) => {
+    const problem = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: "custom", path, message });
+
+    if (trait.kind === "overview" && trait.scale) {
+      problem(["scale"], "An overview isn't scored, so it can't have a scale");
+    }
+    if (trait.kind !== "overview" && !trait.scale) {
+      problem(["scale"], "Everything except an overview needs a scale");
+    }
+    if (trait.kind !== "related-experience" && !trait.domain) {
+      problem(["domain"], "Everything except a related experience needs one");
+    }
+
+    if (trait.status !== "reviewed") return;
+    if (!trait.last_reviewed) {
+      problem(["last_reviewed"], "A reviewed trait needs the date");
+    }
+    const needSource = "A reviewed trait needs a source here";
+    trait.neurotypes.forEach((link, i) => {
+      if (!link.sources.length) problem(["neurotypes", i], needSource);
+    });
+    trait.names.forEach((variant, i) => {
+      if (!variant.sources.length) problem(["names", i], needSource);
+      if (!variant.used_by) {
+        problem(
+          ["names", i, "used_by"],
+          "A reviewed trait must say who uses it",
+        );
+      }
+    });
+    if (trait.scale && !trait.scale.sources.length) {
+      problem(["scale"], needSource);
+    }
+  })
+  .transform(({ to_check: _hidden, ...shown }) => shown);
+
+export type Group = z.infer<typeof GroupSchema>;
+export type Source = z.infer<typeof SourceSchema>;
+export type Trait = z.infer<typeof TraitSchema>;

@@ -1,0 +1,19 @@
+# date_checked is when someone confirmed the source exists and read what it
+# supports. Until then it's only a lead, and a reviewed trait can't cite it.
+- id: mottron-2006
+  citation: Mottron et al. 2006, enhanced perceptual functioning in autism
+  type: peer-reviewed
+- id: newson-2003
+  citation: Newson et al. 2003, the first paper on PDA
+  type: peer-reviewed
+- id: onions-2014
+  citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
+  type: peer-reviewed
+- id: rinaldi-2022
+  citation: Rinaldi et al. 2022, autistic traits, emotion regulation and sensory sensitivities in misophonia
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9986206/
+  type: peer-reviewed
+- id: williams-2022
+  citation: Misophonia symptoms in autistic adults (authors and year to confirm)
+  url: https://link.springer.com/article/10.1007/s10803-022-05623-x
+  type: peer-reviewed
