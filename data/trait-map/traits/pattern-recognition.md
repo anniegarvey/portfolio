@@ -8,7 +8,6 @@ names:
   - term: attention to detail
   - term: seeing connections
 domain: thinking
-strength: true
 neurotypes:
   - id: autism
     evidence: research
@@ -26,6 +25,14 @@ examples:
   - text: Seeing why a system will fail before anyone else does, but struggling to explain how you know
     level: high
   - text: Noticing that a friend's messages have changed before they say anything is wrong
+can_help:
+  - text: Spotting errors, trends and connections early
+    when: the work involves data, systems or design
+  - text: Learning a system quickly by seeing how it fits together
+can_be_hard:
+  - text: Seeing patterns that aren't really there, or worrying about what they mean
+  - text: Not being believed
+    when: you can't explain how you know
 status: draft
 to_check:
   - mottron-2006

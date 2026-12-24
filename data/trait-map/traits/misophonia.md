@@ -7,7 +7,6 @@ names:
   - term: selective sound sensitivity
   - term: sound rage
 domain: sensory
-strength: false
 neurotypes:
   - id: autism
     evidence: research
@@ -26,6 +25,10 @@ examples:
     level: mid
   - text: Being more bothered by a sound when it comes from a particular person
   - text: Feeling furious, then guilty, because you know they aren't doing it on purpose
+can_help: []
+can_be_hard:
+  - text: Meals, shared homes and offices becoming hard to bear
+  - text: Strain on relationships, and guilt about reacting
 status: draft
 to_check:
   - williams-2022 and rinaldi-2022 found higher rates or related traits in autism, but studies disagree

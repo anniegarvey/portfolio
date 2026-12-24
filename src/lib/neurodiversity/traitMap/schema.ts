@@ -73,6 +73,14 @@ const ExampleSchema = z
     message: "A lived-experience example must have a source",
   });
 
+/** One way a trait can help or be hard. */
+const EffectSchema = z.strictObject({
+  text: TextSchema,
+  /** What makes the difference, reading on from "when". */
+  when: TextSchema.optional(),
+  sources: SourceIdsSchema,
+});
+
 /**
  * One file in data/trait-map/traits. `to_check` holds open questions for
  * whoever reviews the trait, so it's dropped here and can't reach a page.
@@ -87,10 +95,12 @@ export const TraitSchema = z
     kind: z.enum(["trait", "overview", "related-experience"]),
     names: z.array(NameVariantSchema),
     domain: IdSchema.optional(),
-    strength: z.boolean(),
     neurotypes: z.array(NeurotypeLinkSchema),
     scale: ScaleSchema.optional(),
     examples: z.array(ExampleSchema).default([]),
+    /** Both lists must be there, so an empty one is a choice, not a slip. */
+    can_help: z.array(EffectSchema),
+    can_be_hard: z.array(EffectSchema),
     status: z.enum(["draft", "reviewed"]),
     last_reviewed: z.iso.date().optional(),
     to_check: z.array(TextSchema).default([]),
@@ -127,6 +137,15 @@ export const TraitSchema = z
         );
       }
     });
+    for (const list of ["can_help", "can_be_hard"] as const) {
+      trait[list].forEach((effect, i) => {
+        if (!effect.sources.length) problem([list, i], needSource);
+      });
+    }
+    const effects = trait.can_help.length + trait.can_be_hard.length;
+    if (trait.kind !== "overview" && effects === 0) {
+      problem(["can_help"], "A reviewed trait needs a way it helps or is hard");
+    }
     if (trait.scale && !trait.scale.sources.length) {
       problem(["scale"], needSource);
     }

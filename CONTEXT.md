@@ -334,6 +334,10 @@ How official one trait's link with one neurotype is: _diagnostic_ (part of the D
 **Domain**
 The group a trait is listed under, such as Sensory or Attention.
 
+**Can help** / **Can be hard**
+Two separate lists on every trait of ways it can be useful or difficult, each with an optional "when". Either can be empty on purpose. No trait is labelled a strength or a struggle: that's for each person to say.
+_Avoid_: "strength" as a property of a trait.
+
 **Draft** / **Reviewed**
 A trait is a draft until every claim it makes cites a source that someone has checked.
 

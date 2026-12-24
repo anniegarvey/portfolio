@@ -10,7 +10,6 @@ names:
   - term: extreme demand avoidance
   - term: rational demand avoidance
 domain: thinking
-strength: false
 neurotypes:
   - id: autism
     evidence: research
@@ -27,6 +26,14 @@ examples:
     level: high
   - text: Finding a task easier when it's framed as a choice or a game
   - text: Resisting your own to-do list
+can_help:
+  - text: Knowing your own limits and questioning demands that aren't reasonable
+  - text: Finding creative ways to do things
+    when: you have real choice about how and when
+can_be_hard:
+  - text: Being unable to do things you need or want to do, including basic care
+  - text: Being treated as defiant
+    when: others respond with more pressure
 status: draft
 to_check:
   - newson-2003 and onions-2014

@@ -8,7 +8,6 @@ names:
   - term: internal hyperactivity
   - term: racing thoughts
 domain: attention
-strength: false
 neurotypes:
   - id: adhd
     evidence: diagnostic
@@ -31,6 +30,13 @@ examples:
     level: high
   - text: Looking calm on the outside while feeling driven by a motor
   - text: Pacing while on the phone
+can_help:
+  - text: Having energy to spare
+    when: the job or hobby is active
+can_be_hard:
+  - text: Being unable to rest or fall asleep, even when exhausted
+  - text: Being told off or judged for moving or talking
+    when: you're expected to sit still and be quiet
 status: draft
 to_check:
   - Evidence for internal hyperactivity, and for the claim that it's more common in women

@@ -12,10 +12,11 @@ const DRAFT = {
   kind: "trait",
   names: [{ term: "droning" }],
   domain: "sensory",
-  strength: false,
   neurotypes: [{ id: "adhd", evidence: "reported" }],
   scale: { version: 1, low: "Never", mid: "Often", high: "Always" },
   examples: [{ text: "Humming at the bus stop", level: "mid" }],
+  can_help: [{ text: "Feeling cheerful", when: "nobody minds" }],
+  can_be_hard: [],
   status: "draft",
   to_check: ["Is whistling separate?"],
 };
@@ -25,6 +26,7 @@ const REVIEWED = {
   names: [{ term: "droning", used_by: "community", sources: ["read-2020"] }],
   neurotypes: [{ id: "adhd", evidence: "reported", sources: ["read-2020"] }],
   scale: { ...DRAFT.scale, sources: ["read-2020"] },
+  can_help: [{ text: "Feeling cheerful", sources: ["read-2020"] }],
   status: "reviewed",
   last_reviewed: "2026-12-24",
 };
@@ -91,6 +93,12 @@ describe("loadTraitMap", () => {
     expect(loadTraitMap(dir).traits[0].kind).toBe("overview");
   });
 
+  it("accepts a reviewed overview with nothing it helps or makes hard", () => {
+    const overview = { kind: "overview", scale: undefined, can_help: [] };
+    writeTrait({ ...REVIEWED, ...overview });
+    expect(loadTraitMap(dir).traits[0].can_help).toEqual([]);
+  });
+
   it("accepts a related experience without a domain", () => {
     writeTrait({ ...DRAFT, kind: "related-experience", domain: undefined });
     expect(loadTraitMap(dir).traits[0].domain).toBeUndefined();
@@ -106,6 +114,18 @@ describe("loadTraitMap", () => {
     ["no subtitle", { subtitle: undefined }, "subtitle"],
     ["an id with spaces", { id: "loud humming" }, "id: Use lowercase"],
     ["a personal score", { my_score: 3 }, "my_score"],
+    ["a strength label", { strength: true }, "strength"],
+    ["no list of ways it can help", { can_help: undefined }, "can_help"],
+    [
+      "no list of ways it can be hard",
+      { can_be_hard: undefined },
+      "can_be_hard",
+    ],
+    [
+      "an unknown source for a way it can be hard",
+      { can_be_hard: [{ text: "Sore throat", sources: ["nobody-1999"] }] },
+      'unknown source "nobody-1999"',
+    ],
     ["no scale", { scale: undefined }, "scale: Everything except"],
     ["no domain", { domain: undefined }, "domain: Everything except"],
     ["a scored overview", { kind: "overview" }, "scale: An overview"],
@@ -158,6 +178,18 @@ describe("loadTraitMap", () => {
       "who uses a name",
       { names: [{ term: "droning", sources: ["read-2020"] }] },
       "names.0.used_by",
+    ],
+    ["any way it helps or is hard", { can_help: [] }, "can_help: A reviewed"],
+    ["a source for how it helps", { can_help: DRAFT.can_help }, "can_help.0"],
+    [
+      "a source for how it's hard",
+      { can_be_hard: [{ text: "Sore throat" }] },
+      "can_be_hard.0",
+    ],
+    [
+      "a checked source for how it helps",
+      { can_help: [{ text: "Feeling cheerful", sources: ["lead-2021"] }] },
+      `source "lead-2021" hasn't been checked`,
     ],
     [
       "a checked source",

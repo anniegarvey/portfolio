@@ -118,6 +118,8 @@ function citedSources(trait: Trait): string[] {
     ...trait.names.flatMap(({ sources }) => sources),
     ...trait.neurotypes.flatMap(({ sources }) => sources),
     ...(trait.scale?.sources ?? []),
+    ...trait.can_help.flatMap(({ sources }) => sources),
+    ...trait.can_be_hard.flatMap(({ sources }) => sources),
     ...trait.examples.flatMap(({ source }) => source ?? []),
   ];
 }
