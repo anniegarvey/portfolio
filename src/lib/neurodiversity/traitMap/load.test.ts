@@ -55,6 +55,7 @@ describe("loadTraitMap", () => {
       recursive: true,
       filter: (file) => !file.endsWith(".md"),
     });
+    write("connections.yaml", "[]");
     write(
       "sources.yaml",
       stringify([
@@ -223,6 +224,66 @@ describe("loadTraitMap", () => {
     const domain = { id: "sensory", name: "Sensory" };
     write("domains.yaml", stringify([domain, domain]));
     expect(() => loadTraitMap(dir)).toThrow('"sensory" is listed twice');
+  });
+
+  describe("connections", () => {
+    const writeConnections = (...connections: object[]) =>
+      write("connections.yaml", stringify(connections));
+
+    beforeEach(() => {
+      writeTrait(DRAFT);
+      writeTrait({ ...DRAFT, id: "whistling" }, "whistling.md");
+    });
+
+    it("reads them", () => {
+      const feeds = {
+        traits: ["whistling", "humming"],
+        kind: "feeds-into",
+        sources: ["read-2020"],
+      };
+      writeConnections(feeds);
+      expect(loadTraitMap(dir).connections).toEqual([feeds]);
+    });
+
+    it.each([
+      [
+        "an unknown trait",
+        { traits: ["humming", "yodelling"], kind: "overlaps" },
+        'connections.yaml: unknown trait "yodelling"',
+      ],
+      [
+        "an unknown source",
+        {
+          traits: ["humming", "whistling"],
+          kind: "overlaps",
+          sources: ["nobody-1999"],
+        },
+        'connections.yaml: unknown source "nobody-1999"',
+      ],
+      [
+        "the same trait twice",
+        { traits: ["humming", "humming"], kind: "overlaps" },
+        "can't connect to itself",
+      ],
+      [
+        "a direction without a source",
+        { traits: ["humming", "whistling"], kind: "feeds-into" },
+        "must have a source",
+      ],
+    ])("rejects one with %s", (_, connection, message) => {
+      writeConnections(connection);
+      expect(() => loadTraitMap(dir)).toThrow(message);
+    });
+
+    it("rejects a pair listed in both directions", () => {
+      writeConnections(
+        { traits: ["humming", "whistling"], kind: "overlaps" },
+        { traits: ["whistling", "humming"], kind: "contrasts" },
+      );
+      expect(() => loadTraitMap(dir)).toThrow(
+        '"humming and whistling" is listed twice',
+      );
+    });
   });
 
   it("lists every problem at once", () => {
