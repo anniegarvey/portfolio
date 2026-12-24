@@ -29,9 +29,11 @@ const at = (time: string) =>
 function setup({
   readings = [],
   completed = 0,
+  onRecheck,
 }: {
   readings?: CapacityReading[];
   completed?: number;
+  onRecheck?: () => void;
 } = {}) {
   (useEnergyPlanner as unknown as Mock).mockReturnValue({
     capacityReadings: readings,
@@ -44,6 +46,7 @@ function setup({
     <EnergyUsageTable
       dailyCapacity={{ physical: 30, executive: 20 }}
       energyTypes={TYPES}
+      onRecheck={onRecheck}
       usage={{ physical: 25, executive: 25 }}
     />,
   );
@@ -96,6 +99,18 @@ describe("EnergyUsageTable", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Less/ }));
     expect(screen.getByText(/whole bar is 100 spoons/)).not.toBeVisible();
+  });
+
+  test("offers a recheck beside the last check-in, or a change without one", () => {
+    const onRecheck = vi.fn();
+    setup({ readings: [reading("r1", "09:00")], onRecheck });
+    fireEvent.click(screen.getByRole("button", { name: "Recheck" }));
+    expect(onRecheck).toHaveBeenCalledOnce();
+  });
+
+  test("says Change when the day's energy was only set", () => {
+    setup({ onRecheck: vi.fn() });
+    expect(screen.getByRole("button", { name: "Change" })).toBeVisible();
   });
 
   test("the opened key says when the recheck comes", () => {

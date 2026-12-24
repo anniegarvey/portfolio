@@ -26,6 +26,7 @@ import { Modal } from "../../Modal";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { EnergyTypeInfo } from "../EnergyTypeInfo";
 import { EnergyTypeManagerModal } from "../EnergyTypeManager";
+import { TipCard } from "../TipCard";
 
 type Mode = "start" | "recheck" | "plan";
 
@@ -159,6 +160,9 @@ function CapacityForm({ mode, onClose }: { mode: Mode; onClose: () => void }) {
           <Link href="/energy-planner/settings">Change where they start</Link>
         </Provisional>
       )}
+
+      {/* The one moment a day you're already reading, so the plan stays clear */}
+      {mode !== "plan" && <TipCard />}
 
       <Grid>
         {energyTypes.map((type) => {

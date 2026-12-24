@@ -53,6 +53,7 @@ function renderSection() {
       onIdeasMinimisedChange={vi.fn()}
       onManageZones={vi.fn()}
       onMove={vi.fn()}
+      onOpenAllActivities={vi.fn()}
       onRemove={vi.fn()}
       onToggleCompletion={vi.fn()}
       sensors={[]}

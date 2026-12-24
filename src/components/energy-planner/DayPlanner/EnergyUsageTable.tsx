@@ -17,6 +17,7 @@ interface EnergyUsageTableProps {
   energyTypes: EnergyTypeConfig[];
   usage: Record<string, number>;
   dailyCapacity: Record<string, number>;
+  onRecheck?: () => void;
 }
 
 /**
@@ -28,6 +29,7 @@ export function EnergyUsageTable({
   energyTypes,
   usage,
   dailyCapacity,
+  onRecheck,
 }: EnergyUsageTableProps) {
   const { capacityReadings } = useEnergyPlanner();
   const latest = capacityReadings.at(-1);
@@ -109,12 +111,18 @@ export function EnergyUsageTable({
           })}
         </tbody>
       </Table>
-      <UsageKey feltAt={feltAt} />
+      <UsageKey feltAt={feltAt} onRecheck={onRecheck} />
     </div>
   );
 }
 
-function UsageKey({ feltAt }: { feltAt: string | null }) {
+function UsageKey({
+  feltAt,
+  onRecheck,
+}: {
+  feltAt: string | null;
+  onRecheck?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const { start, recheckAt, sooner } = useStartingPace();
@@ -126,6 +134,14 @@ function UsageKey({ feltAt }: { feltAt: string | null }) {
           <span>
             <Swatch $striped aria-hidden />
             {feltAt ? `Felt at ${feltAt}` : "Set for today"}
+            {onRecheck ? (
+              <>
+                {" · "}
+                <RecheckButton onClick={onRecheck} type="button">
+                  {feltAt ? "Recheck" : "Change"}
+                </RecheckButton>
+              </>
+            ) : null}
           </span>
           <span>
             <Swatch aria-hidden />
@@ -355,6 +371,23 @@ const Swatch = styled.span<{ $striped?: boolean }>`
     $striped
       ? "repeating-linear-gradient(-45deg, light-dark(var(--color-grey-500), var(--color-grey-400)) 0 3px, transparent 3px 7px)"
       : "light-dark(var(--color-grey-500), var(--color-grey-400))"};
+`;
+
+// Sits in the key beside the time it changes, in place of a button at the top
+const RecheckButton = styled.button`
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  color: light-dark(var(--color-primary-700), var(--color-primary-300));
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
 `;
 
 const MoreButton = styled.button`

@@ -18,7 +18,7 @@ test.describe("Energy Types - Set Capacity", () => {
     makeAxeBuilder,
   }) => {
     // Open the capacity modal
-    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: /^(Recheck|Change)$/ }).click();
 
     // The physical slider in Daily Energy Capacity section
     // Use first() since there may be multiple "Physical" labels in forms

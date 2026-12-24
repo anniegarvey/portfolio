@@ -5,7 +5,7 @@ import { expect, test } from "./visual-test";
 test.describe.configure({ mode: "serial" });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`tip card, ${theme}`, async ({ page }) => {
+  test(`tip in the energy check-in, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.evaluate((t) => {
@@ -15,9 +15,10 @@ for (const theme of ["light", "dark"] as const) {
     await goToEnergyPlannerWithSeed(page, {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
     });
-    await expect(page.getByRole("note", { name: "Tip" })).toHaveScreenshot(
-      `tip-${theme}.png`,
-    );
+    await page.getByRole("button", { name: "Change" }).click();
+    await expect(
+      page.getByRole("dialog", { name: "Starting pace" }),
+    ).toHaveScreenshot(`tip-${theme}.png`);
   });
 }
 

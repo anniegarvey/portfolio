@@ -35,6 +35,22 @@ const SORT_LABELS: Record<string, string> = {
   "most-energy": "Most energy first",
 };
 
+const PAGE_SIZE_STORAGE_KEY = "energy-planner-ideas-per-page";
+// "0" shows them all
+const PAGE_SIZES = ["5", "10", "20", "0"];
+const DEFAULT_PAGE_SIZE = 5;
+
+function loadPageSize(): number {
+  try {
+    const stored = localStorage.getItem(PAGE_SIZE_STORAGE_KEY);
+    return stored && PAGE_SIZES.includes(stored)
+      ? Number(stored)
+      : DEFAULT_PAGE_SIZE;
+  } catch {
+    return DEFAULT_PAGE_SIZE;
+  }
+}
+
 function loadSort(): IdeaSort {
   try {
     return (localStorage.getItem(IDEA_SORT_KEY) as IdeaSort) || "newest";
@@ -59,6 +75,8 @@ interface IdeasShelfProps {
   // Held by the day planner, so it lasts across days until the page reloads
   minimised: boolean;
   onMinimisedChange: (minimised: boolean) => void;
+  // Opens the full list, repeating activities included
+  onOpenAllActivities?: () => void;
 }
 
 // Unplanned one-offs, kept in view on the day plan so they aren't forgotten.
@@ -68,12 +86,15 @@ export function IdeasShelf({
   onEditActivity,
   minimised,
   onMinimisedChange,
+  onOpenAllActivities,
 }: IdeasShelfProps) {
   const headingId = useId();
   const contentId = useId();
   const { removeActivity } = useEnergyPlanner();
   const [ideaToDelete, setIdeaToDelete] = useState<Activity | null>(null);
   const [storedSort, setStoredSort] = useState<IdeaSort>(loadSort);
+  const [pageSize, setPageSize] = useState(loadPageSize);
+  const [page, setPage] = useState(0);
   const helpers = getIdeaHelpers(ideas);
   // A remembered helper may now be spelt differently on the ideas using it
   const storedHelper = helpers.find(
@@ -85,9 +106,29 @@ export function IdeasShelf({
       ? storedSort
       : "newest";
   const now = new Date();
+  const sorted = sortIdeas(ideas, sort);
+  const pageCount =
+    pageSize === 0 ? 1 : Math.max(1, Math.ceil(sorted.length / pageSize));
+  // Planning or deleting the last idea on a page drops back a page
+  const currentPage = Math.min(page, pageCount - 1);
+  const shown =
+    pageSize === 0
+      ? sorted
+      : sorted.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+
+  const handlePageSizeChange = (value: string) => {
+    setPageSize(Number(value));
+    setPage(0);
+    try {
+      localStorage.setItem(PAGE_SIZE_STORAGE_KEY, value);
+    } catch {
+      // Remembering the page size is only a convenience
+    }
+  };
 
   const handleSortChange = (value: string) => {
     setStoredSort(value as IdeaSort);
+    setPage(0);
     try {
       localStorage.setItem(IDEA_SORT_KEY, value);
     } catch {
@@ -122,6 +163,16 @@ export function IdeasShelf({
           >
             {minimised ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
           </Button>
+          {onOpenAllActivities ? (
+            <Button
+              intent="secondary"
+              onClick={onOpenAllActivities}
+              size="sm"
+              variant="outline"
+            >
+              All activities
+            </Button>
+          ) : null}
         </TitleRow>
         {!minimised && ideas.length > 1 ? (
           <Select onValueChange={handleSortChange} value={sort}>
@@ -150,7 +201,7 @@ export function IdeasShelf({
           </Empty>
         ) : (
           <List>
-            {sortIdeas(ideas, sort).map((idea) => (
+            {shown.map((idea) => (
               <DraggableIdea
                 age={formatIdeaAge(idea.createdAt, now)}
                 idea={idea}
@@ -161,6 +212,46 @@ export function IdeasShelf({
             ))}
           </List>
         )}
+        {ideas.length > DEFAULT_PAGE_SIZE ? (
+          <Pager aria-label="Pages of ideas">
+            <Button
+              disabled={currentPage === 0}
+              intent="secondary"
+              onClick={() => setPage(currentPage - 1)}
+              size="sm"
+              variant="ghost"
+            >
+              Previous
+            </Button>
+            <PageStatus aria-live="polite">
+              Page {currentPage + 1} of {pageCount}
+            </PageStatus>
+            <Button
+              disabled={currentPage >= pageCount - 1}
+              intent="secondary"
+              onClick={() => setPage(currentPage + 1)}
+              size="sm"
+              variant="ghost"
+            >
+              Next
+            </Button>
+            <Select
+              onValueChange={handlePageSizeChange}
+              value={String(pageSize)}
+            >
+              <PageSizeTrigger aria-label="Ideas a page">
+                <SelectValue />
+              </PageSizeTrigger>
+              <SelectContent>
+                {PAGE_SIZES.map((size) => (
+                  <SelectItem key={size} value={size}>
+                    {size === "0" ? "Show all" : `${size} a page`}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Pager>
+        ) : null}
       </div>
       <Modal
         description="This can't be undone."
@@ -295,6 +386,24 @@ const List = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 8px;
+`;
+
+const Pager = styled.nav`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+`;
+
+const PageStatus = styled.span`
+  font-size: 0.85rem;
+  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+`;
+
+const PageSizeTrigger = styled(SelectTrigger)`
+  width: auto;
+  margin-left: auto;
 `;
 
 const IdeaItem = styled.div<{ $isDragging: boolean }>`

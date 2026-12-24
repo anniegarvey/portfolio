@@ -86,7 +86,7 @@ for (const theme of ["light", "dark"] as const) {
     page,
   }) => {
     await openPlanner(page, theme);
-    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: /^(Recheck|Change)$/ }).click();
     await page.getByRole("button", { name: "Manage Energy Types" }).click();
     await page.getByRole("button", { name: "Edit Social" }).click();
     const dialog = page.getByRole("dialog", { name: "Edit Energy Type" });

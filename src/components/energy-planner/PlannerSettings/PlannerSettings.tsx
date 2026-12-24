@@ -163,7 +163,8 @@ export function PlannerSettings() {
           <RowText>
             <FieldLabel htmlFor={tipsId}>Show a tip each visit</FieldLabel>
             <Hint id={tipsHintId}>
-              One short tip under the jot box, with a link to try it.
+              One short tip when you check in on your energy, with a link to try
+              it.
             </Hint>
           </RowText>
           <Switch

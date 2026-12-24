@@ -16,12 +16,17 @@ test.describe("A tip each visit", () => {
     await goToEnergyPlannerWithSeed(page, {
       dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
     });
+    // The tip waits in the energy check-in, so the plan stays clear
+    await expect(page.getByRole("note", { name: "Tip" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Change" }).click();
   });
 
-  test("shows under the jot box and links to what it's about", async ({
+  test("shows in the energy check-in and links to what it's about", async ({
     page,
   }) => {
-    const tip = page.getByRole("note", { name: "Tip" });
+    const tip = page
+      .getByRole("dialog", { name: "Starting pace" })
+      .getByRole("note", { name: "Tip" });
     await expect(tip).toContainText("Low energy readings are fine");
     await tip.getByRole("link", { name: "How a day works" }).click();
     await expect(
