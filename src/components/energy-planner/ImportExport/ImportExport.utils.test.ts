@@ -10,6 +10,7 @@ import {
   loadSettings as loadDriftSettings,
   saveSettings as saveDriftSettings,
 } from "@/lib/drift/settings";
+import { BACKED_UP_SETTINGS } from "@/lib/energy-planner/preferences";
 import {
   clearAll,
   fetchActivities,
@@ -30,7 +31,7 @@ import {
   saveMeadowmereState,
 } from "@/lib/meadowmere/storage";
 import { makeMeadowmereState } from "@/lib/meadowmere/testFixtures";
-import { POINTS_STORAGE_KEY } from "@/lib/points/keys";
+import { LAST_ACTIVE_DATE_KEY, POINTS_STORAGE_KEY } from "@/lib/points/keys";
 import { loadPointsMultiplier, recordRestart } from "@/lib/points/prestige";
 import {
   fetchWellnessConfig,
@@ -106,7 +107,7 @@ describe("exportEnergyPlannerData", () => {
     return new Promise<void>((resolve) => {
       reader.onload = () => {
         const exportedData = JSON.parse(reader.result as string);
-        expect(exportedData).toHaveProperty("version", "9.0.0");
+        expect(exportedData).toHaveProperty("version", "10.0.0");
         expect(exportedData).toHaveProperty("exportDate");
         expect(exportedData.data).toHaveProperty("oneOffActivities");
         expect(exportedData.data).toHaveProperty("repeatingActivities");
@@ -647,7 +648,7 @@ describe("createBackupData and applyBackupData", () => {
     savePresets(presets);
 
     const backup = await createBackupData();
-    expect(backup.version).toBe("9.0.0");
+    expect(backup.version).toBe("10.0.0");
     localStorage.clear();
     await applyBackupData(backup);
 
@@ -674,6 +675,49 @@ describe("createBackupData and applyBackupData", () => {
         data: { driftSettings: "nope" },
       } as never),
     ).rejects.toThrow("Invalid drift settings in backup file.");
+  });
+
+  it("round-trips every planner setting and the last active date", async () => {
+    for (const key of BACKED_UP_SETTINGS) localStorage.setItem(key, `${key}!`);
+    localStorage.setItem(LAST_ACTIVE_DATE_KEY, "2026-01-02");
+    localStorage.setItem("theme", "dark");
+    localStorage.setItem("sound-muted", "true");
+
+    const backup = await createBackupData();
+    localStorage.clear();
+    await applyBackupData(backup);
+
+    for (const key of BACKED_UP_SETTINGS) {
+      expect(localStorage.getItem(key)).toBe(`${key}!`);
+    }
+    expect(localStorage.getItem(LAST_ACTIVE_DATE_KEY)).toBe("2026-01-02");
+    // These stay with the device
+    expect(localStorage.getItem("theme")).toBeNull();
+    expect(localStorage.getItem("sound-muted")).toBeNull();
+  });
+
+  it("leaves settings alone that a backup doesn't carry", async () => {
+    localStorage.setItem("energy-planner-tips", "off");
+    localStorage.setItem(LAST_ACTIVE_DATE_KEY, "2026-01-02");
+
+    await applyBackupData({
+      version: "10.0.0",
+      exportDate: "",
+      data: { plannerSettings: { theme: "dark" }, lastActiveDate: null },
+    } as never);
+
+    expect(localStorage.getItem("energy-planner-tips")).toBe("off");
+    expect(localStorage.getItem(LAST_ACTIVE_DATE_KEY)).toBe("2026-01-02");
+    expect(localStorage.getItem("theme")).toBeNull();
+  });
+
+  it.each([
+    [{ plannerSettings: { tips: 1 } }, "Invalid planner settings"],
+    [{ lastActiveDate: "yesterday" }, "Invalid last active date"],
+  ])("throws for invalid settings %o", async (data, message) => {
+    await expect(
+      applyBackupData({ version: "10.0.0", exportDate: "", data } as never),
+    ).rejects.toThrow(`${message} in backup file.`);
   });
 
   it("leaves Drift alone for backups older than v9", async () => {
