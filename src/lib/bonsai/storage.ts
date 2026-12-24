@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 import { getTodayDateString } from "@/lib/date";
+import { readSave, writeSave } from "@/lib/gameSave/storage";
 import { type BonsaiGameState, BonsaiGameStateSchema } from "./schema";
 
 // ─── Storage Keys ─────────────────────────────────────────────────────────────
@@ -43,36 +44,24 @@ function migrateV1State(state: BonsaiGameState): BonsaiGameState {
   };
 }
 
-function parseStoredState(raw: string): BonsaiGameState | null {
-  try {
-    const result = BonsaiGameStateSchema.safeParse(JSON.parse(raw));
-    return result.success ? result.data : null;
-  } catch {
-    return null;
-  }
-}
-
 export function loadBonsaiState(): BonsaiGameState | null {
   if (typeof window === "undefined") return null;
 
-  const v2Raw = localStorage.getItem(BONSAI_STORAGE_KEY);
-  if (v2Raw !== null) return parseStoredState(v2Raw);
+  if (localStorage.getItem(BONSAI_STORAGE_KEY) !== null) {
+    return readSave(BONSAI_STORAGE_KEY, BonsaiGameStateSchema);
+  }
 
-  const v1Raw = localStorage.getItem(BONSAI_STORAGE_KEY_V1);
-  if (v1Raw === null) return null;
-
-  const v1State = parseStoredState(v1Raw);
+  const v1State = readSave(BONSAI_STORAGE_KEY_V1, BonsaiGameStateSchema);
   if (v1State === null) return null;
 
   const migrated = migrateV1State(v1State);
-  localStorage.setItem(BONSAI_STORAGE_KEY, JSON.stringify(migrated));
+  writeSave(BONSAI_STORAGE_KEY, migrated);
   localStorage.removeItem(BONSAI_STORAGE_KEY_V1);
   return migrated;
 }
 
 export function saveBonsaiState(state: BonsaiGameState): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(BONSAI_STORAGE_KEY, JSON.stringify(state));
+  writeSave(BONSAI_STORAGE_KEY, state);
 }
 
 export function createInitialState(): BonsaiGameState {
