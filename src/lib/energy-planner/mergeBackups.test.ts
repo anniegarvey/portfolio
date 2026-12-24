@@ -17,6 +17,39 @@ const plan = (instances: { id: string; completed?: boolean }[]) => ({
 });
 
 describe("mergeBackups", () => {
+  it("keeps settings changed on either device, this one winning a clash", () => {
+    const base = backup({ plannerSettings: { tips: "on", sort: "newest" } });
+    const local = backup({ plannerSettings: { tips: "off", sort: "newest" } });
+    const remote = backup({
+      plannerSettings: { tips: "on", sort: "oldest", jot: "off" },
+    });
+
+    expect(mergeBackups(base, local, remote).data.plannerSettings).toEqual({
+      tips: "off",
+      sort: "oldest",
+      jot: "off",
+    });
+    expect(mergeBackups(undefined, local, remote).data.plannerSettings).toEqual(
+      { tips: "off", sort: "newest", jot: "off" },
+    );
+  });
+
+  it.each([
+    ["2026-01-02", "2026-01-03", "2026-01-03"],
+    ["2026-01-03", "2026-01-02", "2026-01-03"],
+    ["2026-01-02", null, "2026-01-02"],
+    [undefined, "2026-01-02", "2026-01-02"],
+    [undefined, undefined, null],
+  ])("keeps the later last active date of %s and %s", (l, r, expected) => {
+    expect(
+      mergeBackups(
+        backup({ lastActiveDate: "2026-01-01" }),
+        backup({ lastActiveDate: l }),
+        backup({ lastActiveDate: r }),
+      ).data.lastActiveDate,
+    ).toBe(expected);
+  });
+
   it("keeps records added on either device", () => {
     const base = backup({ oneOffActivities: [activity("a")] });
     const local = backup({ oneOffActivities: [activity("a"), activity("b")] });

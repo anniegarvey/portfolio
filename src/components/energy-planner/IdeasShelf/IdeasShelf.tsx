@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/Select";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import { IDEA_SORT_KEY } from "@/lib/energy-planner/preferences";
 import type { Activity } from "@/lib/energy-planner/schema";
 import {
   formatIdeaAge,
@@ -26,8 +27,6 @@ import {
   AvailableActivityCard,
   type DragHandleProps,
 } from "../PlannerActivityCard";
-
-const SORT_STORAGE_KEY = "energy-planner-idea-sort";
 
 const SORT_LABELS: Record<string, string> = {
   newest: "Newest first",
@@ -54,7 +53,7 @@ function loadPageSize(): number {
 
 function loadSort(): IdeaSort {
   try {
-    return (localStorage.getItem(SORT_STORAGE_KEY) as IdeaSort) || "newest";
+    return (localStorage.getItem(IDEA_SORT_KEY) as IdeaSort) || "newest";
   } catch {
     return "newest";
   }
@@ -131,7 +130,7 @@ export function IdeasShelf({
     setStoredSort(value as IdeaSort);
     setPage(0);
     try {
-      localStorage.setItem(SORT_STORAGE_KEY, value);
+      localStorage.setItem(IDEA_SORT_KEY, value);
     } catch {
       // Remembering the sort is only a convenience
     }

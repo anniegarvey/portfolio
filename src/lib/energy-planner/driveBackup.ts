@@ -15,6 +15,10 @@ const UPLOAD_URL = "https://www.googleapis.com/upload/drive/v3/files";
 
 const STATE_KEY = "drive-backup";
 const TOKEN_KEY = "drive-backup-token";
+/** Fired on this page when the connection or its token changes. */
+export const DRIVE_CHANGE_EVENT = "drive-backup-change";
+const announceChange = () =>
+  window.dispatchEvent(new Event(DRIVE_CHANGE_EVENT));
 /** Treat a token as expired this long before Google does. */
 const TOKEN_MARGIN_MS = 60_000;
 
@@ -46,6 +50,7 @@ export function loadDriveState(): DriveBackupState {
 
 export function saveDriveState(state: DriveBackupState): void {
   localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  announceChange();
 }
 
 /** The saved access token, or null once it has (nearly) expired. */
@@ -63,16 +68,26 @@ export function loadToken(now = Date.now()): string | null {
   }
 }
 
+/**
+ * Whether Drive is connected but Google's permission has run out, so nothing
+ * syncs until "Sync now" asks for it again.
+ */
+export function isDriveSyncPaused(): boolean {
+  return loadDriveState().connected && loadToken() === null;
+}
+
 function saveToken(token: string, expiresInSeconds: number): void {
   localStorage.setItem(
     TOKEN_KEY,
     JSON.stringify({ token, expiresAt: Date.now() + expiresInSeconds * 1000 }),
   );
+  announceChange();
 }
 
 export function forgetDrive(): Promise<void> {
   localStorage.removeItem(STATE_KEY);
   localStorage.removeItem(TOKEN_KEY);
+  announceChange();
   return del(BASE_KEY, baseStore());
 }
 

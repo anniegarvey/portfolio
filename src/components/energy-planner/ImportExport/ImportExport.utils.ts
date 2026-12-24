@@ -11,6 +11,10 @@ import {
   loadSettings as loadDriftSettings,
   saveSettings as saveDriftSettings,
 } from "@/lib/drift/settings";
+import {
+  loadPlannerSettings,
+  savePlannerSettings,
+} from "@/lib/energy-planner/preferences";
 import type {
   Activity,
   DayPlan,
@@ -38,7 +42,11 @@ import {
   loadMeadowmereState,
   saveMeadowmereState,
 } from "@/lib/meadowmere/storage";
-import { POINTS_STORAGE_KEY, PRESTIGE_STORAGE_KEY } from "@/lib/points/keys";
+import {
+  LAST_ACTIVE_DATE_KEY,
+  POINTS_STORAGE_KEY,
+  PRESTIGE_STORAGE_KEY,
+} from "@/lib/points/keys";
 import {
   loadPrestigeState,
   type PrestigeState,
@@ -77,10 +85,14 @@ export interface EnergyPlannerExportData {
     meadowmereGameState?: MeadowmereState | null;
     driftSettings?: DriftSettings | null;
     driftPresets?: Preset[] | null;
+    /** Planner settings, by storage key (v10+). */
+    plannerSettings?: Record<string, string> | null;
+    /** The last day points were earned, which Bonsai growth needs (v10+). */
+    lastActiveDate?: string | null;
   };
 }
 
-const EXPORT_VERSION = "9.0.0"; // Added Meadowmere and Drift
+const EXPORT_VERSION = "10.0.0"; // Added planner settings and the last active date
 
 function loadPoints(): number | null {
   const stored = localStorage.getItem(POINTS_STORAGE_KEY);
@@ -135,6 +147,8 @@ export async function createBackupData(): Promise<EnergyPlannerExportData> {
       meadowmereGameState: loadMeadowmereState(),
       driftSettings: loadDriftSettings(),
       driftPresets: loadPresets(),
+      plannerSettings: loadPlannerSettings(),
+      lastActiveDate: localStorage.getItem(LAST_ACTIVE_DATE_KEY),
     },
   };
 }
@@ -240,6 +254,30 @@ function importMeadowmereAndDrift(data: EnergyPlannerExportData["data"]): void {
 }
 
 /**
+ * Validates and stores the planner settings and the last day points were
+ * earned, which backups carry from v10.
+ * @throws Error if either fails schema validation
+ */
+function importSettings(data: EnergyPlannerExportData["data"]): void {
+  if (data.plannerSettings) {
+    const result = z
+      .record(z.string(), z.string())
+      .safeParse(data.plannerSettings);
+    if (!result.success) {
+      throw new Error("Invalid planner settings in backup file.");
+    }
+    savePlannerSettings(result.data);
+  }
+  if (data.lastActiveDate) {
+    const result = z.iso.date().safeParse(data.lastActiveDate);
+    if (!result.success) {
+      throw new Error("Invalid last active date in backup file.");
+    }
+    localStorage.setItem(LAST_ACTIVE_DATE_KEY, result.data);
+  }
+}
+
+/**
  * Imports energy planner data from a JSON file into IndexedDB
  * @param file - The JSON file to import
  * @throws Error if file is invalid or parsing fails
@@ -291,4 +329,5 @@ export async function applyBackupData(
   await importWellnessData(data.data);
   importGameData(data.data);
   importMeadowmereAndDrift(data.data);
+  importSettings(data.data);
 }

@@ -111,6 +111,15 @@ function mergePoints(
   return Math.max(0, (local ?? b) + (remote ?? b) - b);
 }
 
+/** The later of two YYYY-MM-DD days. */
+function laterDate(
+  local: string | null | undefined,
+  remote: string | null | undefined,
+): string | null {
+  if (!(local && remote)) return local ?? remote ?? null;
+  return local > remote ? local : remote;
+}
+
 /** One-off and repeating activities as one list, so a converted one isn't doubled. */
 const activities = (data: Data | undefined) =>
   data
@@ -135,7 +144,8 @@ export function mergeBackups(
     if (
       field === "oneOffActivities" ||
       field === "repeatingActivities" ||
-      field === "points"
+      field === "points" ||
+      field === "lastActiveDate"
     ) {
       continue;
     }
@@ -159,6 +169,10 @@ export function mergeBackups(
     l.points as number | null,
     r.points as number | null,
     hasBase,
+  );
+  out.lastActiveDate = laterDate(
+    l.lastActiveDate as string | null,
+    r.lastActiveDate as string | null,
   );
 
   return {

@@ -181,6 +181,19 @@ describe("EnergyPlanner", () => {
     });
   });
 
+  test("marks Settings with a dot only while Drive sync is paused", () => {
+    localStorage.setItem("drive-backup", JSON.stringify({ connected: true }));
+    const { unmount } = render(<EnergyPlanner />);
+    expect(
+      screen.getByRole("link", { name: "Settings Drive sync is paused" }),
+    ).toHaveAttribute("href", "/energy-planner/settings");
+    unmount();
+
+    localStorage.removeItem("drive-backup");
+    render(<EnergyPlanner />);
+    expect(screen.getByRole("link", { name: "Settings" })).toBeInTheDocument();
+  });
+
   test("renders main components", () => {
     render(<EnergyPlanner />);
 
