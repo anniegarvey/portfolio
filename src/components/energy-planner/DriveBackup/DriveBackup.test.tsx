@@ -12,7 +12,7 @@ import {
   type EnergyPlannerExportData,
 } from "@/components/energy-planner/ImportExport/ImportExport.utils";
 import * as drive from "@/lib/energy-planner/driveBackup";
-import { DriveBackup } from ".";
+import { DriveAutoSync, DriveBackup } from ".";
 import { AUTO_SYNC_INTERVAL_MS } from "./useDriveBackup";
 
 vi.mock("@/components/energy-planner/ImportExport", () => ({
@@ -190,6 +190,27 @@ describe("DriveBackup", () => {
 
     await waitFor(() => expect(reload).toHaveBeenCalled());
     expect(local.points).toBe(25);
+  });
+
+  it("syncs without the Backup button on the page", async () => {
+    await connectedInStep({ points: 10 });
+    otherDeviceUploads({ points: 25 });
+
+    await act(async () => {
+      render(<DriveAutoSync />);
+    });
+
+    await waitFor(() => expect(reload).toHaveBeenCalled());
+    expect(local.points).toBe(25);
+  });
+
+  it("loads nothing from Google in the background until connected", async () => {
+    await act(async () => {
+      render(<DriveAutoSync />);
+    });
+
+    expect(fetch).not.toHaveBeenCalled();
+    expect(drive.preloadGoogleSignIn).not.toHaveBeenCalled();
   });
 
   it("does nothing when both sides are already in step", async () => {
