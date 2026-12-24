@@ -1,24 +1,16 @@
 import { v4 as uuidv4 } from "uuid";
 import { getTodayDateString } from "@/lib/date";
+import { readSave, writeSave } from "@/lib/gameSave/storage";
 import { type GladeState, GladeStateSchema } from "./schema";
 
 const GLADE_STORAGE_KEY = "glade-game-state";
 
 export function loadGladeState(): GladeState | null {
-  if (typeof window === "undefined") return null;
-  const raw = localStorage.getItem(GLADE_STORAGE_KEY);
-  if (raw === null) return null;
-  try {
-    const result = GladeStateSchema.safeParse(JSON.parse(raw));
-    return result.success ? result.data : null;
-  } catch {
-    return null;
-  }
+  return readSave(GLADE_STORAGE_KEY, GladeStateSchema);
 }
 
 export function saveGladeState(state: GladeState): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(GLADE_STORAGE_KEY, JSON.stringify(state));
+  writeSave(GLADE_STORAGE_KEY, state);
 }
 
 /** A fresh glade: one friendly robin visiting, starter ingredients, tier-1 skills. */

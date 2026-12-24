@@ -8,6 +8,7 @@
     "src/**/bonsai/**": "e2e/bonsai",
     "src/**/glade/**": "e2e/glade",
     "src/**/meadowmere/**": "e2e/meadowmere",
+    "src/lib/gameSave/**": ["e2e/glade", "e2e/meadowmere"],
     "src/**/drift/**": "e2e/drift",
     "src/**/neurodiversity/**": "e2e/neurodiversity",
     "src/app/**": "e2e/navigation",

@@ -5,11 +5,10 @@ import {
   type ReactNode,
   use,
   useCallback,
-  useEffect,
-  useRef,
   useState,
 } from "react";
 import { getTodayDateString } from "@/lib/date";
+import { type GameSave, useGameSave } from "@/lib/gameSave/useGameSave";
 import { usePoints } from "@/lib/points/context";
 import { recordRestart } from "@/lib/points/prestige";
 import { CROPS, EXTRA_GIFT_COST } from "./catalog";
@@ -109,40 +108,20 @@ const MeadowmereContext = createContext<MeadowmereContextType | undefined>(
   undefined,
 );
 
+const MEADOWMERE_SAVE: GameSave<MeadowmereState, DailyFarmReport> = {
+  emptyState: EMPTY_STATE,
+  load: loadMeadowmereState,
+  save: saveMeadowmereState,
+  createInitialState,
+  advanceDay: advanceMeadowmereDay,
+};
+
 export function MeadowmereProvider({ children }: { children: ReactNode }) {
   const { spendPoints } = usePoints();
-  const [state, setStateRaw] = useState<MeadowmereState>(EMPTY_STATE);
+  const { state, setState, dailyReport, clearDailyReport } =
+    useGameSave(MEADOWMERE_SAVE);
   const [notice, setNotice] = useState<Notice | null>(null);
   const clearNotice = useCallback(() => setNotice(null), []);
-  const [dailyReport, setDailyReport] = useState<DailyFarmReport | null>(null);
-  const clearDailyReport = useCallback(() => setDailyReport(null), []);
-
-  // Persist every state change
-  const setState = useCallback(
-    (updater: (prev: MeadowmereState) => MeadowmereState) => {
-      setStateRaw((prev) => {
-        const next = updater(prev);
-        saveMeadowmereState(next);
-        return next;
-      });
-    },
-    [],
-  );
-
-  // Load from localStorage and run the daily advance on mount (client-only).
-  // Ref-guarded so dev strict-mode's second effect run can't advance twice or
-  // overwrite the report.
-  const advancedOnMount = useRef(false);
-  useEffect(() => {
-    if (advancedOnMount.current) return;
-    advancedOnMount.current = true;
-    const result = advanceMeadowmereDay(
-      loadMeadowmereState() ?? createInitialState(),
-      getTodayDateString(),
-    );
-    setState(() => result.state);
-    if (result.report !== null) setDailyReport(result.report);
-  }, [setState]);
 
   const handleBuySeed = useCallback(
     (cropId: CropId): boolean => {
@@ -279,17 +258,17 @@ export function MeadowmereProvider({ children }: { children: ReactNode }) {
   // the site, not Meadowmere progress.
   const handleResetMeadowmere = useCallback(() => {
     setNotice(null);
-    setDailyReport(null);
+    clearDailyReport();
     setState(() => createInitialState());
-  }, [setState]);
+  }, [setState, clearDailyReport]);
 
   const handleRestartMeadowmere = useCallback(() => {
     if (!canRestart(state)) return;
     recordRestart("meadowmere", restartBonusPercent(state));
     setNotice(null);
-    setDailyReport(null);
+    clearDailyReport();
     setState(() => restartedState(state, createInitialState()));
-  }, [state, setState]);
+  }, [state, setState, clearDailyReport]);
 
   return (
     <MeadowmereContext.Provider
