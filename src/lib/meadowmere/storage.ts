@@ -1,25 +1,17 @@
 import { v4 as uuidv4 } from "uuid";
 import { getTodayDateString } from "@/lib/date";
+import { readSave, writeSave } from "@/lib/gameSave/storage";
 import { STARTING_PLOTS } from "./catalog";
 import { type MeadowmereState, MeadowmereStateSchema } from "./schema";
 
 const MEADOWMERE_STORAGE_KEY = "meadowmere-game-state";
 
 export function loadMeadowmereState(): MeadowmereState | null {
-  if (typeof window === "undefined") return null;
-  const raw = localStorage.getItem(MEADOWMERE_STORAGE_KEY);
-  if (raw === null) return null;
-  try {
-    const result = MeadowmereStateSchema.safeParse(JSON.parse(raw));
-    return result.success ? result.data : null;
-  } catch {
-    return null;
-  }
+  return readSave(MEADOWMERE_STORAGE_KEY, MeadowmereStateSchema);
 }
 
 export function saveMeadowmereState(state: MeadowmereState): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(MEADOWMERE_STORAGE_KEY, JSON.stringify(state));
+  writeSave(MEADOWMERE_STORAGE_KEY, state);
 }
 
 const INSTRUCTIONS_SEEN_KEY = "meadowmere-instructions-seen";

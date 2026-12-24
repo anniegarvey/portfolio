@@ -6,12 +6,12 @@ import {
   type RefObject,
   use,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from "react";
 import { FLIGHT_MS } from "@/components/glade/TameCelebration/timing";
 import { getTodayDateString } from "@/lib/date";
+import { type GameSave, useGameSave } from "@/lib/gameSave/useGameSave";
 import { usePoints } from "@/lib/points/context";
 import { recordRestart } from "@/lib/points/prestige";
 import { INGREDIENTS, SPECIES, tameThresholdFor } from "./catalog";
@@ -153,7 +153,7 @@ const GladeContext = createContext<GladeContextType | undefined>(undefined);
 
 // Empty state used for the initial SSR render — identical on server and
 // client, so there is no hydration mismatch. The real state (localStorage)
-// is loaded in the mount effect below.
+// is loaded on mount by useGameSave.
 const EMPTY_STATE: GladeState = {
   visitors: [],
   residents: [],
@@ -168,18 +168,25 @@ const EMPTY_STATE: GladeState = {
   triedPreferences: {},
 };
 
+const GLADE_SAVE: GameSave<GladeState, DailyGladeReport> = {
+  emptyState: EMPTY_STATE,
+  load: loadGladeState,
+  save: saveGladeState,
+  createInitialState,
+  advanceDay: advanceGladeDay,
+};
+
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 export function GladeProvider({ children }: { children: ReactNode }) {
   const { spendPoints } = usePoints();
-  const [state, setStateRaw] = useState<GladeState>(EMPTY_STATE);
+  const { state, setState, dailyReport, clearDailyReport } =
+    useGameSave(GLADE_SAVE);
   const [lastAction, setLastAction] = useState<VisitorActionResult | null>(
     null,
   );
   const [celebration, setCelebration] = useState<Celebration | null>(null);
   const clearCelebration = useCallback(() => setCelebration(null), []);
-  const [dailyReport, setDailyReport] = useState<DailyGladeReport | null>(null);
-  const clearDailyReport = useCallback(() => setDailyReport(null), []);
   const [tamedVisitor, setTamedVisitor] = useState<WildVisitor | null>(null);
   const [tamedVisitorIndex, setTamedVisitorIndex] = useState<number | null>(
     null,
@@ -191,43 +198,6 @@ export function GladeProvider({ children }: { children: ReactNode }) {
     setTamedResidentId(null);
   }, []);
   const gladeSceneRef = useRef<HTMLDivElement | null>(null);
-
-  // Set by the first real write, so the mount load below can tell whether
-  // anything has already replaced EMPTY_STATE.
-  const stateWritten = useRef(false);
-
-  // Persist every state change
-  const setState = useCallback((updater: (prev: GladeState) => GladeState) => {
-    stateWritten.current = true;
-    setStateRaw((prev) => {
-      const next = updater(prev);
-      saveGladeState(next);
-      return next;
-    });
-  }, []);
-
-  // Load from localStorage and run the daily advance on mount (client-only).
-  // Ref-guarded so dev strict-mode's second effect run can't advance again
-  // (the advance rolls RNG) or overwrite the report.
-  const advancedOnMount = useRef(false);
-  useEffect(() => {
-    if (advancedOnMount.current) return;
-    advancedOnMount.current = true;
-    const todayStr = getTodayDateString();
-    const result = advanceGladeDay(
-      loadGladeState() ?? createInitialState(),
-      todayStr,
-    );
-    // `result` is a snapshot of the save as it was before this point, and
-    // under load a write can beat it here — `setState` persists inside its
-    // updater, so the read above can still see the pre-write save. Applying
-    // the snapshot anyway would restore the old save to state and
-    // localStorage alike, and show a digest for the day it just discarded,
-    // so anything already written wins.
-    if (stateWritten.current) return;
-    setState(() => result.state);
-    if (result.report !== null) setDailyReport(result.report);
-  }, [setState]);
 
   // ─── Actions ──────────────────────────────────────────────────────────────
 

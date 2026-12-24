@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useLayoutEffect, useRef } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getTodayDateString } from "@/lib/date";
 import { usePoints } from "@/lib/points/context";
@@ -25,12 +26,19 @@ import {
   playHarvestSound,
   playQuestSound,
 } from "./sounds";
-import { createInitialState } from "./storage";
+import { createInitialState, loadMeadowmereState } from "./storage";
 
 vi.mock("@/lib/points/context", () => ({
   usePoints: vi.fn(),
 }));
 vi.mock("./sounds");
+
+// Real storage throughout, except where a test needs the mount load to
+// return a snapshot older than what is on disk (see the reset-race test).
+vi.mock("./storage", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./storage")>();
+  return { ...actual, loadMeadowmereState: vi.fn(actual.loadMeadowmereState) };
+});
 
 const MEADOWMERE_KEY = "meadowmere-game-state";
 const TODAY = new Date().toISOString().split("T")[0];
@@ -153,6 +161,18 @@ function MeadowmereDebug() {
       </button>
     </div>
   );
+}
+
+/** Resets from a layout effect, so the write lands before the mount load. */
+function ResetDuringMount() {
+  const { resetMeadowmere } = useMeadowmere();
+  const reset = useRef(false);
+  useLayoutEffect(() => {
+    if (reset.current) return;
+    reset.current = true;
+    resetMeadowmere();
+  }, [resetMeadowmere]);
+  return null;
 }
 
 function renderProvider() {
@@ -466,6 +486,27 @@ describe("resetMeadowmere", () => {
     expect(stored.inventory).toEqual({});
     expect(stored.completedQuestIds).toEqual([]);
     expect(stored.lastAdvanceDate).toBe(getTodayDateString());
+  });
+
+  it("does not let a stale mount load revert a reset that landed first", () => {
+    const seeded = seedLocalStorage({
+      lastAdvanceDate: daysAgo(2),
+      inventory: { "parsnip-root": 4 },
+      completedQuestIds: ["a-bed-for-parsnips"],
+    });
+    vi.mocked(loadMeadowmereState).mockReturnValueOnce(seeded);
+
+    render(
+      <MeadowmereProvider>
+        <ResetDuringMount />
+        <MeadowmereDebug />
+      </MeadowmereProvider>,
+    );
+
+    expect(screen.getByTestId("completed")).toHaveTextContent("none");
+    expect(screen.getByTestId("report-days")).toHaveTextContent("none");
+    expect(readStored().completedQuestIds).toEqual([]);
+    expect(readStored().inventory).toEqual({});
   });
 });
 
