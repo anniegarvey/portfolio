@@ -133,13 +133,14 @@ Fixed in `e2e/utils/seed-meadowmere.ts`: `goToMeadowmereWithSeed` now waits for 
 
 ## Parallel load: full-suite-only e2e failures that pass in isolation
 
-**Symptom:** Four unrelated tests have each failed once across full `pnpm playwright test` runs and passed immediately when re-run alone. No shared assertion between them; what they share is being measurement-sensitive — three compare rendered pixel or layout geometry, and one asserts the *absence* of a style, so a slow paint reads as a failure.
+**Symptom:** Five unrelated tests have each failed once across full `pnpm playwright test` runs and passed immediately when re-run alone. No shared assertion between them; what they share is being measurement-sensitive — three compare rendered pixel or layout geometry, and one asserts the *absence* of a style, so a slow paint reads as a failure. The fifth is simply the first test to ask a cold server for its page.
 
 **Root cause (suspected):** Dev-server contention at full worker count, the same class as the entries above. `e2e/visual/app-routes.spec.ts` already carries a comment acknowledging this and runs its file serially; the failures below are the ones outside that protection. Not investigated further — recorded so the pattern is visible if the rate climbs.
 
 | Test | Failures |
 |------|----------|
 | `e2e/bonsai/bonsai.spec.ts` > "loading skeleton reserves the space the loaded page uses" | 1 |
+| `e2e/bonsai/bonsai.spec.ts` > "page loads with heading and SVG tree in the garden" (first test on a cold dev server, page still compiling) | 1 |
 | `e2e/navigation/active-nav-link.spec.ts` > "no nav link shows the active style away from its route" | 1 |
 | `e2e/visual/app-routes.spec.ts` > "Meadowmere > phone" | 1 |
 | `e2e/visual/app-routes.spec.ts` > "Bonsai > dark theme" | 1 |
