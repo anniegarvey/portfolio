@@ -30,9 +30,21 @@ const IDEAS = [
   idea(4, "Sort the photo backup", 36, { executive: 25 }),
 ];
 
-async function openPlanner(page: Page, theme: "light" | "dark") {
+// Enough for a second page at the default 5 a page
+const MORE_IDEAS = [
+  ...IDEAS,
+  idea(5, "Return the library books", 40, { physical: 10 }),
+  idea(6, "Fix the bike light", 45, { executive: 5 }),
+  idea(7, "Write to Gran", 50, { social: 10 }),
+];
+
+async function openPlanner(
+  page: Page,
+  theme: "light" | "dark",
+  activities = IDEAS,
+) {
   await seedEnergyPlannerStorage(page, {
-    activities: IDEAS,
+    activities,
     dayPlans: { [TODAY]: { dailyCapacity: DEFAULT_CAPACITY } },
   });
   await page.evaluate((t) => localStorage.setItem("theme", t), theme);
@@ -57,6 +69,14 @@ for (const theme of ["light", "dark"] as const) {
     await expect(page.getByTestId("ideas-shelf")).toHaveScreenshot(
       `ideas-shelf-${theme}.png`,
     );
+  });
+
+  test(`ideas shelf with pages, ${theme}`, async ({ page }) => {
+    await openPlanner(page, theme, MORE_IDEAS);
+    const shelf = page.getByTestId("ideas-shelf");
+    await expect(
+      shelf.getByRole("navigation", { name: "Pages of ideas" }),
+    ).toHaveScreenshot(`ideas-shelf-pager-${theme}.png`);
   });
 
   test(`ideas shelf minimised, ${theme}`, async ({ page }) => {

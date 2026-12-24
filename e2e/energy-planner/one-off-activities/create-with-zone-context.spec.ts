@@ -16,7 +16,7 @@ test.describe("One-off Activities - Create with Zone Context", () => {
   test("should open the new activity form from a zone when nothing is saved yet, and plan it there", async ({
     page,
   }) => {
-    // Click "Add Activity" directly on the zone (not "Manage Activities")
+    // Click "Add Activity" directly on the zone (not "All activities")
     await page
       .getByRole("button", { name: /Add activity to/i })
       .first()
@@ -28,7 +28,7 @@ test.describe("One-off Activities - Create with Zone Context", () => {
     });
     await expect(createModal).toBeVisible();
     await expect(
-      page.getByRole("dialog", { name: "Available Activities" }),
+      page.getByRole("dialog", { name: "Your activities" }),
     ).not.toBeVisible();
 
     await fillActivityForm(createModal, testActivity);
@@ -45,11 +45,11 @@ test.describe("One-off Activities - Create with Zone Context", () => {
   test("should not auto-close available activities modal when New Activity is opened without zone context", async ({
     page,
   }) => {
-    // Open available activities via the top-level "Manage Activities" button
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    // Open available activities via the top-level "All activities" button
+    await page.getByRole("button", { name: "All activities" }).click();
 
     const availableModal = page.getByRole("dialog", {
-      name: "Available Activities",
+      name: "Your activities",
     });
     await expect(availableModal).toBeVisible();
 

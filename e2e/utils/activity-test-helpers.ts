@@ -105,9 +105,9 @@ export async function createActivity(
   activity: ActivityData,
   makeAxeBuilder?: () => AxeBuilder,
 ) {
-  await page.getByRole("button", { name: "Manage Activities" }).click();
+  await page.getByRole("button", { name: "All activities" }).click();
   const availableModal = page.getByRole("dialog", {
-    name: "Available Activities",
+    name: "Your activities",
   });
   await expect(availableModal).toBeVisible();
 
@@ -132,8 +132,8 @@ export async function createActivity(
 }
 
 export async function planActivityForToday(page: Page, activityName: string) {
-  await page.getByRole("button", { name: "Manage Activities" }).click();
-  const modal = page.getByRole("dialog", { name: "Available Activities" });
+  await page.getByRole("button", { name: "All activities" }).click();
+  const modal = page.getByRole("dialog", { name: "Your activities" });
 
   // Sometimes creating an activity might leave it selected or something, but generally we find it in the list.
   // One-off activities are in the default view.

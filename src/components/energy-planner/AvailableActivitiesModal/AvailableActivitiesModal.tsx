@@ -132,10 +132,10 @@ export function AvailableActivitiesModal({
   return (
     <>
       <Modal
-        description="Manage your unplanned activities."
+        description="Everything you've saved, planned or not."
         isOpen={isOpen}
         onClose={handleClose}
-        title="Available Activities"
+        title="Your activities"
       >
         <ModalContent>
           <ModalActions>
@@ -156,13 +156,13 @@ export function AvailableActivitiesModal({
               $active={activeTab === "one-off"}
               onClick={() => setActiveTab("one-off")}
             >
-              One-Off Activities
+              Waiting to be planned
             </Tab>
             <Tab
               $active={activeTab === "repeating"}
               onClick={() => setActiveTab("repeating")}
             >
-              Repeating Activities
+              Repeating
             </Tab>
           </TabList>
 
@@ -192,13 +192,13 @@ export function AvailableActivitiesModal({
               >
                 {availableActivities.length === 0 ? (
                   <ModalEmptyState>
-                    No one-off activities available. Create a new activity to
-                    get started!
+                    Nothing waiting to be planned. Create a new activity to get
+                    started!
                   </ModalEmptyState>
                 ) : filteredAvailableActivities.length === 0 ? (
                   <ModalEmptyState>
-                    No one-off activities match &quot;{searchQuery.trim()}
-                    &quot;.
+                    Nothing waiting to be planned matches &quot;
+                    {searchQuery.trim()}&quot;.
                   </ModalEmptyState>
                 ) : (
                   <ModalActivityList>

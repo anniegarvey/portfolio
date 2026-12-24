@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  Coins,
-  Leaf,
-  Pencil,
-  Plus,
-  TreePine,
-  Wheat,
-  X as XIcon,
-} from "lucide-react";
+import { Coins, Leaf, TreePine, Wheat, X as XIcon } from "lucide-react";
 import Link from "next/link";
 import { styled } from "next-yak";
 import { type RefObject, use, useEffect, useState } from "react";
@@ -31,7 +23,6 @@ import { DateSelector } from "../DateSelector";
 import { DayPlannerSkeleton } from "../DayPlannerSkeleton";
 import { InstallTip } from "../InstallTip";
 import { JotBox } from "../JotBox";
-import { TipCard as VisitTip } from "../TipCard";
 import { ZoneManagerModal } from "../ZoneManagerModal";
 import { EnergyUsageTable } from "./EnergyUsageTable";
 import { PlannedActivitiesDndSection } from "./PlannedActivitiesDndSection";
@@ -343,32 +334,16 @@ export function DayPlanner({
 
       <Header>
         <h2>Your Day Plan ({resolvedActivities.length})</h2>
-        <ButtonGroup>
-          <Button
-            intent="secondary"
-            leftIcon={<Pencil size={14} />}
-            onClick={onOpenCapacityModal}
-            variant="outline"
-          >
-            Edit Capacity
-          </Button>
-          <Button
-            leftIcon={<Plus size={16} />}
-            onClick={handleOpenManageActivities}
-          >
-            Manage Activities
-          </Button>
-        </ButtonGroup>
       </Header>
 
       <JotBox inputRef={jotBoxRef} />
 
       <InstallTip />
-      <VisitTip />
 
       <EnergyUsageTable
         dailyCapacity={dailyCapacity}
         energyTypes={energyTypes}
+        onRecheck={onOpenCapacityModal}
         usage={usage}
       />
 
@@ -409,6 +384,7 @@ export function DayPlanner({
         onIdeasMinimisedChange={setIdeasMinimised}
         onManageZones={handleManageZones}
         onMove={handleMove}
+        onOpenAllActivities={handleOpenManageActivities}
         onRemove={removeFromPlan}
         onToggleCompletion={toggleActivityCompletion}
         sensors={sensors}
@@ -484,12 +460,6 @@ const Header = styled.div`
   @media (${QUERIES.TABLET_UP}) {
     flex-direction: row;
   }
-`;
-
-const ButtonGroup = styled.div`
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
 `;
 
 const WellnessUndoBanner = styled.div`

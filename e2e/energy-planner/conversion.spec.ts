@@ -58,9 +58,9 @@ test.describe("Activity Conversion", () => {
     await expect(selectedActivities.getByText(activityName)).toBeVisible();
 
     // 7. Check repeating tab in management modal
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
-    await modal.getByRole("button", { name: "Repeating Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
+    await modal.getByRole("button", { name: "Repeating" }).click();
     await expect(modal.getByText(activityName)).toBeVisible();
 
     // Accessibility check
@@ -120,9 +120,9 @@ test.describe("Activity Conversion", () => {
     await expect(selectedActivities.getByText(activityName)).not.toBeVisible();
 
     // 8. Check one-off tab in management modal
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
-    await modal.getByRole("button", { name: "One-Off Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
+    await modal.getByRole("button", { name: "Waiting to be planned" }).click();
     await expect(modal.getByText(activityName)).toBeVisible();
   });
 });

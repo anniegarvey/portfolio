@@ -22,8 +22,8 @@ test.describe("One-off Activities - Delete", () => {
     page,
     makeAxeBuilder,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
     await expect(modal).toBeVisible();
     await expect(modal.getByText(mockOneOffActivity.title)).toBeVisible();
 

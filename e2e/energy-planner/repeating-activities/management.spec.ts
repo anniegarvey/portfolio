@@ -25,10 +25,10 @@ test.describe("Repeating Activities - Management", () => {
     page,
     makeAxeBuilder,
   }) => {
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
 
-    await modal.getByRole("button", { name: "Repeating Activities" }).click();
+    await modal.getByRole("button", { name: "Repeating" }).click();
 
     const accessibilityScanResults = await makeAxeBuilder().analyze();
     expect(violationFingerprints(accessibilityScanResults)).toMatchSnapshot();

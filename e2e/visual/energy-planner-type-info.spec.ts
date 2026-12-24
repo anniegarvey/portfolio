@@ -45,7 +45,7 @@ for (const theme of ["light", "dark"] as const) {
   test(`description field for an energy type, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 1600 });
     await openPlanner(page, theme);
-    await page.getByRole("button", { name: "Edit Capacity" }).click();
+    await page.getByRole("button", { name: /^(Recheck|Change)$/ }).click();
     await page.getByRole("button", { name: "Manage Energy Types" }).click();
     await page.getByRole("button", { name: "Edit Social" }).click();
     const editor = page.getByRole("dialog", { name: "Edit Energy Type" });

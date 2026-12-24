@@ -25,7 +25,7 @@ const newerDuplicateActivity: Activity = {
 };
 
 async function openCreateModal(page: Page) {
-  await page.getByRole("button", { name: "Manage Activities" }).click();
+  await page.getByRole("button", { name: "All activities" }).click();
   await page.getByRole("button", { name: "New Activity" }).click();
   return page.getByRole("dialog", { name: "Create New Activity" });
 }

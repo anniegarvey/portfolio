@@ -1,4 +1,4 @@
-// One tip a visit, in a card under the jot box. The first visit has the
+// One tip a visit, in the energy check-in dialog. The first visit has the
 // welcome screens instead, so tips start on the second day the planner is
 // opened. Visits are counted once a day (see installTip.ts).
 
@@ -29,7 +29,7 @@ export const TIPS: Tip[] = [
   },
   {
     id: "jot",
-    text: "Jot ideas in the box above. They wait on the ideas shelf until you drag them into a zone.",
+    text: "Jot ideas in the box at the top of the plan. They wait on the ideas shelf until you drag them into a zone.",
     cta: {
       label: "Ideas, repeats and trends",
       href: "/energy-planner/about/ideas-repeats-trends",

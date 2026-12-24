@@ -91,8 +91,8 @@ test.describe("Uncompleted Activities Workflow", () => {
       uncompletedSection.getByText(mockOneOffActivity.title),
     ).not.toBeVisible();
 
-    await page.getByRole("button", { name: "Manage Activities" }).click();
-    const modal = page.getByRole("dialog", { name: "Available Activities" });
+    await page.getByRole("button", { name: "All activities" }).click();
+    const modal = page.getByRole("dialog", { name: "Your activities" });
     await expect(modal.getByText(mockOneOffActivity.title)).toBeVisible();
   });
 });

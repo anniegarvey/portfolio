@@ -50,9 +50,9 @@ describe("AvailableActivitiesModal", () => {
   it("renders when open", () => {
     // No context needed if mocked
     render(<AvailableActivitiesModal {...mockProps} />);
-    expect(screen.getByText("Available Activities")).toBeDefined();
-    expect(screen.getByText("One-Off Activities")).toBeDefined();
-    expect(screen.getByText("Repeating Activities")).toBeDefined();
+    expect(screen.getByText("Your activities")).toBeDefined();
+    expect(screen.getByText("Waiting to be planned")).toBeDefined();
+    expect(screen.getByText("Repeating")).toBeDefined();
   });
 
   it("switches tabs", () => {
@@ -60,21 +60,21 @@ describe("AvailableActivitiesModal", () => {
       <AvailableActivitiesModal
         {...mockProps}
         availableActivities={[{ id: "1", title: "One Off" } as Activity]}
-        repeatingActivities={[{ id: "2", title: "Repeating" } as Activity]}
+        repeatingActivities={[{ id: "2", title: "Daily walk" } as Activity]}
       />,
     );
 
     // Default is one-off
     expect(screen.getByText("One Off")).toBeDefined();
-    expect(screen.queryByText("Repeating")).toBeNull();
+    expect(screen.queryByText("Daily walk")).toBeNull();
 
     // Switch to repeating
-    fireEvent.click(screen.getByText("Repeating Activities"));
-    expect(screen.getByText("Repeating")).toBeDefined();
+    fireEvent.click(screen.getByText("Repeating"));
+    expect(screen.getByText("Daily walk")).toBeDefined();
     expect(screen.queryByText("One Off")).toBeNull();
 
     // Switch back
-    fireEvent.click(screen.getByText("One-Off Activities"));
+    fireEvent.click(screen.getByText("Waiting to be planned"));
     expect(screen.getByText("One Off")).toBeDefined();
   });
 
@@ -82,9 +82,9 @@ describe("AvailableActivitiesModal", () => {
     render(<AvailableActivitiesModal {...mockProps} />);
 
     // One-off empty
-    expect(screen.getByText(/No one-off activities available/i)).toBeDefined();
+    expect(screen.getByText(/Nothing waiting to be planned/)).toBeDefined();
 
-    fireEvent.click(screen.getByText("Repeating Activities"));
+    fireEvent.click(screen.getByText("Repeating"));
     expect(
       screen.getByText(/No repeating activities configured/i),
     ).toBeDefined();
@@ -134,7 +134,7 @@ describe("AvailableActivitiesModal", () => {
       <AvailableActivitiesModal
         {...mockProps}
         availableActivities={[{ id: "1", title: "One Off" } as Activity]}
-        repeatingActivities={[{ id: "2", title: "Repeating" } as Activity]}
+        repeatingActivities={[{ id: "2", title: "Daily walk" } as Activity]}
       />,
     );
 
@@ -146,7 +146,7 @@ describe("AvailableActivitiesModal", () => {
     // Simulate activity created as repeating — tab should switch
     act(() => callback("repeating"));
     expect(screen.queryByText("One Off")).toBeNull();
-    expect(screen.getByText("Repeating")).toBeDefined();
+    expect(screen.getByText("Daily walk")).toBeDefined();
 
     // Simulate activity created as one-off — tab should switch back
     act(() => callback("one-off"));
@@ -184,7 +184,7 @@ describe("AvailableActivitiesModal", () => {
     );
 
     // Switch to repeating tab
-    fireEvent.click(screen.getByText("Repeating Activities"));
+    fireEvent.click(screen.getByText("Repeating"));
 
     // Find delete button
     fireEvent.click(screen.getByText("Delete Activity"));
@@ -252,7 +252,9 @@ describe("AvailableActivitiesModal", () => {
 
       // Second term matches a different activity -> no results
       fireEvent.change(getSearch(), { target: { value: "morning inbox" } });
-      expect(screen.getByText(/No one-off activities match/i)).toBeDefined();
+      expect(
+        screen.getByText(/Nothing waiting to be planned matches/i),
+      ).toBeDefined();
     });
 
     it("filters by description (case-insensitive)", () => {
@@ -280,7 +282,7 @@ describe("AvailableActivitiesModal", () => {
       fireEvent.change(getSearch(), { target: { value: "zzz" } });
 
       expect(
-        screen.getByText(/No one-off activities match "zzz"/i),
+        screen.getByText(/Nothing waiting to be planned matches "zzz"/i),
       ).toBeDefined();
     });
 
@@ -297,11 +299,11 @@ describe("AvailableActivitiesModal", () => {
 
       // One-off tab: nothing matches "water"
       expect(
-        screen.getByText(/No one-off activities match "water"/i),
+        screen.getByText(/Nothing waiting to be planned matches "water"/i),
       ).toBeDefined();
 
       // Switch to repeating: query still applied, matches "Water plants"
-      fireEvent.click(screen.getByText("Repeating Activities"));
+      fireEvent.click(screen.getByText("Repeating"));
       expect(screen.getByText("Water plants")).toBeDefined();
       expect(screen.queryByText("Take vitamins")).toBeNull();
 
@@ -360,7 +362,7 @@ describe("AvailableActivitiesModal", () => {
         />,
       );
 
-      fireEvent.click(screen.getByText("Repeating Activities"));
+      fireEvent.click(screen.getByText("Repeating"));
 
       const cards = screen.getAllByTestId("activity-card");
       expect(cards.map((c) => c.firstChild?.textContent ?? "")).toEqual([
@@ -384,7 +386,7 @@ describe("AvailableActivitiesModal", () => {
         />,
       );
 
-      fireEvent.click(screen.getByText("Repeating Activities"));
+      fireEvent.click(screen.getByText("Repeating"));
 
       const cards = screen.getAllByTestId("activity-card");
       expect(cards.map((c) => c.firstChild?.textContent ?? "")).toEqual([
@@ -410,7 +412,7 @@ describe("AvailableActivitiesModal", () => {
         />,
       );
 
-      fireEvent.click(screen.getByText("Repeating Activities"));
+      fireEvent.click(screen.getByText("Repeating"));
 
       const cards = screen.getAllByTestId("activity-card");
       expect(cards.map((c) => c.firstChild?.textContent ?? "")).toEqual([

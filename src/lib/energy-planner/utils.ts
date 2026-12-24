@@ -82,7 +82,7 @@ export function validateEnergyCapacity(
 }
 
 /**
- * Sort repeating activities for the Available Activities modal:
+ * Sort repeating activities for the Your activities list:
  * 1. Activities with no default zone (or a dangling defaultZoneId pointing at
  *    a deleted zone) sort first.
  * 2. Then grouped by defaultZoneId in current zone order.
@@ -110,7 +110,7 @@ export function sortRepeatingByZone(
 
 /**
  * Computes the updated repeating-activities list after a drag in the
- * Available Activities modal. Handles both within-zone reorders and
+ * Your activities list. Handles both within-zone reorders and
  * cross-zone moves (which update the dragged activity's defaultZoneId
  * to the bucket it landed in). Returns null when no update is needed.
  */

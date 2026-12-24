@@ -44,7 +44,7 @@ for (const theme of ["light", "dark"] as const) {
 
   test(`carry over toggle in the activity form, ${theme}`, async ({ page }) => {
     await openPlanner(page, theme);
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     await page.getByRole("button", { name: "New Activity" }).click();
     const form = page.getByRole("dialog", { name: "Create New Activity" });
     await form.getByLabel("Repeat this activity").check();

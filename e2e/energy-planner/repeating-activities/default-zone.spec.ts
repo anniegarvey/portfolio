@@ -20,7 +20,7 @@ test.describe("Repeating Activities - Default Zone", () => {
     const activity = { ...repeatingActivity, name: activityName };
 
     // 1. Open activity creation
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     await page.getByRole("button", { name: "New Activity" }).click();
     const createModal = page.getByRole("dialog", {
       name: "Create New Activity",
@@ -38,7 +38,7 @@ test.describe("Repeating Activities - Default Zone", () => {
     await page.getByRole("button", { name: "Add Activity" }).click();
     await expect(createModal).not.toBeVisible();
 
-    // Close "Available Activities" modal
+    // Close "Your activities" modal
     await page.getByRole("button", { name: "Close modal" }).click();
 
     // 5. Verify the activity is automatically projected into the "Evening" zone

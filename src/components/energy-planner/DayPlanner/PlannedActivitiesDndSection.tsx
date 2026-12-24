@@ -42,6 +42,7 @@ interface PlannedActivitiesDndSectionProps {
   onAddActivity: (zoneId: string) => void;
   onEditActivity: (activity: Activity) => void;
   onManageZones: () => void;
+  onOpenAllActivities: () => void;
   onMove: (instanceId: string, date: string, options?: MoveOptions) => void;
   onRemove: (instanceId: string) => void;
   onToggleCompletion: (instanceId: string) => void;
@@ -62,6 +63,7 @@ export function PlannedActivitiesDndSection({
   onAddActivity,
   onEditActivity,
   onManageZones,
+  onOpenAllActivities,
   onMove,
   onRemove,
   onToggleCompletion,
@@ -133,6 +135,7 @@ export function PlannedActivitiesDndSection({
             minimised={ideasMinimised}
             onEditActivity={onEditActivity}
             onMinimisedChange={onIdeasMinimisedChange}
+            onOpenAllActivities={onOpenAllActivities}
           />
         ) : null}
         <DragOverlay>

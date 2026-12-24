@@ -53,9 +53,9 @@ test.describe("Activity helpers", () => {
     await expect(card).toContainText("Helpers:AudiobookCoffeePodcast");
 
     // A helper you added yourself becomes one of the options
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     await page
-      .getByRole("dialog", { name: "Available Activities" })
+      .getByRole("dialog", { name: "Your activities" })
       .getByRole("button", { name: "New Activity" })
       .click();
     await page

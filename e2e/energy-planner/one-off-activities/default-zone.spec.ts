@@ -14,10 +14,10 @@ test.describe("One-off Activities - Default Zone", () => {
   });
 
   test("should use default zone when adding to plan", async ({ page }) => {
-    // 1. Create an activity with a default zone via the Manage Activities modal.
+    // 1. Create an activity with a default zone via the Your activities list.
     //    No active zone is selected, but the activity has a defaultZoneId of "Afternoon",
     //    so it is auto-planned there immediately upon creation.
-    await page.getByRole("button", { name: "Manage Activities" }).click();
+    await page.getByRole("button", { name: "All activities" }).click();
     await page.getByRole("button", { name: "New Activity" }).click();
     const createModal = page.getByRole("dialog", {
       name: "Create New Activity",
