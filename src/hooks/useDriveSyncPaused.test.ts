@@ -1,4 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetDrive, saveDriveState } from "@/lib/energy-planner/driveBackup";
 import { useDriveSyncPaused } from "./useDriveSyncPaused";
@@ -18,6 +20,12 @@ describe("useDriveSyncPaused", () => {
 
   it("is false when Drive was never connected", () => {
     expect(renderHook(() => useDriveSyncPaused()).result.current).toBe(false);
+  });
+
+  it("is false on the server, which can't see the connection", () => {
+    saveDriveState({ connected: true });
+    const Probe = () => String(useDriveSyncPaused());
+    expect(renderToString(createElement(Probe))).toBe("false");
   });
 
   it("turns true by itself when Google's permission runs out", () => {
