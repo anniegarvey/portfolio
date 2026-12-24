@@ -1,0 +1,125 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { parse } from "yaml";
+import { type ZodType, z } from "zod";
+import {
+  type Group,
+  GroupSchema,
+  type Source,
+  SourceSchema,
+  type Trait,
+  TraitSchema,
+} from "./schema";
+
+const DATA_DIR = path.join(process.cwd(), "data/trait-map");
+
+export interface TraitMap {
+  domains: Group[];
+  neurotypes: Group[];
+  sources: Source[];
+  traits: Trait[];
+}
+
+/**
+ * Reads the trait map's data files. Runs on the server at build time. Throws
+ * one error that lists every problem, so a broken file fails the build.
+ */
+export function loadTraitMap(dir = DATA_DIR): TraitMap {
+  const problems: string[] = [];
+
+  function check<T>(file: string, schema: ZodType<T>, read: () => unknown) {
+    try {
+      const result = schema.safeParse(read());
+      if (result.success) return result.data;
+      for (const { path: at, message } of result.error.issues) {
+        problems.push(`${file}: ${at.join(".")}: ${message}`);
+      }
+    } catch (error) {
+      problems.push(`${file}: ${(error as Error).message}`);
+    }
+    return null;
+  }
+
+  function readList<T extends { id: string }>(file: string, item: ZodType<T>) {
+    const read = () => parse(readFileSync(path.join(dir, file), "utf8"));
+    const list = check(file, z.array(item), read) ?? [];
+    const ids = list.map(({ id }) => id);
+    for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) {
+      problems.push(`${file}: "${id}" is listed twice`);
+    }
+    return list;
+  }
+
+  const domains = readList("domains.yaml", GroupSchema);
+  const neurotypes = readList("neurotypes.yaml", GroupSchema);
+  const sources = readList("sources.yaml", SourceSchema);
+
+  const traits = readdirSync(path.join(dir, "traits"))
+    .filter((name) => name.endsWith(".md"))
+    .sort()
+    .flatMap((name) => {
+      const file = `traits/${name}`;
+      const trait = check(file, TraitSchema, () =>
+        parseTraitFile(readFileSync(path.join(dir, file), "utf8")),
+      );
+      if (!trait) return [];
+      if (name !== `${trait.id}.md`) {
+        problems.push(`${file}: the file should be named ${trait.id}.md`);
+      }
+      for (const problem of referenceProblems(trait)) {
+        problems.push(`${file}: ${problem}`);
+      }
+      return [trait];
+    });
+
+  function referenceProblems(trait: Trait): string[] {
+    const cited = citedSources(trait);
+    const unchecked = sources.filter(
+      ({ id, date_checked }) => cited.includes(id) && !date_checked,
+    );
+    return [
+      ...unknownIds("domain", trait.domain ? [trait.domain] : [], domains),
+      ...unknownIds("neurotype", mentionedNeurotypes(trait), neurotypes),
+      ...unknownIds("source", cited, sources),
+      ...(trait.status === "reviewed" ? unchecked : []).map(
+        ({ id }) => `reviewed, but source "${id}" hasn't been checked`,
+      ),
+    ];
+  }
+
+  if (problems.length > 0) {
+    throw new Error(`Trait map data has problems:\n${problems.join("\n")}`);
+  }
+  return { domains, neurotypes, sources, traits };
+}
+
+/** YAML between two `---` lines, then the description in plain paragraphs. */
+function parseTraitFile(text: string): unknown {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(text);
+  if (!match) throw new Error("must start with details between two --- lines");
+  return { ...parse(match[1]), description: match[2] };
+}
+
+function unknownIds(what: string, ids: string[], known: { id: string }[]) {
+  return [...new Set(ids)]
+    .filter((id) => !known.some((item) => item.id === id))
+    .map((id) => `unknown ${what} "${id}"`);
+}
+
+function mentionedNeurotypes(trait: Trait): string[] {
+  return [
+    ...trait.neurotypes.map(({ id }) => id),
+    ...trait.examples.flatMap((example) => example.neurotypes),
+  ];
+}
+
+function citedSources(trait: Trait): string[] {
+  return [
+    ...trait.names.flatMap(({ sources }) => sources),
+    ...trait.neurotypes.flatMap(({ sources }) => sources),
+    ...(trait.scale?.sources ?? []),
+    ...trait.can_help.flatMap(({ sources }) => sources),
+    ...trait.can_be_hard.flatMap(({ sources }) => sources),
+    ...trait.examples.flatMap(({ source }) => source ?? []),
+  ];
+}

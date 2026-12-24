@@ -11,6 +11,7 @@
     "src/lib/gameSave/**": ["e2e/bonsai", "e2e/glade", "e2e/meadowmere"],
     "src/**/drift/**": "e2e/drift",
     "src/**/neurodiversity/**": "e2e/neurodiversity",
+    "data/trait-map/**": "e2e/neurodiversity",
     "src/app/**": "e2e/navigation",
     "src/components/home/**": "e2e/navigation",
     "src/components/Navigation/**": "e2e/navigation",

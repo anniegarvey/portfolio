@@ -316,6 +316,36 @@ The once-per-calendar-day tick: forage trips refill and the digest reports what 
 
 ---
 
+## Trait Map
+
+A public map of neurodivergent traits, for the Neurodiversity section. Its reference data is in `data/trait-map` and is checked by `loadTraitMap`. For reflection, never diagnosis.
+
+### Terms
+
+**Trait**
+One experience, such as Hyperactivity, named so that a higher score means "this applies to me more". Its `id` is permanent. Two other kinds of entry share its format: an **overview**, which points to other traits and isn't scored, and a **related experience**, such as Masking, which traits feed into.
+
+**Neurotype**
+A label that traits are linked with, such as ADHD or autism. A neurotype missing from a trait means "not looked at yet", never "not linked".
+
+**Evidence level**
+How official one trait's link with one neurotype is: _diagnostic_ (part of the DSM-5-TR or ICD-11 criteria), _research_ or _reported_ (mostly lived experience).
+
+**Domain**
+The group a trait is listed under, such as Sensory or Attention.
+
+**Can help** / **Can be hard**
+Two separate lists on every trait of ways it can be useful or difficult, each with an optional "when". Either can be empty on purpose. No trait is labelled a strength or a struggle: that's for each person to say.
+_Avoid_: "strength" as a property of a trait.
+
+**Draft** / **Reviewed**
+A trait is a draft until every claim it makes cites a source that someone has checked.
+
+**Notes to check**
+A trait's open questions (`to_check`). Readable in the repo, but never sent to the site.
+
+---
+
 ## Shared Infrastructure
 
 **Extra**
