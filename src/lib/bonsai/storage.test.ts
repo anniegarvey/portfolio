@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { getTodayDateString } from "@/lib/date";
 import {
   createInitialState,
   loadBonsaiState,
@@ -9,8 +10,7 @@ const STORAGE_KEY_V1 = "bonsai-game-state";
 const STORAGE_KEY = "bonsai-game-state-v2";
 
 afterEach(() => {
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(STORAGE_KEY_V1);
+  localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -78,6 +78,16 @@ describe("saveBonsaiState / loadBonsaiState", () => {
   it("returns null when the stored object fails schema validation", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ garbage: true }));
     expect(loadBonsaiState()).toBeNull();
+  });
+
+  it("keeps a copy of a garden it can't read, so a new one can't overwrite it", () => {
+    localStorage.setItem(STORAGE_KEY, "{not valid json");
+    loadBonsaiState();
+    saveBonsaiState(createInitialState());
+
+    expect(
+      localStorage.getItem(`${STORAGE_KEY}-unreadable-${getTodayDateString()}`),
+    ).toBe("{not valid json");
   });
 
   it("returns null on the server (no window object)", () => {
