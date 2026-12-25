@@ -13,8 +13,8 @@ export default defineConfig({
   testDir: "./e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  // Visual specs (`pnpm snapshots`) have the machine to themselves: on four
-  // cores, as in CI, three workers halve the run and a fourth adds little.
+  // Visual specs (`pnpm snapshots`) have the machine to themselves. Three
+  // workers halve the run in a cloud session and save about a minute in CI.
   // Cloud containers have fewer cores, and the pre-commit hook runs vitest
   // alongside; five workers there starve the timing-sensitive tests.
   workers: inPinnedImage
