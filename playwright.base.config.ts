@@ -18,7 +18,7 @@ export const usePreinstalledChromium =
 
 // Screenshots only match inside the official Playwright image for the pinned
 // version, so the visual specs run only there (via `pnpm snapshots`).
-export const inPinnedImage = !!process.env.PLAYWRIGHT_PINNED_IMAGE;
+const inPinnedImage = !!process.env.PLAYWRIGHT_PINNED_IMAGE;
 
 export function baseConfig(port: string) {
   return {
