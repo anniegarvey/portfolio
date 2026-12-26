@@ -414,7 +414,7 @@ const FrequencyInput = styled.input`
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 6px;
   font-size: 1rem;
-  background-color: light-dark(#ffffff, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
   text-align: center;
 
@@ -430,7 +430,7 @@ const UnitSelect = styled.select`
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 6px;
   font-size: 1rem;
-  background-color: light-dark(#ffffff, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
   cursor: pointer;
 
@@ -448,7 +448,7 @@ const MetricList = styled.div`
 `;
 
 const Item = styled.div`
-  background-color: light-dark(#ffffff, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   border-radius: 6px;
 `;

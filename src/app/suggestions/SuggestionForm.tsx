@@ -107,7 +107,7 @@ const Input = styled.input`
   font-family: inherit;
   border-radius: 8px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: light-dark(white, var(--color-grey-900));
+  background: light-dark(var(--surface), var(--color-grey-900));
   color: inherit;
 
   &:focus-visible {
@@ -122,7 +122,7 @@ const TextArea = styled.textarea`
   font-family: inherit;
   border-radius: 8px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: light-dark(white, var(--color-grey-900));
+  background: light-dark(var(--surface), var(--color-grey-900));
   color: inherit;
   resize: vertical;
 

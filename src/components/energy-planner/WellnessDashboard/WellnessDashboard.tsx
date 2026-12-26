@@ -190,7 +190,7 @@ const Tile = styled.div`
   gap: 6px;
   padding: 14px 16px;
   border-radius: 12px;
-  background-color: light-dark(var(--color-primary-50), oklch(18% 0.03 270));
+  background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
 `;
 
@@ -228,7 +228,7 @@ const Banner = styled.div`
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  background-color: light-dark(var(--color-grey-50), oklch(18% 0.02 270));
+  background-color: light-dark(var(--color-grey-50), var(--tint-quiet));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   border-radius: 12px;
   padding: 16px 20px;

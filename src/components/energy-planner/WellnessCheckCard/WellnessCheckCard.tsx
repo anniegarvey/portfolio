@@ -270,7 +270,7 @@ function getSegmentLabel(
 }
 
 const Card = styled.section`
-  background-color: light-dark(var(--color-primary-50), oklch(18% 0.03 270));
+  background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
   border-radius: 12px;
   padding: 20px;
@@ -331,7 +331,7 @@ const SegmentedControl = styled.div`
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
   border-radius: 10px;
   overflow: hidden;
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
 `;
 
 const SegmentButton = styled.button`
@@ -453,7 +453,7 @@ const Chip = styled.label`
   min-height: 34px;
   border-radius: 999px;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   font-size: 0.82rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -466,7 +466,7 @@ const Chip = styled.label`
   }
 
   &:has(input:checked) {
-    background-color: light-dark(var(--color-primary-100), oklch(30% 0.09 292));
+    background-color: light-dark(var(--color-primary-100), var(--tint-selected));
     border-color: light-dark(var(--color-primary-400), var(--color-primary-500));
     color: light-dark(var(--color-primary-900), var(--color-primary-50));
   }
@@ -513,7 +513,7 @@ const NoteTextarea = styled.textarea`
   line-height: 1.4;
   border-radius: 8px;
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-grey-800), var(--color-grey-200));
   resize: vertical;
   font-family: inherit;

@@ -382,7 +382,7 @@ const ExampleChip = styled.button`
 
   &:hover {
     border-style: solid;
-    background-color: light-dark(var(--color-primary-50), oklch(25% 0.05 290));
+    background-color: light-dark(var(--color-primary-50), var(--tint-hover));
   }
 
   &:focus-visible {
@@ -429,7 +429,7 @@ const NumberInput = styled.input`
   border-radius: 6px;
   font-size: 0.9rem;
   text-align: center;
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
 
   &:focus-visible {

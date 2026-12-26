@@ -13,7 +13,7 @@ export const Note = styled.div`
   padding: 12px 16px;
   border-left: 3px solid var(--color-primary-600);
   border-radius: 0 10px 10px 0;
-  background: light-dark(var(--color-primary-50), oklch(22% 0.04 292));
+  background: light-dark(var(--color-primary-50), var(--tint-callout));
 
   p:last-child {
     margin-bottom: 0;

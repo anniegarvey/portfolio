@@ -57,7 +57,7 @@ const Plan = styled.section`
   gap: 8px;
   padding: 14px 16px;
   border-radius: 10px;
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
   border-left: 4px solid var(--color-secondary-500);
 

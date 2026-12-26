@@ -68,7 +68,7 @@ const Hero = styled.section`
     position: absolute;
     inset: -50%;
     background:
-      radial-gradient(ellipse at 20% 80%, oklch(43.2% 0.232 292.759 / 0.7) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, color-mix(in oklab, var(--color-primary-800) 70%, transparent) 0%, transparent 55%),
       radial-gradient(ellipse at 80% 20%, oklch(35.88% 0.114 144.5 / 0.5) 0%, transparent 55%),
       radial-gradient(ellipse at 60% 55%, oklch(38.6% 0.063 188.416 / 0.4) 0%, transparent 50%);
     animation: aurora 14s ease-in-out infinite alternate;

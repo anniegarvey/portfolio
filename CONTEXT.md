@@ -365,3 +365,6 @@ One plus every **Restart bonus** from both games. Scales every points award from
 
 **Points system**
 The cross-cutting module that manages the points currency shared between the Energy Planner and the Playground games (Bonsai Garden, Creature Glade, Meadowmere). Handles awarding, spending, particle animations, and localStorage persistence.
+
+**Colour theme**
+A **preset** (Violet, the site's own colours, or one of six others) plus the person's optional main colour and background tint. It replaces the primary and grey ramps and the tokens under "Colour theme" in `globals.css`, keeping each shade's brightness. Separate from the light, dark or system **theme**. Saved per device. Colours that carry meaning (energy types, points, burnout zones) and game scenery never follow it.

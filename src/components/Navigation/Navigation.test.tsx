@@ -353,56 +353,24 @@ describe("Navigation", () => {
     }
   });
 
-  it("renders theme toggle button defaulting to system mode", () => {
-    renderWithTheme();
-    expect(
-      screen.getAllByRole("button", { name: /Theme: System/i })[0],
-    ).toBeInTheDocument();
-  });
-
-  it("cycles theme from system to light on first click", async () => {
+  it("keeps the phone menu open when Escape closes the theme panel", async () => {
     const user = userEvent.setup();
     renderWithTheme();
+    await user.click(
+      screen.getByRole("button", { name: "Toggle navigation menu" }),
+    );
+    await screen.findByRole("dialog", { name: "Navigation menu" });
 
-    const toggles = screen.getAllByRole("button", { name: /Theme: System/i });
-    await user.click(toggles[0]);
+    await user.click(screen.getByRole("button", { name: "Theme and colours" }));
+    await user.click(screen.getByRole("radio", { name: "Light" }));
+    expect(localStorage.getItem("theme")).toBe("light");
 
+    await user.keyboard("{Escape}");
     expect(
-      screen.getAllByRole("button", { name: /Theme: Light/i })[0],
-    ).toBeInTheDocument();
-  });
-
-  it("cycles theme from light to dark", async () => {
-    const user = userEvent.setup();
-    renderWithTheme();
-
-    const systemToggle = screen.getAllByRole("button", {
-      name: /Theme: System/i,
-    })[0];
-    await user.click(systemToggle);
-
-    const lightToggle = screen.getAllByRole("button", {
-      name: /Theme: Light/i,
-    })[0];
-    await user.click(lightToggle);
-
+      screen.queryByRole("dialog", { name: "Theme and colours" }),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getAllByRole("button", { name: /Theme: Dark/i })[0],
-    ).toBeInTheDocument();
-  });
-
-  it("cycles theme back to system from dark", async () => {
-    const user = userEvent.setup();
-    renderWithTheme();
-
-    // system → light → dark → system
-    for (let i = 0; i < 3; i++) {
-      const button = screen.getAllByRole("button", { name: /Theme:/i })[0];
-      await user.click(button);
-    }
-
-    expect(
-      screen.getAllByRole("button", { name: /Theme: System/i })[0],
+      screen.getByRole("dialog", { name: "Navigation menu" }),
     ).toBeInTheDocument();
   });
 });

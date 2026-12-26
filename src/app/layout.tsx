@@ -76,12 +76,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* Runs synchronously before paint to apply saved theme and prevent FOUC */}
+      {/* Runs synchronously before paint to apply the saved theme and colours and prevent FOUC */}
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: intentional inline script for FOUC prevention
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}})()`,
+            __html: `(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}var c=localStorage.getItem('colour-theme-css');if(c){var s=document.createElement('style');s.id='colour-theme';s.textContent=c;document.head.append(s)}})()`,
           }}
         />
       </head>
