@@ -55,6 +55,8 @@ test("colour theme panel in the phone menu", async ({ page }) => {
   await openPlanner(page, "light");
   await page.getByRole("button", { name: "Toggle navigation menu" }).click();
   await page.getByRole("button", { name: LABEL }).click();
-  await page.getByRole("dialog", { name: LABEL }).waitFor();
-  await expect(page).toHaveScreenshot("theme-panel-phone.png");
+  // Only the panel: the menu behind it changes with every new link
+  await expect(page.getByRole("dialog", { name: LABEL })).toHaveScreenshot(
+    "theme-panel-phone.png",
+  );
 });
