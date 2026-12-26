@@ -91,7 +91,7 @@ const Toast = styled.div`
   padding: 0.65rem 0.6rem 0.65rem 0.9rem;
   border-radius: 10px;
   color: light-dark(var(--color-grey-900), var(--color-grey-50));
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   border-left: 4px solid var(--color-points);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);

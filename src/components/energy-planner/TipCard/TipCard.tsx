@@ -86,7 +86,7 @@ const Card = styled.section`
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background-color: light-dark(var(--color-primary-50), oklch(18% 0.03 270));
+  background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
   border-radius: 12px;
   padding: 10px 12px 12px 20px;

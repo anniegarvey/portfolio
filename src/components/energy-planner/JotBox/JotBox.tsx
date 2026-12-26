@@ -101,7 +101,7 @@ const Field = styled.label`
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-primary-600), var(--color-primary-300));
 
   &:focus-within {

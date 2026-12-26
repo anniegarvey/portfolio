@@ -703,7 +703,7 @@ const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
 
 const DropdownMenuContent = styled(DropdownMenuPrimitive.Content)`
   min-width: 180px;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border-radius: 6px;
   padding: 5px;
   box-shadow: var(--elevation-md);

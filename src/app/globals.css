@@ -95,13 +95,42 @@
   --color-grey-900: oklch(21% 0.006 285.885);
   --color-grey-950: oklch(14.1% 0.005 285.823);
 
+  /* ── Colour theme ──────────────────────────────────────────────── */
+  /*    A colour theme replaces these, the primary ramp and the grey    */
+  /*    ramp: see components/ThemeProvider/colourTheme.ts.              */
+
+  --accent-hue: 293.541;
+  --accent-strength: 1;
+  --shade-hue: 270;
+
+  /* Cards and inputs in light mode */
+  --surface: white;
+
+  /* Tinted backgrounds in dark mode, darkest first */
+  --tint-quiet: oklch(18% calc(0.02 * var(--accent-strength)) var(--shade-hue));
+  --tint-card: oklch(18% calc(0.03 * var(--accent-strength)) var(--shade-hue));
+  --tint-raised: oklch(
+    22% calc(0.02 * var(--accent-strength)) var(--shade-hue)
+  );
+  --tint-callout: oklch(
+    22% calc(0.04 * var(--accent-strength)) var(--accent-hue)
+  );
+  --tint-hover: oklch(
+    25% calc(0.05 * var(--accent-strength)) var(--accent-hue)
+  );
+  --tint-selected: oklch(
+    30% calc(0.09 * var(--accent-strength)) var(--accent-hue)
+  );
+
   /* ── Shadow system ─────────────────────────────────────────────── */
   /*    Base unit: 4px  |  Ratio: 2  |  Layers: form + ambient       */
 
   --shadow-unit: 4px;
 
   /* Slightly violet-tinted dark — coheres with primary palette */
-  --shadow-color: oklch(20% 0.04 270);
+  --shadow-color: oklch(
+    20% calc(0.04 * var(--accent-strength)) var(--shade-hue)
+  );
 
   /* Primary glow color (dark mode) */
   --glow-color: var(--color-primary-400); /* oklch(70.2% 0.183 293.541) */
@@ -111,52 +140,62 @@
   /* xs  — subtle lift: cards at rest, inputs */
   --shadow-xs:
     0 calc(var(--shadow-unit) * 0.25) calc(var(--shadow-unit) * 0.5)
-    oklch(20% 0.04 270 / 0.05),
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.05),
     0 calc(var(--shadow-unit) * 0.5) var(--shadow-unit)
-    oklch(20% 0.04 270 / 0.07);
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.07);
   --glow-xs:
-    0 0 calc(var(--shadow-unit) * 1.5) oklch(70.2% 0.183 293.541 / 0.11),
-    0 0 calc(var(--shadow-unit) * 3) oklch(70.2% 0.183 293.541 / 0.06);
+    0 0 calc(var(--shadow-unit) * 1.5)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.11),
+    0 0 calc(var(--shadow-unit) * 3)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.06);
 
   /* sm  — card hover, focused inputs, badges */
   --shadow-sm:
     0 calc(var(--shadow-unit) * 0.5) var(--shadow-unit)
-    oklch(20% 0.04 270 / 0.06),
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.06),
     0 calc(var(--shadow-unit) * 1) calc(var(--shadow-unit) * 2)
-    oklch(20% 0.04 270 / 0.09);
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.09);
   --glow-sm:
-    0 0 calc(var(--shadow-unit) * 3) oklch(70.2% 0.183 293.541 / 0.14),
-    0 0 calc(var(--shadow-unit) * 6) oklch(70.2% 0.183 293.541 / 0.08);
+    0 0 calc(var(--shadow-unit) * 3)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.14),
+    0 0 calc(var(--shadow-unit) * 6)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.08);
 
   /* md  — modals, dropdowns, popovers */
   --shadow-md:
     0 calc(var(--shadow-unit) * 1) calc(var(--shadow-unit) * 2)
-    oklch(20% 0.04 270 / 0.07),
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.07),
     0 calc(var(--shadow-unit) * 2) calc(var(--shadow-unit) * 4)
-    oklch(20% 0.04 270 / 0.1);
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.1);
   --glow-md:
-    0 0 calc(var(--shadow-unit) * 6) oklch(70.2% 0.183 293.541 / 0.16),
-    0 0 calc(var(--shadow-unit) * 12) oklch(70.2% 0.183 293.541 / 0.09);
+    0 0 calc(var(--shadow-unit) * 6)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.16),
+    0 0 calc(var(--shadow-unit) * 12)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.09);
 
   /* lg  — navigation sidebar, feature panels */
   --shadow-lg:
     0 calc(var(--shadow-unit) * 2) calc(var(--shadow-unit) * 4)
-    oklch(20% 0.04 270 / 0.08),
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.08),
     0 calc(var(--shadow-unit) * 4) calc(var(--shadow-unit) * 8)
-    oklch(20% 0.04 270 / 0.11);
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.11);
   --glow-lg:
-    0 0 calc(var(--shadow-unit) * 12) oklch(70.2% 0.183 293.541 / 0.28),
-    0 0 calc(var(--shadow-unit) * 24) oklch(70.2% 0.183 293.541 / 0.15);
+    0 0 calc(var(--shadow-unit) * 12)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.28),
+    0 0 calc(var(--shadow-unit) * 24)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.15);
 
   /* xl  — hero elements, full-screen overlays */
   --shadow-xl:
     0 calc(var(--shadow-unit) * 4) calc(var(--shadow-unit) * 8)
-    oklch(20% 0.04 270 / 0.09),
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.09),
     0 calc(var(--shadow-unit) * 8) calc(var(--shadow-unit) * 16)
-    oklch(20% 0.04 270 / 0.12);
+    oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.12);
   --glow-xl:
-    0 0 calc(var(--shadow-unit) * 24) oklch(70.2% 0.183 293.541 / 0.3),
-    0 0 calc(var(--shadow-unit) * 48) oklch(70.2% 0.183 293.541 / 0.16);
+    0 0 calc(var(--shadow-unit) * 24)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.3),
+    0 0 calc(var(--shadow-unit) * 48)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.16);
 
   /* ── Unified elevation tokens (swap shadow ↔ glow via light-dark) */
   --elevation-xs: light-dark(var(--shadow-xs), var(--glow-xs));
@@ -171,8 +210,10 @@
      so no extra light-mode styling is needed.                        */
 
   --glow-accent-primary:
-    0 0 calc(var(--shadow-unit) * 6) oklch(70.2% 0.183 293.541 / 0.3),
-    0 0 calc(var(--shadow-unit) * 12) oklch(70.2% 0.183 293.541 / 0.16);
+    0 0 calc(var(--shadow-unit) * 6)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.3),
+    0 0 calc(var(--shadow-unit) * 12)
+    oklch(70.2% calc(0.183 * var(--accent-strength)) var(--accent-hue) / 0.16);
 
   --glow-accent-secondary:
     0 0 calc(var(--shadow-unit) * 6) oklch(60.41% 0.161 144.17 / 0.3),

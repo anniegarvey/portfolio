@@ -288,7 +288,7 @@ const TypeName = styled.span`
 `;
 
 // Matches ChartCard's background, so hollow dots and rings read as gaps
-const surface = "light-dark(white, oklch(18% 0.03 270))";
+const surface = "light-dark(var(--surface), var(--tint-card))";
 
 const Key = styled.div`
   --chart-surface: ${surface};

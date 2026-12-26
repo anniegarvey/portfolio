@@ -467,7 +467,7 @@ const WellnessUndoBanner = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background-color: light-dark(var(--color-grey-100), oklch(22% 0.02 270));
+  background-color: light-dark(var(--color-grey-100), var(--tint-raised));
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
   border-radius: 8px;
   padding: 10px 16px;

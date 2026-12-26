@@ -10,7 +10,7 @@ import { MobileDrawer } from "./MobileDrawer";
 import { ProjectsMenu } from "./ProjectsMenu";
 import { SoundToggle } from "./SoundToggle";
 import { SuggestionButton } from "./SuggestionButton";
-import { ThemeToggle } from "./ThemeToggle";
+import { ThemeMenu } from "./ThemeMenu";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -49,7 +49,7 @@ export function Navigation() {
         <SuggestionButton />
         <Toggles>
           <SoundToggle />
-          <ThemeToggle />
+          <ThemeMenu />
         </Toggles>
       </DesktopSide>
     </Header>
@@ -129,7 +129,7 @@ const StyledImage = styled(Image)`
   margin-bottom: -0.625rem;
   filter: drop-shadow(
     calc(var(--shadow-unit) * -0.75) calc(var(--shadow-unit) * 0.75)
-      calc(var(--shadow-unit) * 1.5) oklch(20% 0.04 270 / 0.5)
+      calc(var(--shadow-unit) * 1.5) oklch(20% calc(0.04 * var(--accent-strength)) var(--shade-hue) / 0.5)
   );
 `;
 

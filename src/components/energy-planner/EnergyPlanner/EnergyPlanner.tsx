@@ -240,7 +240,7 @@ const PausedDot = styled.span`
   border-radius: 50%;
   background: #d97706;
   /* Lifts the dot off the button's border */
-  border: 2px solid light-dark(white, var(--color-grey-900));
+  border: 2px solid light-dark(var(--surface), var(--color-grey-900));
 `;
 
 const Layout = styled.div`

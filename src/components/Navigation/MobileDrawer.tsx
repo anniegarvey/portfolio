@@ -6,9 +6,10 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { styled } from "next-yak";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { PointsDisplay } from "@/components/PointsDisplay";
 import { QUERIES } from "@/lib/constants";
+import { InfinitySymbol } from "./InfinitySymbol";
 import {
   CASE_STUDIES,
   LIVE_APPS,
@@ -19,7 +20,7 @@ import {
 } from "./projects";
 import { SoundToggle } from "./SoundToggle";
 import { SuggestionButton } from "./SuggestionButton";
-import { ThemeToggle } from "./ThemeToggle";
+import { ThemeMenu } from "./ThemeMenu";
 
 export function MobileDrawer() {
   const pathname = usePathname();
@@ -90,6 +91,7 @@ export function MobileDrawer() {
                   onSelect={handleLinkClick}
                   onToggle={() => setNeurodiversityOpen((v) => !v)}
                   open={neurodiversityOpen}
+                  symbol={<InfinitySymbol width={28} />}
                 />
                 <MobileGroup
                   isCurrent={isCurrent}
@@ -103,7 +105,7 @@ export function MobileDrawer() {
 
               <MobileThemeSection>
                 <MobileThemeLabel>Theme</MobileThemeLabel>
-                <ThemeToggle />
+                <ThemeMenu />
                 <MobileThemeLabel>Sound</MobileThemeLabel>
                 <SoundToggle />
               </MobileThemeSection>
@@ -117,6 +119,7 @@ export function MobileDrawer() {
 
 function MobileGroup({
   label,
+  symbol,
   links,
   open,
   isCurrent,
@@ -124,6 +127,7 @@ function MobileGroup({
   onSelect,
 }: {
   label: string;
+  symbol?: ReactNode;
   links: readonly ProjectLink[];
   open: boolean;
   isCurrent: (href: string) => boolean;
@@ -133,7 +137,9 @@ function MobileGroup({
   return (
     <MobileSection>
       <MobileToggle aria-expanded={open} onClick={onToggle} type="button">
-        {label}
+        <span>
+          {label} {symbol}
+        </span>
         <ChevronDown
           aria-hidden="true"
           data-open={open || undefined}
@@ -216,8 +222,9 @@ const StyledContent = styled.div`
   right: 0;
   bottom: 0;
   height: 100vh;
-  /* 18rem fits the longest section name on the narrowest phones. */
-  width: max(75%, 18rem);
+  /* 20.25rem fits the longest section name and its symbol on one line. The
+     cap leaves some page showing beside the menu on the narrowest phones. */
+  width: max(75%, min(20.25rem, 100% - 2rem));
   padding: 2rem;
   box-shadow: var(--elevation-lg);
   overscroll-behavior: contain;

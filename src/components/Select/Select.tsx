@@ -88,7 +88,7 @@ const StyledTrigger = styled(SelectPrimitive.Trigger)`
   line-height: 1;
   height: 36px;
   gap: 8px;
-  background-color: light-dark(white, var(--color-grey-700)); // Dark mode bg
+  background-color: light-dark(var(--surface), var(--color-grey-700)); // Dark mode bg
   color: light-dark(var(--color-grey-900), var(--color-grey-100)); // Dark mode text
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600)); // Border capable of contrast
   
@@ -108,7 +108,7 @@ const StyledTrigger = styled(SelectPrimitive.Trigger)`
 
 const StyledContent = styled(SelectPrimitive.Content)`
   overflow: hidden;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border-radius: 6px;
   box-shadow: var(--elevation-md);
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
@@ -166,7 +166,7 @@ const StyledScrollUpButton = styled(SelectPrimitive.ScrollUpButton)`
   align-items: center;
   justify-content: center;
   height: 25px;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   color: var(--color-primary-600);
   cursor: default;
 `;
@@ -176,7 +176,7 @@ const StyledScrollDownButton = styled(SelectPrimitive.ScrollDownButton)`
   align-items: center;
   justify-content: center;
   height: 25px;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   color: var(--color-primary-600);
   cursor: default;
 `;
