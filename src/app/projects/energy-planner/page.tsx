@@ -3,7 +3,7 @@ import { ProjectPage } from "@/components/ProjectPage";
 
 // biome-ignore lint/style/useComponentExportOnlyModules: Next.js metadata must be exported from layout
 export const metadata: Metadata = {
-  title: "Energy Planner",
+  title: "Energy Planner case study",
   description:
     "An extended spoon theory tool for managing daily energy and activities",
 };
