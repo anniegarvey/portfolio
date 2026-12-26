@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { styled } from "next-yak";
 import type React from "react";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
+
+// biome-ignore lint/style/useComponentExportOnlyModules: Next.js metadata must be exported from a page
+export const metadata: Metadata = {
+  title: "Colour Palette",
+};
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
