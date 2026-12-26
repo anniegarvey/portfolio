@@ -26,6 +26,11 @@ import { useBonsai } from "@/lib/bonsai/context";
 import type { GrowthEvent } from "@/lib/bonsai/growthEvents";
 import type { BonsaiTree, GardenPosition } from "@/lib/bonsai/schema";
 import { DEFAULT_BACKGROUND_ID } from "@/lib/bonsai/schema";
+import {
+  playHoseSound,
+  playPlantSound,
+  playWaterSound,
+} from "@/lib/bonsai/sounds";
 import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
 import { computeTrunkHeight, VIEWBOX_HEIGHT } from "@/lib/bonsai/treeGenerator";
 import { clamp, seededVal } from "@/lib/bonsai/treeGenerator.math";
@@ -54,7 +59,7 @@ interface MiniTreeProps {
   arriving: boolean;
   onOpen: (tree: BonsaiTree) => void;
   onPositionChange: (treeId: string, pos: GardenPosition) => void;
-  onWater: (treeId: string) => void;
+  onWater: (tree: BonsaiTree) => void;
 }
 
 function MiniTree({
@@ -99,7 +104,7 @@ function MiniTree({
       // pointers stops a second finger on the same tree firing it again.
       if (gardenTool === "water") {
         if (!e.isPrimary) return;
-        onWater(tree.id);
+        onWater(tree);
         const rect = e.currentTarget.getBoundingClientRect();
         sprinklesRef.current?.start(
           e.clientX - rect.left,
@@ -117,7 +122,7 @@ function MiniTree({
         (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
       }
     },
-    [isPlacing, gardenTool, onWater, tree.id],
+    [isPlacing, gardenTool, onWater, tree],
   );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: gardenRef is a stable ref object
@@ -182,7 +187,7 @@ function MiniTree({
         if ((e.key === "Enter" || e.key === " ") && !isPlacing) {
           e.preventDefault();
           if (gardenTool === "tend") onOpen(tree);
-          else if (gardenTool === "water") onWater(tree.id);
+          else if (gardenTool === "water") onWater(tree);
           // hose: keyboard on individual tree does nothing
         }
       }}
@@ -376,13 +381,23 @@ export function GardenView({
           CLAMP_MAX,
         );
         confirmPlantAt(placingSpeciesId, { x, y });
+        playPlantSound(placingSpeciesId);
         return;
       }
       if (gardenTool === "hose") {
         for (const tree of state.trees) waterTree(tree.id);
+        playHoseSound(state.trees.map((tree) => tree.speciesId));
       }
     },
     [placingSpeciesId, confirmPlantAt, gardenTool, state.trees, waterTree],
+  );
+
+  const handleWater = useCallback(
+    (tree: BonsaiTree) => {
+      waterTree(tree.id);
+      playWaterSound(tree.speciesId);
+    },
+    [waterTree],
   );
 
   // Open on the middle of the garden, where the scenes are composed and new
@@ -500,7 +515,7 @@ export function GardenView({
               key={tree.id}
               onOpen={onOpenTree}
               onPositionChange={updateTreePosition}
-              onWater={waterTree}
+              onWater={handleWater}
               tree={tree}
             />
           ))}

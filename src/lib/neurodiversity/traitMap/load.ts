@@ -25,7 +25,8 @@ export interface TraitMap {
 
 /**
  * Reads the trait map's data files. Runs on the server at build time. Throws
- * one error that lists every problem, so a broken file fails the build.
+ * one error that lists every problem, so a broken file fails the build. The
+ * turbopackIgnore comments stop the bundler packing the whole repo with it.
  */
 export function loadTraitMap(dir = DATA_DIR): TraitMap {
   const problems: string[] = [];
@@ -49,7 +50,10 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
     item: ZodType<T>,
     keyOf: (item: T) => string,
   ) {
-    const read = () => parse(readFileSync(path.join(dir, file), "utf8"));
+    const read = () =>
+      parse(
+        readFileSync(path.join(/*turbopackIgnore: true*/ dir, file), "utf8"),
+      );
     const list = check(file, z.array(item), read) ?? [];
     const keys = list.map(keyOf);
     for (const key of new Set(keys.filter((k, i) => keys.indexOf(k) !== i))) {
@@ -63,13 +67,15 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
   const neurotypes = readList("neurotypes.yaml", GroupSchema, byId);
   const sources = readList("sources.yaml", SourceSchema, byId);
 
-  const traits = readdirSync(path.join(dir, "traits"))
+  const traits = readdirSync(path.join(/*turbopackIgnore: true*/ dir, "traits"))
     .filter((name) => name.endsWith(".md"))
     .sort()
     .flatMap((name) => {
       const file = `traits/${name}`;
       const trait = check(file, TraitSchema, () =>
-        parseTraitFile(readFileSync(path.join(dir, file), "utf8")),
+        parseTraitFile(
+          readFileSync(path.join(/*turbopackIgnore: true*/ dir, file), "utf8"),
+        ),
       );
       if (!trait) return [];
       if (name !== `${trait.id}.md`) {
@@ -136,7 +142,8 @@ function mentionedNeurotypes(trait: Trait): string[] {
   ];
 }
 
-function citedSources(trait: Trait): string[] {
+/** Every source id a trait cites, in the order its page mentions them. */
+export function citedSources(trait: Trait): string[] {
   return [
     ...trait.names.flatMap(({ sources }) => sources),
     ...trait.neurotypes.flatMap(({ sources }) => sources),

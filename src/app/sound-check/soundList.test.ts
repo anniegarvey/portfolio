@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import * as bonsai from "@/lib/bonsai/sounds";
 import * as glade from "@/lib/glade/sounds";
 import * as meadowmere from "@/lib/meadowmere/sounds";
 import * as points from "@/lib/points/sounds";
@@ -10,6 +11,7 @@ const source = readFileSync(path.join(__dirname, "soundList.ts"), "utf8");
 
 describe("SOUND_GROUPS", () => {
   it.each([
+    ["bonsai", bonsai],
     ["glade", glade],
     ["meadowmere", meadowmere],
     ["points", points],

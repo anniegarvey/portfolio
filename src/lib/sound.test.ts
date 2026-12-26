@@ -80,3 +80,92 @@ describe("mute setting", () => {
     expect(result.current).toBe(false);
   });
 });
+
+describe("a context made before the browser allows sound", () => {
+  it("resumes on the gesture that follows", async () => {
+    const resume = vi.fn();
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "suspended";
+        resume = resume;
+      },
+    );
+    const { getAudioContext } = await loadSound();
+
+    getAudioContext();
+    expect(resume).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event("touchend"));
+    expect(resume).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("whenSoundCanPlay", () => {
+  function stubActivation(isActive: boolean) {
+    vi.stubGlobal("navigator", { userActivation: { isActive } });
+  }
+
+  it("waits for the first click, then runs once", async () => {
+    vi.stubGlobal("AudioContext", class {});
+    const { whenSoundCanPlay } = await loadSound();
+    const start = vi.fn();
+
+    whenSoundCanPlay(start);
+    expect(start).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event("click"));
+    window.dispatchEvent(new Event("keydown"));
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a key press too, but not one the browser discounts", async () => {
+    vi.stubGlobal("AudioContext", class {});
+    const { whenSoundCanPlay } = await loadSound();
+    const start = vi.fn();
+
+    whenSoundCanPlay(start);
+    stubActivation(false);
+    window.dispatchEvent(new Event("keydown"));
+    expect(start).not.toHaveBeenCalled();
+    stubActivation(true);
+    window.dispatchEvent(new Event("keydown"));
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops waiting when cancelled", async () => {
+    vi.stubGlobal("AudioContext", class {});
+    const { whenSoundCanPlay } = await loadSound();
+    const start = vi.fn();
+
+    whenSoundCanPlay(start)();
+    window.dispatchEvent(new Event("click"));
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it("runs at once when sound is already going", async () => {
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        state = "running";
+      },
+    );
+    const { getAudioContext, whenSoundCanPlay } = await loadSound();
+    const start = vi.fn();
+
+    getAudioContext();
+    whenSoundCanPlay(start);
+    expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it("runs at once when muted, or where there is no Web Audio", async () => {
+    const start = vi.fn();
+    vi.stubGlobal("AudioContext", undefined);
+    (await loadSound()).whenSoundCanPlay(start);
+    expect(start).toHaveBeenCalledTimes(1);
+
+    vi.stubGlobal("AudioContext", class {});
+    const { setSoundMuted, whenSoundCanPlay } = await loadSound();
+    setSoundMuted(true);
+    whenSoundCanPlay(start);
+    expect(start).toHaveBeenCalledTimes(2);
+  });
+});
