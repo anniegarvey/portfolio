@@ -54,6 +54,7 @@ import type {
   StandId,
 } from "@/lib/bonsai/schema";
 import { DEFAULT_BACKGROUND_ID } from "@/lib/bonsai/schema";
+import { playWaterSound } from "@/lib/bonsai/sounds";
 import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
 
 // ─── Prices ───────────────────────────────────────────────────────────────────
@@ -145,9 +146,13 @@ function WaterableSVGContainer({
   const { waterTree, state, growthEvents } = useBonsai();
   const isWatering = activeTool === "watering-can";
   const sprinklesRef = useRef<WaterSprinklesHandle>(null);
+  const handleWater = useCallback(() => {
+    waterTree(tree.id);
+    playWaterSound(tree.speciesId);
+  }, [tree.id, tree.speciesId, waterTree]);
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => onWaterKeyDown(e, () => waterTree(tree.id)),
-    [tree.id, waterTree],
+    (e: KeyboardEvent) => onWaterKeyDown(e, handleWater),
+    [handleWater],
   );
   const handlePointerDown = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -178,7 +183,7 @@ function WaterableSVGContainer({
   return (
     <SVGContainer
       aria-label={isWatering ? "Water the tree" : undefined}
-      onClick={isWatering ? () => waterTree(tree.id) : undefined}
+      onClick={isWatering ? handleWater : undefined}
       onKeyDown={isWatering ? handleKeyDown : undefined}
       onPointerCancel={isWatering ? handlePointerEnd : undefined}
       onPointerDown={isWatering ? handlePointerDown : undefined}

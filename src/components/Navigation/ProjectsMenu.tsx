@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { styled } from "next-yak";
 import { useEffect, useId, useRef, useState } from "react";
+import { InfinitySymbol } from "./InfinitySymbol";
 import {
   CASE_STUDIES,
   CASE_STUDIES_TAGLINE,
@@ -126,7 +127,9 @@ export function ProjectsMenu() {
 
         <Column>
           <Eyebrow>In my words</Eyebrow>
-          <Heading id={neurodiversityId}>{NEURODIVERSITY_LABEL}</Heading>
+          <Heading id={neurodiversityId}>
+            {NEURODIVERSITY_LABEL} <InfinitySymbol width={34} />
+          </Heading>
           <Tagline>{NEURODIVERSITY_TAGLINE}</Tagline>
           <LiveList aria-labelledby={neurodiversityId}>
             {NEURODIVERSITY.map((doc) => (

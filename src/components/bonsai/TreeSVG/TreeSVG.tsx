@@ -5,6 +5,7 @@ import type React from "react";
 import { useState } from "react";
 import { useBonsai } from "@/lib/bonsai/context";
 import type { BonsaiTree } from "@/lib/bonsai/schema";
+import { playPruneSound } from "@/lib/bonsai/sounds";
 import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
 import { SHEARS_CURSOR } from "./cursors";
 import { StaticTreeSVG } from "./StaticTreeSVG";
@@ -69,6 +70,7 @@ export function TreeSVG({
 
   const handleBranchClick = (branchId: string, x: number, y: number) => {
     pruneBranch(tree.id, branchId);
+    playPruneSound(tree.speciesId);
     // The branch is simply gone on the next render. The clippings are what
     // makes that read as a cut rather than a glitch. Skipped outright under
     // reduced motion — the same guard WaterSprinkles uses — because they are
