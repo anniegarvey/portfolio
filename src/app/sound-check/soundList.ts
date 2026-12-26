@@ -1,4 +1,7 @@
 import { FLIGHT_MS } from "@/components/glade/TameCelebration/timing";
+import type { SpeciesId as TreeSpeciesId } from "@/lib/bonsai/schema";
+import * as bonsai from "@/lib/bonsai/sounds";
+import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
 import { SPECIES } from "@/lib/glade/catalog";
 import type { SpeciesId } from "@/lib/glade/schema";
 import * as glade from "@/lib/glade/sounds";
@@ -36,6 +39,7 @@ export interface SoundGroup {
 }
 
 const speciesIds = Object.keys(SPECIES) as SpeciesId[];
+const treeIds = Object.keys(SPECIES_CONFIG) as TreeSpeciesId[];
 const neighbourIds = Object.keys(NEIGHBOURS) as NeighbourId[];
 
 export const SOUND_GROUPS: SoundGroup[] = [
@@ -112,6 +116,34 @@ export const SOUND_GROUPS: SoundGroup[] = [
       { label: "Quest done", play: meadowmere.playQuestSound },
       { label: "Errand done", play: meadowmere.playErrandSound },
       { label: "Morning", play: meadowmere.playMorningSound },
+    ],
+  },
+  {
+    name: "Bonsai trees, watered",
+    sounds: treeIds.map((id) => ({
+      label: SPECIES_CONFIG[id].label,
+      play: () => bonsai.playWaterSound(id),
+    })),
+  },
+  {
+    name: "Bonsai garden",
+    sounds: [
+      {
+        label: "Hose, every species",
+        play: () => bonsai.playHoseSound(treeIds),
+      },
+      { label: "Prune", play: () => bonsai.playPruneSound("maple") },
+      { label: "Plant", play: () => bonsai.playPlantSound("maple") },
+      ...treeIds.flatMap((speciesId) => [
+        {
+          label: `${SPECIES_CONFIG[speciesId].label} grows a day`,
+          play: () => bonsai.playGrowthSound([{ speciesId, newStage: false }]),
+        },
+        {
+          label: `${SPECIES_CONFIG[speciesId].label} reaches a new stage`,
+          play: () => bonsai.playGrowthSound([{ speciesId, newStage: true }]),
+        },
+      ]),
     ],
   },
   {

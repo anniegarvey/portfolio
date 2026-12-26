@@ -56,8 +56,54 @@ export function getAudioContext(): AudioContext | null {
     } catch {
       return null;
     }
+    if (audioContext.state === "suspended") resumeOnGesture(audioContext);
   }
   return audioContext;
+}
+
+/**
+ * A finger touching down doesn't count as a gesture that may start sound, only
+ * lifting it does. So a context made on pointerdown, as watering a bonsai
+ * does, starts suspended, and without this would stay silent until a reload.
+ */
+function resumeOnGesture(ctx: AudioContext): void {
+  for (const type of ["touchend", "click", "keydown"]) {
+    window.addEventListener(type, () => void ctx.resume(), {
+      capture: true,
+      once: true,
+    });
+  }
+}
+
+/**
+ * Runs `start` as soon as a sound it plays would be heard. Browsers keep a
+ * page silent until it is clicked or a key is pressed, so an animation that
+ * has a sound waits for that rather than playing without it. Runs right away
+ * when sound is already going, or when none will play: muted, or unavailable.
+ * Returns a function that stops waiting.
+ */
+export function whenSoundCanPlay(start: () => void): () => void {
+  if (
+    isSoundMuted() ||
+    typeof AudioContext === "undefined" ||
+    audioContext?.state === "running"
+  ) {
+    start();
+    return () => {};
+  }
+  const stop = () => {
+    window.removeEventListener("click", onGesture, true);
+    window.removeEventListener("keydown", onGesture, true);
+  };
+  const onGesture = () => {
+    // Some keys, Escape among them, don't count as a gesture.
+    if (navigator.userActivation?.isActive === false) return;
+    stop();
+    start();
+  };
+  window.addEventListener("click", onGesture, true);
+  window.addEventListener("keydown", onGesture, true);
+  return stop;
 }
 
 // ─── Tones ────────────────────────────────────────────────────────────────────
