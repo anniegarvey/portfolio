@@ -4,12 +4,15 @@ import { usePoints } from "@/lib/points/context";
 import { LAST_ACTIVE_DATE_KEY } from "@/lib/points/keys";
 import { BonsaiProvider, useBonsai } from "./context";
 import { GROWTH_CELEBRATION_MS } from "./growthEvents";
+import { playGrowthSound } from "./sounds";
 import { createInitialState } from "./storage";
 import { BRANCH_GROW_DURATION } from "./treeGenerator";
 
 vi.mock("@/lib/points/context", () => ({
   usePoints: vi.fn(),
 }));
+
+vi.mock("./sounds", () => ({ playGrowthSound: vi.fn() }));
 
 const BONSAI_KEY = "bonsai-game-state-v2";
 const TODAY = new Date().toISOString().split("T")[0];
@@ -1288,6 +1291,43 @@ describe("BonsaiProvider — growth events", () => {
     expect(screen.getByTestId("growth-days")).toHaveTextContent("1");
     // Day 9 → 10 crosses into Sapling.
     expect(screen.getByTestId("growth-stage")).toHaveTextContent("Sapling");
+  });
+
+  // Browsers keep a page silent until it is touched, so the flourish and its
+  // sound wait for that moment together.
+  it("holds the growth applied on load until its sound can play", async () => {
+    vi.stubGlobal("AudioContext", class {});
+    vi.mocked(playGrowthSound).mockClear();
+    try {
+      localStorage.setItem(LAST_ACTIVE_DATE_KEY, TODAY);
+      const base = createInitialState();
+      seedLocalStorage({
+        ...base,
+        trees: [{ ...base.trees[0], activeDaysCount: 9, lastWateredDay: 9 }],
+      });
+      render(
+        <BonsaiProvider>
+          <BonsaiDebug />
+        </BonsaiProvider>,
+      );
+
+      // The growth itself doesn't wait, only its celebration.
+      await waitFor(() =>
+        expect(screen.getByTestId("day")).toHaveTextContent("10"),
+      );
+      expect(screen.getByTestId("growth-count")).toHaveTextContent("0");
+      expect(playGrowthSound).not.toHaveBeenCalled();
+
+      await act(async () => {
+        document.body.click();
+      });
+      expect(screen.getByTestId("growth-count")).toHaveTextContent("1");
+      expect(playGrowthSound).toHaveBeenCalledExactlyOnceWith([
+        { speciesId: "pine", newStage: true },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("raises no event when nothing grew on load", async () => {

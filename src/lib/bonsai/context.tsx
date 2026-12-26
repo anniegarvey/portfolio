@@ -13,6 +13,7 @@ import {
 import { getTodayDateString } from "@/lib/date";
 import { usePoints } from "@/lib/points/context";
 import { LAST_ACTIVE_DATE_KEY } from "@/lib/points/keys";
+import { whenSoundCanPlay } from "@/lib/sound";
 import { SHOP_CATALOG } from "./catalog";
 import { growWateredTrees } from "./growthEngine";
 import {
@@ -34,6 +35,7 @@ import { cleanRegrownBranches, pruneBranch } from "./pruningModule";
 import type {
   BackgroundId,
   BonsaiGameState,
+  BonsaiTree,
   FertiliserId,
   GardenPosition,
   PotId,
@@ -42,6 +44,7 @@ import type {
   StandId,
 } from "./schema";
 import { buyItem } from "./shopModule";
+import { playGrowthSound } from "./sounds";
 import {
   createInitialState,
   loadBonsaiState,
@@ -74,8 +77,9 @@ export interface BonsaiContextType {
   waterTree: (treeId: string) => void;
   advanceDay: () => void;
   /**
-   * Trees that gained days in the growth that just ran, cleared once the
-   * flourish has had time to play. Empty on every render in between.
+   * Trees that gained days in the growth being celebrated, cleared once the
+   * flourish has had time to play. Empty on every render in between. Growth
+   * applied on load is held back until its sound can play with it.
    */
   growthEvents: GrowthEvent[];
   /**
@@ -93,6 +97,17 @@ export interface BonsaiContextType {
 const BonsaiContext = createContext<BonsaiContextType | undefined>(undefined);
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function singGrowth(events: GrowthEvent[], trees: BonsaiTree[]) {
+  playGrowthSound(
+    events.flatMap(({ treeId, newStage }) => {
+      const tree = trees.find((t) => t.id === treeId);
+      return tree
+        ? [{ speciesId: tree.speciesId, newStage: newStage !== null }]
+        : [];
+    }),
+  );
+}
 
 // ─── Empty state used for the initial SSR render ──────────────────────────────
 // This constant is the same on both server and client, so there is no
@@ -127,6 +142,11 @@ export function BonsaiProvider({
     null,
   );
   const [growthEvents, setGrowthEvents] = useState<GrowthEvent[]>([]);
+  /** Growth applied on load, waiting for a moment its sound can be heard. */
+  const [heldGrowth, setHeldGrowth] = useState<{
+    events: GrowthEvent[];
+    trees: BonsaiTree[];
+  } | null>(null);
   /** The last state React committed, for the growth diff below. */
   const committedRef = useRef<BonsaiGameState | null>(null);
 
@@ -169,13 +189,29 @@ export function BonsaiProvider({
       // as the "before" and every restored tree reads as newly planted rather
       // than grown. Most growth arrives this way — advancing by hand is
       // demo-only.
-      if (grows) setGrowthEvents(diffGrowth(restored, next));
+      if (grows) {
+        setHeldGrowth({
+          events: diffGrowth(restored, next),
+          trees: next.trees,
+        });
+      }
       // Batched with the setState above, so the loaded game and the "ready"
       // flag land in the same commit — consumers never see the empty state
       // unmasked.
       setIsLoading(false);
     });
   }, [setState]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The page opens before the browser lets it make a sound, so the flourish
+  // waits for the first tap or key press and the two play together.
+  useEffect(() => {
+    if (heldGrowth === null) return;
+    return whenSoundCanPlay(() => {
+      setHeldGrowth(null);
+      setGrowthEvents(heldGrowth.events);
+      singGrowth(heldGrowth.events, heldGrowth.trees);
+    });
+  }, [heldGrowth]);
 
   // Every other growth is read off the committed state. Comparing what React
   // actually rendered — rather than what a handler's closure believed the
@@ -186,7 +222,9 @@ export function BonsaiProvider({
     committedRef.current = state;
     if (before === null) return;
     const events = diffGrowth(before, state);
-    if (events.length > 0) setGrowthEvents(events);
+    if (events.length === 0) return;
+    setGrowthEvents(events);
+    singGrowth(events, state.trees);
   }, [state]);
 
   // The flourish is one-shot. Dropping it on a timer rather than when its

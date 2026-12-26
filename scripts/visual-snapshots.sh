@@ -30,6 +30,12 @@ if [[ -n "${NODE_EXTRA_CA_CERTS:-}" ]]; then
   proxy_args+=(-e NODE_EXTRA_CA_CERTS -v "$NODE_EXTRA_CA_CERTS:$NODE_EXTRA_CA_CERTS:ro")
 fi
 
+# Three workers more than halve the run in a cloud session (6 min to under 3).
+# GitHub's runners gained little and a full-page screenshot timed out, so CI
+# keeps one. A --workers argument overrides this.
+workers=3
+[[ -n "${CI:-}" ]] && workers=1
+
 # The image has no pnpm, and the web server command is `pnpm exec next dev`,
 # so a tiny shim runs local binaries instead (no download needed).
 docker run --rm --network host --ipc=host \
@@ -38,4 +44,4 @@ docker run --rm --network host --ipc=host \
   bash -c 'printf "#!/bin/sh\n[ \"\$1\" = exec ] && shift\nexec \"\$@\"\n" > /usr/local/bin/pnpm &&
     chmod +x /usr/local/bin/pnpm &&
     export PATH="/work/node_modules/.bin:$PATH" &&
-    exec playwright test e2e/visual "$@"' _ "$@"
+    exec playwright test e2e/visual "$@"' _ --workers="$workers" "$@"

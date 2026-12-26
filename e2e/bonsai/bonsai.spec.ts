@@ -644,6 +644,9 @@ test.describe("Bonsai Garden", () => {
       await expect(
         page.getByRole("img", { name: /bonsai tree/i }).first(),
       ).toBeVisible();
+      // Sets off the growth flourish, so it is checked too.
+      await page.getByRole("heading", { name: "Bonsai Garden" }).click();
+      await expect(page.getByText("Sapling", { exact: true })).toBeVisible();
 
       expect(await animating(page)).toEqual([]);
     });
@@ -681,10 +684,73 @@ test.describe("Bonsai Garden", () => {
     await expect(
       page.getByRole("img", { name: /bonsai tree, day 10/i }).first(),
     ).toBeVisible();
+    // Browsers allow no sound before the first tap, so the flourish waits to
+    // play along with its sound.
+    await expect(page.getByText("Sapling", { exact: true })).toBeHidden();
+    await page.getByRole("heading", { name: "Bonsai Garden" }).click();
     await expect(page.getByText("Sapling", { exact: true })).toBeVisible();
     await expect(
       page.getByText("Pine 1 grew 1 day. It is now a Sapling."),
     ).toBeAttached();
+  });
+
+  test("a muted page celebrates growth straight away", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("sound-muted", "true"));
+    await goToBonsaiWithSeed(page, {
+      activeDaysCount: 9,
+      lastWateredDay: 9,
+      plannerActiveToday: true,
+    });
+    await expect(page.getByText("Sapling", { exact: true })).toBeVisible();
+  });
+
+  test("watering, pruning and planting each make a sound", async ({ page }) => {
+    await page.addInitScript(() => {
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (when) {
+        document.documentElement.dataset.notes = String(
+          Number(document.documentElement.dataset.notes ?? 0) + 1,
+        );
+        start.call(this, when);
+      };
+    });
+    await goToBonsaiWithSeed(page, {
+      activeDaysCount: 40,
+      ownedSpeciesIds: ["maple"],
+      ownedToolIds: ["watering-can", "garden-hose", "pruning-shears"],
+    });
+    const notes = () =>
+      page.evaluate(() => Number(document.documentElement.dataset.notes ?? 0));
+    const expectSound = async (action: () => Promise<void>) => {
+      const before = await notes();
+      await action();
+      await expect.poll(notes).toBeGreaterThan(before);
+    };
+    const tree = page.getByRole("button", { name: /^Pine 1, day 40/ });
+
+    await page.getByRole("button", { name: "Water", exact: true }).click();
+    await expectSound(() => tree.click());
+    await page.getByRole("button", { name: "Hose", exact: true }).click();
+    const garden = page.locator("[data-tree-art]").locator("../..");
+    await expectSound(() => garden.click({ position: { x: 30, y: 30 } }));
+
+    await page.getByRole("button", { name: "Tend", exact: true }).click();
+    await tree.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: /prun/i }).first().click();
+    await expectSound(() =>
+      dialog
+        .locator('path[data-branch-id][role="button"]')
+        .first()
+        .press("Enter"),
+    );
+    await dialog.getByRole("button", { name: "Close" }).click();
+
+    await page
+      .getByRole("button", { name: /place in garden/i })
+      .first()
+      .click();
+    await expectSound(() => garden.click({ position: { x: 30, y: 30 } }));
   });
 
   test("a growth that changes no stage counts the days instead", async ({
@@ -699,6 +765,7 @@ test.describe("Bonsai Garden", () => {
     await expect(
       page.getByRole("img", { name: /bonsai tree, day 13/i }).first(),
     ).toBeVisible();
+    await page.getByRole("heading", { name: "Bonsai Garden" }).click();
     await expect(page.getByText("+1 day")).toBeVisible();
   });
 
