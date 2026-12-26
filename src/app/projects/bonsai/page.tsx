@@ -4,7 +4,7 @@ import { ProjectPage } from "@/components/ProjectPage";
 
 // biome-ignore lint/style/useComponentExportOnlyModules: Next.js metadata must be exported from layout
 export const metadata: Metadata = {
-  title: "Bonsai Garden",
+  title: "Bonsai Garden case study",
   description:
     "A bonsai growing simulation with realistic procedural tree generation, gamification providing rewards for Energy Planner interaction",
 };

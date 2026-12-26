@@ -1,6 +1,5 @@
-"use client";
-
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { styled } from "next-yak";
 import { PlannerSettings } from "@/components/energy-planner/PlannerSettings";
@@ -8,6 +7,11 @@ import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { EnergyPlannerProvider } from "@/lib/energy-planner/context";
 import { WellnessProvider } from "@/lib/wellness/context";
+
+// biome-ignore lint/style/useComponentExportOnlyModules: Next.js metadata must be exported from a page
+export const metadata: Metadata = {
+  title: "Settings · Energy Planner",
+};
 
 export default function PlannerSettingsPage() {
   return (
