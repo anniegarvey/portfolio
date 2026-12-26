@@ -152,6 +152,24 @@ export const TraitSchema = z
   })
   .transform(({ to_check: _hidden, ...shown }) => shown);
 
+/** How two traits relate. Listed once, and shown on both. */
+export const ConnectionSchema = z
+  .strictObject({
+    traits: z.tuple([IdSchema, IdSchema]),
+    /** With feeds-into, the first trait feeds into the second. */
+    kind: z.enum(["overlaps", "contrasts", "feeds-into"]),
+    sources: SourceIdsSchema,
+  })
+  .refine(({ traits }) => traits[0] !== traits[1], {
+    path: ["traits"],
+    message: "A trait can't connect to itself",
+  })
+  .refine(({ kind, sources }) => kind !== "feeds-into" || sources.length, {
+    path: ["sources"],
+    message: "Feeds-into claims a direction, so it must have a source",
+  });
+
+export type Connection = z.infer<typeof ConnectionSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type Trait = z.infer<typeof TraitSchema>;

@@ -3,6 +3,8 @@ import path from "node:path";
 import { parse } from "yaml";
 import { type ZodType, z } from "zod";
 import {
+  type Connection,
+  ConnectionSchema,
   type Group,
   GroupSchema,
   type Source,
@@ -18,6 +20,7 @@ export interface TraitMap {
   neurotypes: Group[];
   sources: Source[];
   traits: Trait[];
+  connections: Connection[];
 }
 
 /**
@@ -40,19 +43,25 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
     return null;
   }
 
-  function readList<T extends { id: string }>(file: string, item: ZodType<T>) {
+  /** Reads a YAML list whose items must each have a different key. */
+  function readList<T>(
+    file: string,
+    item: ZodType<T>,
+    keyOf: (item: T) => string,
+  ) {
     const read = () => parse(readFileSync(path.join(dir, file), "utf8"));
     const list = check(file, z.array(item), read) ?? [];
-    const ids = list.map(({ id }) => id);
-    for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) {
-      problems.push(`${file}: "${id}" is listed twice`);
+    const keys = list.map(keyOf);
+    for (const key of new Set(keys.filter((k, i) => keys.indexOf(k) !== i))) {
+      problems.push(`${file}: "${key}" is listed twice`);
     }
     return list;
   }
 
-  const domains = readList("domains.yaml", GroupSchema);
-  const neurotypes = readList("neurotypes.yaml", GroupSchema);
-  const sources = readList("sources.yaml", SourceSchema);
+  const byId = ({ id }: { id: string }) => id;
+  const domains = readList("domains.yaml", GroupSchema, byId);
+  const neurotypes = readList("neurotypes.yaml", GroupSchema, byId);
+  const sources = readList("sources.yaml", SourceSchema, byId);
 
   const traits = readdirSync(path.join(dir, "traits"))
     .filter((name) => name.endsWith(".md"))
@@ -72,6 +81,20 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
       return [trait];
     });
 
+  const connections = readList(
+    "connections.yaml",
+    ConnectionSchema,
+    (connection) => connection.traits.toSorted().join(" and "),
+  );
+  for (const connection of connections) {
+    for (const problem of [
+      ...unknownIds("trait", connection.traits, traits),
+      ...unknownIds("source", connection.sources, sources),
+    ]) {
+      problems.push(`connections.yaml: ${problem}`);
+    }
+  }
+
   function referenceProblems(trait: Trait): string[] {
     const cited = citedSources(trait);
     const unchecked = sources.filter(
@@ -90,7 +113,7 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
   if (problems.length > 0) {
     throw new Error(`Trait map data has problems:\n${problems.join("\n")}`);
   }
-  return { domains, neurotypes, sources, traits };
+  return { domains, neurotypes, sources, traits, connections };
 }
 
 /** YAML between two `---` lines, then the description in plain paragraphs. */
