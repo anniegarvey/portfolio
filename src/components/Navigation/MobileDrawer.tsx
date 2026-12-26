@@ -20,7 +20,7 @@ import {
 } from "./projects";
 import { SoundToggle } from "./SoundToggle";
 import { SuggestionButton } from "./SuggestionButton";
-import { ThemeToggle } from "./ThemeToggle";
+import { ThemeMenu } from "./ThemeMenu";
 
 export function MobileDrawer() {
   const pathname = usePathname();
@@ -105,7 +105,7 @@ export function MobileDrawer() {
 
               <MobileThemeSection>
                 <MobileThemeLabel>Theme</MobileThemeLabel>
-                <ThemeToggle />
+                <ThemeMenu />
                 <MobileThemeLabel>Sound</MobileThemeLabel>
                 <SoundToggle />
               </MobileThemeSection>

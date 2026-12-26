@@ -125,7 +125,7 @@ const Trigger = styled.button`
   border-radius: 6px;
   font-size: 0.9rem;
   text-align: left;
-  background-color: light-dark(white, var(--color-grey-700));
+  background-color: light-dark(var(--surface), var(--color-grey-700));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   cursor: pointer;
@@ -152,7 +152,7 @@ const Content = styled(DropdownMenuPrimitive.Content)`
   max-height: min(320px, var(--radix-dropdown-menu-content-available-height));
   overflow-y: auto;
   padding: 5px;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border-radius: 6px;
   box-shadow: var(--elevation-md);
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));

@@ -256,7 +256,7 @@ const ZoneList = styled.div`
 `;
 
 const Item = styled.div`
-  background-color: light-dark(#ffffff, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   border-radius: 6px;
   /* We use handle for drag */

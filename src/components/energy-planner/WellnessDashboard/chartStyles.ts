@@ -1,7 +1,7 @@
 import { styled } from "next-yak";
 
 export const ChartCard = styled.div`
-  background-color: light-dark(white, oklch(18% 0.03 270));
+  background-color: light-dark(var(--surface), var(--tint-card));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
   border-radius: 12px;
   padding: 16px 20px;

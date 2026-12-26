@@ -270,7 +270,7 @@ const Mega = styled.div`
   left: 50%;
   width: min(720px, calc(100vw - 80px));
   background: light-dark(var(--color-grey-50), oklch(18% 0.008 286));
-  border: 1px solid light-dark(var(--color-grey-200), oklch(40% 0.04 290 / 0.35));
+  border: 1px solid light-dark(var(--color-grey-200), oklch(40% calc(0.04 * var(--accent-strength)) var(--accent-hue) / 0.35));
   border-radius: 14px;
   padding: 20px;
   display: grid;
@@ -398,12 +398,12 @@ const LiveLink = styled(Link)`
 
   &:hover,
   &:focus-visible {
-    background: light-dark(var(--color-grey-200), oklch(28% 0.03 290 / 0.7));
+    background: light-dark(var(--color-grey-200), oklch(28% calc(0.03 * var(--accent-strength)) var(--accent-hue) / 0.7));
     transform: translateX(2px);
   }
 
   &[aria-current="page"] {
-    background: light-dark(var(--color-grey-200), oklch(28% 0.03 290 / 0.7));
+    background: light-dark(var(--color-grey-200), oklch(28% calc(0.03 * var(--accent-strength)) var(--accent-hue) / 0.7));
   }
   &[aria-current="page"] ${Name} {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));
@@ -458,12 +458,12 @@ const CaseCard = styled(Link)`
 
   &:hover,
   &:focus-visible {
-    background: light-dark(var(--color-grey-200), oklch(28% 0.03 290 / 0.65));
+    background: light-dark(var(--color-grey-200), oklch(28% calc(0.03 * var(--accent-strength)) var(--accent-hue) / 0.65));
     transform: translateY(-1px);
   }
 
   &[aria-current="page"] {
-    background: light-dark(var(--color-grey-200), oklch(28% 0.03 290 / 0.65));
+    background: light-dark(var(--color-grey-200), oklch(28% calc(0.03 * var(--accent-strength)) var(--accent-hue) / 0.65));
   }
   &[aria-current="page"] ${Name} {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));

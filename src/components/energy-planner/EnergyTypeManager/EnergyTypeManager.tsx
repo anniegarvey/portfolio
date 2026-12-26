@@ -395,7 +395,7 @@ const TypeItem = styled.div`
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background-color: light-dark(white, var(--color-grey-700));
+  background-color: light-dark(var(--surface), var(--color-grey-700));
   border-radius: 0.25rem;
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
 `;
@@ -428,7 +428,7 @@ const Input = styled.input`
   padding: 0.5rem;
   border: 1px solid var(--color-grey-500);
   border-radius: 0.25rem;
-  background: light-dark(white, var(--color-grey-700));
+  background: light-dark(var(--surface), var(--color-grey-700));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
   font-size: 1rem;
 
@@ -547,7 +547,7 @@ const TextArea = styled.textarea`
   padding: 0.5rem;
   border: 1px solid var(--color-grey-500);
   border-radius: 0.25rem;
-  background: light-dark(white, var(--color-grey-700));
+  background: light-dark(var(--surface), var(--color-grey-700));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
   font-family: inherit;
   font-size: 1rem;

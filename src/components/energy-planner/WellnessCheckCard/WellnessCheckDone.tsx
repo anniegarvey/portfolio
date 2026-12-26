@@ -61,7 +61,7 @@ const Root = styled.section`
   gap: 6px;
   padding: 10px 14px;
   border-radius: 10px;
-  background-color: light-dark(var(--color-primary-50), oklch(18% 0.03 270));
+  background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
 `;
 

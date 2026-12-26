@@ -173,7 +173,7 @@ const Popover = styled.div`
   font-size: 0.875rem;
   line-height: 1.5;
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   box-shadow: var(--elevation-md, 0 4px 16px rgba(0, 0, 0, 0.12));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
 

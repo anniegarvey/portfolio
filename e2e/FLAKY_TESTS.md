@@ -117,6 +117,18 @@ Fixed in `e2e/utils/seed-meadowmere.ts`: `goToMeadowmereWithSeed` now waits for 
 
 ---
 
+## Homepage contact section never fades in
+
+**Symptom:** the poll for `.fade-in-element` opacity in the "Get in touch" section stays at `"0"` for 5s. Fails in isolation too: 2 of 8 runs on the colour themes branch, 1 of 20 on `be6dff1` (main).
+
+**Root cause (suspected):** the test scrolls once, before the page above has settled. If the layout then shifts, the section ends up outside `FadeIn`'s trigger area, so its observer never fires.
+
+| Test | Failures |
+|------|----------|
+| `e2e/navigation/contact-section.spec.ts` > "appears at the bottom of the homepage with working CTAs" | 1 |
+
+---
+
 ## Predicted risk (not yet observed): the growth flourish assertions are time-boxed
 
 **Symptom to expect:** `getByText("Sapling", { exact: true })` or the live-region text fails to appear, with no other sign of a problem — the day count assertion above it passes.

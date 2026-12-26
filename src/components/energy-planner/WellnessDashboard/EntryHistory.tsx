@@ -134,7 +134,7 @@ const EntryCard = styled.article`
   flex-direction: column;
   gap: 12px;
   padding: 14px 16px 16px 20px;
-  background-color: light-dark(white, oklch(18% 0.03 270));
+  background-color: light-dark(var(--surface), var(--tint-card));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
   border-radius: 12px;
 `;
@@ -246,7 +246,7 @@ const EntryNote = styled.p`
   margin: 0;
   padding: 8px 12px;
   border-left: 3px solid light-dark(var(--color-primary-200), var(--color-primary-700));
-  background-color: light-dark(var(--color-grey-50), oklch(22% 0.02 270));
+  background-color: light-dark(var(--color-grey-50), var(--tint-raised));
   border-radius: 0 6px 6px 0;
   font-size: 0.85rem;
   line-height: 1.5;

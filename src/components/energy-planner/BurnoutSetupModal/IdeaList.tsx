@@ -104,7 +104,7 @@ const Item = styled.li`
   gap: 8px;
   padding: 4px 4px 4px 12px;
   border-radius: 8px;
-  background-color: light-dark(white, var(--color-grey-800));
+  background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
   font-size: 0.9rem;
   color: light-dark(var(--color-grey-800), var(--color-grey-100));
@@ -159,7 +159,7 @@ const AddInput = styled.input`
   border-radius: 8px;
   font-size: 0.9rem;
   font-family: inherit;
-  background-color: light-dark(white, var(--color-grey-900));
+  background-color: light-dark(var(--surface), var(--color-grey-900));
   color: light-dark(var(--color-grey-900), var(--color-grey-100));
 
   &:focus-visible {
