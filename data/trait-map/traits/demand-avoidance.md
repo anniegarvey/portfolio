@@ -5,20 +5,37 @@ subtitle: A strong urge to resist demands, even ones you want to meet
 kind: trait
 names:
   - term: pathological demand avoidance
+    used_by: research
+    sources: [white-2022, haire-2024]
+    note: Some people object to the word "pathological"
   - term: PDA
+    used_by: community
+    sources: [autism-org-demand]
   - term: persistent drive for autonomy
+    used_by: community
+    sources: [autism-org-demand]
   - term: extreme demand avoidance
+    used_by: research
+    sources: [white-2022]
   - term: rational demand avoidance
+    used_by: research
+    sources: [haire-2024]
 domain: thinking
 neurotypes:
   - id: autism
     evidence: research
-    note: Contested
+    sources: [white-2022, haire-2024, autism-org-demand]
+    note: Whether it's part of autism is debated
+  - id: adhd
+    evidence: research
+    sources: [haire-2024]
+    note: From a few studies where adults rated themselves
 scale:
   version: 1
   low: Everyday requests and expectations rarely cause resistance
   mid: Often feel a strong urge to resist when something becomes an expectation
   high: Even wanted or essential demands, like eating or hobbies, can trigger panic or shutdown
+  sources: [autism-org-demand, white-2022]
 examples:
   - text: Being about to wash up, then being asked to do it and no longer being able to
     level: mid
@@ -27,19 +44,18 @@ examples:
   - text: Finding a task easier when it's framed as a choice or a game
   - text: Resisting your own to-do list
 can_help:
-  - text: Knowing your own limits and questioning demands that aren't reasonable
-  - text: Finding creative ways to do things
-    when: you have real choice about how and when
+  - text: A strong sense of independence
+    sources: [kenny-2024]
 can_be_hard:
   - text: Being unable to do things you need or want to do, including basic care
-  - text: Being treated as defiant
-    when: others respond with more pressure
-status: draft
+    sources: [autism-org-demand]
+  - text: Being dismissed as badly behaved, especially at school
+    sources: [johnson-2023]
+status: reviewed
+last_reviewed: 2026-12-26
 to_check:
-  - newson-2003 and onions-2014
-  - PDA isn't in DSM-5-TR or ICD-11, and whether it's a profile of autism is debated
-  - Many people reject the word "pathological", so it isn't in the main name
-  - Whether it's linked with ADHD
+  - newson-2003 and onions-2014 couldn't be opened, so nothing cites them yet
+  - Find a source for being creative or questioning unreasonable demands, which the first draft listed as ways it can help
 ---
 
-An anxiety-driven need to avoid or resist everyday demands and expectations, including things you want to do. It isn't an official diagnosis, and whether it's a profile of autism is debated.
+A strong need to avoid or resist everyday demands and expectations, including things you want to do. It's often linked with anxiety and a need for control. It isn't an official diagnosis, and whether it's part of autism is debated.
