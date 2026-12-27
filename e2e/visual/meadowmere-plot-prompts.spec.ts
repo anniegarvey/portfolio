@@ -11,7 +11,9 @@ for (const theme of ["light", "dark"] as const) {
       plots: [{ cropId: "parsnip", plantedDaysAgo: 0 }],
     });
 
-    await page.getByRole("button", { name: "Water Parsnip in Plot 1" }).focus();
+    // Used rather than focused: the capture hides the map, and a prompt that
+    // came from focus goes with it. The farmer stays where they are.
+    await page.getByRole("button", { name: "Water Parsnip in Plot 1" }).click();
     const prompt = gameStatus(page);
     await expect(prompt).toContainText("Ripe in 2 days.");
 
