@@ -137,6 +137,20 @@ test.describe("Meadowmere", () => {
     ).toBeVisible();
   });
 
+  test("closing a door puts the keyboard back where it was on the map", async ({
+    page,
+  }) => {
+    await goToMeadowmereWithSeed(page);
+    const nessa = page.getByRole("button", { name: "Call on Nessa" });
+
+    await nessa.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog", { name: "Nessa" })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await expect(nessa).toBeFocused();
+  });
+
   test("foraging stocks the larder and spends a trip", async ({ page }) => {
     await goToMeadowmereWithSeed(page);
 

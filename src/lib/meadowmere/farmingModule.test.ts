@@ -4,6 +4,7 @@ import {
   canWater,
   daysBetween,
   daysGrown,
+  daysUntilRipe,
   growthProgress,
   growthStageOf,
   harvestPlot,
@@ -91,6 +92,17 @@ describe("growthStageOf", () => {
       plantedDate: "2026-06-10",
     });
     expect(growthStageOf(planting, "2026-06-16")).toBe("Budding");
+  });
+});
+
+describe("daysUntilRipe", () => {
+  it("counts down to the harvest and stops at none", () => {
+    // Parsnip matures in two days.
+    const planting = makePlanting({ plantedDate: "2026-06-10" });
+    expect(daysUntilRipe(planting, "2026-06-10")).toBe(2);
+    expect(daysUntilRipe(planting, "2026-06-11")).toBe(1);
+    expect(daysUntilRipe(planting, "2026-06-12")).toBe(0);
+    expect(daysUntilRipe(planting, "2026-06-30")).toBe(0);
   });
 });
 

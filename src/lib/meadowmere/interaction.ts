@@ -1,6 +1,7 @@
 import { CROPS, ITEMS, KEEPSAKES, NEIGHBOURS, SITES } from "./catalog";
-import { canPlant, canWater, isRipe } from "./farmingModule";
+import { canPlant, canWater, daysUntilRipe, isRipe } from "./farmingModule";
 import { canForage, foragesLeft } from "./foragingModule";
+import { seedCount } from "./inventory";
 import { siteUnlockGiver } from "./questsModule";
 import type { CropId, MeadowmereState, NeighbourId, SiteId } from "./schema";
 import type { Feature } from "./valeMap";
@@ -31,8 +32,8 @@ export interface Interaction {
    */
   label: string;
   /**
-   * What the label hasn't room to teach: what a place yields, or how a shut one
-   * opens. Shown under the prompt when the farmer walks up to something and left
+   * What the label hasn't room to teach: what a place yields, how a shut one
+   * opens, or when a crop will be ripe. Shown under the prompt when the farmer walks up to something and left
    * out of the button's name, which is recited on every pass over the map and
    * has to stay short.
    */
@@ -57,6 +58,9 @@ function plotInteraction(
       return {
         action: null,
         label: `${name} — bare soil, needs a seed in hand`,
+        detail: state.unlockedCropIds.some((id) => seedCount(state, id) > 0)
+          ? "Pick one from above the map."
+          : "Buy some at the seed stall.",
       };
     }
     const crop = CROPS[selectedCropId];
@@ -76,13 +80,22 @@ function plotInteraction(
       label: `Harvest ${crop.name} from ${name}`,
     };
   }
+  // Crops grow in real days, which nothing on the map says.
+  const daysLeft = daysUntilRipe(plot.planting, today);
+  const ripens =
+    daysLeft === 1 ? "Ripe tomorrow." : `Ripe in ${daysLeft} days.`;
   if (canWater(plot.planting, today)) {
     return {
       action: { type: "water", plotId: plot.id },
       label: `Water ${crop.name} in ${name}`,
+      detail: `${ripens} Watering adds one to the harvest.`,
     };
   }
-  return { action: null, label: `${name} — ${crop.name}, watered today` };
+  return {
+    action: null,
+    label: `${name} — ${crop.name}, watered today`,
+    detail: ripens,
+  };
 }
 
 /**

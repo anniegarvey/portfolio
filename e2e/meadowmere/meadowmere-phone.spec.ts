@@ -98,8 +98,11 @@ test.describe("Meadowmere on a phone", () => {
     // The answer was in the DOM all along; the bug was that it sat under a map
     // taller than the screen, so it never reached the player.
     await expect(gameStatus(page)).toBeInViewport();
-    await expect(gameStatus(page)).toHaveText(
+    await expect(gameStatus(page)).toContainText(
       "Plot 1 — bare soil, needs a seed in hand",
+    );
+    await expect(gameStatus(page)).toContainText(
+      "Pick one from above the map.",
     );
   });
 
@@ -116,7 +119,8 @@ test.describe("Meadowmere on a phone", () => {
     ).toBeVisible();
     // The prompt moves on to what the plot wants next, so a tap visibly landed
     // rather than sitting on the label it was tapped under.
-    await expect(gameStatus(page)).toHaveText("Water Parsnip in Plot 1");
+    await expect(gameStatus(page)).toContainText("Water Parsnip in Plot 1");
+    await expect(gameStatus(page)).toContainText("Ripe in 2 days.");
   });
 
   test("reaches the neighbours once the map is scrolled east", async ({
