@@ -5,8 +5,15 @@ subtitle: A body or mind that finds it hard to rest
 kind: trait
 names:
   - term: restlessness
-  - term: internal hyperactivity
+    used_by: clinical
+    sources: [kooij-2019, merck-adhd]
+  - term: inner restlessness
+    used_by: clinical
+    sources: [kooij-2019, young-2020]
   - term: racing thoughts
+    used_by: research
+    sources: [martz-2023]
+    note: Also describes a symptom of mania in bipolar disorder
 domain: attention
 neurotypes:
   - id: adhd
@@ -18,11 +25,13 @@ neurotypes:
       - DSM-5-TR ADHD A2d
       - DSM-5-TR ADHD A2e
       - DSM-5-TR ADHD A2f
+    sources: [merck-adhd, conners-2014]
 scale:
   version: 1
   low: Sitting still and resting come easily
   mid: Often fidget or feel restless, especially when expected to sit still
   high: Body or mind rarely stops, and resting feels almost impossible
+  sources: [merck-adhd, kooij-2019, martz-2023]
 examples:
   - text: Jiggling a leg through every meeting
     level: mid
@@ -32,16 +41,17 @@ examples:
   - text: Pacing while on the phone
 can_help:
   - text: Having energy to spare
-    when: the job or hobby is active
+    when: the job, hobby or event is active
+    sources: [nordby-2023, schippers-2022]
 can_be_hard:
-  - text: Being unable to rest or fall asleep, even when exhausted
-  - text: Being told off or judged for moving or talking
-    when: you're expected to sit still and be quiet
-status: draft
+  - text: Finding it hard to relax, switch off or fall asleep
+    sources: [kooij-2019, morley-2023]
+  - text: Being criticised or teased for talking a lot or being restless
+    sources: [beaton-2022]
+status: reviewed
+last_reviewed: 2026-12-26
 to_check:
-  - Evidence for internal hyperactivity, and for the claim that it's more common in women
-  - '"Racing thoughts" also has a separate clinical meaning in mania'
-  - Confirm the DSM-5-TR criterion numbers, which came from memory
+  - Find a source for the name "internal hyperactivity", which the first draft listed
 ---
 
-Restlessness in the body or mind: fidgeting, talking a lot, a racing brain, or being unable to rest.
+Restlessness in the body or mind: fidgeting, talking a lot, constant thoughts, or finding it hard to relax. In adults it's often felt on the inside more than it shows.
