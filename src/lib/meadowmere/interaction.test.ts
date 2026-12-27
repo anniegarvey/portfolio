@@ -22,6 +22,17 @@ describe("interactionFor", () => {
       expect(result.label).toBe("Plot 1 — bare soil, needs a seed in hand");
     });
 
+    it("says where seeds are, going by whether the player has any", () => {
+      const withSeeds = makeMeadowmereState({ seeds: { parsnip: 2 } });
+      expect(interactionFor(withSeeds, PLOT_0, null, TODAY).detail).toBe(
+        "Pick one from above the map.",
+      );
+      const without = makeMeadowmereState({ seeds: { parsnip: 0 } });
+      expect(interactionFor(without, PLOT_0, null, TODAY).detail).toBe(
+        "Buy some at the seed stall.",
+      );
+    });
+
     it("offers to sow when a seed is chosen and in the pouch", () => {
       const state = makeMeadowmereState({
         plots: [makePlot()],
@@ -80,6 +91,31 @@ describe("interactionFor", () => {
       const result = interactionFor(state, PLOT_0, null, TODAY);
       expect(result.action).toBeNull();
       expect(result.label).toBe("Plot 1 — Parsnip, watered today");
+    });
+
+    it("says how long a crop has left, which its picture cannot", () => {
+      // Parsnip matures in two days.
+      const sownOn = (plantedDate: string, lastWateredDate?: string) =>
+        interactionFor(
+          makeMeadowmereState({
+            plots: [
+              makePlot({
+                planting: makePlanting({ plantedDate, lastWateredDate }),
+              }),
+            ],
+          }),
+          PLOT_0,
+          null,
+          TODAY,
+        ).detail;
+      expect(sownOn(TODAY)).toBe(
+        "Ripe in 2 days. Watering adds one to the harvest.",
+      );
+      expect(sownOn("2026-06-19")).toBe(
+        "Ripe tomorrow. Watering adds one to the harvest.",
+      );
+      expect(sownOn(TODAY, TODAY)).toBe("Ripe in 2 days.");
+      expect(sownOn("2026-06-18")).toBeUndefined();
     });
 
     it("offers harvest over water once ripe", () => {

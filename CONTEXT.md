@@ -232,7 +232,7 @@ Something a neighbour gives the farm to keep — a scarecrow, a well, a windmill
 The action available on a feature given current state, plus the wording for it ("Water Parsnip in Plot 4"). Derived, never stored, so the prompt under the map and the feature's button can never disagree. Carries an optional **Detail**.
 
 **Detail**
-The second, quieter line of an **Interaction**: what a **Site** yields, or whose quest opens a shut one. Shown in the prompt and deliberately left out of the feature button's accessible name, which is recited on every pass over the map.
+The second, quieter line of an **Interaction**: what a **Site** yields, whose quest opens a shut one, or how many days a **Planting** has left. Shown in the prompt and deliberately left out of the feature button's accessible name, which is recited on every pass over the map.
 
 **Remark**
 What the valley says back when the farmer is sent somewhere they can't go — the river, the hedge, the rocks, their own front door — or when the **Barn cat** is petted. Belongs to no feature, so unlike a **Detail** it is held in the world until the player does something else.

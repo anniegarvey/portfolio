@@ -1,4 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { type ReactNode, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Modal } from "./Modal";
 
@@ -54,5 +61,69 @@ describe("Modal", () => {
     const { onClose } = setupModal(true);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalled();
+  });
+
+  describe("where focus goes on closing", () => {
+    function Opener({
+      onCloseAutoFocus,
+      children = "Child Content",
+    }: {
+      onCloseAutoFocus?: (event: Event) => void;
+      children?: ReactNode;
+    }) {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)} type="button">
+            Open
+          </button>
+          <Modal
+            description="Test Modal Description"
+            isOpen={open}
+            onClose={() => setOpen(false)}
+            onCloseAutoFocus={onCloseAutoFocus}
+          >
+            {children}
+          </Modal>
+        </>
+      );
+    }
+
+    const openThenClose = async () => {
+      const opener = screen.getByRole("button", { name: "Open" });
+      opener.focus();
+      fireEvent.click(opener);
+      expect(screen.getByRole("dialog")).toContainElement(
+        document.activeElement as HTMLElement,
+      );
+      fireEvent.click(screen.getByLabelText("Close modal"));
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+      );
+      // Focus is handed back a tick after the modal has gone.
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+      return opener;
+    };
+
+    it("goes back to whatever opened it", async () => {
+      render(<Opener />);
+      expect(await openThenClose()).toHaveFocus();
+    });
+
+    it("goes back there every time, even past a field that takes focus", async () => {
+      render(
+        <Opener>
+          {/* biome-ignore lint/a11y/noAutofocus: what the test is about */}
+          <input aria-label="Name" autoFocus />
+        </Opener>,
+      );
+      expect(await openThenClose()).toHaveFocus();
+      expect(await openThenClose()).toHaveFocus();
+    });
+
+    it("is left to the caller when the caller has taken it over", async () => {
+      render(<Opener onCloseAutoFocus={(event) => event.preventDefault()} />);
+      expect(await openThenClose()).not.toHaveFocus();
+    });
   });
 });
