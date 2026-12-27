@@ -5,21 +5,29 @@ subtitle: Attention that's easily pulled away
 kind: trait
 names:
   - term: inattention
+    used_by: clinical
+    sources: [merck-adhd]
+    note: Covers more than distraction, such as forgetting and losing things
   - term: inattentiveness
-  - term: attention regulation difficulties
+    used_by: research
+    sources: [brod-2012]
 domain: attention
 neurotypes:
   - id: adhd
     evidence: diagnostic
     criteria:
       - DSM-5-TR ADHD A1h
+    sources: [merck-adhd, conners-2014]
   - id: autism
-    evidence: reported
+    evidence: research
+    sources: [remington-2012, irvine-2024]
+    note: May come from taking in more at once, rather than trouble filtering
 scale:
   version: 1
   low: Can usually stay with a task despite noise or passing thoughts
   mid: Often pulled off task, and need particular conditions to concentrate
   high: Attention is pulled away almost constantly, even from things that matter to you
+  sources: [brod-2012, ginapp-2023, irvine-2024]
 examples:
   - text: Going upstairs for a towel and ending up sorting a cupboard
     level: mid
@@ -29,17 +37,21 @@ examples:
   - text: Missing part of a film because a line set off a train of thought
 can_help:
   - text: Noticing things other people miss
-    when: the surroundings matter, such as outdoors or when looking after children
-  - text: Following a side thought to a new idea
-    when: there's time to wander
+    sources: [irvine-2024, nordby-2023]
+  - text: Jumping between ideas and joining them up in new ways
+    sources: [irvine-2024, schippers-2022]
 can_be_hard:
-  - text: Tasks take much longer, or don't get finished
-    when: the place is noisy or the task is dull
-  - text: Missing parts of conversations and seeming uninterested
-status: draft
+  - text: Tasks taking much longer, or not getting finished
+    sources: [brod-2012, merck-adhd]
+  - text: Missing parts of conversations
+    sources: [brod-2012, irvine-2024]
+  - text: Being criticised at work for getting distracted
+    sources: [beaton-2022]
+status: reviewed
+last_reviewed: 2026-12-27
 to_check:
   - '"inattention" covers nine ADHD criteria, so it may need a pointer page'
-  - Confirm the DSM-5-TR criterion numbers, which came from memory
+  - Find a source for the name "attention regulation difficulties", which the first draft listed
 ---
 
-Attention being pulled away by competing thoughts or surroundings. In autism it's often described as sensory input that can't be filtered out.
+Attention being pulled away by competing thoughts or surroundings. In autism it may come from taking in more of what's around you at once.

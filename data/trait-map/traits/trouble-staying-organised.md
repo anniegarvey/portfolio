@@ -4,22 +4,26 @@ name: Trouble Staying Organised
 subtitle: Struggling to keep belongings, plans and information in order
 kind: trait
 names:
-  - term: organisation difficulties
   - term: disorganisation
-  - term: planning and organisation difficulties
+    used_by: research
+    sources: [brod-2012]
 domain: executive-function
 neurotypes:
   - id: adhd
     evidence: diagnostic
     criteria:
       - DSM-5-TR ADHD A1e
+    sources: [merck-adhd, conners-2014]
   - id: autism
     evidence: research
+    sources: [johnston-2019, kenny-remington-2024]
+    note: Planning is harder on average, but it varies a lot between people
 scale:
   version: 1
   low: Systems for belongings and information mostly look after themselves
   mid: Systems get set up but tend to slip, or only make sense to you
   high: Keeping things in order feels out of reach, and finding things regularly costs time or money
+  sources: [brod-2012, kenny-remington-2024]
 examples:
   - text: Buying a new planner every few months and using each one for a week
     level: mid
@@ -29,12 +33,14 @@ examples:
   - text: Owning several pairs of scissors because you can never find any
 can_help: []
 can_be_hard:
-  - text: Lost items, late fees and missed paperwork
-  - text: Feeling ashamed of your home or desk, or avoiding visitors
-status: draft
+  - text: Lost items, late fees and missed bills
+    sources: [brod-2012]
+  - text: Being criticised as messy or disorganised, which can hurt self-esteem
+    sources: [beaton-2022]
+status: reviewed
+last_reviewed: 2026-12-27
 to_check:
-  - Evidence for autism
-  - Confirm the DSM-5-TR criterion numbers, which came from memory
+  - Find a source for feeling ashamed of your home or avoiding visitors, which the first draft listed
 ---
 
 Difficulty creating and keeping up systems for possessions, files, time and information.
