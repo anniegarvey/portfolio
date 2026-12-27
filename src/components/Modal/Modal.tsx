@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { X } from "lucide-react";
 import { keyframes, styled } from "next-yak";
-import type { ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { QUERIES } from "@/lib/constants";
 
 interface ModalProps {
@@ -34,12 +34,31 @@ export function Modal({
   onCloseAutoFocus,
   onEscapeKeyDown,
 }: ModalProps) {
+  /**
+   * What had focus when the modal opened, to give it back on closing. Radix only
+   * does that for its own Dialog.Trigger, which nothing here uses, so without
+   * this a keyboard or screen reader user is dropped at the top of the page. A
+   * layout effect, because it has to run before a field inside with autoFocus
+   * takes the focus.
+   */
+  const openerRef = useRef<Element | null>(null);
+  useLayoutEffect(() => {
+    if (isOpen) openerRef.current = document.activeElement;
+  }, [isOpen]);
+
+  const handleCloseAutoFocus = (event: Event) => {
+    onCloseAutoFocus?.(event);
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    if (openerRef.current instanceof HTMLElement) openerRef.current.focus();
+  };
+
   return (
     <Dialog.Root onOpenChange={(open) => !open && onClose()} open={isOpen}>
       <Dialog.Portal>
         <Overlay />
         <Content
-          onCloseAutoFocus={onCloseAutoFocus}
+          onCloseAutoFocus={handleCloseAutoFocus}
           onEscapeKeyDown={onEscapeKeyDown}
           onInteractOutside={preventOutsideInteractions}
           onOpenAutoFocus={onOpenAutoFocus}

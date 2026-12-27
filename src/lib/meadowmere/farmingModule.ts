@@ -34,6 +34,14 @@ export function isRipe(planting: Planting, today: string): boolean {
   return growthStageOf(planting, today) === "Ripe";
 }
 
+/** Days until a planting is ready to harvest; 0 once ripe. */
+export function daysUntilRipe(planting: Planting, today: string): number {
+  return Math.max(
+    0,
+    CROPS[planting.cropId].daysToMature - daysGrown(planting, today),
+  );
+}
+
 /** Progress towards ripe, 0–1, for the plot's growth bar. */
 export function growthProgress(planting: Planting, today: string): number {
   const { daysToMature } = CROPS[planting.cropId];
