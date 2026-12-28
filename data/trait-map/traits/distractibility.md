@@ -54,4 +54,4 @@ to_check:
   - Find a source for the name "attention regulation difficulties", which the first draft listed
 ---
 
-Attention being pulled away by competing thoughts or surroundings. In autism it may come from taking in more of what's around you at once.
+Attention being pulled away by competing thoughts or surroundings.

@@ -58,4 +58,4 @@ to_check:
   - Find a source for being creative or questioning unreasonable demands, which the first draft listed as ways it can help
 ---
 
-A strong need to avoid or resist everyday demands and expectations, including things you want to do. It's often linked with anxiety and a need for control. It isn't an official diagnosis, and whether it's part of autism is debated.
+A strong need to avoid or resist everyday demands and expectations, including things you want to do. It's often linked with anxiety and a need for control. It isn't an official diagnosis.

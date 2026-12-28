@@ -326,7 +326,7 @@ A public map of neurodivergent traits, for the Neurodiversity section. Its refer
 One experience, such as Hyperactivity, named so that a higher score means "this applies to me more". Its `id` is permanent. Two other kinds of entry share its format: an **overview**, which points to other traits and isn't scored, and a **related experience**, such as Masking, which traits feed into.
 
 **Neurotype**
-A label that traits are linked with, such as ADHD or autism. A neurotype missing from a trait means "not looked at yet", never "not linked".
+A label that traits are linked with, such as ADHD or autism. A neurotype missing from a trait means "not looked at yet", never "not linked". Anything specific to one neurotype goes in that link's note, not the trait's description, unless the trait can't be described without it.
 
 **Evidence level**
 How official one trait's link with one neurotype is: _diagnostic_ (part of the DSM-5-TR or ICD-11 criteria), _research_ or _reported_ (mostly lived experience).

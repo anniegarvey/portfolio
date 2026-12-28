@@ -7,7 +7,7 @@ names:
   - term: monotropism
     used_by: research
     sources: [murray-2005]
-    note: A broader theory of autistic attention
+    note: A broader theory, where attention flows deeply into a few interests at a time
   - term: flow state
     used_by: research
     sources: [ashinoff-2019, hupfeld-2019]
@@ -22,8 +22,8 @@ neurotypes:
     sources: [hupfeld-2019, dwyer-2024, kooij-2019]
   - id: autism
     evidence: research
-    sources: [dwyer-2024, ashinoff-2019]
-    note: Studied less than in ADHD
+    sources: [dwyer-2024, ashinoff-2019, murray-2005]
+    note: Studied less than in ADHD. Monotropism is a theory of autistic attention
 scale:
   version: 1
   low: Can step in and out of absorbing activities easily
@@ -55,4 +55,4 @@ to_check:
   - Find a source for the name "tunnel vision", which the first draft listed
 ---
 
-Intense, absorbed focus on something interesting, to the point of losing track of everything else. A related autistic idea is monotropism, where attention flows deeply into a few interests at a time.
+Intense, absorbed focus on something interesting, to the point of losing track of everything else.
