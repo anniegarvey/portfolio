@@ -1,5 +1,4 @@
 import {
-  ALL_NEIGHBOUR_IDS,
   ANIMALS,
   CROPS,
   ERRAND_FRIENDSHIP,
@@ -9,7 +8,7 @@ import {
 } from "./catalog";
 import { addSeeds, hasItems, removeItems } from "./inventory";
 import { addFriendship, likesItem } from "./neighboursModule";
-import { yardAnimals } from "./questsModule";
+import { neighboursHere, yardAnimals } from "./questsModule";
 import type {
   CropId,
   ItemId,
@@ -49,7 +48,8 @@ function dateHash(date: string, salt: string): number {
 /**
  * Every item the player could get hold of right now: the produce of each crop
  * they can sow, the materials of each site they can forage and whatever the
- * animals in the yard give. In catalog item order, so the same state always yields the same list.
+ * animals in the yard give. In catalog item order, so the same state always
+ * yields the same list.
  */
 export function obtainableItems(state: MeadowmereState): ItemId[] {
   const reachable = new Set<ItemId>([
@@ -69,8 +69,8 @@ export function todaysErrand(
   const pool = obtainableItems(state);
   if (pool.length === 0 || state.unlockedCropIds.length === 0) return null;
 
-  const neighbourId =
-    ALL_NEIGHBOUR_IDS[dateHash(today, "neighbour") % ALL_NEIGHBOUR_IDS.length];
+  const askers = neighboursHere(state);
+  const neighbourId = askers[dateHash(today, "neighbour") % askers.length];
   // Ask for something they like when there is one to ask for, so an errand
   // reads as the neighbour's own wish rather than a random draw.
   const liked = pool.filter((id) => likesItem(neighbourId, id));

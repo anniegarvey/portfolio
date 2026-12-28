@@ -40,7 +40,7 @@ const wag = keyframes`
   50%      { transform: rotate(7deg); }
 `;
 
-const Wag = styled.g`
+const WagGroup = styled.g`
   transform-box: view-box;
   animation: ${wag} 2.4s ease-in-out infinite;
 
@@ -84,7 +84,18 @@ const Twinkle = styled.path`
 
 // ─── Parts ────────────────────────────────────────────────────────────────────
 
-function Eye({ x, y, r }: { x: number; y: number; r: number }) {
+/** A tail, swinging about where it joins on. */
+export function Wag({
+  origin,
+  children,
+}: {
+  origin: string;
+  children: React.ReactNode;
+}) {
+  return <WagGroup style={{ transformOrigin: origin }}>{children}</WagGroup>;
+}
+
+export function Eye({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <Blink>
       <ellipse cx={x} cy={y} fill="#3a2a22" rx={r} ry={r * 1.2} />
@@ -93,7 +104,7 @@ function Eye({ x, y, r }: { x: number; y: number; r: number }) {
   );
 }
 
-function Blush({ x, y, r }: { x: number; y: number; r: number }) {
+export function Blush({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <ellipse cx={x} cy={y} fill="#f07a8a" opacity="0.7" rx={r} ry={r * 0.65} />
   );
@@ -207,7 +218,7 @@ const ANIMAL_ART: Record<AnimalId, React.JSX.Element> = {
         stroke="#5b4a3c"
         strokeWidth="2.3"
       />
-      <Wag style={{ transformOrigin: "6px 16px" }}>
+      <Wag origin="6px 16px">
         <path
           d="M6.6 17 Q2.4 14.4 2.8 10.8 Q6.6 11.4 8.8 15 Z"
           fill="#fffaf0"

@@ -45,6 +45,9 @@ export const ItemIdSchema = z.enum([
   "wild-mint",
   "glowcap",
   "amber",
+  "water-lily",
+  "driftwood",
+  "river-pearl",
   // From the animals
   "egg",
   "goat-milk",
@@ -58,13 +61,20 @@ export const SiteIdSchema = z.enum([
   "stonewood",
   "orchard",
   "fen",
+  "jetty",
 ]);
 export type SiteId = z.infer<typeof SiteIdSchema>;
 
 export const AnimalIdSchema = z.enum(["hens", "goat", "sheep"]);
 export type AnimalId = z.infer<typeof AnimalIdSchema>;
 
-export const NeighbourIdSchema = z.enum(["nessa", "bram", "marigold", "wren"]);
+export const NeighbourIdSchema = z.enum([
+  "nessa",
+  "bram",
+  "marigold",
+  "wren",
+  "isla",
+]);
 export type NeighbourId = z.infer<typeof NeighbourIdSchema>;
 
 export const QuestIdSchema = z.enum([
@@ -101,6 +111,10 @@ export const QuestIdSchema = z.enum([
   "a-proper-breakfast",
   "who-ate-the-washing",
   "a-blanket-for-everyone",
+  "a-light-on-the-river",
+  "mending-the-jetty",
+  "what-the-otter-wants",
+  "the-pearl-story",
 ]);
 export type QuestId = z.infer<typeof QuestIdSchema>;
 

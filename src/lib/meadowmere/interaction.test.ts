@@ -67,6 +67,29 @@ describe("interactionFor", () => {
     });
   });
 
+  describe("the river", () => {
+    const jetty = { kind: "site", x: 1, y: 4, siteId: "jetty" } as const;
+
+    it("doesn't name somebody the player hasn't met", () => {
+      expect(
+        interactionFor(makeMeadowmereState(), jetty, null, TODAY).detail,
+      ).toBe("Somebody you haven’t met yet will show you the way.");
+      const met = makeMeadowmereState({
+        completedQuestIds: ["a-light-on-the-river"],
+      });
+      expect(interactionFor(met, jetty, null, TODAY).detail).toBe(
+        "Isla will show you the way.",
+      );
+    });
+
+    it("lets the farmer greet the otter", () => {
+      const otter = { kind: "otter", x: 1, y: 7 } as const;
+      const result = interactionFor(makeMeadowmereState(), otter, null, TODAY);
+      expect(result.action).toEqual({ type: "pet", who: "otter" });
+      expect(result.label).toBe("Say hello to the otter");
+    });
+  });
+
   describe("animals", () => {
     const sheep = { kind: "animal", x: 11, y: 9, animalId: "sheep" } as const;
     const state = (last?: string) =>
@@ -83,7 +106,7 @@ describe("interactionFor", () => {
 
     it("offers a pet instead, and says when there will be more", () => {
       const result = interactionFor(state(TODAY), sheep, null, TODAY);
-      expect(result.action).toEqual({ type: "pet", animalId: "sheep" });
+      expect(result.action).toEqual({ type: "pet", who: "sheep" });
       expect(result.label).toBe("Pet the sheep");
       expect(result.detail).toBe("More to collect in 3 days.");
       expect(

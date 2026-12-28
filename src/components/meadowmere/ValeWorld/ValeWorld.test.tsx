@@ -8,7 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTodayDateString } from "@/lib/date";
-import { ANIMALS } from "@/lib/meadowmere/catalog";
+import { ANIMALS, OTTER_REMARKS } from "@/lib/meadowmere/catalog";
 import {
   type MeadowmereContextType,
   useMeadowmere,
@@ -20,6 +20,7 @@ import {
   playCatSound,
   playDoorSound,
   playNothingSound,
+  playOtterSound,
   playShopSound,
   playSowSound,
   playWaterSound,
@@ -783,6 +784,22 @@ describe("what the valley says back", () => {
     expect(playCatSound).not.toHaveBeenCalled();
   });
 
+  it("lets the farmer say hello to the otter", async () => {
+    mock({
+      state: farmState({
+        completedQuestIds: ["what-the-otter-wants"],
+        lastAdvanceDate: "2026-06-20",
+      }),
+    });
+    render(<ValeWorld />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Say hello to the otter" }),
+    );
+    expect(prompt()).toHaveTextContent(OTTER_REMARKS[0]);
+    expect(playOtterSound).toHaveBeenCalledOnce();
+  });
+
   it("answers for the river when the farmer is sent into it", () => {
     mock();
     render(<ValeWorld />);
@@ -825,9 +842,7 @@ describe("what the valley says back", () => {
 
     // Down to (4,3) then west along the row, which turns the farmer to face the river without
     // moving them onto it. A keyboard player has to be able to find these too.
-    await userEvent.keyboard(
-      "{ArrowDown}{ArrowDown}{ArrowLeft}{ArrowLeft}{ArrowLeft}e",
-    );
+    await userEvent.keyboard("{ArrowDown}{ArrowLeft}{ArrowLeft}{ArrowLeft}e");
 
     expect(prompt()).toHaveTextContent("The river runs quick");
   });

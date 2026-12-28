@@ -391,6 +391,17 @@ describe("the quest chain", () => {
     expect(new Set(["hedgerow", ...sites])).toEqual(new Set(ALL_SITE_IDS));
   });
 
+  it("hears nothing from a neighbour before the quest that brings them", () => {
+    for (const quest of ALL_QUEST_IDS.map(byId)) {
+      const arrival = ALL_QUEST_IDS.find(
+        (id) => QUESTS[id].reward.neighbourId === quest.giverId,
+      );
+      if (arrival !== undefined) {
+        expect(prerequisitesOf(quest.id).has(arrival), quest.id).toBe(true);
+      }
+    }
+  });
+
   it("gives each keepsake exactly once", () => {
     const given = ALL_QUEST_IDS.flatMap(
       (id) => QUESTS[id].reward.keepsakeId ?? [],

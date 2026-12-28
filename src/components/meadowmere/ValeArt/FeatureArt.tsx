@@ -1,5 +1,6 @@
 import { keyframes, styled } from "next-yak";
 import { ChimneySmoke } from "@/components/meadowmere/ValeArt/ChimneySmoke";
+import { BoatArt, JettyArt } from "@/components/meadowmere/ValeArt/RiverArt";
 import type { GrowthStage, KeepsakeId } from "@/lib/meadowmere/catalog";
 import type { CropId, NeighbourId, SiteId } from "@/lib/meadowmere/schema";
 
@@ -584,6 +585,7 @@ const SITE_ART: Record<SiteId, () => React.JSX.Element> = {
   riverbank: Riverbank,
   orchard: Orchard,
   fen: Fen,
+  jetty: JettyArt,
 };
 
 export function SiteArt({
@@ -621,10 +623,10 @@ export function SiteArt({
 
 /**
  * Nessa cooks at the inn, Bram is a woodsman, Marigold keeps bees and a kiln,
- * Wren runs the mill.
+ * Wren runs the mill. Isla lives on a boat, which is drawn with the river.
  */
 const COTTAGE_STYLE: Record<
-  NeighbourId,
+  Exclude<NeighbourId, "isla">,
   { wall: string; roof: string; roofLit: string }
 > = {
   nessa: {
@@ -714,6 +716,7 @@ const WindowGlow = styled.circle`
 `;
 
 export function CottageArt({ neighbourId }: { neighbourId: NeighbourId }) {
+  if (neighbourId === "isla") return <BoatArt />;
   const { wall, roof, roofLit } = COTTAGE_STYLE[neighbourId];
   return (
     <g transform="translate(0, -16)">

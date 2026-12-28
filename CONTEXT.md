@@ -197,7 +197,7 @@ The once-per-calendar-day tick: yesterday's wild visitors depart (banking trust)
 
 ## Meadowmere
 
-A smallholding sim in the Stardew Valley mould. The player walks a farmer around a single map, growing crops, foraging materials, and befriending four neighbours by giving them things they like. A chain of quests ties the loops together and gates every unlock. No failure states — crops never wither and friendship never decays.
+A smallholding sim in the Stardew Valley mould. The player walks a farmer around a single map, growing crops, foraging materials, and befriending its neighbours by giving them things they like. A chain of quests ties the loops together and gates every unlock. No failure states — crops never wither and friendship never decays.
 
 ### The world
 
@@ -214,7 +214,7 @@ The player character. Has a position and a **Facing**.
 Which of the four directions the farmer is looking. The tile in front is where every interaction happens.
 
 **Feature**
-Something standing on a tile that the farmer can act on: a **Plot**, a **Site**, a **Cottage**, the **Seed stall**, the **Barn cat**, an **Animal**, or a **Keepsake**. Every feature blocks movement, so the rule is the same for all of them — stand beside it, face it, act on it.
+Something standing on a tile that the farmer can act on: a **Plot**, a **Site**, a **Cottage**, the **Seed stall**, the **Barn cat**, an **Animal**, the **Otter**, or a **Keepsake**. Every feature blocks movement, so the rule is the same for all of them — stand beside it, face it, act on it.
 
 **Cottage**
 Where a **Neighbour** lives. Calling on one is how gifts are given and quests handed in.
@@ -224,6 +224,9 @@ Where seed packets and **Grow tonic** are bought with points (see ADR 0007, ADR 
 
 **Barn cat**
 A cat that takes a different perch each day, there to be found and petted. Its perch is derived from the date of the last **Daily Meadowmere advance**, and only ever falls on hedge or rock — ground the farmer could never stand on — so a feature that moves every morning can never wall off a loop.
+
+**Otter**
+Floats on a different stretch of river each day once its quest is done, there to be found and greeted. Its perch comes from the same date as the **Barn cat**'s, and is always open water.
 
 **Keepsake**
 Something a neighbour gives the farm to keep — a scarecrow, a well, a windmill — as a **Quest reward**. It stands on a fixed tile in the Vale from then on, with nothing to do but look at it. Never stored: a keepsake is on the map exactly when the quest that gives it is in `completedQuestIds`.
@@ -238,7 +241,7 @@ The action available on a feature given current state, plus the wording for it (
 The second, quieter line of an **Interaction**: what a **Site** yields, whose quest opens a shut one, or how many days a **Planting** has left. Shown in the prompt and deliberately left out of the feature button's accessible name, which is recited on every pass over the map.
 
 **Remark**
-What the valley says back when the farmer is sent somewhere they can't go — the river, the hedge, the rocks, their own front door — or when the **Barn cat** or an **Animal** is petted. Belongs to no feature, so unlike a **Detail** it is held in the world until the player does something else.
+What the valley says back when the farmer is sent somewhere they can't go — the river, the hedge, the rocks, their own front door — or when the **Barn cat**, the **Otter** or an **Animal** is petted. Belongs to no feature, so unlike a **Detail** it is held in the world until the player does something else.
 
 ### The loops
 
@@ -273,13 +276,13 @@ The player's item store. (Distinct from the Creature Glade's **Pantry**, which h
 The land beyond the farm, made up of **Sites**. Named "wilds" rather than "zones" — **Zone** already means a time-of-day slot in the Energy Planner.
 
 **Site**
-A named place in the wilds (The Hedgerow, The Riverbank, Stonewood, The Old Orchard, Misty Fen) with its own material pool. Only the hedgerow is open at the start; the rest are unlocked by quests, and stand behind a shut gate on the map until then.
+A named place in the wilds (The Hedgerow, The Riverbank, Stonewood, The Old Orchard, Misty Fen, The Old Jetty) with its own material pool. Only the hedgerow is open at the start; the rest are unlocked by quests, and stand behind a shut gate on the map until then.
 
 **Forage trip**
 One visit to an unlocked site, turning up one or two of a material. Three trips a day, refilled by the **Daily Meadowmere advance**.
 
 **Neighbour**
-One of four villagers — Nessa, Bram, Marigold, Wren — each with a set of liked **Items**, a **Friendship** meter, and a **Cottage** on the map.
+One of five villagers, each with a set of liked **Items**, a **Friendship** meter, and a **Cottage** on the map. Nessa, Bram, Marigold and Wren are there from the start; Isla moors her houseboat (which is her **Cottage**) when the quest that brings her is done.
 
 **Friendship**
 A per-neighbour meter from 0–100, raised by **Gifts** and quest rewards, never lowered. Crossing a threshold advances the **Friendship tier**.
@@ -300,7 +303,7 @@ A read-only account of the whole chain, opened from above the map. Quests are ha
 What a quest asks for: items to hand in, and/or a friendship tier to have reached. Both are checked against current state. Handing in consumes the items; friendship is a standing relationship, not a cost.
 
 **Quest reward**
-What a quest pays out: seeds, items, a crop unlock, a site unlock, extra plots, a **Keepsake**, an **Animal**, or friendship — never points (see ADR 0003 and ADR 0007).
+What a quest pays out: seeds, items, a crop unlock, a site unlock, extra plots, a **Keepsake**, an **Animal**, a new **Neighbour**, the **Otter**, or friendship — never points (see ADR 0003 and ADR 0007).
 
 **Errand**
 A small repeatable ask, one a day once the first quest is done: one neighbour wants two or three of something the player can already grow, forage or collect, preferring something they like. Handed in at their **Cottage** for seeds and friendship. Derived from the date and what is unlocked; only `lastErrandDate` is stored, to allow one hand-in a day. Keeps something to aim for after the quest chain runs out.

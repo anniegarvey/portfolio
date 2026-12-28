@@ -195,6 +195,13 @@ describe("the farm's sounds", () => {
     expect(voices.length).toBeGreaterThan(bleat * 2);
   });
 
+  it("has the otter chirp", async () => {
+    const { voices } = stubAudio();
+    const { playOtterSound, OTTER_CHIRP } = await loadSounds();
+    playOtterSound();
+    expect(voices).toHaveLength(OTTER_CHIRP.length);
+  });
+
   it("rings a door, the stall and a purchase", async () => {
     const { voices } = stubAudio();
     const sounds = await loadSounds();

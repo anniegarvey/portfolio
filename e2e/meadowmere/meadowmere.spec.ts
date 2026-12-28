@@ -295,7 +295,7 @@ test.describe("Meadowmere", () => {
     page,
   }) => {
     // The valley runs ambient loops — chimney smoke, the river catching
-    // the light, ripe beds swaying, the cat's tail — and the animals in the yard, plus the settle each
+    // the light, ripe beds swaying, the cat's tail — the animals in the yard, the boat and the otter, plus the settle each
     // action leaves behind. All of it is decorative, so all of it has to stop.
     // The guard is on the declarations rather than on what happens to be
     // painted: a reduced-motion rule sits at no extra specificity, so one
@@ -306,6 +306,9 @@ test.describe("Meadowmere", () => {
         "room-for-two",
         "a-proper-breakfast",
         "who-ate-the-washing",
+        "a-light-on-the-river",
+        "mending-the-jetty",
+        "what-the-otter-wants",
       ],
       plots: [
         { cropId: "parsnip", plantedDaysAgo: 6, wateredDays: 4 },

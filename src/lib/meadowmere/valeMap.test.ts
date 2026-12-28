@@ -150,19 +150,22 @@ describe("valeMap", () => {
 
     it("shows every site even while they are locked", () => {
       const features = valeFeatures(stateWithPlots(6));
-      expect(features.filter((f) => f.kind === "site")).toHaveLength(5);
+      expect(features.filter((f) => f.kind === "site")).toHaveLength(6);
     });
 
-    it("stands a cottage for each of the four neighbours", () => {
-      const cottages = valeFeatures(stateWithPlots(6)).filter(
-        (f) => f.kind === "cottage",
-      );
-      expect(cottages.map((c) => c.neighbourId).sort()).toEqual([
+    it("stands a home for everyone in the valley, and Isla's once she is here", () => {
+      const homes = (state: ReturnType<typeof stateWithPlots>) =>
+        valeFeatures(state)
+          .filter((f) => f.kind === "cottage")
+          .map((c) => c.neighbourId)
+          .sort();
+      expect(homes(makeMeadowmereState())).toEqual([
         "bram",
         "marigold",
         "nessa",
         "wren",
       ]);
+      expect(homes(stateWithPlots(6))).toContain("isla");
     });
 
     it("stands no keepsakes on a farm that has finished no quests", () => {
@@ -370,6 +373,40 @@ describe("valeMap", () => {
         expect(others, `something else stands at ${cat.x},${cat.y}`).toEqual(
           [],
         );
+      }
+    });
+  });
+
+  describe("the otter", () => {
+    /** Every tile it is ever on, found the way the cat's are. */
+    const tiles = new Map<string, Tile>();
+    for (let day = 0; day < 100; day += 1) {
+      const date = new Date(Date.UTC(2026, 0, 1 + day))
+        .toISOString()
+        .slice(0, 10);
+      const otter = valeFeatures(stateWithPlots(MAX_PLOTS, date)).find(
+        (f) => f.kind === "otter",
+      );
+      if (otter !== undefined) tiles.set(`${otter.x},${otter.y}`, otter);
+    }
+
+    it("only turns up once it has its lilies", () => {
+      const before = makeMeadowmereState({ lastAdvanceDate: "2026-06-20" });
+      expect(valeFeatures(before).some((f) => f.kind === "otter")).toBe(false);
+      expect(tiles.size).toBeGreaterThan(2);
+    });
+
+    it("floats on open water, within reach of the bank and on nothing else", () => {
+      for (const { x, y } of tiles.values()) {
+        const state = stateWithPlots(MAX_PLOTS);
+        expect(terrainAt(x, y)).toBe("water");
+        expect(isWalkable(state, x + 1, y), `the bank beside ${x},${y}`).toBe(
+          true,
+        );
+        const others = valeFeatures(state).filter(
+          (f) => f.kind !== "otter" && f.x === x && f.y === y,
+        );
+        expect(others, `something else is at ${x},${y}`).toEqual([]);
       }
     });
   });

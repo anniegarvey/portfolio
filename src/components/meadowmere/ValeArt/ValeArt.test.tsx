@@ -18,6 +18,7 @@ import {
   SiteArt,
   StallArt,
 } from "./FeatureArt";
+import { OtterArt } from "./RiverArt";
 import { TerrainLayer } from "./TerrainLayer";
 
 /** SVG fragments need an <svg> root to render into. */
@@ -63,6 +64,17 @@ describe("FarmerSVG", () => {
     expect(down.innerHTML).not.toBe(up.innerHTML);
   });
 
+  it("mirrors the farmer to face left", () => {
+    const { container: left } = render(
+      <FarmerSVG facing="left" walking={false} />,
+    );
+    const { container: right } = render(
+      <FarmerSVG facing="right" walking={false} />,
+    );
+    expect(left.querySelector('[transform*="scale(-1 1)"]')).not.toBeNull();
+    expect(right.querySelector('[transform*="scale(-1 1)"]')).toBeNull();
+  });
+
   it("takes a walking flag without changing the pose it draws", () => {
     const { container: still } = render(
       <FarmerSVG facing="down" walking={false} />,
@@ -86,6 +98,13 @@ describe("AnimalArt", () => {
 
     const { container: ready } = renderSvg(<AnimalArt animalId={id} ready />);
     expect(ready.querySelector("[data-ready]")).not.toBeNull();
+  });
+});
+
+describe("OtterArt", () => {
+  it("draws an otter", () => {
+    const { container } = renderSvg(<OtterArt />);
+    expect(container.querySelectorAll("ellipse").length).toBeGreaterThan(5);
   });
 });
 
