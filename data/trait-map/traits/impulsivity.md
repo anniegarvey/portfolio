@@ -40,8 +40,10 @@ can_be_hard:
     sources: [kooij-2019, einarsson-2024]
   - text: Interrupting people, or saying things you wish you hadn't
     sources: [kooij-2019, brod-2012]
+  - text: Agreeing to things too quickly, then regretting it
+    sources: [adda-impulse-2026]
 status: reviewed
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 to_check:
   - Whether it's linked with autism. Townes 2023 found autistic children did worse than others on response inhibition tests, but that isn't the same as everyday impulsivity
 ---

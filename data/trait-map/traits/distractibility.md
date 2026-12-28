@@ -11,6 +11,9 @@ names:
   - term: inattentiveness
     used_by: research
     sources: [brod-2012]
+  - term: difficulty regulating attention
+    used_by: clinical
+    sources: [chadd-2021]
 domain: attention
 neurotypes:
   - id: adhd
@@ -43,15 +46,14 @@ can_help:
 can_be_hard:
   - text: Tasks taking much longer, or not getting finished
     sources: [brod-2012, merck-adhd]
-  - text: Missing parts of conversations
-    sources: [brod-2012, irvine-2024]
+  - text: Missing parts of conversations, and seeming uninterested
+    sources: [brod-2012, irvine-2024, novotni-2025]
   - text: Being criticised at work for getting distracted
     sources: [beaton-2022]
 status: reviewed
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 to_check:
   - '"inattention" covers nine ADHD criteria, so it may need a pointer page'
-  - Find a source for the name "attention regulation difficulties", which the first draft listed
 ---
 
 Attention being pulled away by competing thoughts or surroundings.

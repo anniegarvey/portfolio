@@ -46,16 +46,21 @@ examples:
 can_help:
   - text: A strong sense of independence
     sources: [kenny-2024]
+  - text: Being creative, and finding your own way to do things
+    sources: [price-2023, hellfeld-2024, pda-reflections-2024]
+  - text: Caring about fairness, and questioning demands that aren't reasonable
+    sources: [price-2023, hellfeld-2024]
 can_be_hard:
   - text: Being unable to do things you need or want to do, including basic care
     sources: [autism-org-demand]
   - text: Being dismissed as badly behaved, especially at school
     sources: [johnson-2023]
+  - text: Extra pressure making it worse, sometimes to the point of meltdown
+    sources: [price-2023, neuroclastic-2019]
 status: reviewed
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-28
 to_check:
   - newson-2003 and onions-2014 couldn't be opened, so nothing cites them yet
-  - Find a source for being creative or questioning unreasonable demands, which the first draft listed as ways it can help
 ---
 
 A strong need to avoid or resist everyday demands and expectations, including things you want to do. It's often linked with anxiety and a need for control. It isn't an official diagnosis.

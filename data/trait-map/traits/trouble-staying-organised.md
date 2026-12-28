@@ -37,10 +37,10 @@ can_be_hard:
     sources: [brod-2012]
   - text: Being criticised as messy or disorganised, which can hurt self-esteem
     sources: [beaton-2022]
+  - text: Feeling ashamed of your home, or not wanting visitors
+    sources: [giles-2022, mumsnet-2022]
 status: reviewed
-last_reviewed: 2026-12-27
-to_check:
-  - Find a source for feeling ashamed of your home or avoiding visitors, which the first draft listed
+last_reviewed: 2026-12-28
 ---
 
 Difficulty creating and keeping up systems for possessions, files, time and information.

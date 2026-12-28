@@ -1,10 +1,25 @@
 # date_checked is when someone confirmed the source exists and read what it
 # supports. Until then it's only a lead, and a reviewed trait can't cite it.
+- id: adda-hyperfocus-2026
+  citation: "ADDA 2026: what ADHD hyperfocus is"
+  url: https://add.org/adhd-hyperfocus/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: adda-impulse-2026
+  citation: "ADDA 2026: ADHD impulse control challenges"
+  url: https://add.org/adhd-impulse-control/
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: ashinoff-2019
   citation: "Ashinoff and Abu-Akel 2019: hyperfocus, the forgotten frontier of attention"
   url: https://pure-oai.bham.ac.uk/ws/files/81055948/Ashinoff_Abu_Akel_2019_Hyperfocus_the_forgotten_frontier_of_attention_Psychological_Research.pdf
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: autism-forums-2025
+  citation: "Autism Forums 2025: how do you relate to patterns?"
+  url: https://www.autismforums.com/threads/how-do-you-relate-to-patterns.51516/page-2
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: autism-org-demand
   citation: "National Autistic Society: demand avoidance"
   url: https://www.autism.org.uk/advice-and-guidance/behaviour/demand-avoidance
@@ -58,6 +73,11 @@
   citation: "CDC: autism diagnosis (DSM criteria overview)"
   url: https://www.cdc.gov/autism/hcp/diagnosis/index.html
   type: clinical-guidance
+- id: chadd-2021
+  citation: "Alison Pritchard 2021: the attention \"deficit\" myth (CHADD)"
+  url: https://chadd.org/attention-article/the-attention-deficit-myth/
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: conners-2014
   citation: "Conners 2014: Conners 3 DSM-5 update, which labels each ADHD criterion"
   url: https://paa.com.au/wp-content/uploads/2018/11/C3_DSM5_Update.pdf
@@ -86,9 +106,24 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11636743/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: enright-adhd
+  citation: "Jillian Enright: externalizing and internalizing symptoms of ADHD"
+  url: https://buymeacoffee.com/jillianlindsay/adhd-women-girls
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: farkas-2026
+  citation: "Livia Farkas 2026: what is pattern recognition in autism?"
+  url: https://weirdlysuccessful.org/pattern-recognition-autism/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: fletcher-watson-2020
   citation: Fletcher-Watson and Bird 2020, autism and empathy
   type: peer-reviewed
+- id: giles-2022
+  citation: "Rhiannon Giles 2022: I used to be ashamed of my messy house until I got diagnosed with ADHD"
+  url: https://www.yahoo.com/lifestyle/used-ashamed-messy-house-until-143736693.html
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: ginapp-2023
   citation: "Ginapp et al. 2023: young adults describe their ADHD symptoms"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10569543
@@ -105,6 +140,11 @@
 - id: happe-frith-2006
   citation: Happé and Frith 2006, the weak coherence account
   type: peer-reviewed
+- id: hellfeld-2024
+  citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
+  url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: herdi-2024
   citation: "Herdi and Yıldırım 2024: misophonia, ADHD, OCD and autistic traits in adolescent outpatients"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11382567
@@ -207,11 +247,21 @@
 - id: mottron-2006
   citation: Mottron et al. 2006, enhanced perceptual functioning in autism
   type: peer-reviewed
+- id: mumsnet-2022
+  citation: "Neurodiverse Mumsnetters 2022: does anyone else live like this?"
+  url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4466141-Does-anyone-else-live-like-this
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: murray-2005
   citation: "Murray, Lesser and Lawson 2005: attention, monotropism and the diagnostic criteria for autism"
   url: https://monotropism.org/murray-lesser-lawson/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: neuroclastic-2019
+  citation: "NeuroClastic 2019: 15 life hacks for PDA"
+  url: https://neuroclastic.com/15-life-hacks-for-pda-pathological-demand-avoidance/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: newson-2003
   citation: Newson et al. 2003, the first paper on PDA
   type: peer-reviewed
@@ -220,9 +270,24 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10551976/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: novotni-2025
+  citation: "Michele Novotni 2025: are you listening? (ADDitude)"
+  url: https://www.additudemag.com/adhd-listening-problems/
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: onions-2014
   citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
   type: peer-reviewed
+- id: pda-reflections-2024
+  citation: "AJ 2024: PDA reflections from a PDAer (PDA North America)"
+  url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: price-2023
+  citation: "Devon Price 2023: I'm pathologically demand avoidant"
+  url: https://drdevonprice.substack.com/p/im-pathologically-demand-avoidant
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: rapaport-2023
   citation: 'Rapaport et al. 2023: "I live in extremes" (inertia)'
   url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11067417/
@@ -251,9 +316,19 @@
   url: https://www.frontiersin.org/articles/10.3389/fpsyt.2022.922788/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: shauna-jane-2024
+  citation: "Shauna Jane 2024: pattern recognition is inherently traumatic"
+  url: https://medium.com/@shaunaudhd/pattern-recognition-is-inherently-traumatic-8cb12e5f0d4d
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: shaw-2014
   citation: Shaw et al. 2014, emotion dysregulation in ADHD
   type: peer-reviewed
+- id: stephens-2026
+  citation: "Chris Stephens 2026: your patterns are not distortions"
+  url: https://almoststructured.substack.com/p/your-patterns-are-not-distortions
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: swedo-2022
   citation: "Swedo et al. 2022: consensus definition of misophonia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8969743

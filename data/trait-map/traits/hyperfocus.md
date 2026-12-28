@@ -11,6 +11,9 @@ names:
   - term: being in the zone
     used_by: community
     sources: [bowen-2026, hupfeld-2019]
+  - term: tunnel vision
+    used_by: community
+    sources: [adda-hyperfocus-2026]
 domain: attention
 neurotypes:
   - id: adhd
@@ -45,10 +48,9 @@ can_be_hard:
   - text: Not being able to choose when it happens, or to stop when you need to
     sources: [bowen-2026, hupfeld-2019]
 status: reviewed
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 to_check:
   - Connect this to a separate Monotropism entry if it gets one. Most sources describe monotropism as a broader attention style, though MindMate (NHS) uses the names interchangeably
-  - Find a source for the name "tunnel vision", which the first draft listed
 ---
 
 Intense, absorbed focus on something interesting, to the point of losing track of everything else.
