@@ -61,7 +61,9 @@ test.describe("Trait map", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", { name: "ADHD" })).toBeChecked();
-    await expect(page.getByRole("link", { name: "Eye Contact" })).toBeHidden();
+    await expect(
+      page.getByRole("link", { name: "Need for Predictability" }),
+    ).toBeHidden();
     await expect(page).toHaveURL(/\?neurotype=adhd$/);
   });
 
@@ -81,8 +83,12 @@ test.describe("Trait map", () => {
     await expect(
       panel.getByRole("link", { name: "Hyperactivity" }),
     ).toBeVisible();
-    // Stimming's only connection to a reviewed trait
-    await expect(page.locator("main path[data-contrast]")).toHaveCount(1);
+    // One for each connected trait listed in the panel, which ends with a link
+    // to the full page
+    const listed = await panel.getByRole("listitem").count();
+    await expect(page.locator("main path[data-contrast]")).toHaveCount(
+      listed - 1,
+    );
 
     await page.keyboard.press("Escape");
     await expect(card).toBeFocused();

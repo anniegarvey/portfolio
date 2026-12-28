@@ -36,18 +36,22 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
-    // Only one domain's reviewed traits, so editing the others doesn't change it
+    // Only one trait, its connections and an unconnected one, so editing the
+    // others doesn't change it
     test("comparison", async ({ page }) => {
       await page.evaluate(() =>
         localStorage.setItem("trait-map-drafts", "hide"),
       );
       await page.goto(`${PATH}/compare`);
-      await page.addStyleTag({
-        content:
-          "main section:not([aria-labelledby='map-attention']) { display: none; }",
-      });
       await page.getByRole("button", { name: "Monotropism" }).click();
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(2);
+      await page.addStyleTag({
+        content: `
+          main :is(section, li):has([data-trait]):not(:has(
+            [aria-pressed="true"], [data-related="true"], [data-trait="hyperactivity"]
+          )) { display: none; }
+        `,
+      });
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(3);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });
