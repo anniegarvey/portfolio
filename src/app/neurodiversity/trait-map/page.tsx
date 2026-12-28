@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
-import { TraitBrowser } from "@/components/neurodiversity/TraitMap";
+import { TraitBrowser, ViewLinks } from "@/components/neurodiversity/TraitMap";
 import {
   HeaderText,
   ProjectHeader,
@@ -36,6 +36,7 @@ export default function TraitMapPage() {
         </MaxWidthWrapper>
       </ProjectHeader>
       <MaxWidthWrapper padding="24px">
+        <ViewLinks current="explore" />
         <TraitBrowser groups={groupTraits(map)} neurotypes={map.neurotypes} />
       </MaxWidthWrapper>
     </main>
