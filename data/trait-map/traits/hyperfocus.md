@@ -4,10 +4,6 @@ name: Hyperfocus
 subtitle: Getting so absorbed that everything else disappears
 kind: trait
 names:
-  - term: monotropism
-    used_by: research
-    sources: [murray-2005]
-    note: A broader theory, where attention flows deeply into a few interests at a time
   - term: flow state
     used_by: research
     sources: [ashinoff-2019, hupfeld-2019]
@@ -23,7 +19,7 @@ neurotypes:
   - id: autism
     evidence: research
     sources: [dwyer-2024, ashinoff-2019, murray-2005]
-    note: Studied less than in ADHD. Monotropism is a theory of autistic attention
+    note: Studied less than in ADHD. Closely related to monotropism, a theory of autistic attention
 scale:
   version: 1
   low: Can step in and out of absorbing activities easily
@@ -51,7 +47,7 @@ can_be_hard:
 status: reviewed
 last_reviewed: 2026-12-27
 to_check:
-  - Monotropism is a broader theory of attention, so it may deserve its own entry
+  - Connect this to a separate Monotropism entry if it gets one. Most sources describe monotropism as a broader attention style, though MindMate (NHS) uses the names interchangeably
   - Find a source for the name "tunnel vision", which the first draft listed
 ---
 
