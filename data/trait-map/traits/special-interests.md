@@ -17,6 +17,7 @@ neurotypes:
       - DSM-5-TR autism B3
   - id: adhd
     evidence: reported
+    note: Interest-based motivation is related, though interests may change more often
 scale:
   version: 1
   low: Interests are enjoyable but easy to put down
@@ -44,4 +45,4 @@ to_check:
   - Hyperfixation is usually shorter-lived, so it may be a separate trait
 ---
 
-Intense, deep interests that bring energy and joy. ADHD's interest-based motivation is related, though interests may change more often.
+Intense, deep interests that bring energy and joy.

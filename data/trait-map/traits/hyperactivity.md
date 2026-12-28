@@ -10,6 +10,9 @@ names:
   - term: inner restlessness
     used_by: clinical
     sources: [kooij-2019, young-2020]
+  - term: internal hyperactivity
+    used_by: community
+    sources: [enright-adhd]
   - term: racing thoughts
     used_by: research
     sources: [martz-2023]
@@ -49,9 +52,7 @@ can_be_hard:
   - text: Being criticised or teased for talking a lot or being restless
     sources: [beaton-2022]
 status: reviewed
-last_reviewed: 2026-12-26
-to_check:
-  - Find a source for the name "internal hyperactivity", which the first draft listed
+last_reviewed: 2026-12-28
 ---
 
 Restlessness in the body or mind: fidgeting, talking a lot, constant thoughts, or finding it hard to relax. In adults it's often felt on the inside more than it shows.

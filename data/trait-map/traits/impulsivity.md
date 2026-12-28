@@ -4,8 +4,10 @@ name: Impulsivity
 subtitle: Acting or speaking before thinking it through
 kind: trait
 names:
-  - term: acting on impulse
   - term: response inhibition difficulties
+    used_by: research
+    sources: [townes-2023]
+    note: How it's measured in tests
 domain: executive-function
 neurotypes:
   - id: adhd
@@ -14,11 +16,13 @@ neurotypes:
       - DSM-5-TR ADHD A2g
       - DSM-5-TR ADHD A2h
       - DSM-5-TR ADHD A2i
+    sources: [merck-adhd, conners-2014]
 scale:
   version: 1
   low: Usually pause before acting, speaking or buying
   mid: Sometimes interrupt, buy or agree to things before thinking
   high: Regularly act before thinking, with consequences for money, safety or relationships
+  sources: [kooij-2019, merck-adhd]
 examples:
   - text: Finishing other people's sentences without meaning to
     level: mid
@@ -27,18 +31,21 @@ examples:
   - text: Saying yes to plans, then realising you're already busy
   - text: Being the first to try something while everyone else is still deciding
 can_help:
-  - text: Acting quickly and trying things others hesitate over
-    when: the stakes are low, or a fast decision is needed
-  - text: Being spontaneous and open with people
+  - text: Being spontaneous, which can lead to great experiences
+    sources: [nordby-2023, schippers-2022]
+  - text: Being up for new things and willing to take risks
+    sources: [schippers-2022, nordby-2023]
 can_be_hard:
-  - text: Spending, quitting or agreeing to things you later regret
-  - text: Interrupting people without meaning to
-status: draft
+  - text: Spending money or quitting a job on impulse
+    sources: [kooij-2019, einarsson-2024]
+  - text: Interrupting people, or saying things you wish you hadn't
+    sources: [kooij-2019, brod-2012]
+  - text: Agreeing to things too quickly, then regretting it
+    sources: [adda-impulse-2026]
+status: reviewed
+last_reviewed: 2026-12-28
 to_check:
-  - The criteria describe blurting out, difficulty waiting and interrupting
-  - Spending and risk-taking need their own source
-  - Confirm the DSM-5-TR criterion numbers, which came from memory
-  - Whether it's linked with autism
+  - Whether it's linked with autism. Townes 2023 found autistic children did worse than others on response inhibition tests, but that isn't the same as everyday impulsivity
 ---
 
 Acting or speaking before pausing to think it through.

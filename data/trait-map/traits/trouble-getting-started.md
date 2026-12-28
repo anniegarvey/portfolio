@@ -15,6 +15,7 @@ neurotypes:
     evidence: research
   - id: autism
     evidence: research
+    note: Autistic inertia also covers difficulty stopping or switching
 scale:
   version: 1
   low: Can usually start a task soon after deciding to
@@ -39,4 +40,4 @@ to_check:
   - Avoiding tasks that need sustained effort is an ADHD criterion (A1f), but it isn't the same thing
 ---
 
-Difficulty getting started on tasks, even wanted ones, and choosing what to do next. In autism, a related experience is called autistic inertia, which also covers difficulty stopping or switching.
+Difficulty getting started on tasks, even wanted ones, and choosing what to do next.

@@ -45,10 +45,12 @@ can_help:
 can_be_hard:
   - text: Not being believed, or being told you're overthinking
     when: you notice something before other people do
-  - text: Patterns sometimes turning out to be coincidence
-status: draft
+    sources: [stephens-2026, farkas-2026]
+  - text: Sometimes seeing patterns that aren't there, or worrying about what they mean
+    sources: [autism-forums-2025, shauna-jane-2024]
+status: reviewed
+last_reviewed: 2026-12-28
 to_check:
-  - Find sources for both ways it can be hard. Only two blog posts mention them (weirdlysuccessful.org and geekynerdbitch.substack.com), and neither author says they're autistic
   - mottron-2006 only showed its abstract, which doesn't mention patterns, so nothing cites it yet
 ---
 
