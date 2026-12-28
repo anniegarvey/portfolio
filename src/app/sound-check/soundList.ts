@@ -90,6 +90,7 @@ export const SOUND_GROUPS: SoundGroup[] = [
         label: `Cat, pet ${pets + 1}`,
         play: () => meadowmere.playCatSound(pets),
       })),
+      { label: "The otter", play: () => meadowmere.playOtterSound() },
       ...ALL_ANIMAL_IDS.flatMap((id) => [
         { label: `The ${id}`, play: () => meadowmere.playAnimalSound(id) },
         {

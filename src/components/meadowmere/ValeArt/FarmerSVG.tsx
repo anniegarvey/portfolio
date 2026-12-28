@@ -183,9 +183,17 @@ export function FarmerSVG({ facing, walking }: FarmerSVGProps) {
       width={FARMER_WIDTH}
     >
       <ellipse cx="16" cy="33.6" fill="rgb(0 0 0 / 0.18)" rx="8" ry="2.4" />
-      <Body $facing={facing} $walking={walking}>
-        <Pose />
-      </Body>
+      {/* Mirrored here rather than with a CSS scale on Body, which Chromium
+          leaves undrawn while Body's own animation is running. */}
+      <g
+        transform={
+          facing === "left" ? "translate(32 0) scale(-1 1)" : undefined
+        }
+      >
+        <Body $walking={walking}>
+          <Pose />
+        </Body>
+      </g>
     </Sprite>
   );
 }
@@ -223,10 +231,9 @@ const Blink = styled.g`
   }
 `;
 
-const Body = styled.g<{ $facing: Facing; $walking: boolean }>`
+const Body = styled.g<{ $walking: boolean }>`
   transform-box: fill-box;
   transform-origin: center bottom;
-  scale: ${({ $facing }) => ($facing === "left" ? "-1 1" : "1 1")};
   animation: ${({ $walking }) => ($walking ? bob : breathe)}
     ${({ $walking }) => ($walking ? "320ms" : "3.2s")} ease-in-out infinite;
 

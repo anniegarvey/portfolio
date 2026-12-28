@@ -1,6 +1,7 @@
 import {
   ALL_ANIMAL_IDS,
   ALL_CROP_IDS,
+  ALL_NEIGHBOUR_IDS,
   ALL_QUEST_IDS,
   ALL_SITE_IDS,
   ANIMALS,
@@ -75,6 +76,22 @@ export function yardAnimals(state: MeadowmereState): AnimalId[] {
   return ALL_QUEST_IDS.filter((id) => state.completedQuestIds.includes(id))
     .map((id) => QUESTS[id].reward.animalId)
     .filter((id): id is AnimalId => id !== undefined);
+}
+
+/**
+ * Who lives in the valley now, in catalog order: everyone nobody's quest brings
+ * here, plus those whose quest is done.
+ */
+export function neighboursHere(state: MeadowmereState): NeighbourId[] {
+  const stillToCome = ALL_QUEST_IDS.filter(
+    (id) => !state.completedQuestIds.includes(id),
+  ).map((id) => QUESTS[id].reward.neighbourId);
+  return ALL_NEIGHBOUR_IDS.filter((id) => !stillToCome.includes(id));
+}
+
+/** Whether the otter has settled on this stretch of river. */
+export function otterIsHere(state: MeadowmereState): boolean {
+  return state.completedQuestIds.some((id) => QUESTS[id].reward.otter);
 }
 
 /** True when the quest's prerequisites are done and it should show on the board. */
@@ -178,6 +195,12 @@ export function describeReward(quest: QuestConfig): string {
   }
   if (reward.animalId) {
     parts.push(`${ANIMALS[reward.animalId].name} for your yard`);
+  }
+  if (reward.neighbourId) {
+    parts.push(`${NEIGHBOURS[reward.neighbourId].name} moves to the valley`);
+  }
+  if (reward.otter) {
+    parts.push("an otter along the river");
   }
   if (reward.friendship) {
     parts.push(`+${reward.friendship} friendship`);

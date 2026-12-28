@@ -156,6 +156,24 @@ export const ITEMS: Record<ItemId, ItemConfig> = {
   },
   glowcap: { id: "glowcap", name: "Glowcap", kind: "material", glyph: "✨" },
   amber: { id: "amber", name: "Amber", kind: "material", glyph: "🔶" },
+  "water-lily": {
+    id: "water-lily",
+    name: "Water Lily",
+    kind: "material",
+    glyph: "🪷",
+  },
+  driftwood: {
+    id: "driftwood",
+    name: "Driftwood",
+    kind: "material",
+    glyph: "🪵",
+  },
+  "river-pearl": {
+    id: "river-pearl",
+    name: "River Pearl",
+    kind: "material",
+    glyph: "🦪",
+  },
   egg: { id: "egg", name: "Egg", kind: "animal", glyph: "🥚" },
   "goat-milk": {
     id: "goat-milk",
@@ -321,6 +339,13 @@ export const SITES: Record<SiteId, SiteConfig> = {
     glyph: "🌫️",
     materials: ["wild-mint", "glowcap", "amber"],
   },
+  jetty: {
+    id: "jetty",
+    name: "The Old Jetty",
+    blurb: "Sit on the end and see what the river has brought down today.",
+    glyph: "🎣",
+    materials: ["water-lily", "driftwood", "river-pearl"],
+  },
 };
 
 export const ALL_SITE_IDS = Object.keys(SITES) as SiteId[];
@@ -387,6 +412,14 @@ export const ANIMALS: Record<AnimalId, AnimalConfig> = {
 };
 
 export const ALL_ANIMAL_IDS = Object.keys(ANIMALS) as AnimalId[];
+
+/** What the otter does about being greeted, in turn. */
+export const OTTER_REMARKS = [
+  "The otter rolls over to show you a stone. It’s a very good stone.",
+  "A chirp, a splash, and a wet nose on the back of your hand.",
+  "The otter floats past on its back, looking extremely busy.",
+  "It offers you the stone, then remembers it’s the favourite one.",
+] as const;
 
 // ─── Neighbours ───────────────────────────────────────────────────────────────
 
@@ -473,6 +506,23 @@ export const NEIGHBOURS: Record<NeighbourId, NeighbourConfig> = {
       "walnut",
       "sunflower-head",
       "goat-milk",
+    ],
+  },
+  isla: {
+    id: "isla",
+    name: "Isla",
+    role: "Boat mender",
+    blurb:
+      "Mends boats and collects stories. She’ll trade you either one for company.",
+    glyph: "👩‍🔧",
+    giftHint: "Small treasures, the kind that come with a story.",
+    likedItemIds: [
+      "driftwood",
+      "river-pearl",
+      "smooth-stone",
+      "feather",
+      "crab-apple",
+      "amber",
     ],
   },
 };
@@ -644,6 +694,10 @@ export interface QuestReward {
   keepsakeId?: KeepsakeId;
   /** Someone who comes to live in the yard. */
   animalId?: AnimalId;
+  /** A neighbour who isn't in the valley until this quest brings them. */
+  neighbourId?: NeighbourId;
+  /** True for the quest that has the otter stay on this stretch of river. */
+  otter?: true;
   /** Friendship granted to the quest giver on completion. */
   friendship?: number;
 }
@@ -1149,6 +1203,59 @@ export const QUESTS: Record<QuestId, QuestConfig> = {
     reward: { seeds: { cornflower: 3, strawberry: 3 }, friendship: 6 },
     thanks:
       '"It fits all of us, if nobody fidgets. The sheep had first go on it, naturally. It was hers to begin with."',
+  },
+
+  // ─── The river ───────────────────────────────────────────────────────────
+  "a-light-on-the-river": {
+    id: "a-light-on-the-river",
+    giverId: "bram",
+    title: "A Light on the River",
+    description:
+      "Bram has seen a lamp out on the water three nights running, going round in circles. Two amber to light the bank and four reeds to tie up with should guide it in.",
+    unlock: { afterQuestIds: ["into-the-fen"] },
+    requirement: { items: { amber: 2, reed: 4 } },
+    reward: { neighbourId: "isla", friendship: 5 },
+    thanks:
+      '"It’s a houseboat, with a whole person in it! She’s called Isla, and she’s moored right by your farm. Go and say hello."',
+  },
+  "mending-the-jetty": {
+    id: "mending-the-jetty",
+    giverId: "isla",
+    title: "Mending the Jetty",
+    description:
+      "Isla can’t look at a broken jetty and leave it be. Three oak resin will seal the planks, and four smooth stones will hold the posts.",
+    unlock: { afterQuestIds: ["a-light-on-the-river"] },
+    requirement: { items: { "oak-resin": 3, "smooth-stone": 4 } },
+    reward: { unlockSiteId: "jetty", friendship: 5 },
+    thanks:
+      '"There. That’ll see out another fifty winters. Sit on the end of it whenever you like. The river brings you things if you’re patient."',
+  },
+  "what-the-otter-wants": {
+    id: "what-the-otter-wants",
+    giverId: "isla",
+    title: "What the Otter Wants",
+    description:
+      "Something keeps knocking on Isla’s hull at breakfast. It’s an otter, and it has opinions. Three water lilies might settle the matter.",
+    unlock: { afterQuestIds: ["mending-the-jetty"] },
+    requirement: { items: { "water-lily": 3 } },
+    reward: { otter: true, friendship: 5 },
+    thanks:
+      '"It wanted a bed! It’s arranged them just so, and now it won’t hear of leaving. Look for it along the bank. It never naps in the same place for long."',
+  },
+  "the-pearl-story": {
+    id: "the-pearl-story",
+    giverId: "isla",
+    title: "The Pearl Story",
+    description:
+      "There’s one story Isla keeps for people she trusts. She’ll tell it to a Confidant, and it needs two river pearls to tell it properly.",
+    unlock: { afterQuestIds: ["what-the-otter-wants"] },
+    requirement: {
+      items: { "river-pearl": 2 },
+      friendship: [{ neighbourId: "isla", level: 60 }],
+    },
+    reward: { seeds: { moonpetal: 4 }, friendship: 10 },
+    thanks:
+      '"One pearl for whoever is leaving, and one for whoever keeps a light on. My mum had the first. I’d been looking for somewhere to leave the second. It’s yours."',
   },
 };
 

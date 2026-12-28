@@ -11,6 +11,7 @@ import {
   SiteArt,
   StallArt,
 } from "@/components/meadowmere/ValeArt/FeatureArt";
+import { OtterArt } from "@/components/meadowmere/ValeArt/RiverArt";
 import { TerrainLayer } from "@/components/meadowmere/ValeArt/TerrainLayer";
 import { ValeMagic } from "@/components/meadowmere/ValeArt/ValeMagic";
 import { canCollect } from "@/lib/meadowmere/animalsModule";
@@ -119,6 +120,8 @@ function FeatureBody({
       return <StallArt />;
     case "cat":
       return <CatArt />;
+    case "otter":
+      return <OtterArt />;
     case "animal":
       return (
         <AnimalArt

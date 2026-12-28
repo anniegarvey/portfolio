@@ -1,5 +1,10 @@
-import { ALL_NEIGHBOUR_IDS, type KeepsakeId, MAX_PLOTS } from "./catalog";
-import { earnedKeepsakes, yardAnimals } from "./questsModule";
+import { type KeepsakeId, MAX_PLOTS } from "./catalog";
+import {
+  earnedKeepsakes,
+  neighboursHere,
+  otterIsHere,
+  yardAnimals,
+} from "./questsModule";
 import type { AnimalId, MeadowmereState, NeighbourId, SiteId } from "./schema";
 
 /**
@@ -92,6 +97,7 @@ export type Feature =
   | { kind: "cottage"; x: number; y: number; neighbourId: NeighbourId }
   | { kind: "stall"; x: number; y: number }
   | { kind: "cat"; x: number; y: number }
+  | { kind: "otter"; x: number; y: number }
   | { kind: "animal"; x: number; y: number; animalId: AnimalId }
   | { kind: "keepsake"; x: number; y: number; keepsakeId: KeepsakeId };
 
@@ -133,6 +139,7 @@ const SITE_TILES: Record<SiteId, Tile> = {
   riverbank: { x: 1, y: 6 },
   orchard: { x: 16, y: 1 },
   fen: { x: 1, y: 10 },
+  jetty: { x: 1, y: 4 },
 };
 
 const COTTAGE_TILES: Record<NeighbourId, Tile> = {
@@ -140,6 +147,8 @@ const COTTAGE_TILES: Record<NeighbourId, Tile> = {
   bram: { x: 18, y: 5 },
   marigold: { x: 18, y: 8 },
   wren: { x: 16, y: 10 },
+  // Moored rather than built, so she is the one neighbour on the river.
+  isla: { x: 1, y: 2 },
 };
 
 /**
@@ -194,17 +203,29 @@ const CAT_PERCHES: readonly Tile[] = [
 ];
 
 /**
- * Which perch the cat took when the day turned. Derived from the date the day
+ * Where the otter might be floating: open water beside the bank, clear of
+ * everything that stands along the river. Water, for the same reason the cat
+ * keeps to the hedge.
+ */
+const OTTER_PERCHES: readonly Tile[] = [
+  { x: 1, y: 5 },
+  { x: 1, y: 7 },
+  { x: 1, y: 8 },
+  { x: 1, y: 9 },
+];
+
+/**
+ * Which perch the cat, or the otter, took when the day turned. Derived from the date the day
  * last advanced rather than from today, so it stays a pure function of state:
  * the scene re-derives every feature on every render and the cat has to land on
  * the same tile each time.
  */
-function catPerch(dateStamp: string): Tile {
+function perchOn(dateStamp: string, perches: readonly Tile[]): Tile {
   let hash = 0;
   for (const char of dateStamp) {
     hash = (hash * 31 + char.charCodeAt(0)) % 65521;
   }
-  return CAT_PERCHES[hash % CAT_PERCHES.length];
+  return perches[hash % perches.length];
 }
 
 /** Where the farmer starts: on the grass just outside the farmhouse door. */
@@ -224,7 +245,7 @@ export function valeFeatures(state: MeadowmereState): Feature[] {
   const sites: Feature[] = (Object.keys(SITE_TILES) as SiteId[]).map(
     (siteId) => ({ kind: "site", siteId, ...SITE_TILES[siteId] }),
   );
-  const cottages: Feature[] = ALL_NEIGHBOUR_IDS.map((neighbourId) => ({
+  const cottages: Feature[] = neighboursHere(state).map((neighbourId) => ({
     kind: "cottage",
     neighbourId,
     ...COTTAGE_TILES[neighbourId],
@@ -234,7 +255,7 @@ export function valeFeatures(state: MeadowmereState): Feature[] {
   const cat: Feature[] =
     state.lastAdvanceDate === undefined
       ? []
-      : [{ kind: "cat", ...catPerch(state.lastAdvanceDate) }];
+      : [{ kind: "cat", ...perchOn(state.lastAdvanceDate, CAT_PERCHES) }];
   const keepsakes: Feature[] = earnedKeepsakes(state).map((keepsakeId) => ({
     kind: "keepsake",
     keepsakeId,
@@ -245,6 +266,10 @@ export function valeFeatures(state: MeadowmereState): Feature[] {
     animalId,
     ...ANIMAL_TILES[animalId],
   }));
+  const otter: Feature[] =
+    state.lastAdvanceDate !== undefined && otterIsHere(state)
+      ? [{ kind: "otter", ...perchOn(state.lastAdvanceDate, OTTER_PERCHES) }]
+      : [];
   return [
     ...plots,
     ...sites,
@@ -252,6 +277,7 @@ export function valeFeatures(state: MeadowmereState): Feature[] {
     ...keepsakes,
     ...animals,
     ...cat,
+    ...otter,
     { kind: "stall", ...STALL_TILE },
   ];
 }

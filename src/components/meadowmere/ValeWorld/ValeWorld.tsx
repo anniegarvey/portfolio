@@ -20,12 +20,13 @@ import {
   CROPS,
   ITEMS,
   NEIGHBOURS,
+  OTTER_REMARKS,
   QUESTS,
   SITES,
 } from "@/lib/meadowmere/catalog";
 import type { Notice } from "@/lib/meadowmere/context";
 import { useMeadowmere } from "@/lib/meadowmere/context";
-import type { Interaction } from "@/lib/meadowmere/interaction";
+import type { Interaction, PetId } from "@/lib/meadowmere/interaction";
 import { interactionFor } from "@/lib/meadowmere/interaction";
 import type { Facing, FarmerPose, Route } from "@/lib/meadowmere/movement";
 import {
@@ -36,12 +37,13 @@ import {
   stepFarmer,
   tileInFront,
 } from "@/lib/meadowmere/movement";
-import type { AnimalId, CropId, NeighbourId } from "@/lib/meadowmere/schema";
+import type { CropId, NeighbourId } from "@/lib/meadowmere/schema";
 import {
   playAnimalSound,
   playCatSound,
   playDoorSound,
   playNothingSound,
+  playOtterSound,
   playShopSound,
   playSowSound,
   playWaterSound,
@@ -121,6 +123,12 @@ const PURRS = [
   "Purring. Loud, unhurried, and entirely unearned.",
 ];
 
+function petReplies(who: PetId): readonly string[] {
+  if (who === "cat") return PURRS;
+  if (who === "otter") return OTTER_REMARKS;
+  return ANIMALS[who].remarks;
+}
+
 /** What just happened, phrased for the live region. */
 function describeNotice(notice: Notice): string {
   switch (notice.kind) {
@@ -194,13 +202,13 @@ export function ValeWorld({
    */
   const [aside, setAside] = useState<string | null>(null);
   /**
-   * How many times the cat and each animal have been petted, which is how they
+   * How many times the cat, the otter and each animal have been petted, which is how they
    * pick a reply. A
    * ref rather than state: two taps inside one React batch — a fast double-tap,
    * exactly what a cat invites — would both read the same rendered count and get
    * the same reply, which is the one thing the cycle is for.
    */
-  const pets = useRef<Partial<Record<AnimalId | "cat", number>>>({});
+  const pets = useRef<Partial<Record<PetId, number>>>({});
   /**
    * A live region only fires when its text actually changes, so watering two
    * plots in a row would announce once. The tick gives each result its own
@@ -395,13 +403,13 @@ export function ValeWorld({
           // Only the prompt, which is a status region and so speaks as well as
           // shows. Every reply differs from the last, so it always changes and
           // always announces — nothing to fall back to the live region for.
-          const { animalId } = action;
-          const who = animalId ?? "cat";
-          const replies = animalId ? ANIMALS[animalId].remarks : PURRS;
+          const { who } = action;
           const count = pets.current[who] ?? 0;
-          if (animalId) playAnimalSound(animalId);
-          else playCatSound(count);
+          if (who === "cat") playCatSound(count);
+          else if (who === "otter") playOtterSound();
+          else playAnimalSound(who);
           pets.current[who] = count + 1;
+          const replies = petReplies(who);
           setAside(replies[count % replies.length]);
           // Petting is the one thing in the valley done for its own sake, so
           // it had better be seen to.

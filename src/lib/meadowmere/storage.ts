@@ -47,6 +47,7 @@ export function createInitialState(): MeadowmereState {
       bram: { friendship: 0 },
       marigold: { friendship: 0 },
       wren: { friendship: 0 },
+      isla: { friendship: 0 },
     },
     unlockedCropIds: ["parsnip"],
     unlockedSiteIds: ["hedgerow"],

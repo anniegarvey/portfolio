@@ -224,6 +224,21 @@ export const ANIMAL_SOUNDS: Record<AnimalId, Tone[]> = {
   sheep: [voice(0, 0.75, [270, 225], [800, 650], 0.13, 9)],
 };
 
+/** The otter: two quick chirps and a wobbly squeak. */
+export const OTTER_CHIRP: Tone[] = [
+  { at: 0, dur: 0.1, from: 1500, to: 2200, wave: "triangle", gain: 0.06 },
+  { at: 0.14, dur: 0.1, from: 1600, to: 2400, wave: "triangle", gain: 0.06 },
+  {
+    at: 0.3,
+    dur: 0.18,
+    from: 2300,
+    to: 1500,
+    wave: "triangle",
+    gain: 0.05,
+    vibrato: 22,
+  },
+];
+
 // ─── Neighbours ───────────────────────────────────────────────────────────────
 
 /**
@@ -281,6 +296,16 @@ export const DOOR_SOUNDS: Record<NeighbourId, Tone[]> = {
     { at: 0.95, dur: 0.12, from: 1568, to: 2093, wave: "sine", gain: 0.05 },
     { at: 1.09, dur: 0.2, from: 2093, to: 1760, wave: "sine", gain: 0.05 },
   ],
+  // Two strikes of a small ship's bell across the water.
+  isla: [0, 0.32].flatMap((at) =>
+    [1319, 2640, 3950].map((from, i) => ({
+      at,
+      dur: 1 - i * 0.2,
+      from,
+      wave: "sine" as const,
+      gain: 0.07 / (i + 1),
+    })),
+  ),
 };
 
 /** The seed stall's shop bell. */
@@ -412,6 +437,10 @@ export function playCatSound(pets: number): void {
 
 export function playAnimalSound(animalId: AnimalId): void {
   play(ANIMAL_SOUNDS[animalId], { pitch: 0.96 + Math.random() * 0.08 });
+}
+
+export function playOtterSound(): void {
+  play(OTTER_CHIRP, { pitch: 0.96 + Math.random() * 0.08, echo: true });
 }
 
 /** The animal has its say, then the same climbing find a harvest has. */

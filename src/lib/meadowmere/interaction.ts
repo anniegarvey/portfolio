@@ -3,7 +3,7 @@ import { ANIMALS, CROPS, ITEMS, KEEPSAKES, NEIGHBOURS, SITES } from "./catalog";
 import { canPlant, canWater, daysUntilRipe, isRipe } from "./farmingModule";
 import { canForage, foragesLeft } from "./foragingModule";
 import { seedCount } from "./inventory";
-import { siteUnlockGiver } from "./questsModule";
+import { neighboursHere, siteUnlockGiver } from "./questsModule";
 import type {
   AnimalId,
   CropId,
@@ -12,6 +12,9 @@ import type {
   SiteId,
 } from "./schema";
 import type { Feature } from "./valeMap";
+
+/** Everyone who can be petted, or at least said hello to. */
+export type PetId = AnimalId | "cat" | "otter";
 
 /**
  * What activating a feature does. The world resolves these against the game
@@ -25,7 +28,7 @@ export type InteractionAction =
   | { type: "visit"; neighbourId: NeighbourId }
   | { type: "shop" }
   | { type: "collect"; animalId: AnimalId }
-  | { type: "pet"; animalId?: AnimalId };
+  | { type: "pet"; who: PetId };
 
 export interface Interaction {
   /**
@@ -129,7 +132,7 @@ function siteInteraction(state: MeadowmereState, siteId: SiteId): Interaction {
       detail:
         giver === null
           ? undefined
-          : `${NEIGHBOURS[giver].name} will show you the way.`,
+          : `${neighboursHere(state).includes(giver) ? NEIGHBOURS[giver].name : "Somebody you haven’t met yet"} will show you the way.`,
     };
   }
   if (!canForage(state, siteId)) {
@@ -166,7 +169,7 @@ function animalInteraction(
     };
   }
   return {
-    action: { type: "pet", animalId },
+    action: { type: "pet", who: animalId },
     label: `Pet ${name}`,
     detail: `More to collect ${days === 1 ? "tomorrow" : `in ${days} days`}.`,
   };
@@ -196,7 +199,12 @@ export function interactionFor(
     case "stall":
       return { action: { type: "shop" }, label: "Browse the seed stall" };
     case "cat":
-      return { action: { type: "pet" }, label: "Pet the cat" };
+      return { action: { type: "pet", who: "cat" }, label: "Pet the cat" };
+    case "otter":
+      return {
+        action: { type: "pet", who: "otter" },
+        label: "Say hello to the otter",
+      };
     case "animal":
       return animalInteraction(state, feature.animalId, today);
     case "keepsake": {
