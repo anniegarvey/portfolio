@@ -182,7 +182,7 @@ describe("journal extras", () => {
     render(<QuestLog />);
 
     expect(
-      screen.getByText(/3 of 29 quests completed · 1 of 13 keepsakes found/),
+      screen.getByText(/3 of 33 quests completed · 1 of 13 keepsakes found/),
     ).toBeInTheDocument();
   });
 

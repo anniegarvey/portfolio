@@ -333,7 +333,7 @@ describe("gift hints", () => {
     await openHints();
 
     expect(
-      screen.getByText("Anything for her bees or her wheel."),
+      screen.getByText("Anything for her bees, her wheel or her loom."),
     ).toBeInTheDocument();
   });
 
@@ -342,7 +342,7 @@ describe("gift hints", () => {
     render(<NeighbourCard neighbourId="marigold" />);
     await openHints();
 
-    expect(screen.getByText("0 of 6 favourites found")).toBeInTheDocument();
+    expect(screen.getByText("0 of 7 favourites found")).toBeInTheDocument();
     expect(screen.getByText("No gifts tried yet.")).toBeInTheDocument();
   });
 
@@ -360,7 +360,7 @@ describe("gift hints", () => {
     render(<NeighbourCard neighbourId="marigold" />);
     await openHints();
 
-    expect(screen.getByText("2 of 6 favourites found")).toBeInTheDocument();
+    expect(screen.getByText("2 of 7 favourites found")).toBeInTheDocument();
     expect(
       screen.getByText("Favourites: Reed, Wild Honey"),
     ).toBeInTheDocument();

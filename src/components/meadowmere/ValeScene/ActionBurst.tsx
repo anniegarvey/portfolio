@@ -7,7 +7,13 @@ import type { CSSProperties } from "react";
  * own settle says "that was you"; this says "and that was lovely".
  */
 
-export type TouchKind = "sow" | "water" | "harvest" | "forage" | "pet";
+export type TouchKind =
+  | "sow"
+  | "water"
+  | "harvest"
+  | "forage"
+  | "collect"
+  | "pet";
 
 type Shape = "heart" | "spark" | "drop" | "leaf";
 
@@ -62,6 +68,12 @@ const BURSTS: Record<TouchKind, Piece[]> = {
     { shape: "leaf", x: 26, y: -6, turn: 90, delay: 40, size: 10 },
     { shape: "spark", x: -6, y: -42, turn: -30, delay: 120, size: 10 },
     { shape: "leaf", x: 4, y: -20, turn: 140, delay: 180, size: 9 },
+  ],
+  collect: [
+    { shape: "spark", x: -22, y: -26, turn: -40, delay: 0, size: 11 },
+    { shape: "heart", x: 20, y: -32, turn: 18, delay: 60, size: 12 },
+    { shape: "spark", x: 0, y: -44, turn: 50, delay: 120, size: 12 },
+    { shape: "heart", x: -14, y: -40, turn: -14, delay: 200, size: 9 },
   ],
   pet: [
     { shape: "heart", x: -16, y: -30, turn: -18, delay: 0, size: 12 },

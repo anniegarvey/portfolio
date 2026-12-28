@@ -257,7 +257,7 @@ test.describe("Meadowmere", () => {
 
     const stage = page.getByRole("application", { name: map });
     await stage.focus();
-    // From the farmhouse door at (2,2): down to (2,3), then east into Plot 1,
+    // From the farmhouse door at (4,2): down to (4,3), then east into Plot 1,
     // which blocks — so the farmer turns to face it instead.
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
@@ -294,14 +294,19 @@ test.describe("Meadowmere", () => {
   test("stops every animation in the valley when the player asks for reduced motion", async ({
     page,
   }) => {
-    // The valley runs four ambient loops — chimney smoke, the river catching
-    // the light, ripe beds swaying, the cat's tail — plus the settle each
+    // The valley runs ambient loops — chimney smoke, the river catching
+    // the light, ripe beds swaying, the cat's tail — and the animals in the yard, plus the settle each
     // action leaves behind. All of it is decorative, so all of it has to stop.
     // The guard is on the declarations rather than on what happens to be
     // painted: a reduced-motion rule sits at no extra specificity, so one
     // written against the bare element loses to every attribute rule above it.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await goToMeadowmereWithSeed(page, {
+      completedQuestIds: [
+        "room-for-two",
+        "a-proper-breakfast",
+        "who-ate-the-washing",
+      ],
       plots: [
         { cropId: "parsnip", plantedDaysAgo: 6, wateredDays: 4 },
         { cropId: "strawberry", plantedDaysAgo: 8, wateredDays: 5 },

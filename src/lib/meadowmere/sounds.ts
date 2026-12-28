@@ -1,5 +1,5 @@
 import { play, run, type Tone } from "@/lib/sound";
-import type { NeighbourId } from "./schema";
+import type { AnimalId, NeighbourId } from "./schema";
 
 /**
  * Meadowmere's sounds: the farm answering what the farmer does. Synthesised
@@ -182,6 +182,47 @@ export const CAT_SOUNDS: Tone[][] = [
   // Just the purr, long and pleased with itself.
   [purr(2)],
 ];
+
+// ─── The yard ─────────────────────────────────────────────────────────────────
+
+/** One note of an animal's voice: a buzz shaped by a moving mouth. */
+function voice(
+  at: number,
+  dur: number,
+  [from, to]: [number, number],
+  [filter, filterTo]: [number, number],
+  gain: number,
+  vibrato?: number,
+): Tone {
+  return {
+    at,
+    dur,
+    from,
+    to,
+    wave: "sawtooth",
+    gain,
+    attack: 0.04,
+    filter,
+    filterTo,
+    q: 1.6,
+    ...(vibrato === undefined ? {} : { vibrato, vibratoDepth: 0.07 }),
+  };
+}
+
+/** What each animal says, whether giving something or being petted. */
+export const ANIMAL_SOUNDS: Record<AnimalId, Tone[]> = {
+  // Buk, buk, buk, bu-KAWK.
+  hens: [
+    voice(0, 0.07, [420, 360], [1100, 900], 0.09),
+    voice(0.14, 0.07, [430, 370], [1100, 900], 0.09),
+    voice(0.28, 0.07, [420, 360], [1100, 900], 0.09),
+    voice(0.42, 0.26, [440, 700], [1100, 1700], 0.1),
+  ],
+  // A quick, wobbly meh-eh-eh.
+  goat: [voice(0, 0.55, [430, 370], [1300, 1000], 0.1, 13)],
+  // Lower, slower and rounder: baaa.
+  sheep: [voice(0, 0.75, [270, 225], [800, 650], 0.13, 9)],
+};
 
 // ─── Neighbours ───────────────────────────────────────────────────────────────
 
@@ -367,6 +408,16 @@ export function playCatSound(pets: number): void {
   play(CAT_SOUNDS[pets % CAT_SOUNDS.length], {
     pitch: 0.96 + Math.random() * 0.08,
   });
+}
+
+export function playAnimalSound(animalId: AnimalId): void {
+  play(ANIMAL_SOUNDS[animalId], { pitch: 0.96 + Math.random() * 0.08 });
+}
+
+/** The animal has its say, then the same climbing find a harvest has. */
+export function playCollectSound(animalId: AnimalId): void {
+  playAnimalSound(animalId);
+  play(haulChime(nextStreak(Date.now())), { delay: 0.3, echo: true });
 }
 
 export function playDoorSound(neighbourId: NeighbourId): void {

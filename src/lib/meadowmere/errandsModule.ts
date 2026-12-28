@@ -1,5 +1,6 @@
 import {
   ALL_NEIGHBOUR_IDS,
+  ANIMALS,
   CROPS,
   ERRAND_FRIENDSHIP,
   ERRAND_SEEDS,
@@ -8,6 +9,7 @@ import {
 } from "./catalog";
 import { addSeeds, hasItems, removeItems } from "./inventory";
 import { addFriendship, likesItem } from "./neighboursModule";
+import { yardAnimals } from "./questsModule";
 import type {
   CropId,
   ItemId,
@@ -46,13 +48,14 @@ function dateHash(date: string, salt: string): number {
 
 /**
  * Every item the player could get hold of right now: the produce of each crop
- * they can sow and the materials of each site they can forage. In catalog item
- * order, so the same state always yields the same list.
+ * they can sow, the materials of each site they can forage and whatever the
+ * animals in the yard give. In catalog item order, so the same state always yields the same list.
  */
 export function obtainableItems(state: MeadowmereState): ItemId[] {
   const reachable = new Set<ItemId>([
     ...state.unlockedCropIds.map((id) => CROPS[id].produceId),
     ...state.unlockedSiteIds.flatMap((id) => SITES[id].materials),
+    ...yardAnimals(state).map((id) => ANIMALS[id].itemId),
   ]);
   return (Object.keys(ITEMS) as ItemId[]).filter((id) => reachable.has(id));
 }

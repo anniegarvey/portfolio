@@ -16,7 +16,7 @@ export type CropId = z.infer<typeof CropIdSchema>;
 
 /**
  * Everything that can sit in the larder. Produce comes from harvesting a crop;
- * materials come from foraging the wilds. One union so gifts, quest
+ * materials come from foraging the wilds; the rest is given by the animals. One union so gifts, quest
  * requirements and rewards can all reference a single item vocabulary.
  */
 export const ItemIdSchema = z.enum([
@@ -45,6 +45,10 @@ export const ItemIdSchema = z.enum([
   "wild-mint",
   "glowcap",
   "amber",
+  // From the animals
+  "egg",
+  "goat-milk",
+  "wool",
 ]);
 export type ItemId = z.infer<typeof ItemIdSchema>;
 
@@ -56,6 +60,9 @@ export const SiteIdSchema = z.enum([
   "fen",
 ]);
 export type SiteId = z.infer<typeof SiteIdSchema>;
+
+export const AnimalIdSchema = z.enum(["hens", "goat", "sheep"]);
+export type AnimalId = z.infer<typeof AnimalIdSchema>;
 
 export const NeighbourIdSchema = z.enum(["nessa", "bram", "marigold", "wren"]);
 export type NeighbourId = z.infer<typeof NeighbourIdSchema>;
@@ -90,6 +97,10 @@ export const QuestIdSchema = z.enum([
   "the-finest-pot",
   "the-sails-turn",
   "the-heart-of-the-vale",
+  "room-for-two",
+  "a-proper-breakfast",
+  "who-ate-the-washing",
+  "a-blanket-for-everyone",
 ]);
 export type QuestId = z.infer<typeof QuestIdSchema>;
 
@@ -165,6 +176,12 @@ export const MeadowmereStateSchema = z.object({
    * Optional so saves written before errands existed still parse.
    */
   lastErrandDate: z.string().optional(),
+  /**
+   * Local date each animal last gave something. Which animals live in the yard
+   * is read off the completed quests, not from here. Optional so older saves
+   * still parse.
+   */
+  animalsCollected: z.partialRecord(AnimalIdSchema, z.string()).optional(),
   /** Extras bought with points today. Optional so older saves still parse. */
   extrasBought: ExtrasBoughtSchema.optional(),
 });

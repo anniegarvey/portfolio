@@ -5,7 +5,7 @@ import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
 import { SPECIES } from "@/lib/glade/catalog";
 import type { SpeciesId } from "@/lib/glade/schema";
 import * as glade from "@/lib/glade/sounds";
-import { NEIGHBOURS } from "@/lib/meadowmere/catalog";
+import { ALL_ANIMAL_IDS, NEIGHBOURS } from "@/lib/meadowmere/catalog";
 import type { NeighbourId } from "@/lib/meadowmere/schema";
 import * as meadowmere from "@/lib/meadowmere/sounds";
 import * as points from "@/lib/points/sounds";
@@ -90,6 +90,13 @@ export const SOUND_GROUPS: SoundGroup[] = [
         label: `Cat, pet ${pets + 1}`,
         play: () => meadowmere.playCatSound(pets),
       })),
+      ...ALL_ANIMAL_IDS.flatMap((id) => [
+        { label: `The ${id}`, play: () => meadowmere.playAnimalSound(id) },
+        {
+          label: `Collect from the ${id}`,
+          play: () => meadowmere.playCollectSound(id),
+        },
+      ]),
     ],
   },
   {

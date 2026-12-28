@@ -67,6 +67,31 @@ describe("interactionFor", () => {
     });
   });
 
+  describe("animals", () => {
+    const sheep = { kind: "animal", x: 11, y: 9, animalId: "sheep" } as const;
+    const state = (last?: string) =>
+      makeMeadowmereState({
+        completedQuestIds: ["who-ate-the-washing"],
+        animalsCollected: last === undefined ? undefined : { sheep: last },
+      });
+
+    it("offers what the animal has ready", () => {
+      const result = interactionFor(state(), sheep, null, TODAY);
+      expect(result.action).toEqual({ type: "collect", animalId: "sheep" });
+      expect(result.label).toBe("Collect Wool from the sheep");
+    });
+
+    it("offers a pet instead, and says when there will be more", () => {
+      const result = interactionFor(state(TODAY), sheep, null, TODAY);
+      expect(result.action).toEqual({ type: "pet", animalId: "sheep" });
+      expect(result.label).toBe("Pet the sheep");
+      expect(result.detail).toBe("More to collect in 3 days.");
+      expect(
+        interactionFor(state("2026-06-18"), sheep, null, TODAY).detail,
+      ).toBe("More to collect tomorrow.");
+    });
+  });
+
   describe("growing plots", () => {
     it("offers water while the crop is unwatered today", () => {
       const state = makeMeadowmereState({

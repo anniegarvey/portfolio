@@ -20,6 +20,7 @@ import { todaysErrand } from "./errandsModule";
 import { giftWorth } from "./neighboursModule";
 import {
   playBuySound,
+  playCollectSound,
   playErrandSound,
   playForageSound,
   playGiftSound,
@@ -123,6 +124,10 @@ function MeadowmereDebug() {
       <button onClick={() => ctx.forage("hedgerow")} type="button">
         forage
       </button>
+      <button onClick={() => ctx.collect("hens")} type="button">
+        collect
+      </button>
+      <span data-testid="eggs">{ctx.state.inventory.egg ?? 0}</span>
       <button
         onClick={() => ctx.giveGift("nessa", "parsnip-root")}
         type="button"
@@ -231,6 +236,22 @@ describe("mount", () => {
 
     await click("clear-report");
     expect(screen.getByTestId("report-days")).toHaveTextContent("none");
+  });
+});
+
+describe("the yard", () => {
+  it("collects once a day and says so", async () => {
+    seedLocalStorage({ completedQuestIds: ["room-for-two"] });
+    renderProvider();
+
+    await click("collect");
+    expect(screen.getByTestId("eggs")).toHaveTextContent("2");
+    expect(screen.getByTestId("notice")).toHaveTextContent("collect");
+    expect(playCollectSound).toHaveBeenCalledWith("hens");
+
+    await click("collect");
+    expect(screen.getByTestId("eggs")).toHaveTextContent("2");
+    expect(playCollectSound).toHaveBeenCalledOnce();
   });
 });
 

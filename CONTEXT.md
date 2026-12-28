@@ -214,7 +214,7 @@ The player character. Has a position and a **Facing**.
 Which of the four directions the farmer is looking. The tile in front is where every interaction happens.
 
 **Feature**
-Something standing on a tile that the farmer can act on: a **Plot**, a **Site**, a **Cottage**, the **Seed stall**, the **Barn cat**, or a **Keepsake**. Every feature blocks movement, so the rule is the same for all of them — stand beside it, face it, act on it.
+Something standing on a tile that the farmer can act on: a **Plot**, a **Site**, a **Cottage**, the **Seed stall**, the **Barn cat**, an **Animal**, or a **Keepsake**. Every feature blocks movement, so the rule is the same for all of them — stand beside it, face it, act on it.
 
 **Cottage**
 Where a **Neighbour** lives. Calling on one is how gifts are given and quests handed in.
@@ -228,6 +228,9 @@ A cat that takes a different perch each day, there to be found and petted. Its p
 **Keepsake**
 Something a neighbour gives the farm to keep — a scarecrow, a well, a windmill — as a **Quest reward**. It stands on a fixed tile in the Vale from then on, with nothing to do but look at it. Never stored: a keepsake is on the map exactly when the quest that gives it is in `completedQuestIds`.
 
+**Animal**
+Someone who lives in the yard between the beds and the lane: the hens, the goat or the sheep. Each arrives as a **Quest reward** and, like a **Keepsake**, is read off `completedQuestIds` rather than stored. Every so many calendar days it has one item waiting to be collected; only the date it last gave is stored, so time away costs nothing. With nothing waiting it can be petted. Every animal has open ground all the way round it.
+
 **Interaction**
 The action available on a feature given current state, plus the wording for it ("Water Parsnip in Plot 4"). Derived, never stored, so the prompt under the map and the feature's button can never disagree. Carries an optional **Detail**.
 
@@ -235,7 +238,7 @@ The action available on a feature given current state, plus the wording for it (
 The second, quieter line of an **Interaction**: what a **Site** yields, whose quest opens a shut one, or how many days a **Planting** has left. Shown in the prompt and deliberately left out of the feature button's accessible name, which is recited on every pass over the map.
 
 **Remark**
-What the valley says back when the farmer is sent somewhere they can't go — the river, the hedge, the rocks, their own front door — or when the **Barn cat** is petted. Belongs to no feature, so unlike a **Detail** it is held in the world until the player does something else.
+What the valley says back when the farmer is sent somewhere they can't go — the river, the hedge, the rocks, their own front door — or when the **Barn cat** or an **Animal** is petted. Belongs to no feature, so unlike a **Detail** it is held in the world until the player does something else.
 
 ### The loops
 
@@ -261,7 +264,7 @@ What harvesting a ripe planting yields. Spent on **Gifts** and **Quest** deliver
 An item gathered from the **Wilds**. Interchangeable with produce as gift and quest currency — both are **Items** in one vocabulary.
 
 **Item**
-Anything that can sit in the **Larder**: produce or material.
+Anything that can sit in the **Larder**: produce, material, or what an **Animal** gives.
 
 **Larder**
 The player's item store. (Distinct from the Creature Glade's **Pantry**, which holds ingredients and treats.)
@@ -297,10 +300,10 @@ A read-only account of the whole chain, opened from above the map. Quests are ha
 What a quest asks for: items to hand in, and/or a friendship tier to have reached. Both are checked against current state. Handing in consumes the items; friendship is a standing relationship, not a cost.
 
 **Quest reward**
-What a quest pays out: seeds, items, a crop unlock, a site unlock, extra plots, a **Keepsake**, or friendship — never points (see ADR 0003 and ADR 0007).
+What a quest pays out: seeds, items, a crop unlock, a site unlock, extra plots, a **Keepsake**, an **Animal**, or friendship — never points (see ADR 0003 and ADR 0007).
 
 **Errand**
-A small repeatable ask, one a day once the first quest is done: one neighbour wants two or three of something the player can already grow or forage, preferring something they like. Handed in at their **Cottage** for seeds and friendship. Derived from the date and what is unlocked; only `lastErrandDate` is stored, to allow one hand-in a day. Keeps something to aim for after the quest chain runs out.
+A small repeatable ask, one a day once the first quest is done: one neighbour wants two or three of something the player can already grow, forage or collect, preferring something they like. Handed in at their **Cottage** for seeds and friendship. Derived from the date and what is unlocked; only `lastErrandDate` is stored, to allow one hand-in a day. Keeps something to aim for after the quest chain runs out.
 
 **Extra trip**
 A forage trip bought with points once the day's free trips are spent. Its price climbs with each one bought that day, up to a daily cap. An **Extra** (see Shared Infrastructure).
@@ -355,7 +358,7 @@ A trait's open questions (`to_check`). Readable in the repo, but never sent to t
 A speedup bought with points inside a Playground game. Its price climbs with each one bought that day and stops at a daily cap; the record of what was bought (`extrasBought`) counts as nothing once its date has passed (see ADR 0009).
 
 **Restart**
-Trading a Meadowmere or Creature Glade game's progress for a **Restart bonus**. Offered from 13 quests (halfway) or 11 residents. What was learned stays: Meadowmere's gift hints, Glade's discovered and tried preferences. Points are never touched.
+Trading a Meadowmere or Creature Glade game's progress for a **Restart bonus**. Offered from 13 quests or 11 residents. What was learned stays: Meadowmere's gift hints, Glade's discovered and tried preferences. Points are never touched.
 
 **Restart bonus**
 What a **Restart** adds to the **Points multiplier**, in whole percent: 4 per Meadowmere quest completed; 3, 5, 10, 15 or 25 per Glade resident by rarity.

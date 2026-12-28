@@ -7,6 +7,8 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getTodayDateString } from "@/lib/date";
+import { ANIMALS } from "@/lib/meadowmere/catalog";
 import {
   type MeadowmereContextType,
   useMeadowmere,
@@ -14,6 +16,7 @@ import {
 import { STEP_MS } from "@/lib/meadowmere/movement";
 import type { MeadowmereState } from "@/lib/meadowmere/schema";
 import {
+  playAnimalSound,
   playCatSound,
   playDoorSound,
   playNothingSound,
@@ -99,13 +102,13 @@ function setReducedMotion(reduce: boolean) {
 
 /**
  * Where on the map a tap at this tile lands. jsdom does no layout, so the map
- * is stood up at 640×480 — sixteen 40px tiles by twelve — and the returned
+ * is stood up at 880×480 — twenty-two 40px tiles by twelve — and the returned
  * point is handed to fireEvent.
  */
 function pointAt(x: number, y: number) {
   const track = stage().firstElementChild as HTMLElement;
   track.getBoundingClientRect = () =>
-    ({ left: 0, top: 0, width: 640, height: 480 }) as DOMRect;
+    ({ left: 0, top: 0, width: 880, height: 480 }) as DOMRect;
   return { clientX: x * 40 + 20, clientY: y * 40 + 20 };
 }
 
@@ -113,14 +116,14 @@ function pointAt(x: number, y: number) {
 const track = () => stage().firstElementChild as HTMLElement;
 
 /**
- * A 640px map in a 320px window — eight of the sixteen tiles on screen, which is
+ * An 880px map in a 400px window — ten of the twenty-two tiles on screen, which is
  * roughly a phone. jsdom does no layout, so the scroll box has to be stood up.
  */
 function narrowWindow() {
   const view = stage();
   for (const [prop, value] of [
-    ["scrollWidth", 640],
-    ["clientWidth", 320],
+    ["scrollWidth", 880],
+    ["clientWidth", 400],
   ] as const) {
     Object.defineProperty(view, prop, { configurable: true, value });
   }
@@ -164,7 +167,7 @@ describe("walking", () => {
     render(<ValeWorld />);
     stage().focus();
 
-    // From (2,2): down to (2,3), then right into Plot 1 at (3,3) — blocked, so
+    // From (4,2): down to (4,3), then right into Plot 1 at (5,3) — blocked, so
     // the farmer only turns to face it.
     await userEvent.keyboard("{ArrowDown}{ArrowRight}");
 
@@ -212,7 +215,7 @@ describe("walking", () => {
     const view = narrowWindow();
     view.focus();
 
-    // Eight of the sixteen tiles are on screen and the farmer starts at x=2, so
+    // Ten of the twenty-two tiles are on screen and the farmer starts at x=4, so
     // with a two-tile margin there are three tiles to walk before the view has
     // any reason to follow.
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
@@ -245,14 +248,14 @@ describe("tapping open ground", () => {
   /**
    * The whole point of this on a phone: there is no arrow key, so without it the
    * only way to move is to send the farmer at one of the features and every
-   * journey is a jump between them. (5,2) is bare path beside the seed stall, so
+   * journey is a jump between them. (7,2) is bare path beside the seed stall, so
    * arriving there leaves the farmer facing it — which is the proof they walked.
    */
   it("walks the farmer to a patch of grass nobody is standing on", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.click(track(), pointAt(7, 2));
 
     expect(prompt()).toHaveTextContent("Browse the seed stall");
   });
@@ -261,7 +264,7 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.click(track(), pointAt(7, 2));
     stage().focus();
     await userEvent.keyboard("e");
 
@@ -276,8 +279,8 @@ describe("tapping open ground", () => {
 
     // Down on the stall's tile, up three tiles west of it: a swipe across the
     // valley, not a request to walk to where the finger happened to stop.
-    fireEvent.pointerDown(track(), pointAt(8, 2));
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.pointerDown(track(), pointAt(14, 2));
+    fireEvent.click(track(), pointAt(7, 2));
 
     expect(prompt()).toHaveTextContent("Walk up to something to use it.");
   });
@@ -286,8 +289,8 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.pointerDown(track(), pointAt(5, 2));
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.pointerDown(track(), pointAt(7, 2));
+    fireEvent.click(track(), pointAt(7, 2));
 
     expect(prompt()).toHaveTextContent("Browse the seed stall");
   });
@@ -296,7 +299,7 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(0, 6));
+    fireEvent.click(track(), pointAt(1, 6));
 
     expect(prompt()).toHaveTextContent("Walk up to something to use it.");
   });
@@ -305,7 +308,7 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(2, 2));
+    fireEvent.click(track(), pointAt(4, 2));
 
     expect(prompt()).toHaveTextContent("Walk up to something to use it.");
   });
@@ -315,10 +318,10 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    // (2,3) is beside Plot 1, and the route east along row 2 passes over the
+    // (4,3) is beside Plot 1, and the route east along row 2 passes over the
     // tiles above three more plots. A prompt that read out what the farmer
     // happened to face would flicker through all of them.
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.click(track(), pointAt(7, 2));
     await settle(A_STEP);
 
     expect(prompt()).toHaveTextContent("Walk up to something to use it.");
@@ -330,7 +333,7 @@ describe("tapping open ground", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(5, 2));
+    fireEvent.click(track(), pointAt(7, 2));
     await playBackWalk(3);
 
     // Silent while crossing, and then the farmer is stood in front of the stall
@@ -509,7 +512,7 @@ describe("clicking a place on the map", () => {
     fireEvent.click(
       screen.getByRole("button", { name: /Forage The Hedgerow/ }),
     );
-    // (2,2) to (5,2), the tile below the hedgerow.
+    // (4,2) to (7,2), the tile below the hedgerow.
     await playBackWalk(3);
     stage().focus();
     await userEvent.keyboard("e");
@@ -557,7 +560,7 @@ describe("clicking a place on the map", () => {
     render(<ValeWorld />);
     stage().focus();
 
-    // Step to (2,3), which is beside Plot 1 — the route has no tiles in it.
+    // Step to (4,3), which is beside Plot 1 — the route has no tiles in it.
     await userEvent.keyboard("{ArrowDown}");
     fireEvent.click(
       screen.getByRole("button", {
@@ -741,11 +744,50 @@ describe("what the valley says back", () => {
     expect(prompt()?.textContent).not.toBe(first);
   });
 
+  it("collects from an animal, and floats what it gave off its tile", async () => {
+    const collect = vi.fn();
+    const state = farmState({ completedQuestIds: ["room-for-two"] });
+    mock({ state, collect });
+    const { rerender } = render(<ValeWorld />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Collect Egg from the hens" }),
+    );
+    expect(collect).toHaveBeenCalledWith("hens");
+
+    mock({
+      state,
+      collect,
+      notice: { kind: "collect", animalId: "hens", itemId: "egg", amount: 2 },
+    });
+    rerender(<ValeWorld />);
+    expect(liveRegion()).toHaveTextContent("Collected 2 × Egg from the hens.");
+    expect(screen.getByText("+2", { exact: false })).toHaveTextContent("🥚");
+  });
+
+  it("lets the farmer pet an animal that has nothing to give today", async () => {
+    mock({
+      state: farmState({
+        completedQuestIds: ["room-for-two"],
+        animalsCollected: { hens: getTodayDateString() },
+      }),
+    });
+    render(<ValeWorld />);
+    const hens = screen.getByRole("button", { name: "Pet the hens" });
+
+    await userEvent.click(hens);
+    expect(prompt()).toHaveTextContent(ANIMALS.hens.remarks[0]);
+    await userEvent.click(hens);
+    expect(prompt()).toHaveTextContent(ANIMALS.hens.remarks[1]);
+    expect(playAnimalSound).toHaveBeenCalledWith("hens");
+    expect(playCatSound).not.toHaveBeenCalled();
+  });
+
   it("answers for the river when the farmer is sent into it", () => {
     mock();
     render(<ValeWorld />);
 
-    // Open water, not (0,6): the riverbank site stands there and its own button
+    // Open water, not (1,6): the riverbank site stands there and its own button
     // has already said what it is.
     fireEvent.click(track(), pointAt(0, 3));
 
@@ -756,7 +798,7 @@ describe("what the valley says back", () => {
     mock();
     render(<ValeWorld />);
 
-    fireEvent.click(track(), pointAt(2, 1));
+    fireEvent.click(track(), pointAt(4, 1));
 
     expect(prompt()).toHaveTextContent("Home. But the day is out here.");
   });
@@ -781,9 +823,11 @@ describe("what the valley says back", () => {
     render(<ValeWorld />);
     stage().focus();
 
-    // Down to (2,3) then west, which turns the farmer to face the river without
+    // Down to (4,3) then west along the row, which turns the farmer to face the river without
     // moving them onto it. A keyboard player has to be able to find these too.
-    await userEvent.keyboard("{ArrowDown}{ArrowLeft}{ArrowLeft}e");
+    await userEvent.keyboard(
+      "{ArrowDown}{ArrowDown}{ArrowLeft}{ArrowLeft}{ArrowLeft}e",
+    );
 
     expect(prompt()).toHaveTextContent("The river runs quick");
   });
@@ -817,7 +861,7 @@ describe("what the valley says back", () => {
 
     // Plot 1 stands on grass, which has nothing to say — and the plot's own
     // button has already said what it is.
-    fireEvent.click(track(), pointAt(3, 3));
+    fireEvent.click(track(), pointAt(5, 3));
 
     expect(prompt()).toHaveTextContent("Walk up to something to use it.");
   });

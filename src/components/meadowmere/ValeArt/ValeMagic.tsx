@@ -14,32 +14,35 @@ import type { CSSProperties } from "react";
  */
 
 const BUTTERFLIES = [
-  { x: 112, y: 150, dx: 26, dy: 14, colour: "#f59ec4", dur: 17, delay: 0 },
-  { x: 244, y: 206, dx: -30, dy: 18, colour: "#c9a0e0", dur: 21, delay: -6 },
-  { x: 360, y: 112, dx: 24, dy: -16, colour: "#f6cf4a", dur: 19, delay: -3 },
-  { x: 398, y: 222, dx: -22, dy: -20, colour: "#8fc3f2", dur: 23, delay: -11 },
-  { x: 182, y: 272, dx: 28, dy: -12, colour: "#f59ec4", dur: 18, delay: -8 },
+  { x: 176, y: 150, dx: 26, dy: 14, colour: "#f59ec4", dur: 17, delay: 0 },
+  { x: 308, y: 206, dx: -30, dy: 18, colour: "#c9a0e0", dur: 21, delay: -6 },
+  { x: 552, y: 112, dx: 24, dy: -16, colour: "#f6cf4a", dur: 19, delay: -3 },
+  { x: 590, y: 222, dx: -22, dy: -20, colour: "#8fc3f2", dur: 23, delay: -11 },
+  { x: 246, y: 272, dx: 28, dy: -12, colour: "#f59ec4", dur: 18, delay: -8 },
+  { x: 356, y: 178, dx: 22, dy: 14, colour: "#f6cf4a", dur: 20, delay: -14 },
 ];
 
 const FIREFLIES = [
-  { x: 16, y: 334, delay: 0 },
-  { x: 30, y: 318, delay: -1.6 },
-  { x: 113, y: 140, delay: -0.8 },
-  { x: 436, y: 240, delay: -2.4 },
-  { x: 372, y: 330, delay: -1.2 },
-  { x: 232, y: 198, delay: -3.1 },
-  { x: 128, y: 36, delay: -2 },
-  { x: 320, y: 40, delay: -0.4 },
-  { x: 462, y: 268, delay: -2.8 },
-  { x: 80, y: 250, delay: -3.6 },
+  { x: 30, y: 334, delay: 0 },
+  { x: 57, y: 318, delay: -1.6 },
+  { x: 177, y: 140, delay: -0.8 },
+  { x: 628, y: 240, delay: -2.4 },
+  { x: 564, y: 330, delay: -1.2 },
+  { x: 296, y: 198, delay: -3.1 },
+  { x: 192, y: 36, delay: -2 },
+  { x: 512, y: 40, delay: -0.4 },
+  { x: 654, y: 268, delay: -2.8 },
+  { x: 144, y: 250, delay: -3.6 },
+  { x: 330, y: 246, delay: -1.9 },
+  { x: 420, y: 150, delay: -3.4 },
 ];
 
 const SPARKLES = [
-  { x: 10, y: 58, delay: 0 },
-  { x: 22, y: 126, delay: -1.4 },
-  { x: 12, y: 196, delay: -2.6 },
-  { x: 20, y: 262, delay: -0.7 },
-  { x: 14, y: 300, delay: -3.3 },
+  { x: 19, y: 58, delay: 0 },
+  { x: 42, y: 126, delay: -1.4 },
+  { x: 23, y: 196, delay: -2.6 },
+  { x: 38, y: 262, delay: -0.7 },
+  { x: 27, y: 300, delay: -3.3 },
 ];
 
 const SPARK = "M0 -4 L0.9 -0.9 L4 0 L0.9 0.9 L0 4 L-0.9 0.9 L-4 0 L-0.9 -0.9 Z";

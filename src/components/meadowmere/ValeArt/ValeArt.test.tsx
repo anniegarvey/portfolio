@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
+  ALL_ANIMAL_IDS,
   ALL_CROP_IDS,
   ALL_KEEPSAKE_IDS,
   ALL_NEIGHBOUR_IDS,
@@ -8,6 +9,7 @@ import {
   GROWTH_STAGES,
 } from "@/lib/meadowmere/catalog";
 import type { Facing } from "@/lib/meadowmere/movement";
+import { AnimalArt } from "./AnimalArt";
 import { FarmerSVG } from "./FarmerSVG";
 import {
   CottageArt,
@@ -72,12 +74,27 @@ describe("FarmerSVG", () => {
   });
 });
 
+describe("AnimalArt", () => {
+  it.each(
+    ALL_ANIMAL_IDS,
+  )("sets out what %s has only when it is ready", (id) => {
+    const { container: waiting } = renderSvg(
+      <AnimalArt animalId={id} ready={false} />,
+    );
+    expect(waiting.querySelector("[data-ready]")).toBeNull();
+    expect(waiting.querySelector("ellipse")).not.toBeNull();
+
+    const { container: ready } = renderSvg(<AnimalArt animalId={id} ready />);
+    expect(ready.querySelector("[data-ready]")).not.toBeNull();
+  });
+});
+
 describe("TerrainLayer", () => {
-  it("draws every tile of the 16 × 12 grid", () => {
+  it("draws every tile of the 22 × 12 grid", () => {
     const { container } = renderSvg(<TerrainLayer />);
     // One group per tile, as direct children of the layer's own group.
     const layer = container.querySelector("svg > g") as SVGGElement;
-    expect(layer.children.length).toBe(16 * 12);
+    expect(layer.children.length).toBe(22 * 12);
   });
 
   it("is hidden from assistive tech — the hotspots carry the meaning", () => {

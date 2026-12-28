@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ALL_KEEPSAKE_IDS, ALL_QUEST_IDS, MAX_PLOTS } from "./catalog";
+import {
+  ALL_ANIMAL_IDS,
+  ALL_KEEPSAKE_IDS,
+  ALL_QUEST_IDS,
+  MAX_PLOTS,
+} from "./catalog";
 import { makeMeadowmereState } from "./testFixtures";
 import {
   FARMER_START,
@@ -78,8 +83,8 @@ function reachableFrom(
 
 describe("valeMap", () => {
   describe("grid", () => {
-    it("is 16 tiles wide and 12 tall", () => {
-      expect(VALE_WIDTH).toBe(16);
+    it("is 22 tiles wide and 12 tall", () => {
+      expect(VALE_WIDTH).toBe(22);
       expect(VALE_HEIGHT).toBe(12);
     });
 
@@ -107,14 +112,15 @@ describe("valeMap", () => {
 
     it("runs the river down the west side", () => {
       expect(terrainAt(0, 6)).toBe("water");
+      expect(terrainAt(1, 6)).toBe("water");
     });
 
-    it("runs the lane down x=8", () => {
-      expect(terrainAt(8, 5)).toBe("path");
+    it("runs the lane down x=14", () => {
+      expect(terrainAt(14, 5)).toBe("path");
     });
 
     it("puts the farmhouse at the top left", () => {
-      expect(terrainAt(2, 1)).toBe("farmhouse");
+      expect(terrainAt(4, 1)).toBe("farmhouse");
     });
 
     it("reads out of bounds as hedge so callers need no bounds check", () => {
@@ -185,6 +191,22 @@ describe("valeMap", () => {
       expect(keepsakes).toHaveLength(ALL_KEEPSAKE_IDS.length);
     });
 
+    it("keeps the yard empty until a quest brings somebody to it", () => {
+      const fresh = makeMeadowmereState();
+      expect(valeFeatures(fresh).filter((f) => f.kind === "animal")).toEqual(
+        [],
+      );
+    });
+
+    it("stands every animal in the yard once every quest is done", () => {
+      const animals = valeFeatures(stateWithPlots(MAX_PLOTS)).filter(
+        (f) => f.kind === "animal",
+      );
+      expect(animals.map((f) => f.animalId).sort()).toEqual(
+        [...ALL_ANIMAL_IDS].sort(),
+      );
+    });
+
     it("stands exactly one seed stall", () => {
       expect(
         valeFeatures(stateWithPlots(6)).filter((f) => f.kind === "stall"),
@@ -223,41 +245,41 @@ describe("valeMap", () => {
   describe("featureAt", () => {
     it("finds the feature standing on a tile", () => {
       const state = stateWithPlots(6);
-      expect(featureAt(state, 3, 3)).toMatchObject({ kind: "plot", index: 0 });
+      expect(featureAt(state, 5, 3)).toMatchObject({ kind: "plot", index: 0 });
     });
 
     it("returns null for open ground", () => {
-      expect(featureAt(stateWithPlots(6), 8, 6)).toBeNull();
+      expect(featureAt(stateWithPlots(6), 14, 6)).toBeNull();
     });
 
     it("returns null on a bed the player doesn't own yet", () => {
-      expect(featureAt(stateWithPlots(6), 3, 9)).toBeNull();
+      expect(featureAt(stateWithPlots(6), 5, 9)).toBeNull();
     });
   });
 
   describe("isWalkable", () => {
     it("lets the farmer onto grass and path", () => {
-      expect(isWalkable(stateWithPlots(6), 8, 6)).toBe(true);
-      expect(isWalkable(stateWithPlots(6), 1, 1)).toBe(true);
+      expect(isWalkable(stateWithPlots(6), 14, 6)).toBe(true);
+      expect(isWalkable(stateWithPlots(6), 2, 1)).toBe(true);
     });
 
     it("stops the farmer at the hedge, the river and the farmhouse", () => {
       const state = stateWithPlots(6);
       expect(isWalkable(state, 0, 0)).toBe(false);
-      expect(isWalkable(state, 0, 6)).toBe(false);
-      expect(isWalkable(state, 2, 1)).toBe(false);
+      expect(isWalkable(state, 1, 5)).toBe(false);
+      expect(isWalkable(state, 4, 1)).toBe(false);
     });
 
     it("stops the farmer walking onto a feature", () => {
       const state = stateWithPlots(6);
-      expect(isWalkable(state, 3, 3)).toBe(false);
-      expect(isWalkable(state, 12, 2)).toBe(false);
-      expect(isWalkable(state, 6, 2)).toBe(false);
+      expect(isWalkable(state, 5, 3)).toBe(false);
+      expect(isWalkable(state, 18, 2)).toBe(false);
+      expect(isWalkable(state, 8, 2)).toBe(false);
     });
 
     it("opens a bed's tile back up only until the plot is placed", () => {
-      expect(isWalkable(stateWithPlots(6), 3, 9)).toBe(true);
-      expect(isWalkable(stateWithPlots(MAX_PLOTS), 3, 9)).toBe(false);
+      expect(isWalkable(stateWithPlots(6), 5, 9)).toBe(true);
+      expect(isWalkable(stateWithPlots(MAX_PLOTS), 5, 9)).toBe(false);
     });
 
     it("refuses tiles outside the grid", () => {
@@ -356,13 +378,13 @@ describe("valeMap", () => {
     it("answers for the scenery that stops the farmer", () => {
       expect(terrainRemark(0, 6)).toContain("river");
       expect(terrainRemark(0, 0)).toContain("hedge");
-      expect(terrainRemark(13, 1)).toContain("stones");
-      expect(terrainRemark(2, 1)).toContain("Home");
+      expect(terrainRemark(19, 1)).toContain("stones");
+      expect(terrainRemark(4, 1)).toContain("Home");
     });
 
     it("has nothing to say about ground the farmer can simply walk onto", () => {
-      expect(terrainRemark(8, 6)).toBeNull();
-      expect(terrainRemark(1, 1)).toBeNull();
+      expect(terrainRemark(14, 6)).toBeNull();
+      expect(terrainRemark(2, 1)).toBeNull();
     });
   });
 
@@ -379,6 +401,22 @@ describe("valeMap", () => {
             expect(seen.has(`${x},${y}`), `${x},${y} is cut off`).toBe(true);
           }
         }
+      }
+    });
+
+    // The yard is meant to be strolled through, not squeezed past.
+    it("leaves open ground all the way round every animal", () => {
+      const state = stateWithPlots(MAX_PLOTS);
+      const animals = valeFeatures(state).filter((f) => f.kind === "animal");
+      const ring = [-1, 0, 1]
+        .flatMap((dx) => [-1, 0, 1].map((dy) => [dx, dy]))
+        .filter(([dx, dy]) => dx !== 0 || dy !== 0);
+      expect(animals.length).toBeGreaterThan(0);
+      for (const { x, y } of animals) {
+        const blocked = ring.filter(
+          ([dx, dy]) => !isWalkable(state, x + dx, y + dy),
+        );
+        expect(blocked, `beside the animal at ${x},${y}`).toEqual([]);
       }
     });
 

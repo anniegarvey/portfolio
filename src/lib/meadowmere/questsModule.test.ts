@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALL_ANIMAL_IDS,
   ALL_CROP_IDS,
   ALL_KEEPSAKE_IDS,
   ALL_QUEST_IDS,
   ALL_SITE_IDS,
+  ANIMALS,
   CROPS,
   ITEMS,
   MAX_PLOTS,
@@ -365,6 +367,9 @@ describe("the quest chain", () => {
         ...ALL_SITE_IDS.filter((id) => sites.has(id)).flatMap(
           (id) => SITES[id].materials,
         ),
+        ...done.flatMap((q) =>
+          q.reward.animalId ? ANIMALS[q.reward.animalId].itemId : [],
+        ),
       ]);
       for (const itemId of Object.keys(quest.requirement.items ?? {})) {
         expect(
@@ -391,6 +396,13 @@ describe("the quest chain", () => {
       (id) => QUESTS[id].reward.keepsakeId ?? [],
     );
     expect([...given].sort()).toEqual([...ALL_KEEPSAKE_IDS].sort());
+  });
+
+  it("gives each animal exactly once", () => {
+    const given = ALL_QUEST_IDS.flatMap(
+      (id) => QUESTS[id].reward.animalId ?? [],
+    );
+    expect([...given].sort()).toEqual([...ALL_ANIMAL_IDS].sort());
   });
 
   it("hands over exactly enough land to fill the farm", () => {
@@ -447,9 +459,15 @@ describe("describeItemSource", () => {
     expect(describeItemSource("amber")).toBe("Forage it at Misty Fen.");
   });
 
+  it("names the animal that gives an item", () => {
+    expect(describeItemSource("egg")).toBe(
+      "Collect it from the hens in the yard.",
+    );
+  });
+
   it("knows where every item comes from", () => {
     for (const itemId of Object.keys(ITEMS) as (keyof typeof ITEMS)[]) {
-      expect(describeItemSource(itemId)).toMatch(/^(Grow|Forage) it/);
+      expect(describeItemSource(itemId)).toMatch(/^(Grow|Forage|Collect) it/);
     }
   });
 });
