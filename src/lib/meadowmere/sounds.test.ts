@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ALL_NEIGHBOUR_IDS } from "./catalog";
+import { ALL_ANIMAL_IDS, ALL_NEIGHBOUR_IDS } from "./catalog";
 
 /**
  * Just enough of the Web Audio API to see what a sound schedules: when each
@@ -178,6 +178,21 @@ describe("the farm's sounds", () => {
       JSON.stringify(DOOR_SOUNDS[id]),
     );
     expect(new Set(doors).size).toBe(ALL_NEIGHBOUR_IDS.length);
+  });
+
+  it("gives every animal a voice of its own, then chimes when it gives something", async () => {
+    const { voices } = stubAudio();
+    const sounds = await loadSounds();
+    const calls = ALL_ANIMAL_IDS.map((id) =>
+      JSON.stringify(sounds.ANIMAL_SOUNDS[id]),
+    );
+    expect(new Set(calls).size).toBe(ALL_ANIMAL_IDS.length);
+
+    sounds.playAnimalSound("goat");
+    const bleat = voices.length;
+    expect(bleat).toBeGreaterThan(0);
+    sounds.playCollectSound("goat");
+    expect(voices.length).toBeGreaterThan(bleat * 2);
   });
 
   it("rings a door, the stall and a purchase", async () => {

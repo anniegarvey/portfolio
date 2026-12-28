@@ -61,6 +61,7 @@ export function makeMeadowmereContext(
     waterPlot: vi.fn(),
     harvestPlot: vi.fn(),
     forage: vi.fn(),
+    collect: vi.fn(),
     giveGift: vi.fn(),
     claimQuest: vi.fn(),
     claimErrand: vi.fn(),

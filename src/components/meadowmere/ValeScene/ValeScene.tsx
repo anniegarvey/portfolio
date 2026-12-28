@@ -1,6 +1,7 @@
 "use client";
 
 import { keyframes, styled } from "next-yak";
+import { AnimalArt } from "@/components/meadowmere/ValeArt/AnimalArt";
 import { FarmerSVG } from "@/components/meadowmere/ValeArt/FarmerSVG";
 import {
   CatArt,
@@ -12,6 +13,7 @@ import {
 } from "@/components/meadowmere/ValeArt/FeatureArt";
 import { TerrainLayer } from "@/components/meadowmere/ValeArt/TerrainLayer";
 import { ValeMagic } from "@/components/meadowmere/ValeArt/ValeMagic";
+import { canCollect } from "@/lib/meadowmere/animalsModule";
 import { growthStageOf } from "@/lib/meadowmere/farmingModule";
 import { interactionFor } from "@/lib/meadowmere/interaction";
 import type { FarmerPose } from "@/lib/meadowmere/movement";
@@ -117,6 +119,13 @@ function FeatureBody({
       return <StallArt />;
     case "cat":
       return <CatArt />;
+    case "animal":
+      return (
+        <AnimalArt
+          animalId={feature.animalId}
+          ready={canCollect(state, feature.animalId, today)}
+        />
+      );
     case "keepsake":
       return <KeepsakeArt keepsakeId={feature.keepsakeId} />;
   }
@@ -288,17 +297,22 @@ export function ValeScene({
           announces every haul, and a note that rises and goes has nothing to
           add for anyone who isn't watching it. */}
       {/* Keyed on the tick for the same reason as the haul note: a second
-          go at the same tile throws a fresh burst. */}
+          go at the same tile throws a fresh burst. The two count separately,
+          so each says which it is: they are siblings, and share numbers. */}
       {touched !== null && (
         <ActionBurst
-          key={touched.tick}
+          key={`burst-${touched.tick}`}
           kind={touched.kind}
           style={tileCentre(touched.x, touched.y)}
         />
       )}
 
       {haul !== null && (
-        <HaulNote aria-hidden key={haul.tick} style={tileTop(haul.x, haul.y)}>
+        <HaulNote
+          aria-hidden
+          key={`haul-${haul.tick}`}
+          style={tileTop(haul.x, haul.y)}
+        >
           <span>{haul.glyph}</span> {haul.amount}
         </HaulNote>
       )}
@@ -311,8 +325,8 @@ export function ValeScene({
 const Stage = styled.div`
   position: relative;
   width: 100%;
-  /* The grid is 16 tiles by 12 — kept in step by valeMap.test.ts. */
-  aspect-ratio: 4 / 3;
+  /* The grid is 22 tiles by 12 — kept in step by valeMap.test.ts. */
+  aspect-ratio: 11 / 6;
 
   /* One palette for every shape in the scene, so the valley shifts to dusk in
      dark mode without a second set of drawings. */

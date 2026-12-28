@@ -1,7 +1,9 @@
 import {
+  ALL_ANIMAL_IDS,
   ALL_CROP_IDS,
   ALL_QUEST_IDS,
   ALL_SITE_IDS,
+  ANIMALS,
   CROPS,
   type FriendshipCondition,
   ITEMS,
@@ -16,6 +18,7 @@ import {
 import { addItems, addSeeds, hasItems, itemCount } from "./inventory";
 import { addFriendship, friendshipOf } from "./neighboursModule";
 import type {
+  AnimalId,
   ItemId,
   MeadowmereState,
   NeighbourId,
@@ -62,6 +65,16 @@ export function earnedKeepsakes(state: MeadowmereState): KeepsakeId[] {
   return ALL_QUEST_IDS.filter((id) => state.completedQuestIds.includes(id))
     .map((id) => QUESTS[id].reward.keepsakeId)
     .filter((id): id is KeepsakeId => id !== undefined);
+}
+
+/**
+ * Who lives in the yard, in the order their quests are listed. Read off the
+ * completed quests for the same reason keepsakes are.
+ */
+export function yardAnimals(state: MeadowmereState): AnimalId[] {
+  return ALL_QUEST_IDS.filter((id) => state.completedQuestIds.includes(id))
+    .map((id) => QUESTS[id].reward.animalId)
+    .filter((id): id is AnimalId => id !== undefined);
 }
 
 /** True when the quest's prerequisites are done and it should show on the board. */
@@ -124,14 +137,16 @@ export function questsOpenFirst(state: MeadowmereState): QuestConfig[] {
 
 /**
  * Where an item comes from, so a quest's shopping list can say how to fill it
- * without spending a forage trip to find out. Every item is either a crop's
- * produce or one site's material (the catalog test keeps it that way).
+ * without spending a forage trip to find out. Every item is a crop's produce,
+ * one site's material or one animal's gift (the catalog test keeps it that way).
  */
 export function describeItemSource(itemId: ItemId): string {
   const crop = ALL_CROP_IDS.find((id) => CROPS[id].produceId === itemId);
   if (crop) {
     return `Grow it: plant ${CROPS[crop].name} seeds from the seed stall.`;
   }
+  const animal = ALL_ANIMAL_IDS.find((id) => ANIMALS[id].itemId === itemId);
+  if (animal) return `Collect it from ${ANIMALS[animal].name} in the yard.`;
   const site = ALL_SITE_IDS.find((id) => SITES[id].materials.includes(itemId));
   return `Forage it at ${site ? SITES[site].name : "the wilds"}.`;
 }
@@ -160,6 +175,9 @@ export function describeReward(quest: QuestConfig): string {
     parts.push(
       `a ${KEEPSAKES[reward.keepsakeId].name.toLowerCase()} for the farm`,
     );
+  }
+  if (reward.animalId) {
+    parts.push(`${ANIMALS[reward.animalId].name} for your yard`);
   }
   if (reward.friendship) {
     parts.push(`+${reward.friendship} friendship`);

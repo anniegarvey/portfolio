@@ -1,4 +1,11 @@
-import type { CropId, ItemId, NeighbourId, QuestId, SiteId } from "./schema";
+import type {
+  AnimalId,
+  CropId,
+  ItemId,
+  NeighbourId,
+  QuestId,
+  SiteId,
+} from "./schema";
 
 // ─── Tuning ───────────────────────────────────────────────────────────────────
 
@@ -28,9 +35,9 @@ export const GROW_TONIC_COSTS = [25, 40, 60] as const;
 export const EXTRA_GIFT_COST = 25;
 
 /**
- * A restart is offered once half the quest chain is done, and adds this much
- * to the points multiplier, in percent, for every quest completed — so
- * finishing the chain first is worth a whole extra ×1 (ADR 0009).
+ * A restart is offered once a good part of the quest chain is done, and adds
+ * this much to the points multiplier, in percent, for every quest completed — so
+ * finishing the chain first is worth more than a whole extra ×1 (ADR 0009).
  */
 export const RESTART_MIN_QUESTS = 13;
 export const RESTART_BONUS_PER_QUEST = 4;
@@ -40,8 +47,8 @@ export const RESTART_BONUS_PER_QUEST = 4;
 export interface ItemConfig {
   id: ItemId;
   name: string;
-  /** Produce is harvested from a crop; materials are foraged in the wilds. */
-  kind: "produce" | "material";
+  /** Harvested from a crop, foraged in the wilds, or given by an animal. */
+  kind: "produce" | "material" | "animal";
   glyph: string;
 }
 
@@ -149,6 +156,14 @@ export const ITEMS: Record<ItemId, ItemConfig> = {
   },
   glowcap: { id: "glowcap", name: "Glowcap", kind: "material", glyph: "✨" },
   amber: { id: "amber", name: "Amber", kind: "material", glyph: "🔶" },
+  egg: { id: "egg", name: "Egg", kind: "animal", glyph: "🥚" },
+  "goat-milk": {
+    id: "goat-milk",
+    name: "Goat’s Milk",
+    kind: "animal",
+    glyph: "🥛",
+  },
+  wool: { id: "wool", name: "Wool", kind: "animal", glyph: "🧶" },
 };
 
 // ─── Crops ────────────────────────────────────────────────────────────────────
@@ -310,6 +325,69 @@ export const SITES: Record<SiteId, SiteConfig> = {
 
 export const ALL_SITE_IDS = Object.keys(SITES) as SiteId[];
 
+// ─── Animals ──────────────────────────────────────────────────────────────────
+
+/**
+ * Someone who lives in the yard. They are never hungry and never sulk: leave
+ * them a month and they have one gift waiting, the same as after a day.
+ */
+export interface AnimalConfig {
+  id: AnimalId;
+  /** With its article, to sit inside a sentence: "the goat". */
+  name: string;
+  itemId: ItemId;
+  /** How many of the item each collecting brings in. */
+  amount: number;
+  /** Calendar days after a collecting before there is more. */
+  daysBetween: number;
+  /** What they do about being petted, in turn. */
+  remarks: readonly string[];
+}
+
+export const ANIMALS: Record<AnimalId, AnimalConfig> = {
+  hens: {
+    id: "hens",
+    name: "the hens",
+    itemId: "egg",
+    amount: 2,
+    daysBetween: 1,
+    remarks: [
+      "The brown one leans in. The white one supervises.",
+      "Both hens inspect your boots for corn, thoroughly.",
+      "A long, low, contented croon from somewhere in the feathers.",
+      "One hen falls asleep standing up. High praise.",
+    ],
+  },
+  goat: {
+    id: "goat",
+    name: "the goat",
+    itemId: "goat-milk",
+    amount: 1,
+    daysBetween: 1,
+    remarks: [
+      "The goat offers you the flower, then eats it.",
+      "She leans on you with her whole weight and sighs.",
+      "Your sleeve is now slightly shorter than it was.",
+      "A delighted little sideways hop, for no reason at all.",
+    ],
+  },
+  sheep: {
+    id: "sheep",
+    name: "the sheep",
+    itemId: "wool",
+    amount: 2,
+    daysBetween: 3,
+    remarks: [
+      "Your hand disappears up to the wrist. It’s warm in there.",
+      "The sheep closes her eyes. So, briefly, do you.",
+      "She checks that the bow is still straight. It is.",
+      "A very small baa, just for you.",
+    ],
+  },
+};
+
+export const ALL_ANIMAL_IDS = Object.keys(ANIMALS) as AnimalId[];
+
 // ─── Neighbours ───────────────────────────────────────────────────────────────
 
 export interface NeighbourConfig {
@@ -342,6 +420,7 @@ export const NEIGHBOURS: Record<NeighbourId, NeighbourConfig> = {
       "chanterelle",
       "honeymelon",
       "wild-mint",
+      "egg",
     ],
   },
   bram: {
@@ -368,7 +447,7 @@ export const NEIGHBOURS: Record<NeighbourId, NeighbourConfig> = {
     blurb:
       "Keeps bees at the top of the lane and fires pots when the mood takes her.",
     glyph: "🧑‍🎨",
-    giftHint: "Anything for her bees or her wheel.",
+    giftHint: "Anything for her bees, her wheel or her loom.",
     likedItemIds: [
       "wild-honey",
       "cornflower-bloom",
@@ -376,6 +455,7 @@ export const NEIGHBOURS: Record<NeighbourId, NeighbourConfig> = {
       "reed",
       "sunflower-head",
       "glowcap",
+      "wool",
     ],
   },
   wren: {
@@ -392,6 +472,7 @@ export const NEIGHBOURS: Record<NeighbourId, NeighbourConfig> = {
       "elderflower",
       "walnut",
       "sunflower-head",
+      "goat-milk",
     ],
   },
 };
@@ -561,6 +642,8 @@ export interface QuestReward {
   extraPlots?: number;
   /** Something for the farm to keep, which stands in the Vale from then on. */
   keepsakeId?: KeepsakeId;
+  /** Someone who comes to live in the yard. */
+  animalId?: AnimalId;
   /** Friendship granted to the quest giver on completion. */
   friendship?: number;
 }
@@ -1016,6 +1099,56 @@ export const QUESTS: Record<QuestId, QuestConfig> = {
     reward: { keepsakeId: "maypole", seeds: { moonpetal: 3 } },
     thanks:
       '"Everyone’s here, and it’s all for you. Meadowmere wouldn’t be Meadowmere without your farm in it."',
+  },
+
+  // ─── The yard ────────────────────────────────────────────────────────────
+  "room-for-two": {
+    id: "room-for-two",
+    giverId: "bram",
+    title: "Room for Two",
+    description:
+      "Two of Bram’s hens keep laying in his boots. He’ll build them a house in your yard if you bring four reeds for the bedding and two oak resin to keep the rain out.",
+    unlock: { afterQuestIds: ["a-well-for-the-farm", "sweet-on-you"] },
+    requirement: { items: { reed: 4, "oak-resin": 2 } },
+    reward: { animalId: "hens", friendship: 4 },
+    thanks:
+      '"They walked in like they’d paid for it. Eggs every morning, if you ask nicely. And my boots are my own again."',
+  },
+  "a-proper-breakfast": {
+    id: "a-proper-breakfast",
+    giverId: "nessa",
+    title: "A Proper Breakfast",
+    description:
+      "Nessa says the inn has never once done breakfast properly. Four eggs and three sheaves of wheat would put that right.",
+    unlock: { afterQuestIds: ["room-for-two", "first-loaves"] },
+    requirement: { items: { egg: 4, "wheat-sheaf": 3 } },
+    reward: { animalId: "goat", friendship: 2 },
+    thanks:
+      '"Not a crumb left. My cousin has a goat who needs more room and more flowers, and I told her about your yard. She’s here already."',
+  },
+  "who-ate-the-washing": {
+    id: "who-ate-the-washing",
+    giverId: "wren",
+    title: "Who Ate the Washing?",
+    description:
+      "The goat did, and it was Bram’s. Wren will bake him a milk pudding to say sorry, if you bring three jugs of goat’s milk and a jar of wild honey.",
+    unlock: { afterQuestIds: ["a-proper-breakfast"] },
+    requirement: { items: { "goat-milk": 3, "wild-honey": 1 } },
+    reward: { animalId: "sheep", friendship: 5 },
+    thanks:
+      '"He had three helpings and forgave everyone. Then he went and found you a sheep. He says at least a sheep brings its own jumper."',
+  },
+  "a-blanket-for-everyone": {
+    id: "a-blanket-for-everyone",
+    giverId: "marigold",
+    title: "A Blanket for Everyone",
+    description:
+      "Marigold has dusted off her loom, and wants a blanket big enough for the whole village. Four tufts of wool, and three cornflowers for the blue.",
+    unlock: { afterQuestIds: ["who-ate-the-washing"] },
+    requirement: { items: { wool: 4, "cornflower-bloom": 3 } },
+    reward: { seeds: { cornflower: 3, strawberry: 3 }, friendship: 6 },
+    thanks:
+      '"It fits all of us, if nobody fidgets. The sheep had first go on it, naturally. It was hers to begin with."',
   },
 };
 

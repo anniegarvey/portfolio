@@ -16,6 +16,7 @@ import { ValeScene } from "@/components/meadowmere/ValeScene";
 import { QUERIES } from "@/lib/constants";
 import { getTodayDateString } from "@/lib/date";
 import {
+  ANIMALS,
   CROPS,
   ITEMS,
   NEIGHBOURS,
@@ -35,8 +36,9 @@ import {
   stepFarmer,
   tileInFront,
 } from "@/lib/meadowmere/movement";
-import type { CropId, NeighbourId } from "@/lib/meadowmere/schema";
+import type { AnimalId, CropId, NeighbourId } from "@/lib/meadowmere/schema";
 import {
+  playAnimalSound,
   playCatSound,
   playDoorSound,
   playNothingSound,
@@ -67,7 +69,7 @@ import { HOW_TO_PLAY_TEXT } from "./instructionsText";
 
 /**
  * How close to the edge of the visible map the farmer may get before the view
- * follows them. Below about 640px only part of the valley is on screen, and
+ * follows them. Below about 880px only part of the valley is on screen, and
  * without a margin the farmer stays pinned in the middle while the whole valley
  * is dragged sideways under them — which is what made walking on a phone read
  * as teleporting. Inside the margin the map holds still and the farmer is the
@@ -126,6 +128,8 @@ function describeNotice(notice: Notice): string {
       return `Harvested ${notice.amount} × ${CROPS[notice.cropId].name}.`;
     case "forage":
       return `Foraged ${notice.amount} × ${ITEMS[notice.itemId].name} at ${SITES[notice.siteId].name}.`;
+    case "collect":
+      return `Collected ${notice.amount} × ${ITEMS[notice.itemId].name} from ${ANIMALS[notice.animalId].name}.`;
     case "gift": {
       const name = NEIGHBOURS[notice.neighbourId].name;
       const tier = notice.newTierName ? ` Now ${notice.newTierName}.` : "";
@@ -157,7 +161,7 @@ export interface ValeWorldProps {
 export function ValeWorld({
   instructionsId: instructionsIdProp,
 }: ValeWorldProps = {}) {
-  const { state, notice, plantSeed, waterPlot, harvestPlot, forage } =
+  const { state, notice, plantSeed, waterPlot, harvestPlot, forage, collect } =
     useMeadowmere();
 
   const [pose, setPose] = useState<FarmerPose>({
@@ -190,12 +194,13 @@ export function ValeWorld({
    */
   const [aside, setAside] = useState<string | null>(null);
   /**
-   * How many times the cat has been petted, which is how it picks its reply. A
+   * How many times the cat and each animal have been petted, which is how they
+   * pick a reply. A
    * ref rather than state: two taps inside one React batch — a fast double-tap,
    * exactly what a cat invites — would both read the same rendered count and get
    * the same reply, which is the one thing the cycle is for.
    */
-  const pets = useRef(0);
+  const pets = useRef<Partial<Record<AnimalId | "cat", number>>>({});
   /**
    * A live region only fires when its text actually changes, so watering two
    * plots in a row would announce once. The tick gives each result its own
@@ -262,7 +267,7 @@ export function ValeWorld({
     );
   }, []);
 
-  // Below about 640px the map has to scroll sideways to keep its tiles big
+  // Below about 880px the map has to scroll sideways to keep its tiles big
   // enough to tap, so the view follows the farmer — but only once they reach
   // the margin, so most steps move the farmer rather than the valley. Only the
   // map's own scrollLeft is touched, and the map eases it (see Stage), so a walk
@@ -308,12 +313,18 @@ export function ValeWorld({
     if (notice !== null) announce(describeNotice(notice));
   }, [notice, announce]);
 
-  // The two loops that pay out in goods rise off the tile they came from.
+  // The loops that pay out in goods rise off the tile they came from.
   // Gifts and quests are settled inside a dialog, with the map behind it.
   useEffect(() => {
     const spot = haulSpot.current;
     if (notice === null || spot === null) return;
-    if (notice.kind !== "harvest" && notice.kind !== "forage") return;
+    if (
+      notice.kind !== "harvest" &&
+      notice.kind !== "forage" &&
+      notice.kind !== "collect"
+    ) {
+      return;
+    }
     // Spent. The notice is shared state that a gift or a quest also passes
     // through, so a tile left lying here would eventually pair itself with
     // somebody else's result.
@@ -367,6 +378,11 @@ export function ValeWorld({
           forage(action.siteId);
           touch(at, "forage");
           break;
+        case "collect":
+          haulSpot.current = { x: at.x, y: at.y };
+          collect(action.animalId);
+          touch(at, "collect");
+          break;
         case "visit":
           playDoorSound(action.neighbourId);
           setVisiting(action.neighbourId);
@@ -377,20 +393,24 @@ export function ValeWorld({
           break;
         case "pet": {
           // Only the prompt, which is a status region and so speaks as well as
-          // shows. Every purr differs from the last, so it always changes and
+          // shows. Every reply differs from the last, so it always changes and
           // always announces — nothing to fall back to the live region for.
-          const purr = PURRS[pets.current % PURRS.length];
-          playCatSound(pets.current);
-          pets.current += 1;
-          setAside(purr);
-          // The cat is the one thing in the valley that answers for its own
-          // sake, so it had better be seen to.
+          const { animalId } = action;
+          const who = animalId ?? "cat";
+          const replies = animalId ? ANIMALS[animalId].remarks : PURRS;
+          const count = pets.current[who] ?? 0;
+          if (animalId) playAnimalSound(animalId);
+          else playCatSound(count);
+          pets.current[who] = count + 1;
+          setAside(replies[count % replies.length]);
+          // Petting is the one thing in the valley done for its own sake, so
+          // it had better be seen to.
           touch(at, "pet");
           break;
         }
       }
     },
-    [plantSeed, waterPlot, harvestPlot, forage, announce, touch],
+    [plantSeed, waterPlot, harvestPlot, forage, collect, announce, touch],
   );
 
   /**
@@ -782,12 +802,12 @@ const EastEdge = styled(Edge)`
 `;
 
 /**
- * A floor under the map's width: 16 tiles at 40px. Narrower than this and a
+ * A floor under the map's width: 22 tiles at 40px. Narrower than this and a
  * tile — which is also its button — drops below the 24px minimum tap target,
  * so on a phone the map scrolls sideways rather than shrinking.
  */
 const Track = styled.div`
-  min-width: 640px;
+  min-width: 880px;
 `;
 
 const VisuallyHiddenInstructions = styled.p`
@@ -804,7 +824,7 @@ const VisuallyHiddenInstructions = styled.p`
 
 /**
  * Holds the prompt over the map, inside its border, without taking any height
- * from it. Absolute rather than in flow so the map keeps its 4:3 shape, and
+ * from it. Absolute rather than in flow so the map keeps its shape, and
  * full height so the sticky prompt inside has the whole map to travel over.
  */
 const PromptLayer = styled.div`

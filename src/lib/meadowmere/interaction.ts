@@ -1,9 +1,16 @@
-import { CROPS, ITEMS, KEEPSAKES, NEIGHBOURS, SITES } from "./catalog";
+import { daysUntilReady } from "./animalsModule";
+import { ANIMALS, CROPS, ITEMS, KEEPSAKES, NEIGHBOURS, SITES } from "./catalog";
 import { canPlant, canWater, daysUntilRipe, isRipe } from "./farmingModule";
 import { canForage, foragesLeft } from "./foragingModule";
 import { seedCount } from "./inventory";
 import { siteUnlockGiver } from "./questsModule";
-import type { CropId, MeadowmereState, NeighbourId, SiteId } from "./schema";
+import type {
+  AnimalId,
+  CropId,
+  MeadowmereState,
+  NeighbourId,
+  SiteId,
+} from "./schema";
 import type { Feature } from "./valeMap";
 
 /**
@@ -17,7 +24,8 @@ export type InteractionAction =
   | { type: "forage"; siteId: SiteId }
   | { type: "visit"; neighbourId: NeighbourId }
   | { type: "shop" }
-  | { type: "pet" };
+  | { type: "collect"; animalId: AnimalId }
+  | { type: "pet"; animalId?: AnimalId };
 
 export interface Interaction {
   /**
@@ -140,6 +148,31 @@ function siteInteraction(state: MeadowmereState, siteId: SiteId): Interaction {
 }
 
 /**
+ * Something to collect when there is, and somebody to pet when there isn't: an
+ * animal is never a thing the farmer can only look at.
+ */
+function animalInteraction(
+  state: MeadowmereState,
+  animalId: AnimalId,
+  today: string,
+): Interaction {
+  const { name, itemId } = ANIMALS[animalId];
+  const days = daysUntilReady(state, animalId, today);
+  if (days === 0) {
+    return {
+      action: { type: "collect", animalId },
+      label: `Collect ${ITEMS[itemId].name} from ${name}`,
+      detail: "Good for gifts and quests.",
+    };
+  }
+  return {
+    action: { type: "pet", animalId },
+    label: `Pet ${name}`,
+    detail: `More to collect ${days === 1 ? "tomorrow" : `in ${days} days`}.`,
+  };
+}
+
+/**
  * The interaction available on a feature right now. Pure, so the world can ask
  * the same question for the tile the farmer faces and for every feature's
  * button without the two ever disagreeing.
@@ -164,6 +197,8 @@ export function interactionFor(
       return { action: { type: "shop" }, label: "Browse the seed stall" };
     case "cat":
       return { action: { type: "pet" }, label: "Pet the cat" };
+    case "animal":
+      return animalInteraction(state, feature.animalId, today);
     case "keepsake": {
       // Nothing to do with a keepsake but look at it, which is the point: it is
       // there to show how far the farm has come.

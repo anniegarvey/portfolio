@@ -34,7 +34,7 @@ async function tapTile(page: Page, x: number, y: number) {
     (el, tile) => {
       const box = (el.firstElementChild as HTMLElement).getBoundingClientRect();
       return {
-        x: box.left + ((tile.x + 0.5) * box.width) / 16,
+        x: box.left + ((tile.x + 0.5) * box.width) / 22,
         y: box.top + ((tile.y + 0.5) * box.height) / 12,
       };
     },
@@ -47,13 +47,13 @@ test.describe("Meadowmere on a phone", () => {
   /**
    * The headline of walking on a phone. Only the nineteen features carried a
    * button, so every journey was a jump from one feature to the next and there
-   * was no way to simply stroll. (5,2) is bare path beside the seed stall, so
+   * was no way to simply stroll. (7,2) is bare path beside the seed stall, so
    * arriving there leaves the farmer facing it — which is the proof they walked.
    */
   test("walks to a patch of open ground the player taps", async ({ page }) => {
     await goToMeadowmereWithSeed(page);
 
-    await tapTile(page, 5, 2);
+    await tapTile(page, 7, 2);
 
     await expect(gameStatus(page)).toContainText("Browse the seed stall");
     await expect(gameStatus(page)).toBeInViewport();
@@ -129,7 +129,7 @@ test.describe("Meadowmere on a phone", () => {
     await goToMeadowmereWithSeed(page);
 
     const nessa = page.getByRole("button", { name: "Call on Nessa" });
-    // Her cottage stands at x=12 of 16 — off the side of the screen to start.
+    // Her cottage stands at x=18 of 22 — off the side of the screen to start.
     await expect(nessa).not.toBeInViewport();
 
     await page.getByRole("application", { name: map }).evaluate((el) => {

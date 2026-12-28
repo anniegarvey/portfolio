@@ -240,7 +240,7 @@ describe("ValeScene", () => {
 
     // Centred on the tile it rose from: half a tile east of its left edge, and
     // level with its top. The note is wider than the 40px tile it belongs to.
-    expect(note).toHaveStyle({ left: `${(4.5 / 16) * 100}%` });
+    expect(note).toHaveStyle({ left: `${(4.5 / 22) * 100}%` });
     expect(note).toHaveStyle({ top: `${(6 / 12) * 100}%` });
     expect(note).toHaveTextContent("🍓");
     // The world announces the haul; a second voice would say it twice.

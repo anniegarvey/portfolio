@@ -11,6 +11,7 @@ import { getTodayDateString } from "@/lib/date";
 import { type GameSave, useGameSave } from "@/lib/gameSave/useGameSave";
 import { usePoints } from "@/lib/points/context";
 import { recordRestart } from "@/lib/points/prestige";
+import { collectFromAnimal } from "./animalsModule";
 import { CROPS, EXTRA_GIFT_COST } from "./catalog";
 import { claimErrand, todaysErrand } from "./errandsModule";
 import {
@@ -32,6 +33,7 @@ import {
   restartedState,
 } from "./restartModule";
 import type {
+  AnimalId,
   CropId,
   ItemId,
   MeadowmereState,
@@ -41,6 +43,7 @@ import type {
 } from "./schema";
 import {
   playBuySound,
+  playCollectSound,
   playErrandSound,
   playForageSound,
   playGiftSound,
@@ -61,6 +64,7 @@ import {
 export type Notice =
   | { kind: "harvest"; cropId: CropId; amount: number }
   | { kind: "forage"; siteId: SiteId; itemId: ItemId; amount: number }
+  | { kind: "collect"; animalId: AnimalId; itemId: ItemId; amount: number }
   | {
       kind: "gift";
       neighbourId: NeighbourId;
@@ -91,6 +95,8 @@ export interface MeadowmereContextType {
   waterPlot: (plotId: string) => void;
   harvestPlot: (plotId: string) => void;
   forage: (siteId: SiteId) => void;
+  /** Takes what an animal in the yard has to give. */
+  collect: (animalId: AnimalId) => void;
   giveGift: (neighbourId: NeighbourId, itemId: ItemId) => void;
   claimQuest: (questId: QuestId) => void;
   /** Hands in today's errand, if it is ready. */
@@ -214,6 +220,22 @@ export function MeadowmereProvider({ children }: { children: ReactNode }) {
     [state, setState],
   );
 
+  const handleCollect = useCallback(
+    (animalId: AnimalId) => {
+      const result = collectFromAnimal(state, animalId, getTodayDateString());
+      if (result === null) return;
+      setNotice({
+        kind: "collect",
+        animalId: result.animalId,
+        itemId: result.itemId,
+        amount: result.amount,
+      });
+      setState(() => result.state);
+      playCollectSound(animalId);
+    },
+    [state, setState],
+  );
+
   const handleGiveGift = useCallback(
     (neighbourId: NeighbourId, itemId: ItemId) => {
       const result = giveGift(state, neighbourId, itemId, getTodayDateString());
@@ -286,6 +308,7 @@ export function MeadowmereProvider({ children }: { children: ReactNode }) {
         waterPlot: handleWaterPlot,
         harvestPlot: handleHarvestPlot,
         forage: handleForage,
+        collect: handleCollect,
         giveGift: handleGiveGift,
         claimQuest: handleClaimQuest,
         claimErrand: handleClaimErrand,

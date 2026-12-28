@@ -12,7 +12,7 @@ This replaces ADR 0007's "the seed stall is the only thing points are spent on".
 
 A **Restart** resets a game's progress in exchange for a **Restart bonus** added to one shared **Points multiplier**, which scales every Energy Planner award. The multiplier is shared rather than per game because points are one wallet: a Meadowmere-only multiplier on planner awards can't be attributed to Meadowmere once the points land. Annie chose this over per-game price discounts. A restart in either game therefore speeds up Bonsai too.
 
-The bonus grows with how far the game got, so staying longer is always worth something: 4% per Meadowmere quest completed (the full chain is +1.0) and, in Glade, 3/5/10/15/25% per resident by rarity, so the long tames count most. A restart is offered from halfway (13 quests, 11 residents).
+The bonus grows with how far the game got, so staying longer is always worth something: 4% per Meadowmere quest completed (the full chain is a little over +1.0) and, in Glade, 3/5/10/15/25% per resident by rarity, so the long tames count most. A restart is offered from halfway (13 quests, 11 residents).
 
 What resets is the game's progress. What the player has learned stays, so a second run is quicker without being a different game: Meadowmere keeps every neighbour's gift hints, Glade keeps every discovered and tried preference. Points are never touched.
 

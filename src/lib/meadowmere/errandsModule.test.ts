@@ -54,6 +54,13 @@ describe("obtainableItems", () => {
     );
     expect(obtainableItems(state)).not.toContain("river-clay");
   });
+
+  it("offers what an animal gives once it lives in the yard", () => {
+    expect(obtainableItems(open())).not.toContain("egg");
+    expect(
+      obtainableItems(open({ completedQuestIds: ["room-for-two"] })),
+    ).toContain("egg");
+  });
 });
 
 describe("todaysErrand", () => {

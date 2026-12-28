@@ -1,6 +1,6 @@
 import { ALL_NEIGHBOUR_IDS, type KeepsakeId, MAX_PLOTS } from "./catalog";
-import { earnedKeepsakes } from "./questsModule";
-import type { MeadowmereState, NeighbourId, SiteId } from "./schema";
+import { earnedKeepsakes, yardAnimals } from "./questsModule";
+import type { AnimalId, MeadowmereState, NeighbourId, SiteId } from "./schema";
 
 /**
  * The Vale: the single walkable map every Meadowmere loop happens on. A grid
@@ -40,22 +40,23 @@ const WALKABLE_TERRAIN: ReadonlySet<TerrainId> = new Set<TerrainId>([
 
 /**
  * The map, one character per tile. The hedge boundary keeps the farmer in, the
- * river runs down the west side, and the lane at x=8 runs the height of the
- * valley with a spur to each cottage door and one west to the seed stall.
+ * river runs down the west side with an open bank beside it, and the lane at
+ * x=14 runs the height of the valley with a spur to each cottage door and one
+ * west to the seed stall. West to east: river, bank, beds, yard, lane, village.
  */
 const TERRAIN_ROWS = [
-  "TTTTTTTTTTTTTTTT",
-  "~.H.....,....#.T",
-  "~.....,,,,,,...T",
-  "~.......,......T",
-  "~..*....,..*...T",
-  "~.......,,,,...T",
-  "~.......,......T",
-  "~.*.....,....*.T",
-  "~.......,,,,.*.T",
-  "~.......,......T",
-  "~.*.....,,.*...T",
-  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "~~..H.........,....#.T",
+  "~~......,,,,,,,,,,...T",
+  "~~...........*,......T",
+  "~~*..*........,..*...T",
+  "~~............,,,,...T",
+  "~~............,......T",
+  "~~..*.........,....*.T",
+  "~~..........*.,,,,.*.T",
+  "~~*...........,......T",
+  "~~..*.........,,.*...T",
+  "TTTTTTTTTTTTTTTTTTTTTT",
 ] as const;
 
 export const VALE_WIDTH = TERRAIN_ROWS[0].length;
@@ -91,6 +92,7 @@ export type Feature =
   | { kind: "cottage"; x: number; y: number; neighbourId: NeighbourId }
   | { kind: "stall"; x: number; y: number }
   | { kind: "cat"; x: number; y: number }
+  | { kind: "animal"; x: number; y: number; animalId: AnimalId }
   | { kind: "keepsake"; x: number; y: number; keepsakeId: KeepsakeId };
 
 /**
@@ -101,22 +103,22 @@ export type Feature =
  * save's existing plots keep the tiles they were planted on.
  */
 const PLOT_TILES: readonly Tile[] = [
-  { x: 3, y: 3 },
-  { x: 4, y: 3 },
   { x: 5, y: 3 },
-  { x: 3, y: 5 },
-  { x: 4, y: 5 },
-  { x: 5, y: 5 },
-  { x: 3, y: 7 },
-  { x: 4, y: 7 },
-  { x: 5, y: 7 },
-  { x: 3, y: 9 },
-  { x: 4, y: 9 },
-  { x: 5, y: 9 },
   { x: 6, y: 3 },
+  { x: 7, y: 3 },
+  { x: 5, y: 5 },
   { x: 6, y: 5 },
+  { x: 7, y: 5 },
+  { x: 5, y: 7 },
   { x: 6, y: 7 },
+  { x: 7, y: 7 },
+  { x: 5, y: 9 },
   { x: 6, y: 9 },
+  { x: 7, y: 9 },
+  { x: 8, y: 3 },
+  { x: 8, y: 5 },
+  { x: 8, y: 7 },
+  { x: 8, y: 9 },
 ];
 
 /**
@@ -126,44 +128,54 @@ const PLOT_TILES: readonly Tile[] = [
  * roof rises half a tile and would hide it.
  */
 const SITE_TILES: Record<SiteId, Tile> = {
-  hedgerow: { x: 5, y: 1 },
-  stonewood: { x: 14, y: 1 },
-  riverbank: { x: 0, y: 6 },
-  orchard: { x: 10, y: 1 },
-  fen: { x: 0, y: 10 },
+  hedgerow: { x: 7, y: 1 },
+  stonewood: { x: 20, y: 1 },
+  riverbank: { x: 1, y: 6 },
+  orchard: { x: 16, y: 1 },
+  fen: { x: 1, y: 10 },
 };
 
 const COTTAGE_TILES: Record<NeighbourId, Tile> = {
-  nessa: { x: 12, y: 2 },
-  bram: { x: 12, y: 5 },
-  marigold: { x: 12, y: 8 },
-  wren: { x: 10, y: 10 },
+  nessa: { x: 18, y: 2 },
+  bram: { x: 18, y: 5 },
+  marigold: { x: 18, y: 8 },
+  wren: { x: 16, y: 10 },
 };
 
 /**
  * Where each keepsake stands once it has been given. The farm's own things sit
- * on the west side around the beds; the ones that belong to the village sit
+ * around the beds; the ones that belong to the village sit
  * among the cottages. None of them is on the lane, the walkways between the
  * beds, or the tile above a cottage, so however many are standing the farmer can
  * still get round to everything.
  */
 const KEEPSAKE_TILES: Record<KeepsakeId, Tile> = {
-  scarecrow: { x: 2, y: 6 },
-  well: { x: 1, y: 3 },
-  bench: { x: 3, y: 1 },
-  "herb-box": { x: 1, y: 8 },
-  windmill: { x: 2, y: 10 },
-  "picnic-table": { x: 13, y: 3 },
-  "rose-arch": { x: 13, y: 6 },
-  lanterns: { x: 9, y: 4 },
-  birdbath: { x: 11, y: 4 },
-  maypole: { x: 10, y: 7 },
-  bunting: { x: 14, y: 5 },
-  beehive: { x: 13, y: 9 },
-  urns: { x: 13, y: 10 },
+  scarecrow: { x: 4, y: 6 },
+  well: { x: 3, y: 3 },
+  bench: { x: 5, y: 1 },
+  "herb-box": { x: 3, y: 8 },
+  windmill: { x: 4, y: 10 },
+  "picnic-table": { x: 19, y: 3 },
+  "rose-arch": { x: 19, y: 6 },
+  lanterns: { x: 15, y: 4 },
+  birdbath: { x: 17, y: 4 },
+  maypole: { x: 16, y: 7 },
+  bunting: { x: 20, y: 5 },
+  beehive: { x: 19, y: 9 },
+  urns: { x: 19, y: 10 },
 };
 
-const STALL_TILE: Tile = { x: 6, y: 2 };
+/**
+ * The yard: the grass between the beds and the lane. Each animal has open
+ * ground on all four sides, so the farmer can always stroll right round.
+ */
+const ANIMAL_TILES: Record<AnimalId, Tile> = {
+  hens: { x: 11, y: 4 },
+  goat: { x: 12, y: 6 },
+  sheep: { x: 11, y: 9 },
+};
+
+const STALL_TILE: Tile = { x: 8, y: 2 };
 
 /**
  * Where the cat might settle. Every one of these is hedge or rock — ground the
@@ -172,13 +184,13 @@ const STALL_TILE: Tile = { x: 6, y: 2 };
  * on walls; this one has the run of them.
  */
 const CAT_PERCHES: readonly Tile[] = [
-  { x: 7, y: 0 },
-  { x: 11, y: 0 },
-  { x: 13, y: 1 },
-  { x: 15, y: 3 },
-  { x: 15, y: 8 },
-  { x: 3, y: 11 },
-  { x: 12, y: 11 },
+  { x: 9, y: 0 },
+  { x: 17, y: 0 },
+  { x: 19, y: 1 },
+  { x: 21, y: 3 },
+  { x: 21, y: 8 },
+  { x: 5, y: 11 },
+  { x: 18, y: 11 },
 ];
 
 /**
@@ -196,7 +208,7 @@ function catPerch(dateStamp: string): Tile {
 }
 
 /** Where the farmer starts: on the grass just outside the farmhouse door. */
-export const FARMER_START: Tile = { x: 2, y: 2 };
+export const FARMER_START: Tile = { x: 4, y: 2 };
 
 /**
  * Every feature currently standing in the Vale. Only plots the player actually
@@ -228,11 +240,17 @@ export function valeFeatures(state: MeadowmereState): Feature[] {
     keepsakeId,
     ...KEEPSAKE_TILES[keepsakeId],
   }));
+  const animals: Feature[] = yardAnimals(state).map((animalId) => ({
+    kind: "animal",
+    animalId,
+    ...ANIMAL_TILES[animalId],
+  }));
   return [
     ...plots,
     ...sites,
     ...cottages,
     ...keepsakes,
+    ...animals,
     ...cat,
     { kind: "stall", ...STALL_TILE },
   ];
