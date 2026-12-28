@@ -1,6 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   ComparedGroup,
   ComparedTrait,
@@ -93,6 +93,7 @@ describe("CompareView", () => {
       },
     );
   });
+  afterEach(() => vi.unstubAllGlobals());
 
   it("puts traits in a column for each neurotype and one for both", () => {
     setup();
@@ -131,6 +132,30 @@ describe("CompareView", () => {
       ["false", "M400 20 C550 20 550 120 400 120"],
     ]);
     expect(card("Humming")).toHaveAttribute("data-related", "true");
+  });
+
+  it("redraws the lines when the map changes size", async () => {
+    let resize = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          resize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const { user, lines } = setup();
+    await user.click(card("Humming"));
+    expect(lines()).toEqual([]);
+
+    await user.click(card("Stimming"));
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 0, 0),
+    );
+    act(() => resize());
+    expect(lines()[0].getAttribute("d")).toBe("M0 0 C0 0 0 0 0 0");
   });
 
   it("closes from the button, Escape or the card, giving focus back", async () => {
