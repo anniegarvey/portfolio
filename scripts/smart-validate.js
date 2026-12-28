@@ -14,7 +14,8 @@
 //     "src/components/Shared/**": ["e2e/my-feature", "e2e/other-feature"]
 //
 // "skip": files that need no validation at all — assets, docs, design files,
-//   tooling scripts. Changes to these are silently ignored.
+//   tooling scripts. Changes to these are silently ignored, except in
+//   data/, where Markdown is page content (the trait map).
 //
 // "full": global config (package.json, tsconfig, ...) that can affect any
 //   test. Changing one runs the whole suite.
@@ -200,8 +201,9 @@ const unmapped = [];
 let needsFullSuite = false;
 
 for (const file of staged) {
-  // Files that never need validation (assets, docs, design files)
-  if (matchesAny(file, map.skip)) continue;
+  // Files that never need validation (assets, docs, design files).
+  // Markdown in data/ is page content, not docs, so it isn't skipped.
+  if (matchesAny(file, map.skip) && !file.startsWith("data/")) continue;
 
   if (isUnitTest(file)) {
     // Changed unit test → run it directly, no e2e needed

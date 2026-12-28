@@ -10,6 +10,21 @@
   url: https://add.org/adhd-impulse-control/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: adda-rejection-2026
+  citation: "ADDA 2026: rejection sensitivity and RSD"
+  url: https://add.org/rejection-sensitivity/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: ansah-2020
+  citation: "Tonie Ansah 2020: self-stimulating behaviours and ADHD (HealthyPlace)"
+  url: https://www.healthyplace.com/blogs/livingwithadultadhd/2020/7/what-to-know-about-self-stimulating-behaviors-and-adhd
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: arefaine-2023
+  citation: "Eden Arefaine 2023: monotropism (Embrace Autism)"
+  url: https://embrace-autism.com/monotropism/
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: ashinoff-2019
   citation: "Ashinoff and Abu-Akel 2019: hyperfocus, the forgotten frontier of attention"
   url: https://pure-oai.bham.ac.uk/ws/files/81055948/Ashinoff_Abu_Akel_2019_Hyperfocus_the_forgotten_frontier_of_attention_Psychological_Research.pdf
@@ -73,9 +88,25 @@
   citation: "CDC: autism diagnosis (DSM criteria overview)"
   url: https://www.cdc.gov/autism/hcp/diagnosis/index.html
   type: clinical-guidance
+  date_checked: 2026-12-28
 - id: chadd-2021
   citation: "Alison Pritchard 2021: the attention \"deficit\" myth (CHADD)"
   url: https://chadd.org/attention-article/the-attention-deficit-myth/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: chadd-stimming-2022
+  citation: "CHADD 2022: stimming and fidgeting helps some people with ADHD to pay attention"
+  url: https://chadd.org/adhd-weekly/stimming-and-fidgeting-helps-some-people-with-adhd-to-pay-attention/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: charlton-2021
+  citation: "Charlton et al. 2021: stimming and social acceptance (Goldsmiths' summary of the study)"
+  url: https://www.gold.ac.uk/news/stimming-and-social-acceptance/
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: cleveland-rsd-2022
+  citation: "Cleveland Clinic 2022: rejection sensitive dysphoria"
+  url: https://my.clevelandclinic.org/health/diseases/24099-rejection-sensitive-dysphoria-rsd
   type: clinical-guidance
   date_checked: 2026-12-28
 - id: conners-2014
@@ -96,6 +127,11 @@
   url: https://journals.sagepub.com/doi/pdf/10.1177/27546330241237883
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: edel-2010
+  citation: "Edel et al. 2010: alexithymia, emotion processing and social anxiety in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3351908
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: edelstein-2013
   citation: "Edelstein et al. 2013: misophonia, physiological investigations and case descriptions"
   url: https://www.frontiersin.org/articles/10.3389/fnhum.2013.00296/pdf
@@ -132,6 +168,11 @@
 - id: grove-2018
   citation: Grove et al. 2018, special interests and wellbeing in autistic adults
   type: peer-reviewed
+- id: guy-evans-2025
+  citation: "Olivia Guy-Evans 2025: ADHD and alexithymia (Simply Psychology)"
+  url: https://www.simplypsychology.org/alexithymia-and-adhd.html
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: haire-2024
   citation: "Haire et al. 2024: methods of studying pathological demand avoidance in children and adolescents"
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
@@ -182,8 +223,10 @@
   type: peer-reviewed
   date_checked: 2026-12-27
 - id: kapp-2019
-  citation: Kapp et al. 2019, autistic adults' views on stimming
+  citation: "Kapp et al. 2019: autistic adults' views and experiences of stimming"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747
   type: peer-reviewed
+  date_checked: 2026-12-28
 - id: kasper-2012
   citation: Kasper et al. 2012, working memory in ADHD, a meta-analysis
   type: peer-reviewed
@@ -199,8 +242,14 @@
   date_checked: 2026-12-27
 - id: kinnaird-2019
   citation: "Kinnaird et al. 2019: alexithymia in autism, a meta-analysis"
-  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6331035/
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6331035
   type: peer-reviewed
+  date_checked: 2026-12-28
+- id: kiraz-2021
+  citation: "Kiraz, Sertçelik and Erdoğan Taycan 2021: alexithymia and impulsiveness in adult ADHD"
+  url: https://www.turkpsikiyatri.com/PDF/C32S2/en/4TPD_20028_KIRAZ_in%20adult%20attention_P.pdf
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: klein-2025
   citation: "Klein et al. 2025: interoception in autism, a meta-analysis"
   url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12406136/
@@ -224,6 +273,11 @@
   citation: "Marx et al.: meta-analysis of perceptual timing in ADHD"
   url: https://eprints.soton.ac.uk/456003
   type: peer-reviewed
+- id: maurand-2021
+  citation: "Taylor Maurand 2021: RSD has blessed me with an immense capacity for feeling (ADDitude)"
+  url: https://www.additudemag.com/adhd-rejection-sensitive-dysphoria-grateful/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: mazefsky-2013
   citation: Mazefsky et al. 2013, emotion regulation in autism
   type: peer-reviewed
@@ -239,6 +293,11 @@
 - id: milton-2012
   citation: Milton 2012, the double empathy problem
   type: peer-reviewed
+- id: monotropism-adhd-2023
+  citation: "Fergus Murray and Sonny Hallett 2023: ADHD and monotropism"
+  url: https://monotropism.org/adhd/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: morley-2023
   citation: "Morley and Tyrrell 2023: female students' experiences of ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10302366/
@@ -247,6 +306,11 @@
 - id: mottron-2006
   citation: Mottron et al. 2006, enhanced perceptual functioning in autism
   type: peer-reviewed
+- id: msd-autism
+  citation: "MSD Manual: autism, describing the DSM-5-TR criteria"
+  url: https://www.msdmanuals.com/en-gb/professional/pediatrics/learning-and-developmental-disorders/autism-spectrum-disorder
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: mumsnet-2022
   citation: "Neurodiverse Mumsnetters 2022: does anyone else live like this?"
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4466141-Does-anyone-else-live-like-this
@@ -257,9 +321,39 @@
   url: https://monotropism.org/murray-lesser-lawson/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: murray-f-2018
+  citation: "Fergus Murray 2018: me and monotropism, a unified theory of autism (The Psychologist)"
+  url: https://bps.org.uk/psychologist/me-and-monotropism-unified-theory-autism
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: nas-forum-alexithymia
+  citation: "National Autistic Society community: alexithymia, difficulty feeling emotions"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28718/alexithymia----difficulty-feeling-emotions
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: nas-forum-alexithymia-2
+  citation: "National Autistic Society community: alexithymia"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: nas-forum-monotropism
+  citation: "National Autistic Society community: the pros and cons of monotropism"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: nas-monotropism-2025
+  citation: "Helen Edgar and Tanya Adkin 2025: what is monotropism? (National Autistic Society)"
+  url: https://www.autism.org.uk/learn/knowledge-hub/professional-practice/what-is-monotropism
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: neuroclastic-2019
   citation: "NeuroClastic 2019: 15 life hacks for PDA"
   url: https://neuroclastic.com/15-life-hacks-for-pda-pathological-demand-avoidance/
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: neurodivergent-rebel-2023
+  citation: "NeuroDivergent Rebel 2023: monotropism and autism"
+  url: https://neurodivergentrebel.substack.com/p/monotropism-and-autism-what-is-monotropism
   type: lived-experience
   date_checked: 2026-12-28
 - id: newson-2003
@@ -275,12 +369,22 @@
   url: https://www.additudemag.com/adhd-listening-problems/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: obrien-2025
+  citation: "O'Brien et al. 2025: \"I felt like a burden\", ADHD, rejection sensitivity and relationships"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12662942
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: onions-2014
   citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
   type: peer-reviewed
 - id: pda-reflections-2024
   citation: "AJ 2024: PDA reflections from a PDAer (PDA North America)"
   url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: penot-2023
+  citation: "Jessica Penot 2023: what it's like to live with alexithymia (Psychology Today)"
+  url: https://www.psychologytoday.com/us/blog/the-forgotten-women/202308/what-its-like-to-live-with-alexithymia
   type: lived-experience
   date_checked: 2026-12-28
 - id: price-2023
@@ -307,6 +411,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11928355/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: rowney-smith-2026
+  citation: "Rowney-Smith et al. 2026: the lived experience of rejection sensitivity in ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12822938
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: schafer-2012
   citation: "Schäfer and Kraneburg 2012: justice sensitivity in adults with ADHD, a pilot study"
   url: https://journals.sagepub.com/doi/abs/10.1177/1087054712466914
@@ -324,6 +433,11 @@
 - id: shaw-2014
   citation: Shaw et al. 2014, emotion dysregulation in ADHD
   type: peer-reviewed
+- id: silvertant-2018
+  citation: "Martin Silvertant 2018: the experience of alexithymia (Embrace Autism)"
+  url: https://embrace-autism.com/the-experience-of-alexithymia/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: stephens-2026
   citation: "Chris Stephens 2026: your patterns are not distortions"
   url: https://almoststructured.substack.com/p/your-patterns-are-not-distortions
@@ -342,6 +456,16 @@
 - id: trevisan-2017
   citation: Trevisan et al. 2017, first-hand accounts of eye contact in autism
   type: peer-reviewed
+- id: van-asselt-2025
+  citation: "van Asselt et al. 2025: \"feeling constantly kicked down\", rejection sensitivity in autistic adults (Simply Psychology's summary of the study)"
+  url: https://www.simplypsychology.org/how-autistic-people-describe-the-pain-behind-rejection.html
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: wain-2026
+  citation: "Wain et al. 2026: transitioning in and out of autistic flow"
+  url: https://kar.kent.ac.uk/112495/19/Couns%20and%20Psychother%20Res%20-%202026%20-%20Wain%20-%20Transitioning%20in%20and%20out%20of%20Autistic%20Flow%20%20A%20Qualitative%20Study%20Presenting%20a.pdf
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: white-2022
   citation: "White et al. 2022: autistic traits, anxiety and extreme demand avoidance in adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9015283

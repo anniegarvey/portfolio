@@ -34,18 +34,18 @@ test.describe("Trait map", () => {
     page,
   }) => {
     await page.goto(PATH);
-    await page.getByRole("searchbox").fill("RSD");
+    await page.getByRole("searchbox").fill("camouflaging");
     await expect(page.getByText("1 draft hidden")).toBeVisible();
     await page.getByRole("button", { name: "Show drafts" }).click();
 
-    await page.getByRole("link", { name: "Rejection Sensitivity" }).click();
+    await page.getByRole("link", { name: "Masking" }).click();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Rejection Sensitivity" }),
+      page.getByRole("heading", { level: 1, name: "Masking" }),
     ).toBeVisible();
     await expect(page.getByText("This is a draft.")).toBeVisible();
 
     await page.goBack();
-    await expect(page.getByRole("searchbox")).toHaveValue("RSD");
+    await expect(page.getByRole("searchbox")).toHaveValue("camouflaging");
     await expect(page.getByText("1 trait shown")).toBeVisible();
   });
 
