@@ -188,8 +188,8 @@
   citation: Mazefsky et al. 2013, emotion regulation in autism
   type: peer-reviewed
 - id: merck-adhd
-  citation: "Merck Manual: ADHD, listing the DSM-5-TR symptoms"
-  url: https://www.merckmanuals.com/en-ca/professional/pediatrics/learning-and-developmental-disorders/attention-deficit-hyperactivity-disorder-adhd
+  citation: "MSD Manual (Merck Manual in the US and Canada): ADHD, listing the DSM-5-TR symptoms"
+  url: https://www.msdmanuals.com/professional/pediatrics/learning-and-developmental-disorders/attention-deficit-hyperactivity-disorder-adhd
   type: clinical-guidance
   date_checked: 2026-12-26
 - id: mette-2023
