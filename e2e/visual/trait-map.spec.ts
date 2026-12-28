@@ -36,6 +36,22 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    // Only one domain's reviewed traits, so editing the others doesn't change it
+    test("comparison", async ({ page }) => {
+      await page.evaluate(() =>
+        localStorage.setItem("trait-map-drafts", "hide"),
+      );
+      await page.goto(`${PATH}/compare`);
+      await page.addStyleTag({
+        content:
+          "main section:not([aria-labelledby='map-attention']) { display: none; }",
+      });
+      await page.getByRole("button", { name: "Monotropism" }).click();
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(2);
+      const map = page.getByRole("complementary").locator("..");
+      await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
+    });
+
     test.describe("phone", () => {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 

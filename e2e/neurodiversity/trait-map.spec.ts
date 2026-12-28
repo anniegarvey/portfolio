@@ -27,6 +27,11 @@ test.describe("Trait map", () => {
       ).toBeVisible();
       const trait = await makeAxeBuilder().include("main").analyze();
       expect(trait.violations).toEqual([]);
+
+      await page.goto(`${PATH}/compare`);
+      await page.getByRole("button", { name: "Monotropism" }).click();
+      const compare = await makeAxeBuilder().include("main").analyze();
+      expect(compare.violations).toEqual([]);
     });
   }
 
@@ -60,10 +65,45 @@ test.describe("Trait map", () => {
     await expect(page).toHaveURL(/\?neurotype=adhd$/);
   });
 
+  test("compares ADHD and autism with the keyboard", async ({ page }) => {
+    await page.goto(PATH);
+    await page.getByRole("link", { name: "Compare ADHD and autism" }).click();
+    const card = page.getByRole("button", { name: "Stimming" });
+    await expect(
+      page.getByRole("list", { name: "Both" }).filter({ has: card }),
+    ).toBeVisible();
+
+    await card.press("Enter");
+    const panel = page.getByRole("complementary", { name: "Chosen trait" });
+    await expect(
+      panel.getByRole("heading", { name: "Stimming" }),
+    ).toBeFocused();
+    await expect(
+      panel.getByRole("link", { name: "Hyperactivity" }),
+    ).toBeVisible();
+    // Stimming's only connection to a reviewed trait
+    await expect(page.locator("main path[data-contrast]")).toHaveCount(1);
+
+    await page.keyboard.press("Escape");
+    await expect(card).toBeFocused();
+    await expect(page.locator("main path[data-contrast]")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Show as a list" }).click();
+    await expect(card).toBeHidden();
+    await expect(page.getByRole("link", { name: "Stimming" })).toBeVisible();
+  });
+
+  test("a phone gets the comparison as a list", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${PATH}/compare`);
+    await expect(page.getByRole("link", { name: "Stimming" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Stimming" })).toBeHidden();
+  });
+
   test("stays out of search engines and the menu until launch", async ({
     page,
   }) => {
-    for (const path of [PATH, `${PATH}/stimming`]) {
+    for (const path of [PATH, `${PATH}/compare`, `${PATH}/stimming`]) {
       await page.goto(path);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
@@ -83,7 +123,11 @@ test.describe("Trait map", () => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(PATH);
     await page.getByRole("button", { name: "Show drafts" }).click();
-    for (const path of [PATH, `${PATH}/difficulty-recognising-feelings`]) {
+    for (const path of [
+      PATH,
+      `${PATH}/compare`,
+      `${PATH}/difficulty-recognising-feelings`,
+    ]) {
       await page.goto(path);
       await expect(page.getByText(/Includes \d+ draft/)).toBeVisible();
       const overflow = await page.evaluate(() =>
