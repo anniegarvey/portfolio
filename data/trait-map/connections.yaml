@@ -41,6 +41,11 @@
 - { traits: [masking, social-communication], kind: overlaps }
 - { traits: [masking, stimming], kind: overlaps }
 - { traits: [misophonia, sensory-processing], kind: overlaps }
+- { traits: [monotropism, distractibility], kind: overlaps }
+- { traits: [monotropism, hyperfocus], kind: overlaps }
+- { traits: [monotropism, need-for-predictability], kind: overlaps }
+- { traits: [monotropism, special-interests], kind: overlaps }
+- { traits: [monotropism, trouble-getting-started], kind: overlaps }
 - { traits: [muscle-tension, body-signals], kind: overlaps }
 - { traits: [muscle-tension, masking], kind: overlaps }
 - { traits: [muscle-tension, sensory-processing], kind: overlaps }

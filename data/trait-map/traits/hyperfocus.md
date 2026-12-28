@@ -49,8 +49,6 @@ can_be_hard:
     sources: [bowen-2026, hupfeld-2019]
 status: reviewed
 last_reviewed: 2026-12-28
-to_check:
-  - Connect this to a separate Monotropism entry if it gets one. Most sources describe monotropism as a broader attention style, though MindMate (NHS) uses the names interchangeably
 ---
 
 Intense, absorbed focus on something interesting, to the point of losing track of everything else.

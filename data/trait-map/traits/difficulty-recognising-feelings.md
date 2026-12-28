@@ -5,18 +5,34 @@ subtitle: Not noticing what you're feeling, or not being able to put it into wor
 kind: trait
 names:
   - term: alexithymia
+    used_by: research
+    sources: [kinnaird-2019, kiraz-2021]
   - term: emotional blindness
+    used_by: community
+    sources: [guy-evans-2025]
+    note: Misleading, because people do have the feelings
   - term: difficulty identifying feelings
+    used_by: research
+    sources: [kinnaird-2019]
   - term: difficulty describing feelings
+    used_by: research
+    sources: [kinnaird-2019]
 domain: social-and-emotional
 neurotypes:
   - id: autism
     evidence: research
+    sources: [kinnaird-2019]
+    note: Found in about half of autistic people, compared with about 5% of others
+  - id: adhd
+    evidence: research
+    sources: [kiraz-2021, edel-2010]
+    note: Fewer studies than for autism. Two found it in about 22% and 42% of adults with ADHD
 scale:
   version: 1
   low: Usually notice feelings as they happen, and can say what they are
   mid: Often notice feelings late, or know you feel something but need time to work out what
   high: Rarely aware of feelings at the time, only notice them as physical symptoms, or can't put them into words
+  sources: [kinnaird-2019, silvertant-2018, penot-2023]
 examples:
   - text: Realising on Thursday that you were upset on Monday
     level: mid
@@ -28,15 +44,15 @@ examples:
 can_help: []
 can_be_hard:
   - text: Stress or sadness building up unnoticed until it's a crisis
+    sources: [silvertant-2018, nas-forum-alexithymia]
   - text: Finding it hard to explain what you need, or to get the right support
+    sources: [penot-2023, nas-forum-alexithymia]
   - text: Partners or friends thinking you don't care
-status: draft
+    sources: [nas-forum-alexithymia-2, guy-evans-2025]
+status: reviewed
+last_reviewed: 2026-12-28
 to_check:
-  - kinnaird-2019 found about 50% of autistic people compared with about 5% of others
-  - It doesn't mean lacking empathy or emotion
-  - Questionnaires such as the TAS-20 measure identifying and describing feelings separately, so check whether this should be one trait or two
-  - Explain how it differs from Body Signal Differences
-  - Whether it's linked with ADHD
+  - Explain how it differs from Body Signal Differences when that one is reviewed
 ---
 
 Difficulty noticing that you're having an emotion, working out which one it is, or describing it to others. Feelings may go undetected, or show up only as body sensations such as a tight chest or upset stomach. People can have trouble with some of these steps and not others. It doesn't mean having no feelings, or not caring about other people's.
