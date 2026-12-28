@@ -3,7 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useMeadowmere } from "@/lib/meadowmere/context";
 import { markInstructionsSeen } from "@/lib/meadowmere/storage";
-import { makeMeadowmereContext } from "@/lib/meadowmere/testFixtures";
+import {
+  makeMeadowmereContext,
+  makeMeadowmereState,
+} from "@/lib/meadowmere/testFixtures";
 import { MeadowmerePage } from "./MeadowmerePage";
 
 vi.mock("@/lib/meadowmere/context");
@@ -92,6 +95,25 @@ describe("how-to-play modal", () => {
     await user.click(screen.getByRole("button", { name: "How to play" }));
 
     expect(screen.getByRole("dialog", { name: "How to play" })).toBeVisible();
+  });
+
+  it("says what to do first, until that quest is handed in", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<MeadowmerePage />);
+    await user.click(screen.getByRole("button", { name: "How to play" }));
+    expect(screen.getByText(/grow three parsnips for Nessa/)).toBeVisible();
+    unmount();
+
+    vi.mocked(useMeadowmere).mockReturnValue(
+      makeMeadowmereContext({
+        state: makeMeadowmereState({
+          completedQuestIds: ["a-bed-for-parsnips"],
+        }),
+      }),
+    );
+    render(<MeadowmerePage />);
+    await user.click(screen.getByRole("button", { name: "How to play" }));
+    expect(screen.queryByText("First thing to do:")).not.toBeInTheDocument();
   });
 
   it("includes the foraging guidance, no longer shown above the map", async () => {

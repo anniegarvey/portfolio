@@ -12,6 +12,7 @@ import { RestartMeadowmere } from "@/components/meadowmere/RestartMeadowmere";
 import { HOW_TO_PLAY_TEXT, ValeWorld } from "@/components/meadowmere/ValeWorld";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { ALL_SITE_IDS, ITEMS, SITES } from "@/lib/meadowmere/catalog";
+import { useMeadowmere } from "@/lib/meadowmere/context";
 import {
   hasSeenInstructions,
   markInstructionsSeen,
@@ -52,6 +53,22 @@ function ForageSites() {
         })}
       </SiteList>
     </>
+  );
+}
+
+/**
+ * Where a newcomer starts: the first quest, and the two steps of sowing. Gone
+ * once that quest is handed in, when it would only be telling the player to do
+ * something they have done.
+ */
+function FirstThingToDo() {
+  const { state } = useMeadowmere();
+  if (state.completedQuestIds.includes("a-bed-for-parsnips")) return null;
+  return (
+    <FirstThing>
+      <strong>First thing to do:</strong> grow three parsnips for Nessa. Pick
+      the Parsnip seed above the map, then tap or click a bare plot to sow it.
+    </FirstThing>
   );
 }
 
@@ -116,6 +133,7 @@ export function MeadowmerePage() {
         showDescription
         title="How to play"
       >
+        <FirstThingToDo />
         <ForagingNote>{FORAGING_HINT}</ForagingNote>
         <ForageSites />
         <ModalActions>
@@ -193,6 +211,10 @@ const HelpTrigger = styled.button`
     outline: 2px solid var(--color-primary-400);
     outline-offset: 2px;
   }
+`;
+
+const FirstThing = styled.p`
+  margin: 0 0 1rem;
 `;
 
 const ForagingNote = styled.p`
