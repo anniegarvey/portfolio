@@ -10,6 +10,9 @@ names:
   - term: tactile sensitivity
     used_by: research
     sources: [frost-karlsson-2024]
+  - term: tactile hypersensitivity
+    used_by: research
+    sources: [fukuyama-2017]
   - term: tactile defensiveness
     used_by: research
     sources: [frost-karlsson-2024, kyriacou-2021]
@@ -39,14 +42,22 @@ examples:
   - text: Loving a firm hug but hating a gentle stroke
 can_help: []
 can_be_hard:
-  - text: People brushing past you in crowds feeling overwhelming
-    sources: [maclennan-2023, leicspart-senses]
+  - text: Being touched by strangers in crowds or on public transport
+    sources: [nas-harper, maclennan-2023, leicspart-senses]
+  - text: Haircuts and medical exams being distressing
+    sources: [blackwater-2022, nas-forum-haircuts, hedlund-2025]
   - text: Worrying that a partner will feel rejected when you need a break from touch
     sources: [sala-2023]
+strategies:
+  - text: Asking people to say before they touch you
+    sources: [blackwater-2022, hedlund-2025]
+  - text: Asking for firm pressure instead of light touch
+    sources: [thaddeus-2023]
+  - text: Going to busy places at quieter times
+    sources: [maclennan-2023]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
-  - Find sources on haircuts and medical exams, which the first draft listed
   - If Sensory Processing Differences is split by sense, this becomes its touch entry
 ---
 

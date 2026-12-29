@@ -127,6 +127,12 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
             </Effects>
           )}
 
+          {trait.strategies.length > 0 && (
+            <Section title="Strategies that can help">
+              <EffectList effects={trait.strategies} refs={refs} />
+            </Section>
+          )}
+
           {related.length > 0 && (
             <Section title="Related traits">
               <RelatedTraits related={related} />

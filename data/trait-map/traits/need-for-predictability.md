@@ -4,12 +4,18 @@ name: Need for Predictability
 subtitle: Needing to know what's coming, and finding comfort in sameness
 kind: trait
 names:
+  - term: need for routine
+    used_by: community
+    sources: [scriptautistic-routine]
   - term: insistence on sameness
     used_by: diagnostic
     sources: [cdc-autism, leicspart-change]
   - term: preference for order, predictability or routine
     used_by: clinical
     sources: [nas-routine]
+  - term: resistance to change
+    used_by: clinical
+    sources: [gillies-2023]
   - term: intolerance of uncertainty
     used_by: research
     sources: [jenkinson-2020, rodgers-2017]
@@ -35,18 +41,21 @@ examples:
   - text: Eating the same breakfast every day
   - text: Loving a surprise trip once you know exactly what will happen
 can_help:
-  - text: Routines that save energy and make life feel safe
-    sources: [murray-f-2022, nas-routine, leicspart-change]
-  - text: Knowing what comes next, so you can prepare for it
-    sources: [murray-f-2022]
+  - text: Being reliable, punctual and consistent
+    sources: [guy-evans-strengths-2025]
 can_be_hard:
   - text: Distress
     when: plans change without warning
     sources: [farahar-2026, murray-f-2022, nas-routine]
   - text: Missing out on things because they're too uncertain
     sources: [goodwin-2022, leicspart-change]
+strategies:
+  - text: Having routines, which save energy and make life feel safe
+    sources: [murray-f-2022, nas-routine, leicspart-change]
+  - text: Finding out what to expect, and getting early warning of changes
+    sources: [murray-f-2022, goodwin-2022]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - Whether it's linked with ADHD. A 2021 conference poster found more intolerance of uncertainty in adults with ADHD, but that isn't the same as needing routine
   - boulter-2014 on intolerance of uncertainty, which didn't open

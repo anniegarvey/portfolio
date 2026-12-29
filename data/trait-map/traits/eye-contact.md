@@ -35,10 +35,7 @@ examples:
     level: high
   - text: Counting seconds so that you look for the "right" amount of time
   - text: Finding it easier to talk side by side, on a walk or in a car
-can_help:
-  - text: Listening and thinking better by looking away
-    when: other people don't expect eye contact
-    sources: [neurodivergent-rebel-2024, ferdinandi-2024]
+can_help: []
 can_be_hard:
   - text: Feeling anxious, exposed or overloaded
     sources: [trevisan-2017]
@@ -47,8 +44,14 @@ can_be_hard:
     sources: [trevisan-2017, neurodivergent-rebel-2024, ferdinandi-2024]
   - text: Losing track of what's said because looking takes so much effort
     sources: [trevisan-2017, neurodivergent-rebel-2024]
+strategies:
+  - text: Looking away to listen and think better
+    when: other people don't expect eye contact
+    sources: [neurodivergent-rebel-2024, ferdinandi-2024]
+  - text: Looking at someone's mouth or nose instead of their eyes
+    sources: [trevisan-2017]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - Comfort with eye contact varies between cultures
 ---

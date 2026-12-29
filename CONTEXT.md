@@ -344,6 +344,9 @@ The group a trait is listed under, such as Sensory or Attention.
 Two separate lists on every trait of ways it can be useful or difficult, each with an optional "when". Either can be empty on purpose. No trait is labelled a strength or a struggle: that's for each person to say.
 _Avoid_: "strength" as a property of a trait.
 
+**Strategies**
+What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help.
+
 **Connection**
 How two traits relate: they overlap, contrast, or one feeds into the other. Listed once and shown on both.
 

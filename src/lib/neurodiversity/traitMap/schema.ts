@@ -73,7 +73,7 @@ const ExampleSchema = z
     message: "A lived-experience example must have a source",
   });
 
-/** One way a trait can help or be hard. */
+/** One way a trait can help or be hard, or a strategy for the hard parts. */
 const EffectSchema = z.strictObject({
   text: TextSchema,
   /** What makes the difference, reading on from "when". */
@@ -101,6 +101,8 @@ export const TraitSchema = z
     /** Both lists must be there, so an empty one is a choice, not a slip. */
     can_help: z.array(EffectSchema),
     can_be_hard: z.array(EffectSchema),
+    /** What people do about the hard parts, not what the trait is good for. */
+    strategies: z.array(EffectSchema).default([]),
     status: z.enum(["draft", "reviewed"]),
     last_reviewed: z.iso.date().optional(),
     to_check: z.array(TextSchema).default([]),
@@ -137,7 +139,7 @@ export const TraitSchema = z
         );
       }
     });
-    for (const list of ["can_help", "can_be_hard"] as const) {
+    for (const list of ["can_help", "can_be_hard", "strategies"] as const) {
       trait[list].forEach((effect, i) => {
         if (!effect.sources.length) problem([list, i], needSource);
       });

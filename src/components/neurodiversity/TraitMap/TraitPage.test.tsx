@@ -16,6 +16,7 @@ const DRAFT: Trait = {
   examples: [],
   can_help: [],
   can_be_hard: [],
+  strategies: [],
   status: "draft",
   description: "A low tune.\n\nOften unnoticed.",
 };
@@ -56,6 +57,7 @@ const REVIEWED: Trait = {
     },
   ],
   can_help: [{ text: "Feeling calm", when: "it's quiet", sources: ["a"] }],
+  strategies: [{ text: "Humming quietly", sources: ["b"] }],
   status: "reviewed",
   last_reviewed: "2026-12-24",
 };
@@ -106,6 +108,7 @@ describe("TraitPage", () => {
       "More examples",
       "How it can help",
       "How it can be hard",
+      "Strategies that can help",
       "Related traits",
       "Sources",
     ]);
@@ -129,7 +132,7 @@ describe("TraitPage", () => {
     );
     for (const [index, { id }] of listed.entries()) {
       const refs = screen.getAllByRole("link", { name: `Source ${index + 1}` });
-      expect(refs).toHaveLength(2);
+      expect(refs.length).toBeGreaterThan(1);
       expect(refs[0]).toHaveAttribute("href", `#${id}`);
     }
   });

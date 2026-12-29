@@ -36,6 +36,15 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("strategies", async ({ page }) => {
+      await page.goto(`${PATH}/need-for-predictability`);
+      await expect(
+        page.locator("section", {
+          has: page.getByRole("heading", { name: "Strategies that can help" }),
+        }),
+      ).toHaveScreenshot(`trait-map-strategies-${theme}.png`);
+    });
+
     // Only one trait, its connections and an unconnected one, so editing the
     // others doesn't change it
     test("comparison", async ({ page }) => {

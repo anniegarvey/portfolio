@@ -7,6 +7,9 @@ names:
   - term: sensory seeker
     used_by: community
     sources: [understood-seeking, mumsnet-seek-2022]
+  - term: sensory craving
+    used_by: clinical
+    sources: [news-medical-seeking]
   - term: hyposensitivity
     used_by: clinical
     sources: [understood-seeking, leicspart-senses]
@@ -37,9 +40,6 @@ examples:
   - text: Feeling flat and foggy on days without intense movement
     level: high
 can_help:
-  - text: Knowing what input helps you feel calm or able to concentrate
-    when: it's available and accepted
-    sources: [musings-2013, maclennan-2021, ball-cbc]
   - text: Getting a lot of enjoyment from movement, music, texture or flavour
     sources: [musings-2013, maclennan-2021, mumsnet-seek-2022]
 can_be_hard:
@@ -48,8 +48,11 @@ can_be_hard:
     sources: [musings-2013]
   - text: Seeking input that can hurt you or make you ill
     sources: [mumsnet-seek-2022, understood-seeking]
+strategies:
+  - text: Using input that helps you feel calm or concentrate, such as weight, music or background noise
+    sources: [musings-2013, maclennan-2021, ball-cbc]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - How this differs from Stimming, which is something you do rather than input you look for
   - Whether "sensation seeking" and "stimulation seeking" are used for this as well as for Novelty Seeking

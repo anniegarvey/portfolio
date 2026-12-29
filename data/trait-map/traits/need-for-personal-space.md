@@ -35,11 +35,16 @@ can_help: []
 can_be_hard:
   - text: Feeling trapped, panicky or unable to concentrate
     when: people are too close, such as in queues, lifts or on public transport
-    sources: [autismforums-queue, addforums-2005, nas-forum-space]
+    sources: [autismforums-queue, addforums-2005, nas-forum-space, nas-harper]
   - text: Being seen as rude or standoffish for keeping your distance
     sources: [treece-2020]
   - text: Avoiding places and people, so your world gets smaller
     sources: [nas-forum-space]
+strategies:
+  - text: Going out at quieter times, or shopping online
+    sources: [nas-forum-space]
+  - text: Joining classes by video, so that nobody is sitting too close
+    sources: [treece-2020]
 status: reviewed
 last_reviewed: 2026-12-29
 to_check:

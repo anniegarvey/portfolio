@@ -75,6 +75,11 @@
   url: https://www.vice.com/en/article/every-little-breath-you-take-makes-me-furious-living-with-sound-rage/
   type: lived-experience
   date_checked: 2026-12-26
+- id: blackwater-2022
+  citation: "Amelia Blackwater 2022: what I want my hairdresser to know as an autistic adult (The Mighty)"
+  url: https://themighty.com/2022/02/haircut-hairdresser-autism
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: bondu-2015
   citation: "Bondü and Esser: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
@@ -195,6 +200,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: fukuyama-2017
+  citation: "Fukuyama et al. 2017: tactile hypersensitivity in autism"
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5557757/
+  type: peer-reviewed
+  date_checked: 2026-12-29
 - id: fusaro-2023
   citation: "Fusaro, Fanti and Chakrabarti 2023: greater interpersonal distance in adults with autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10947437
@@ -205,6 +215,11 @@
   url: https://www.yahoo.com/lifestyle/used-ashamed-messy-house-until-143736693.html
   type: lived-experience
   date_checked: 2026-12-28
+- id: gillies-2023
+  citation: "Robbie Gillies 2023: resistance to change in adults with autism"
+  url: https://poodle-flute-6mzt.squarespace.com/adult-autism-diagnosis-melbourne/embracing-transition-resistance-to-change-in-adults-with-autism
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: ginapp-2023
   citation: "Ginapp et al. 2023: young adults describe their ADHD symptoms"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10569543
@@ -223,6 +238,11 @@
   url: https://www.simplypsychology.org/alexithymia-and-adhd.html
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: guy-evans-strengths-2025
+  citation: "Olivia Guy-Evans 2025: autistic strengths (Simply Psychology)"
+  url: https://www.simplypsychology.org/autistic-strengths.html
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: haire-2024
   citation: "Haire et al. 2024: methods of studying pathological demand avoidance in children and adolescents"
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
@@ -235,6 +255,11 @@
   citation: "HealthUnlocked, CHADD adult ADHD community: does anyone else experience this?"
   url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
   type: lived-experience
+  date_checked: 2026-12-29
+- id: hedlund-2025
+  citation: "Hedlund et al. 2025: autistic adults' experiences of physical healthcare, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12205838/
+  type: peer-reviewed
   date_checked: 2026-12-29
 - id: hellfeld-2024
   citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
@@ -446,6 +471,11 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-haircuts
+  citation: "National Autistic Society community: adult haircutting experiences"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22606/adult-haircutting-experiences/189471
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: nas-forum-monotropism
   citation: "National Autistic Society community: the pros and cons of monotropism"
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
@@ -454,6 +484,11 @@
 - id: nas-forum-space
   citation: "National Autistic Society community: personal space"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
+  type: lived-experience
+  date_checked: 2026-12-29
+- id: nas-harper
+  citation: "National Autistic Society: Harper's story of public transport"
+  url: https://autism.org.uk/what-we-do/who-we-are/research/empowering-autistic-travel/case-studies/harper
   type: lived-experience
   date_checked: 2026-12-29
 - id: nas-monotropism-2025
@@ -481,6 +516,11 @@
   url: https://neurodivergentrebel.substack.com/p/my-autistic-experience-with-eye-contact
   type: lived-experience
   date_checked: 2026-12-28
+- id: news-medical-seeking
+  citation: "News-Medical: sensory overload and sensory seeking"
+  url: https://www.news-medical.net/health/Sensory-Overload-vs-Sensory-Seeking-Causes-Symptoms-and-Treatment-Explained.aspx
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: newson-2003
   citation: Newson et al. 2003, the first paper on PDA
   type: peer-reviewed
@@ -570,6 +610,11 @@
   url: https://www.frontiersin.org/articles/10.3389/fpsyt.2022.922788/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: scriptautistic-routine
+  citation: "ScriptAutistic: answers about routines"
+  url: https://www.tumblr.com/scriptautistic/tagged/routine
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: shauna-jane-2024
   citation: "Shauna Jane 2024: pattern recognition is inherently traumatic"
   url: https://medium.com/@shaunaudhd/pattern-recognition-is-inherently-traumatic-8cb12e5f0d4d
