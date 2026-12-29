@@ -1,5 +1,5 @@
-import { checkIsActivityDue } from "@/hooks/dayPlanUtils";
 import { getNextDay, toLocalDateString } from "@/lib/date";
+import { checkIsActivityDue } from "./repeatSchedule";
 import type { Activity, DayPlan } from "./schema";
 
 // A reminder still fires if the planner opens (or the device wakes) up to an

@@ -1,7 +1,7 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
-import { checkIsActivityDue } from "@/hooks/dayPlanUtils";
 import { getNextDay, toLocalDateString } from "@/lib/date";
+import { checkIsActivityDue } from "./repeatSchedule";
 import {
   type Activity,
   DEFAULT_HELPERS,
