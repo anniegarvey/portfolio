@@ -50,8 +50,15 @@ can_be_hard:
     sources: [brod-2012, irvine-2024, novotni-2025]
   - text: Being criticised at work for getting distracted
     sources: [beaton-2022]
+strategies:
+  - text: Background noise or light music, if silence makes it harder
+    sources: [ginapp-2023]
+  - text: Clearing your space, and working when you feel rested
+    sources: [ginapp-2023]
+  - text: Taking notes, or repeating back what you heard
+    sources: [novotni-2025]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - '"inattention" covers nine ADHD criteria, so it may need a pointer page'
 ---

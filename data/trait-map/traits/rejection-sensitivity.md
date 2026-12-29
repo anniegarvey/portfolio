@@ -42,8 +42,15 @@ can_be_hard:
     sources: [rowney-smith-2026, van-asselt-2025]
   - text: Avoiding opportunities, feedback or relationships
     sources: [rowney-smith-2026, obrien-2025, adda-rejection-2026]
+strategies:
+  - text: Asking yourself what else someone's reaction could mean, such as them being busy
+    sources: [adda-rejection-2026]
+  - text: Writing down what happened, to spot what sets it off
+    sources: [adda-rejection-2026]
+  - text: Spending time with people who understand, such as neurodivergent friends or a support group
+    sources: [rowney-smith-2026, adda-rejection-2026]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - van-asselt-2025 was read through a summary, because the paper itself didn't open. Read the paper if it becomes available
   - bondu-2015 covers ages 10 to 19, and its link didn't open

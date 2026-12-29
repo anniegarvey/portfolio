@@ -41,8 +41,15 @@ can_be_hard:
     sources: [nas-monotropism-2025, wain-2026, neurodivergent-rebel-2023]
   - text: Missing things outside your focus, such as someone calling you
     sources: [nas-forum-monotropism, arefaine-2023, neurodivergent-rebel-2023]
+strategies:
+  - text: Leaving time between tasks to switch
+    sources: [nas-monotropism-2025, nas-forum-monotropism]
+  - text: Planning breaks, and agreeing with other people when they can interrupt
+    sources: [wain-2026]
+  - text: Alarms and dated reminders for things outside your focus
+    sources: [nas-forum-monotropism]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - A 2025 preprint (Dwyer et al., osf.io/myufx) compares autistic and non-autistic adults. Cite it once it's peer reviewed
 ---

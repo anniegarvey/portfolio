@@ -47,8 +47,13 @@ can_be_hard:
     sources: [hupfeld-2019, ginapp-2023]
   - text: Not being able to choose when it happens, or to stop when you need to
     sources: [bowen-2026, hupfeld-2019]
+strategies:
+  - text: Setting alarms, or asking someone to interrupt you, so you know when to stop
+    sources: [adda-hyperfocus-2026]
+  - text: Saving absorbing activities for when you have time to spare
+    sources: [adda-hyperfocus-2026]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 ---
 
 Intense, absorbed focus on something interesting, to the point of losing track of everything else.

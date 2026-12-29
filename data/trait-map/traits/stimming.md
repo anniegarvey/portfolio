@@ -56,8 +56,15 @@ can_be_hard:
   - text: Getting hurt
     when: the movement is rough, or repeated a lot
     sources: [kapp-2019, charlton-2021]
+  - text: Some stims bothering the people near you
+    sources: [kapp-2019]
+strategies:
+  - text: Telling people close to you why you stim
+    sources: [kapp-2019]
+  - text: Gradually swapping a stim that hurts for a safer one that feels similar
+    sources: [notts-stimming, nas-forum-stims]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - High isn't bad here, since stimming is often helpful, so the scoring page (chunk 7) should say so
 ---

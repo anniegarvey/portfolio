@@ -39,8 +39,17 @@ can_be_hard:
     sources: [beaton-2022]
   - text: Feeling ashamed of your home, or not wanting visitors
     sources: [giles-2022, mumsnet-2022]
+strategies:
+  - text: Keeping important things in the same place every time
+    sources: [ginapp-2023]
+  - text: Owning less, so there's less to sort and clean
+    sources: [mumsnet-2022]
+  - text: Phone reminders, lists and small daily habits
+    sources: [mumsnet-2022]
+  - text: Getting instructions one step at a time
+    sources: [kenny-remington-2024]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 ---
 
 Difficulty creating and keeping up systems for possessions, files, time and information.
