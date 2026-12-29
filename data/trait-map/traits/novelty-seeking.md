@@ -9,6 +9,7 @@ names:
   - term: sensation seeking
   - term: boredom intolerance
 domain: attention
+star: 5
 neurotypes:
   - id: adhd
     evidence: research

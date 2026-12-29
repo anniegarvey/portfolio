@@ -37,6 +37,27 @@ async function openMyMap(page: Page) {
   ).toBeChecked();
 }
 
+/** A strong pair, so a link shows, and each kind of effect. */
+async function openConstellation(page: Page) {
+  await page.evaluate(() => {
+    localStorage.setItem("trait-map-drafts", "hide");
+    const answers = {
+      hyperfocus: { answer: 4, scaleVersion: 1, effect: "both" },
+      monotropism: { answer: 4, scaleVersion: 1, effect: "helps" },
+      distractibility: { answer: 3, scaleVersion: 1, effect: "hard" },
+      impulsivity: { answer: 1, scaleVersion: 1, effect: "depends" },
+      stimming: { answer: 2, scaleVersion: 1 },
+      "touch-sensitivity": { answer: 0, scaleVersion: 1 },
+    };
+    localStorage.setItem(
+      "trait-map-my-map",
+      JSON.stringify({ format: 1, answers }),
+    );
+  });
+  await page.goto(`${PATH}/my-map/constellation`);
+  await expect(page.locator('[data-star="hyperfocus"]')).toBeVisible();
+}
+
 for (const theme of ["light", "dark"] as const) {
   test.describe(`trait map, ${theme} theme`, () => {
     test.beforeEach(async ({ page }) => {
@@ -104,6 +125,13 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("constellation", async ({ page }) => {
+      await openConstellation(page);
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-constellation-${theme}.png`,
+      );
+    });
+
     test.describe("phone", () => {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -124,6 +152,19 @@ for (const theme of ["light", "dark"] as const) {
             has: page.getByRole("heading", { name: "Sensory" }),
           }),
         ).toHaveScreenshot(`trait-map-phone-my-map-${theme}.png`);
+      });
+
+      test("a trait in the constellation", async ({ page }) => {
+        await openConstellation(page);
+        await page
+          .getByRole("combobox", { name: "Find a trait" })
+          .selectOption("Hyperfocus");
+        await expect(
+          page.getByRole("heading", { name: "Hyperfocus" }),
+        ).toBeVisible();
+        await expect(page.locator("main")).toHaveScreenshot(
+          `trait-map-phone-constellation-${theme}.png`,
+        );
       });
     });
   });

@@ -29,8 +29,8 @@ const trait = (over: Partial<Trait> & { id: string }): Trait => ({
 
 const MAP: TraitMap = {
   domains: [
-    { id: "sensory", name: "Sensory" },
-    { id: "thinking", name: "Thinking" },
+    { id: "sensory", name: "Sensory", seat: 0 },
+    { id: "thinking", name: "Thinking", seat: 1 },
   ],
   neurotypes: [
     { id: "adhd", name: "ADHD" },

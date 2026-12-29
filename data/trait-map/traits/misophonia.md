@@ -11,6 +11,7 @@ names:
     used_by: community
     sources: [beusman-2015]
 domain: sensory
+star: 2
 neurotypes:
   - id: autism
     evidence: research

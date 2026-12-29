@@ -21,6 +21,7 @@ names:
     sources: [jenkinson-2020, rodgers-2017]
     note: A related idea from anxiety research, not specific to any neurotype
 domain: thinking
+star: 2
 neurotypes:
   - id: autism
     evidence: diagnostic

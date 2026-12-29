@@ -10,6 +10,7 @@ names:
   - term: hyperfixation
   - term: passions
 domain: thinking
+star: 7
 neurotypes:
   - id: autism
     evidence: diagnostic

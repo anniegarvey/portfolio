@@ -34,7 +34,8 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
         <p>
           Pick how much each trait applies to you, from 0 to 4. A higher score
           only means it applies more. That isn’t bad, and many traits can be
-          helpful, so you can also say how each one affects you.
+          helpful. After you pick a score, you can also say whether that trait
+          mostly helps you, gets in the way, or both.
         </p>
         <p>
           Skip anything you like, and change your answers whenever you want.
@@ -46,6 +47,12 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
           anywhere. You can <a href="#your-map">export or delete them</a> at the
           end of the page, or read more about{" "}
           <Link href="/privacy">privacy</Link>.
+        </p>
+        <p>
+          <Link href="/neurodiversity/trait-map/my-map/constellation">
+            See your constellation
+          </Link>
+          , which draws your answers as stars.
         </p>
       </Intro>
 

@@ -12,6 +12,7 @@ const DRAFT = {
   kind: "trait",
   names: [{ term: "droning" }],
   domain: "sensory",
+  star: 1,
   neurotypes: [{ id: "adhd", evidence: "reported" }],
   scale: { version: 1, low: "Never", mid: "Often", high: "Always" },
   examples: [{ text: "Humming at the bus stop", level: "mid" }],
@@ -129,6 +130,7 @@ describe("loadTraitMap", () => {
     ],
     ["no scale", { scale: undefined }, "scale: Everything except"],
     ["no domain", { domain: undefined }, "domain: Everything except"],
+    ["no place on the constellation", { star: undefined }, "star: Everything"],
     ["a scored overview", { kind: "overview" }, "scale: An overview"],
     ["an unknown domain", { domain: "musical" }, 'unknown domain "musical"'],
     [
@@ -230,8 +232,34 @@ describe("loadTraitMap", () => {
     expect(() => loadTraitMap(dir)).toThrow("traits/humming.md: must start");
   });
 
+  it("rejects two traits in the same place", () => {
+    writeTrait(DRAFT);
+    writeTrait({ ...DRAFT, id: "whistling" }, "whistling.md");
+    expect(() => loadTraitMap(dir)).toThrow(
+      "traits/whistling.md: another trait in its domain is star 1",
+    );
+    writeTrait(
+      { ...DRAFT, id: "whistling", domain: "attention" },
+      "whistling.md",
+    );
+    expect(() => loadTraitMap(dir)).not.toThrow();
+  });
+
+  it("rejects two domains in the same seat", () => {
+    write(
+      "domains.yaml",
+      stringify([
+        { id: "sensory", name: "Sensory", seat: 2 },
+        { id: "attention", name: "Attention", seat: 2 },
+      ]),
+    );
+    expect(() => loadTraitMap(dir)).toThrow(
+      "domains.yaml: more than one domain has seat 2",
+    );
+  });
+
   it("rejects an id listed twice", () => {
-    const domain = { id: "sensory", name: "Sensory" };
+    const domain = { id: "sensory", name: "Sensory", seat: 0 };
     write("domains.yaml", stringify([domain, domain]));
     expect(() => loadTraitMap(dir)).toThrow('"sensory" is listed twice');
   });
@@ -242,7 +270,7 @@ describe("loadTraitMap", () => {
 
     beforeEach(() => {
       writeTrait(DRAFT);
-      writeTrait({ ...DRAFT, id: "whistling" }, "whistling.md");
+      writeTrait({ ...DRAFT, id: "whistling", star: 2 }, "whistling.md");
     });
 
     it("reads them", () => {

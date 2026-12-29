@@ -15,6 +15,7 @@ names:
     used_by: community
     sources: [adda-hyperfocus-2026]
 domain: attention
+star: 3
 neurotypes:
   - id: adhd
     evidence: research

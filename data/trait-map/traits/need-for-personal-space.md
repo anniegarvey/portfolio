@@ -9,6 +9,7 @@ names:
     sources: [fusaro-2023]
     note: How far apart people like to be, whether that's more or less than most
 domain: sensory
+star: 3
 neurotypes:
   - id: autism
     evidence: research

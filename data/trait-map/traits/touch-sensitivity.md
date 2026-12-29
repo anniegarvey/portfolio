@@ -17,6 +17,7 @@ names:
     used_by: research
     sources: [frost-karlsson-2024, kyriacou-2021]
 domain: sensory
+star: 6
 neurotypes:
   - id: autism
     evidence: diagnostic

@@ -9,6 +9,7 @@ names:
     sources: [townes-2023]
     note: How it's measured in tests
 domain: executive-function
+star: 1
 neurotypes:
   - id: adhd
     evidence: diagnostic

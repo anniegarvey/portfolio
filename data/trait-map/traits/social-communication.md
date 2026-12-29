@@ -9,6 +9,7 @@ names:
   - term: double empathy problem
     note: A related theory
 domain: social-and-emotional
+star: 6
 neurotypes:
   - id: autism
     evidence: diagnostic

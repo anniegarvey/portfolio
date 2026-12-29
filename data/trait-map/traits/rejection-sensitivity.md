@@ -13,6 +13,7 @@ names:
     sources: [adda-rejection-2026, cleveland-rsd-2022]
     note: Short for rejection sensitive dysphoria
 domain: social-and-emotional
+star: 2
 neurotypes:
   - id: adhd
     evidence: research

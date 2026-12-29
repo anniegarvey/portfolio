@@ -1,0 +1,336 @@
+import {
+  act,
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type {
+  ConstellationGroup,
+  ConstellationTrait,
+} from "@/lib/neurodiversity/traitMap/constellation";
+import {
+  MY_MAP_KEY,
+  type TraitAnswer,
+} from "@/lib/neurodiversity/traitMap/myMap";
+import { Constellation } from "./Constellation";
+
+const trait = (
+  name: string,
+  x: number,
+  y: number,
+  over: Partial<ConstellationTrait> = {},
+): ConstellationTrait => ({
+  id: name.toLowerCase(),
+  name,
+  subtitle: "Something people do",
+  status: "reviewed",
+  scale: { version: 1, low: "Rarely", mid: "Often", high: "Always" },
+  place: { x, y },
+  related: [],
+  ...over,
+});
+
+const GROUPS: ConstellationGroup[] = [
+  {
+    id: "sensory",
+    name: "Sensory",
+    centre: { x: 0, y: 0 },
+    traits: [
+      trait("Humming", -100, 0, {
+        related: [
+          { id: "tapping", relation: "Overlaps with" },
+          { id: "patterns", relation: "Contrasts with" },
+        ],
+      }),
+      trait("Tapping", 100, 0, {
+        related: [{ id: "humming", relation: "Overlaps with" }],
+      }),
+    ],
+  },
+  {
+    id: "thinking",
+    name: "Thinking",
+    centre: { x: 0, y: 500 },
+    traits: [
+      trait("Patterns", 0, 500, {
+        related: [{ id: "humming", relation: "Contrasts with" }],
+      }),
+      trait("Counting", 0, 600, { status: "draft" }),
+    ],
+  },
+];
+
+const ANSWERS: Record<string, TraitAnswer> = {
+  humming: { answer: 4, scaleVersion: 1, effect: "both" },
+  tapping: { answer: 3, scaleVersion: 1, effect: "hard" },
+  patterns: { answer: 0, scaleVersion: 1 },
+};
+
+const sky = () => screen.getByRole("application");
+const star = (id: string) => {
+  const found = sky().querySelector(`[data-star="${id}"]`);
+  const at = /translate\((\S+) (\S+)\)/.exec(
+    found?.getAttribute("transform") ?? "",
+  );
+  return at && { x: Number(at[1]), y: Number(at[2]) };
+};
+const starAt = (id: string) => {
+  const at = star(id);
+  if (!at) throw new Error(`No star for ${id}`);
+  return at;
+};
+const gap = () => starAt("tapping").x - starAt("humming").x;
+const links = () => [...sky().querySelectorAll("line")];
+
+function setup(answers: Record<string, TraitAnswer> = ANSWERS) {
+  localStorage.setItem(MY_MAP_KEY, JSON.stringify({ format: 1, answers }));
+  render(<Constellation groups={GROUPS} />);
+  return userEvent.setup();
+}
+
+const pointer = (
+  type: "pointerDown" | "pointerMove" | "pointerUp" | "pointerCancel",
+  clientX: number,
+  clientY: number,
+  pointerId = 1,
+) => fireEvent[type](sky(), { clientX, clientY, pointerId });
+
+function click({ x, y }: { x: number; y: number }) {
+  pointer("pointerDown", x, y);
+  pointer("pointerUp", x, y);
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(1000);
+  vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(700);
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("what it shows", () => {
+  it("draws bigger stars for higher scores, and links strong ones", () => {
+    setup();
+    const scale = (id: string) =>
+      Number(
+        /scale\((\S+)\)/.exec(
+          sky().querySelector(`[data-star="${id}"]`)?.innerHTML ?? "",
+        )?.[1],
+      );
+    expect(scale("humming")).toBeGreaterThan(scale("tapping"));
+    expect(scale("patterns")).toBeNaN();
+    expect(links()).toHaveLength(1);
+    expect(within(sky()).getByText("Humming")).toBeInTheDocument();
+  });
+
+  it("hides drafts until asked", async () => {
+    const user = setup();
+    expect(star("counting")).toBeNull();
+    await user.click(screen.getByText("What the stars mean"));
+    await user.click(screen.getByRole("button", { name: "Show drafts" }));
+    expect(star("counting")).not.toBeNull();
+  });
+
+  it("points to My map when there's nothing scored", () => {
+    setup({});
+    expect(screen.getByText(/they’ll light up/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Go to My map" })).toHaveAttribute(
+      "href",
+      "/neurodiversity/trait-map/my-map",
+    );
+  });
+
+  it("says when the saved map can't be read", () => {
+    localStorage.setItem(MY_MAP_KEY, "{ not json");
+    render(<Constellation groups={GROUPS} />);
+    expect(screen.getByText(/can’t be read/)).toBeInTheDocument();
+  });
+
+  it("fits a new size until the view is changed", () => {
+    let resize = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          resize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    setup();
+    const before = gap();
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(300);
+    act(() => resize());
+    expect(gap()).toBeLessThan(before);
+  });
+});
+
+describe("choosing a trait", () => {
+  it("shows its answer and all its links when clicked", () => {
+    setup();
+    const { x, y } = starAt("humming");
+    click({ x: x + 5, y: y - 5 });
+    expect(screen.getByRole("heading", { name: "Humming" })).toBeVisible();
+    expect(screen.getByText(/4 out of 4\. Both helps and/)).toBeVisible();
+    expect(links()).toHaveLength(2);
+    expect(links()[0]).toHaveAttribute("data-chosen", "true");
+
+    click({ x: 5, y: 690 });
+    expect(screen.queryByRole("heading", { name: "Humming" })).toBeNull();
+  });
+
+  it("finds one from the menu and moves to it", async () => {
+    const user = setup();
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Find a trait" }),
+      "Patterns",
+    );
+    expect(screen.getByRole("heading", { name: "Patterns" })).toBeVisible();
+    expect(screen.getByText(/0 out of 4/)).toBeVisible();
+    expect(starAt("patterns").x).toBeCloseTo(500);
+    expect(screen.getByRole("combobox")).toHaveFocus();
+  });
+
+  it("goes to a related trait, taking the keyboard along", async () => {
+    const user = setup({
+      ...ANSWERS,
+      patterns: { answer: "not-sure", scaleVersion: 1, effect: "depends" },
+      tapping: { answer: "skip", scaleVersion: 1 },
+    });
+    click(starAt("humming"));
+    await user.click(
+      screen.getByRole("button", { name: "Contrasts with Patterns" }),
+    );
+    expect(screen.getByRole("heading", { name: "Patterns" })).toHaveFocus();
+    expect(screen.getByText(/Not sure\. Depends/)).toBeVisible();
+
+    await user.click(
+      screen.getByRole("button", { name: "Contrasts with Humming" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Overlaps with Tapping" }),
+    );
+    expect(screen.getByText("Skipped.", { exact: false })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(sky()).toHaveFocus();
+  });
+
+  it("says when a trait hasn't been answered", () => {
+    setup({ humming: { answer: 2, scaleVersion: 1, effect: "helps" } });
+    click(starAt("tapping"));
+    expect(screen.getByText(/Not answered yet/)).toBeVisible();
+  });
+});
+
+describe("moving and zooming", () => {
+  it("drags without choosing anything", () => {
+    setup();
+    const before = starAt("humming");
+    pointer("pointerMove", 0, 0);
+    pointer("pointerDown", before.x, before.y);
+    pointer("pointerMove", before.x + 3, before.y);
+    expect(starAt("humming")).toEqual(before);
+    pointer("pointerMove", before.x + 40, before.y + 30);
+    pointer("pointerUp", before.x + 40, before.y + 30);
+    expect(starAt("humming").x).toBeCloseTo(before.x + 40);
+    expect(starAt("humming").y).toBeCloseTo(before.y + 30);
+    expect(screen.queryByRole("heading", { name: "Humming" })).toBeNull();
+  });
+
+  it("zooms when two fingers move apart", () => {
+    setup();
+    const before = gap();
+    pointer("pointerDown", 450, 350, 1);
+    pointer("pointerDown", 550, 350, 2);
+    pointer("pointerMove", 600, 350, 2);
+    expect(gap()).toBeCloseTo(before * 1.5);
+    pointer("pointerCancel", 600, 350, 2);
+    pointer("pointerUp", 450, 350, 1);
+    expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+  });
+
+  it.each([
+    ["a mouse", { deltaY: -100 }],
+    ["a trackpad pinch", { deltaY: -10, ctrlKey: true }],
+    ["a mouse that counts in lines", { deltaY: -3, deltaMode: 1 }],
+  ])("zooms with %s instead of scrolling the page", (_device, init) => {
+    setup();
+    const before = gap();
+    const event = createEvent.wheel(sky(), init);
+    fireEvent(sky(), event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(gap()).toBeGreaterThan(before);
+  });
+
+  it("works from the keyboard", async () => {
+    const user = setup();
+    const before = starAt("humming");
+    const gapBefore = gap();
+    act(() => sky().focus());
+    await user.keyboard("{ArrowRight}{ArrowDown}");
+    expect(starAt("humming").x).toBeCloseTo(before.x - 70);
+    expect(starAt("humming").y).toBeCloseTo(before.y - 70);
+    await user.keyboard("{ArrowLeft}{ArrowUp}");
+    expect(starAt("humming").x).toBeCloseTo(before.x);
+    await user.keyboard("+=");
+    expect(gap()).toBeCloseTo(gapBefore * 1.3 * 1.3);
+    await user.keyboard("-");
+    expect(gap()).toBeCloseTo(gapBefore * 1.3);
+    await user.keyboard("0x");
+    expect(gap()).toBeCloseTo(gapBefore);
+
+    click(starAt("humming"));
+    await user.keyboard("{Control>}+{/Control}{Escape}");
+    expect(gap()).toBeCloseTo(gapBefore);
+    expect(screen.queryByRole("heading", { name: "Humming" })).toBeNull();
+  });
+
+  it("has buttons for zooming", async () => {
+    const user = setup();
+    const before = gap();
+    await user.click(screen.getByRole("button", { name: "Zoom in" }));
+    await user.click(screen.getByRole("button", { name: "Zoom in" }));
+    await user.click(screen.getByRole("button", { name: "Zoom out" }));
+    expect(gap()).toBeCloseTo(before * 1.4);
+    await user.click(screen.getByRole("button", { name: "Show everything" }));
+    expect(gap()).toBeCloseTo(before);
+  });
+
+  it("zooms to a circle when its name is clicked", () => {
+    setup();
+    const before = gap();
+    const name = within(sky()).getByText("Sensory");
+    click({
+      x: Number(name.getAttribute("x")),
+      y: Number(name.getAttribute("y")) - 4,
+    });
+    expect(gap()).toBeGreaterThan(before);
+  });
+
+  it("travels there in steps when motion is fine", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    vi.useFakeTimers({
+      toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"],
+    });
+    setup();
+    const before = gap();
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    const zoomed = gap();
+    fireEvent.click(screen.getByRole("button", { name: "Show everything" }));
+    act(() => vi.advanceTimersByTime(100));
+    expect(gap()).toBeLessThan(zoomed);
+    expect(gap()).toBeGreaterThan(before);
+    act(() => vi.advanceTimersByTime(400));
+    expect(gap()).toBeCloseTo(before);
+    vi.useRealTimers();
+  });
+});

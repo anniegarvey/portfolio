@@ -366,6 +366,12 @@ How much a trait applies to a visitor, from 0 to 4. They can answer "not sure" o
 **Effect**
 A visitor's optional answer on whether a trait mostly helps, mostly gets in the way, both, depends or neither. Never changes the score.
 
+**Constellation**
+A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
+
+**Star number** / **Seat**
+What fixes those places. A trait's `star` is its place in its domain's circle, counting outwards from the middle, and a domain's `seat` is its circle's place in the ring. Related experiences go in the middle of the ring. New traits and domains take the next free number, and nobody else's stars move.
+
 **Scale version**
 Goes up when a description of 0, 2 or 4 changes meaning, so that My map can ask people whether their answer still fits. A unit test flags any change of wording.
 

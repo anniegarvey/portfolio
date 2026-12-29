@@ -11,6 +11,11 @@ const SourceIdsSchema = z.array(IdSchema).default([]);
 /** A domain or neurotype: something traits are grouped by. */
 export const GroupSchema = z.strictObject({ id: IdSchema, name: TextSchema });
 
+export const DomainSchema = GroupSchema.extend({
+  /** Where its circle sits on the constellation, clockwise from the top. */
+  seat: z.int().min(0).max(6),
+});
+
 export const SourceSchema = z.strictObject({
   id: IdSchema,
   citation: TextSchema,
@@ -95,6 +100,12 @@ export const TraitSchema = z
     kind: z.enum(["trait", "overview", "related-experience"]),
     names: z.array(NameVariantSchema),
     domain: IdSchema.optional(),
+    /**
+     * Its permanent place in its domain's circle on the constellation, counting
+     * outwards from the middle. A new trait takes the next number, so that
+     * nobody's stars move.
+     */
+    star: z.int().positive().optional(),
     neurotypes: z.array(NeurotypeLinkSchema),
     scale: ScaleSchema.optional(),
     examples: z.array(ExampleSchema).default([]),
@@ -117,6 +128,9 @@ export const TraitSchema = z
     }
     if (trait.kind !== "overview" && !trait.scale) {
       problem(["scale"], "Everything except an overview needs a scale");
+    }
+    if (trait.scale && !trait.star) {
+      problem(["star"], "Everything with a scale needs a place");
     }
     if (trait.kind !== "related-experience" && !trait.domain) {
       problem(["domain"], "Everything except a related experience needs one");
@@ -171,6 +185,7 @@ export const ConnectionSchema = z
     message: "Feeds-into claims a direction, so it must have a source",
   });
 
+export type Domain = z.infer<typeof DomainSchema>;
 export type Connection = z.infer<typeof ConnectionSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export type Source = z.infer<typeof SourceSchema>;

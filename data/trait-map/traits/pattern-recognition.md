@@ -16,6 +16,7 @@ names:
     used_by: research
     sources: [schippers-2022]
 domain: thinking
+star: 3
 neurotypes:
   - id: autism
     evidence: research

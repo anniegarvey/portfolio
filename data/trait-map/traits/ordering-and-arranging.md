@@ -8,6 +8,7 @@ names:
   - term: lining things up
   - term: '"just right" feelings'
 domain: thinking
+star: 6
 neurotypes:
   - id: autism
     evidence: diagnostic

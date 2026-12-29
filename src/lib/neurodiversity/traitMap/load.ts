@@ -5,6 +5,8 @@ import { type ZodType, z } from "zod";
 import {
   type Connection,
   ConnectionSchema,
+  type Domain,
+  DomainSchema,
   type Group,
   GroupSchema,
   type Source,
@@ -16,7 +18,7 @@ import {
 const DATA_DIR = path.join(process.cwd(), "data/trait-map");
 
 export interface TraitMap {
-  domains: Group[];
+  domains: Domain[];
   neurotypes: Group[];
   sources: Source[];
   traits: Trait[];
@@ -63,7 +65,7 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
   }
 
   const byId = ({ id }: { id: string }) => id;
-  const domains = readList("domains.yaml", GroupSchema, byId);
+  const domains = readList("domains.yaml", DomainSchema, byId);
   const neurotypes = readList("neurotypes.yaml", GroupSchema, byId);
   const sources = readList("sources.yaml", SourceSchema, byId);
 
@@ -86,6 +88,19 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
       }
       return [trait];
     });
+
+  // Two of either would cover each other on the constellation
+  for (const { seat } of repeats(domains, ({ seat }) => `${seat}`)) {
+    problems.push(`domains.yaml: more than one domain has seat ${seat}`);
+  }
+  for (const { id, star } of repeats(
+    traits.filter((trait) => trait.star),
+    (trait) => `${trait.domain} ${trait.star}`,
+  )) {
+    problems.push(
+      `traits/${id}.md: another trait in its domain is star ${star}`,
+    );
+  }
 
   const connections = readList(
     "connections.yaml",
@@ -120,6 +135,12 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
     throw new Error(`Trait map data has problems:\n${problems.join("\n")}`);
   }
   return { domains, neurotypes, sources, traits, connections };
+}
+
+/** The items whose key an earlier item already has. */
+function repeats<T>(items: T[], keyOf: (item: T) => string): T[] {
+  const keys = items.map(keyOf);
+  return items.filter((_, i) => keys.indexOf(keys[i]) !== i);
 }
 
 /** YAML between two `---` lines, then the description in plain paragraphs. */

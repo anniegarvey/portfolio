@@ -11,6 +11,7 @@ names:
     used_by: research
     sources: [trevisan-2017]
 domain: sensory
+star: 1
 neurotypes:
   - id: autism
     evidence: diagnostic

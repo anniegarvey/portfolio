@@ -21,6 +21,7 @@ names:
     used_by: research
     sources: [haire-2024]
 domain: thinking
+star: 1
 neurotypes:
   - id: autism
     evidence: research

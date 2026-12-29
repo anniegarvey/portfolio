@@ -8,6 +8,7 @@ names:
     used_by: research
     sources: [murray-2005, nas-monotropism-2025]
 domain: attention
+star: 4
 neurotypes:
   - id: autism
     evidence: research

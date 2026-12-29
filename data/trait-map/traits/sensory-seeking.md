@@ -15,6 +15,7 @@ names:
     sources: [understood-seeking, leicspart-senses]
     note: Noticing less input than most people, which can lead to looking for more
 domain: sensory
+star: 4
 neurotypes:
   - id: autism
     evidence: diagnostic
