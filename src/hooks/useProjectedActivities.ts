@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef } from "react";
 import {
-  calculateNextDueDate,
+  advanceSchedule,
   checkIsActivityDue,
 } from "@/lib/energy-planner/repeatSchedule";
 import type {
@@ -77,13 +77,12 @@ export function useProjectedActivities({
     );
     if (!activity?.repeatConfig) return;
 
-    const nextDate = calculateNextDueDate(
-      activity.repeatConfig.nextDueDate,
-      activity.repeatConfig,
-    );
     onUpdateActivityRef.current({
       ...activity,
-      repeatConfig: { ...activity.repeatConfig, nextDueDate: nextDate },
+      repeatConfig: advanceSchedule(
+        activity.repeatConfig,
+        activity.repeatConfig.nextDueDate,
+      ),
     });
   }, []);
 
@@ -99,13 +98,9 @@ export function useProjectedActivities({
     );
     if (!activity?.repeatConfig) return;
 
-    const nextDate = calculateNextDueDate(
-      dateRef.current,
-      activity.repeatConfig,
-    );
     onUpdateActivityRef.current({
       ...activity,
-      repeatConfig: { ...activity.repeatConfig, nextDueDate: nextDate },
+      repeatConfig: advanceSchedule(activity.repeatConfig, dateRef.current),
     });
     onSkipRef.current(instance.sourceActivityId);
   }, []);

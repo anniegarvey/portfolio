@@ -410,4 +410,39 @@ describe("useActivityForm", () => {
     expect(mockAddToPlan).not.toHaveBeenCalled();
     expect(mockOnCreated).not.toHaveBeenCalled();
   });
+
+  describe("editing a monthly repeat held back to the end of February", () => {
+    const held: Activity = {
+      ...mockActivity,
+      repeatConfig: {
+        frequency: 1,
+        unit: "months",
+        nextDueDate: "2027-02-28",
+        dayOfMonth: 31,
+      },
+    };
+
+    function saveWithDate(date?: string) {
+      const { result } = renderHook(() =>
+        useActivityForm({ initialData: held, onClose: vi.fn() }),
+      );
+      if (date) act(() => result.current.setNextDueDate(date));
+      act(() => {
+        result.current.handleSubmit({
+          preventDefault: vi.fn(),
+        } as unknown as React.FormEvent);
+      });
+      return mockUpdateActivity.mock.calls[0][0].repeatConfig;
+    }
+
+    it("still aims for the 31st when the date is left alone", () => {
+      expect(saveWithDate().dayOfMonth).toBe(31);
+    });
+
+    it("forgets the 31st when a new date is picked", () => {
+      const saved = saveWithDate("2027-04-30");
+      expect(saved.nextDueDate).toBe("2027-04-30");
+      expect(saved.dayOfMonth).toBeUndefined();
+    });
+  });
 });

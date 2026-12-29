@@ -17,7 +17,7 @@ A user-defined task with a title, energy cost, and optional repeat configuration
 An activity with no `repeatConfig`. Can be manually added to a single day plan. Once scheduled or completed anywhere, it is no longer available to plan again.
 
 **Repeating activity**
-An activity with a `repeatConfig` specifying a frequency, unit, and `nextDueDate`. Automatically appears on days it is due via projection. Completing or skipping advances `nextDueDate`.
+An activity with a `repeatConfig` specifying a frequency, unit, and `nextDueDate`. Automatically appears on days it is due via projection. Completing or skipping advances `nextDueDate`. A monthly or yearly repeat on a day some months lack falls on their last day, and `dayOfMonth` remembers the day it aims for (the 31st, say) until a month that has it.
 
 **Planned instance**
 A lightweight reference linking an activity to a day plan. Holds only `sourceActivityId`, optional `zoneId`, and `completed` state. Activity data (title, energy cost) is resolved live from the activity store.

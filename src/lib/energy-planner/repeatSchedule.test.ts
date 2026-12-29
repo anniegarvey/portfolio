@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  advanceSchedule,
   calculateNextDueDate,
   checkIsActivityDue,
   lastDueDateBefore,
+  restartSchedule,
 } from "./repeatSchedule";
-import type { Activity } from "./schema";
+import type { Activity, RepeatConfig } from "./schema";
 
 const baseActivity = (overrides: Partial<Activity> = {}): Activity => ({
   id: "act-1",
@@ -267,5 +269,143 @@ describe("in any time zone", () => {
       repeatConfig: { frequency: 1, unit: "years", nextDueDate: "2027-03-01" },
     });
     expect(checkIsActivityDue(activity, "2028-03-01")).toBe(true);
+  });
+});
+
+describe("at the end of the month", () => {
+  const monthly = (
+    nextDueDate: string,
+    overrides: Partial<RepeatConfig> = {},
+  ): RepeatConfig => ({
+    frequency: 1,
+    unit: "months",
+    nextDueDate,
+    ...overrides,
+  });
+
+  function daysDue(config: RepeatConfig, from: string, to: string): string[] {
+    const activity = baseActivity({ repeatConfig: config });
+    const days: string[] = [];
+    const day = new Date(from);
+    while (day.toISOString().slice(0, 10) <= to) {
+      const date = day.toISOString().slice(0, 10);
+      if (checkIsActivityDue(activity, date)) days.push(date);
+      day.setUTCDate(day.getUTCDate() + 1);
+    }
+    return days;
+  }
+
+  // Settles each due day in turn, as completing every repeat does
+  function advanceTimes(start: RepeatConfig, times: number): RepeatConfig[] {
+    const steps: RepeatConfig[] = [];
+    let config = start;
+    for (let i = 0; i < times; i++) {
+      config = advanceSchedule(config, config.nextDueDate);
+      steps.push(config);
+    }
+    return steps;
+  }
+
+  it("falls on the last day of shorter months when left alone", () => {
+    expect(daysDue(monthly("2027-01-31"), "2027-01-01", "2027-05-31")).toEqual([
+      "2027-01-31",
+      "2027-02-28",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-31",
+    ]);
+  });
+
+  it("goes back to the 31st after a shorter month is completed", () => {
+    expect(
+      advanceTimes(monthly("2027-01-31"), 4).map((c) => c.nextDueDate),
+    ).toEqual(["2027-02-28", "2027-03-31", "2027-04-30", "2027-05-31"]);
+  });
+
+  it("only remembers the day while the due date can't show it", () => {
+    expect(
+      advanceTimes(monthly("2027-01-31"), 2).map((c) => c.dayOfMonth),
+    ).toEqual([31, undefined]);
+  });
+
+  it("is due on the same days whether or not repeats are completed", () => {
+    const [february] = advanceTimes(monthly("2027-01-31"), 1);
+    expect(daysDue(february, "2027-02-01", "2027-05-31")).toEqual([
+      "2027-02-28",
+      "2027-03-31",
+      "2027-04-30",
+      "2027-05-31",
+    ]);
+  });
+
+  it("keeps the 29th and 30th apart from the last day", () => {
+    expect(
+      advanceTimes(monthly("2027-01-30"), 3).map((c) => c.nextDueDate),
+    ).toEqual(["2027-02-28", "2027-03-30", "2027-04-30"]);
+    // 2028 is a leap year
+    expect(
+      advanceTimes(monthly("2028-01-29"), 2).map((c) => c.nextDueDate),
+    ).toEqual(["2028-02-29", "2028-03-29"]);
+  });
+
+  it("stays on the 28th for a repeat that starts there", () => {
+    expect(
+      advanceTimes(monthly("2027-02-28"), 2).map((c) => c.nextDueDate),
+    ).toEqual(["2027-03-28", "2027-04-28"]);
+  });
+
+  it("goes back to the 31st when a later repeat is skipped", () => {
+    // Nothing has been completed since January, and February's is skipped
+    expect(
+      advanceSchedule(monthly("2027-01-31"), "2027-02-28").nextDueDate,
+    ).toBe("2027-03-31");
+  });
+
+  it("ignores a remembered day once the due date is moved off month end", () => {
+    const moved = monthly("2027-02-15", { dayOfMonth: 31 });
+    expect(daysDue(moved, "2027-02-01", "2027-03-31")).toEqual([
+      "2027-02-15",
+      "2027-03-15",
+    ]);
+    const next = advanceSchedule(moved, "2027-02-15");
+    expect(next.nextDueDate).toBe("2027-03-15");
+    expect(next.dayOfMonth).toBeUndefined();
+  });
+
+  it("forgets the 31st when restarted from a new date", () => {
+    const held = monthly("2027-02-28", { dayOfMonth: 31 });
+    expect(restartSchedule(held, "2027-02-28")).toEqual(held);
+    expect(restartSchedule(held, "2027-04-30")).toEqual(monthly("2027-04-30"));
+  });
+
+  it("crosses the year end and longer gaps", () => {
+    expect(
+      advanceTimes(monthly("2026-12-31", { frequency: 2 }), 2).map(
+        (c) => c.nextDueDate,
+      ),
+    ).toEqual(["2027-02-28", "2027-04-30"]);
+  });
+
+  it("puts a yearly 29 February on the 28th outside leap years", () => {
+    const yearly = monthly("2028-02-29", { unit: "years" });
+    expect(advanceTimes(yearly, 4).map((c) => c.nextDueDate)).toEqual([
+      "2029-02-28",
+      "2030-02-28",
+      "2031-02-28",
+      "2032-02-29",
+    ]);
+    expect(daysDue(yearly, "2029-02-01", "2029-03-31")).toEqual(["2029-02-28"]);
+  });
+
+  it("finds the last missed day at month end", () => {
+    const activity = baseActivity({ repeatConfig: monthly("2027-01-31") });
+    expect(lastDueDateBefore(activity, "2027-03-05")).toBe("2027-02-28");
+    expect(lastDueDateBefore(activity, "2027-05-01")).toBe("2027-04-30");
+  });
+
+  it("leaves a schedule with no due date without one", () => {
+    expect(
+      advanceSchedule({ frequency: 1, unit: "months" }, undefined).nextDueDate,
+    ).toBeUndefined();
   });
 });

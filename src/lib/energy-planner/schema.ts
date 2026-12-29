@@ -110,6 +110,9 @@ export const RepeatConfigSchema = z.object({
   frequency: z.number().int().min(1),
   unit: RepeatUnitSchema,
   nextDueDate: z.string().optional(),
+  // The day a monthly or yearly repeat aims for, kept only while a shorter
+  // month holds nextDueDate back: 31 with a nextDueDate of 28 February
+  dayOfMonth: z.number().int().min(1).max(31).optional(),
   defaultZoneId: z.string().optional(), // Zone to auto-assign new projected instances
   // A missed due day shows under "Still waiting from earlier days" until dealt with
   carryOver: z.boolean().optional(),
