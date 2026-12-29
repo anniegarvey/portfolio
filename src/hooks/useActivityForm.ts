@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useMemo, useState } from "react";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
+import { restartSchedule } from "@/lib/energy-planner/repeatSchedule";
 import type {
   Activity,
   EnergyCost,
@@ -159,10 +160,12 @@ export function useActivityForm({
 
     if (isRepeating) {
       activityData.repeatConfig = {
-        ...(initialData?.repeatConfig || {}),
+        ...restartSchedule(
+          initialData?.repeatConfig ?? { frequency, unit },
+          nextDueDate || undefined,
+        ),
         frequency,
         unit,
-        nextDueDate: nextDueDate || undefined,
         defaultZoneId: defaultZoneId || undefined,
         carryOver: savedCarryOver,
       };

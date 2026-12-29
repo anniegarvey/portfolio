@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { getNextDay, getPreviousDay, getTodayDateString } from "@/lib/date";
-import { calculateNextDueDate } from "@/lib/energy-planner/repeatSchedule";
+import {
+  advanceSchedule,
+  restartSchedule,
+} from "@/lib/energy-planner/repeatSchedule";
 import type {
   Activity,
   DayPlan,
@@ -416,10 +419,7 @@ export function useDayPlan(
       if (config?.nextDueDate && config.nextDueDate <= dueDate) {
         onUpdateActivityRef.current?.({
           ...activity,
-          repeatConfig: {
-            ...config,
-            nextDueDate: calculateNextDueDate(dueDate, config),
-          },
+          repeatConfig: advanceSchedule(config, dueDate),
         });
       }
       storeDayPlanVersion((v) => v + 1);
@@ -440,7 +440,7 @@ export function useDayPlan(
       if (!activity?.repeatConfig) return;
       onUpdateActivityRef.current?.({
         ...activity,
-        repeatConfig: { ...activity.repeatConfig, nextDueDate: date },
+        repeatConfig: restartSchedule(activity.repeatConfig, date),
       });
     },
     [],
