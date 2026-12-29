@@ -94,7 +94,7 @@
   date_checked: 2026-12-27
 - id: brod-2012
   citation: "Brod et al. 2012: living with ADHD as an adult in seven countries"
-  url: https://hqlo.biomedcentral.com/articles/10.1186/1477-7525-10-47
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3489580
   type: peer-reviewed
   date_checked: 2026-12-27
 - id: buckle-2021
@@ -279,7 +279,7 @@
   type: peer-reviewed
 - id: hupfeld-2019
   citation: "Hupfeld, Abagis and Shah 2019: hyperfocus in adult ADHD"
-  url: https://www.doi.org/10.1007/S12402-018-0272-Y
+  url: https://pubmed.ncbi.nlm.nih.gov/30267329/
   type: peer-reviewed
   date_checked: 2026-12-27
 - id: irvine-2024
@@ -351,7 +351,7 @@
   date_checked: 2026-12-26
 - id: krahn-2012
   citation: "Krahn and Fenton 2012: a critique of the extreme male brain theory of autism"
-  url: https://link.springer.com/article/10.1007/s11673-011-9350-y
+  url: https://pubmed.ncbi.nlm.nih.gov/23180205/
   type: peer-reviewed
   date_checked: 2026-12-26
 - id: kyriacou-2021
@@ -593,7 +593,7 @@
   date_checked: 2026-12-28
 - id: sala-2023
   citation: "Sala et al. 2023: physical intimacy and relationships of autistic and non-autistic adults"
-  url: https://link.springer.com/doi/10.1007/s10803-023-06109-0
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11461547/
   type: peer-reviewed
   date_checked: 2026-12-28
 - id: sarris-2014
