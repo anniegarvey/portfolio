@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { lastDueDateBefore } from "@/lib/energy-planner/repeatSchedule";
 import type { Activity, DayPlan } from "@/lib/energy-planner/schema";
-import { lastDueDateBefore, projectedInstanceId } from "./dayPlanUtils";
+import { projectedInstanceId } from "./dayPlanUtils";
 import { fetchDayPlanForDate, getAllStoredDates } from "./utils";
 
 export interface UncompletedActivity {

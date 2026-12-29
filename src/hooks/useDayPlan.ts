@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { getNextDay, getPreviousDay, getTodayDateString } from "@/lib/date";
+import { calculateNextDueDate } from "@/lib/energy-planner/repeatSchedule";
 import type {
   Activity,
   DayPlan,
   PlannedInstance,
   ResolvedActivity,
 } from "@/lib/energy-planner/schema";
-import { calculateNextDueDate, mergeInstancesWithOrder } from "./dayPlanUtils";
+import { mergeInstancesWithOrder } from "./dayPlanUtils";
 import { useProjectedActivities } from "./useProjectedActivities";
 import {
   createEmptyDayPlan,

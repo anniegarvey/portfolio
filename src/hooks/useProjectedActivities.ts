@@ -1,16 +1,16 @@
 "use client";
 
 import { useCallback, useMemo, useRef } from "react";
+import {
+  calculateNextDueDate,
+  checkIsActivityDue,
+} from "@/lib/energy-planner/repeatSchedule";
 import type {
   Activity,
   DayPlan,
   PlannedInstance,
 } from "@/lib/energy-planner/schema";
-import {
-  calculateNextDueDate,
-  checkIsActivityDue,
-  projectedInstanceId,
-} from "./dayPlanUtils";
+import { projectedInstanceId } from "./dayPlanUtils";
 
 interface UseProjectedActivitiesParams {
   repeatingActivities: Activity[];

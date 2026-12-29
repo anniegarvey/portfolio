@@ -1,42 +1,5 @@
 import { v5 as uuidv5 } from "uuid";
-import type { Activity, PlannedInstance } from "@/lib/energy-planner/schema";
-
-export function checkIsActivityDue(activity: Activity, date: string): boolean {
-  if (!activity.repeatConfig?.nextDueDate) return false;
-  const start = new Date(activity.repeatConfig.nextDueDate);
-  const target = new Date(date);
-
-  // Ignore time components
-  start.setHours(0, 0, 0, 0);
-  target.setHours(0, 0, 0, 0);
-
-  const diffTime = target.getTime() - start.getTime();
-  if (diffTime < 0) return false;
-
-  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-  const { frequency, unit } = activity.repeatConfig;
-
-  if (unit === "days") {
-    return diffDays % frequency === 0;
-  }
-  if (unit === "weeks") {
-    return diffDays % (frequency * 7) === 0;
-  }
-  if (unit === "months") {
-    if (target.getDate() !== start.getDate()) return false;
-    const months =
-      (target.getFullYear() - start.getFullYear()) * 12 +
-      (target.getMonth() - start.getMonth());
-    return months % frequency === 0;
-  }
-  if (unit === "years") {
-    if (target.getDate() !== start.getDate()) return false;
-    if (target.getMonth() !== start.getMonth()) return false;
-    const years = target.getFullYear() - start.getFullYear();
-    return years % frequency === 0;
-  }
-  return false;
-}
+import type { PlannedInstance } from "@/lib/energy-planner/schema";
 
 // UUID v5 URL namespace — gives projected instances a stable, deterministic ID
 // so activityOrder entries survive page reloads.
@@ -79,36 +42,4 @@ export function mergeInstancesWithOrder(
   }
 
   return ordered;
-}
-
-// The latest day before `date` the activity was scheduled for, if any
-export function lastDueDateBefore(
-  activity: Activity,
-  date: string,
-): string | undefined {
-  const config = activity.repeatConfig;
-  let due = config?.nextDueDate;
-  if (!due || due >= date) return undefined;
-  for (;;) {
-    const next = calculateNextDueDate(due, config);
-    if (!next || next >= date) return due;
-    due = next;
-  }
-}
-
-export function calculateNextDueDate(
-  currentDueDate: string | undefined,
-  config: Activity["repeatConfig"],
-): string | undefined {
-  if (!(config && currentDueDate)) return;
-  const date = new Date(currentDueDate);
-  const { frequency, unit } = config;
-
-  // Use UTC methods to stay on the correct calendar date regardless of local time
-  if (unit === "days") date.setUTCDate(date.getUTCDate() + frequency);
-  if (unit === "weeks") date.setUTCDate(date.getUTCDate() + frequency * 7);
-  if (unit === "months") date.setUTCMonth(date.getUTCMonth() + frequency);
-  if (unit === "years") date.setUTCFullYear(date.getUTCFullYear() + frequency);
-
-  return date.toISOString().split("T")[0];
 }
