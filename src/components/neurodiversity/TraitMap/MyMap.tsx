@@ -12,21 +12,12 @@ import { DraftsToggle } from "./DraftsToggle";
 import { MyMapFile } from "./MyMapFile";
 import { ScoreTrait } from "./ScoreTrait";
 import { useMyMap } from "./useMyMap";
-import { useShowDrafts } from "./useShowDrafts";
+import { useShownGroups } from "./useShowDrafts";
 
 /** Where a visitor scores the traits for themselves. */
 export function MyMap({ groups }: { groups: ScorableGroup[] }) {
   const { map, saved, failed, save, remove } = useMyMap();
-  const [showDrafts] = useShowDrafts();
-  const all = groups.flatMap(({ traits }) => traits);
-  const shown = groups
-    .map((group) => ({
-      ...group,
-      traits: group.traits.filter(
-        ({ status }) => showDrafts || status === "reviewed",
-      ),
-    }))
-    .filter(({ traits }) => traits.length > 0);
+  const { shown, draftCount } = useShownGroups(groups);
 
   return (
     <Page>
@@ -52,7 +43,11 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
           <Link href="/neurodiversity/trait-map/my-map/constellation">
             See your constellation
           </Link>
-          , which draws your answers as stars.
+          , which draws your answers as stars, or{" "}
+          <Link href="/neurodiversity/trait-map/my-map/lines">
+            see them as lines
+          </Link>
+          .
         </p>
       </Intro>
 
@@ -65,9 +60,7 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
 
       {map ? (
         <>
-          <DraftsToggle
-            count={all.filter(({ status }) => status === "draft").length}
-          />
+          <DraftsToggle count={draftCount} />
           <Groups groups={shown} map={map} onChange={save} />
         </>
       ) : (

@@ -38,7 +38,7 @@ async function openMyMap(page: Page) {
 }
 
 /** A strong pair, so a link shows, and each kind of effect. */
-async function openConstellation(page: Page) {
+async function saveAnswers(page: Page) {
   await page.evaluate(() => {
     localStorage.setItem("trait-map-drafts", "hide");
     const answers = {
@@ -54,6 +54,10 @@ async function openConstellation(page: Page) {
       JSON.stringify({ format: 1, answers }),
     );
   });
+}
+
+async function openConstellation(page: Page) {
+  await saveAnswers(page);
   await page.goto(`${PATH}/my-map/constellation`);
   await expect(page.locator('[data-star="hyperfocus"]')).toBeVisible();
 }
@@ -132,6 +136,24 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    // Shows only scored traits, so new ones don't change it, apart from counts
+    const openLines = async (page: Page) => {
+      await saveAnswers(page);
+      await page.goto(`${PATH}/my-map/lines`);
+      await expect(page.getByRole("img", { name: /^3 out/ })).toBeVisible();
+      await page.addStyleTag({
+        content: `main div:has(> [role="status"] + button),
+          main div:last-child > p:last-child { visibility: hidden; }`,
+      });
+      return page.locator("main > div").last();
+    };
+
+    test("lines", async ({ page }) => {
+      await expect(await openLines(page)).toHaveScreenshot(
+        `trait-map-lines-${theme}.png`,
+      );
+    });
+
     test.describe("phone", () => {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -152,6 +174,12 @@ for (const theme of ["light", "dark"] as const) {
             has: page.getByRole("heading", { name: "Sensory" }),
           }),
         ).toHaveScreenshot(`trait-map-phone-my-map-${theme}.png`);
+      });
+
+      test("lines", async ({ page }) => {
+        await expect(await openLines(page)).toHaveScreenshot(
+          `trait-map-phone-lines-${theme}.png`,
+        );
       });
 
       test("a trait in the constellation", async ({ page }) => {
