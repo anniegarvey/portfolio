@@ -356,6 +356,19 @@ A trait is a draft until every claim it makes cites a source that someone has ch
 **Notes to check**
 A trait's open questions (`to_check`). Readable in the repo, but never sent to the site.
 
+**My map**
+One visitor's own answers, kept only in their browser and in files they export (see `docs/my-trait-map-file.md`). Never mixed with the reference data, left out of the planner's backups, and never added up or matched to a neurotype.
+_Avoid_: results, profile, test.
+
+**Score**
+How much a trait applies to a visitor, from 0 to 4. They can answer "not sure" or skip instead. Spiky Profile isn't scored, as it describes the shape of a whole map.
+
+**Effect**
+A visitor's optional answer on whether a trait mostly helps, mostly gets in the way, both, depends or neither. Never changes the score.
+
+**Scale version**
+Goes up when a description of 0, 2 or 4 changes meaning, so that My map can ask people whether their answer still fits. A unit test flags any change of wording.
+
 ---
 
 ## Shared Infrastructure

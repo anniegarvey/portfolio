@@ -1,0 +1,24 @@
+# The My map file
+
+What the trait map's My map page exports and imports, and what it keeps in the browser under `trait-map-my-map`. The schema is in `src/lib/neurodiversity/traitMap/myMap.ts`.
+
+```json
+{
+  "format": 1,
+  "answers": {
+    "stimming": { "answer": 3, "scaleVersion": 1, "effect": "helps" },
+    "distractibility": { "answer": "not-sure", "scaleVersion": 1 },
+    "eye-contact": { "answer": "skip", "scaleVersion": 1 }
+  },
+  "exported": "2026-12-29"
+}
+```
+
+- **`format`**: goes up if a change means that older code would misread a file.
+- **`answers`**: one entry for each trait answered, by the trait's permanent id. A trait that isn't there hasn't been answered.
+  - **`answer`**: a whole number from 0 to 4, `"not-sure"` or `"skip"`. Higher means it applies more.
+  - **`scaleVersion`**: the version of the trait's scale that was answered. If the trait's own `scale.version` has moved on, My map asks whether the answer still fits.
+  - **`effect`**: optional. `"helps"`, `"hard"`, `"both"`, `"depends"` or `"neither"`. Never changes the score.
+- **`exported`**: the day of the export, only in files.
+
+Importing replaces the whole map. Answers for traits the site doesn't know are kept but not shown.

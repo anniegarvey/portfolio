@@ -32,6 +32,12 @@ test.describe("Trait map", () => {
       await page.getByRole("button", { name: "Monotropism" }).click();
       const compare = await makeAxeBuilder().include("main").analyze();
       expect(compare.violations).toEqual([]);
+
+      await page.goto(`${PATH}/my-map`);
+      const stimming = page.getByRole("group", { name: "Stimming" });
+      await stimming.getByRole("radio", { name: /^3/ }).check();
+      const myMap = await makeAxeBuilder().include("main").analyze();
+      expect(myMap.violations).toEqual([]);
     });
   }
 
@@ -106,10 +112,48 @@ test.describe("Trait map", () => {
     await expect(page.getByRole("button", { name: "Stimming" })).toBeHidden();
   });
 
+  test("keeps my map after a reload, and after an export and import", async ({
+    page,
+  }) => {
+    await page.goto(PATH);
+    await page.getByRole("link", { name: "My map" }).click();
+    const stimming = page.getByRole("group", { name: "Stimming" });
+    await stimming.getByRole("radio", { name: /^0/ }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(stimming.getByRole("radio", { name: /^1/ })).toBeChecked();
+    await page.getByLabel("How does it affect you?").selectOption("Both");
+    const expectAnswers = async () => {
+      await expect(stimming.getByRole("radio", { name: /^1/ })).toBeChecked();
+      await expect(page.getByLabel("How does it affect you?")).toHaveValue(
+        "both",
+      );
+    };
+
+    await page.reload();
+    await expectAnswers();
+
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Export" }).click();
+    const file = await (await download).path();
+
+    await page.getByRole("button", { name: "Delete" }).click();
+    await page.getByRole("button", { name: "Delete my map" }).click();
+    await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+
+    await page.getByLabel("Trait map file").setInputFiles(file);
+    await expect(page.getByText("Imported 1 answer.")).toBeVisible();
+    await expectAnswers();
+  });
+
   test("stays out of search engines and the menu until launch", async ({
     page,
   }) => {
-    for (const path of [PATH, `${PATH}/compare`, `${PATH}/stimming`]) {
+    for (const path of [
+      PATH,
+      `${PATH}/compare`,
+      `${PATH}/my-map`,
+      `${PATH}/stimming`,
+    ]) {
       await page.goto(path);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
@@ -132,6 +176,7 @@ test.describe("Trait map", () => {
     for (const path of [
       PATH,
       `${PATH}/compare`,
+      `${PATH}/my-map`,
       `${PATH}/difficulty-recognising-feelings`,
     ]) {
       await page.goto(path);

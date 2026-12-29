@@ -65,8 +65,6 @@ strategies:
     sources: [notts-stimming, nas-forum-stims]
 status: reviewed
 last_reviewed: 2026-12-29
-to_check:
-  - High isn't bad here, since stimming is often helpful, so the scoring page (chunk 7) should say so
 ---
 
 Repetitive movements or sounds that help regulate emotions and sensory input.
