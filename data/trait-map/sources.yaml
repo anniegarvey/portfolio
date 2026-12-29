@@ -15,6 +15,16 @@
   url: https://add.org/rejection-sensitivity/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: addforums-2005
+  citation: "ADD Forums 2005 to 2007: people standing too close?"
+  url: http://www.addforums.com/forums/archive/index.php/t-21389.html
+  type: lived-experience
+  date_checked: 2026-12-29
+- id: alice-2024
+  citation: "Jessica Alice 2024: on being inflexible (Neurodivergent Notes)"
+  url: https://neurodivergentnotes.substack.com/p/on-being-inflexible
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: ansah-2020
   citation: "Tonie Ansah 2020: self-stimulating behaviours and ADHD (HealthyPlace)"
   url: https://www.healthyplace.com/blogs/livingwithadultadhd/2020/7/what-to-know-about-self-stimulating-behaviors-and-adhd
@@ -40,6 +50,16 @@
   url: https://www.autism.org.uk/advice-and-guidance/behaviour/demand-avoidance
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: autismforums-queue
+  citation: "Autism Forums: waiting in line"
+  url: https://www.autismforums.com/threads/waiting-in-line.10430/
+  type: lived-experience
+  date_checked: 2026-12-29
+- id: ball-cbc
+  citation: "David P. Ball: how symphonies, soundwaves and sitcoms help some adults with ADHD (CBC News)"
+  url: https://www.cbc.ca/1.6983258
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: baron-cohen-2009
   citation: "Baron-Cohen et al. 2009: talent in autism, hyper-systemizing and attention to detail"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2677592
@@ -55,6 +75,11 @@
   url: https://www.vice.com/en/article/every-little-breath-you-take-makes-me-furious-living-with-sound-rage/
   type: lived-experience
   date_checked: 2026-12-26
+- id: blackwater-2022
+  citation: "Amelia Blackwater 2022: what I want my hairdresser to know as an autistic adult (The Mighty)"
+  url: https://themighty.com/2022/02/haircut-hairdresser-autism
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: bondu-2015
   citation: "Bondü and Esser: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
@@ -69,7 +94,7 @@
   date_checked: 2026-12-27
 - id: brod-2012
   citation: "Brod et al. 2012: living with ADHD as an adult in seven countries"
-  url: https://hqlo.biomedcentral.com/articles/10.1186/1477-7525-10-47
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3489580
   type: peer-reviewed
   date_checked: 2026-12-27
 - id: buckle-2021
@@ -147,24 +172,64 @@
   url: https://buymeacoffee.com/jillianlindsay/adhd-women-girls
   type: lived-experience
   date_checked: 2026-12-28
+- id: farahar-2026
+  citation: "Chloe Farahar 2026: routines, rigidity and running late (Aucademy)"
+  url: https://aucademy.co.uk/2026/04/05/routines-rigidity-and-running-late/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: farkas-2026
   citation: "Livia Farkas 2026: what is pattern recognition in autism?"
   url: https://weirdlysuccessful.org/pattern-recognition-autism/
   type: lived-experience
   date_checked: 2026-12-28
+- id: farnan-2018
+  citation: "Keara Farnan 2018: autism and sensitivity to touch (The Mighty)"
+  url: https://themighty.com/2018/06/autism-sensitivity-to-touch
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: ferdinandi-2024
+  citation: "Chris Ferdinandi 2024: I don't make eye contact"
+  url: https://gomakethings.com/i-dont-make-eye-contact/
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: fletcher-watson-2020
   citation: Fletcher-Watson and Bird 2020, autism and empathy
   type: peer-reviewed
+- id: frost-karlsson-2024
+  citation: "Frost-Karlsson et al. 2024: touch processing in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: fukuyama-2017
+  citation: "Fukuyama et al. 2017: tactile hypersensitivity in autism"
+  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5557757/
+  type: peer-reviewed
+  date_checked: 2026-12-29
+- id: fusaro-2023
+  citation: "Fusaro, Fanti and Chakrabarti 2023: greater interpersonal distance in adults with autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10947437
+  type: peer-reviewed
+  date_checked: 2026-12-29
 - id: giles-2022
   citation: "Rhiannon Giles 2022: I used to be ashamed of my messy house until I got diagnosed with ADHD"
   url: https://www.yahoo.com/lifestyle/used-ashamed-messy-house-until-143736693.html
   type: lived-experience
   date_checked: 2026-12-28
+- id: gillies-2023
+  citation: "Robbie Gillies 2023: resistance to change in adults with autism"
+  url: https://poodle-flute-6mzt.squarespace.com/adult-autism-diagnosis-melbourne/embracing-transition-resistance-to-change-in-adults-with-autism
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: ginapp-2023
   citation: "Ginapp et al. 2023: young adults describe their ADHD symptoms"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10569543
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: goodwin-2022
+  citation: "Goodwin et al. 2022: caregivers on how uncertainty affects autistic children and their families"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: grove-2018
   citation: Grove et al. 2018, special interests and wellbeing in autistic adults
   type: peer-reviewed
@@ -173,6 +238,11 @@
   url: https://www.simplypsychology.org/alexithymia-and-adhd.html
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: guy-evans-strengths-2025
+  citation: "Olivia Guy-Evans 2025: autistic strengths (Simply Psychology)"
+  url: https://www.simplypsychology.org/autistic-strengths.html
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: haire-2024
   citation: "Haire et al. 2024: methods of studying pathological demand avoidance in children and adolescents"
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
@@ -181,6 +251,16 @@
 - id: happe-frith-2006
   citation: Happé and Frith 2006, the weak coherence account
   type: peer-reviewed
+- id: healthunlocked-close
+  citation: "HealthUnlocked, CHADD adult ADHD community: does anyone else experience this?"
+  url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
+  type: lived-experience
+  date_checked: 2026-12-29
+- id: hedlund-2025
+  citation: "Hedlund et al. 2025: autistic adults' experiences of physical healthcare, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12205838/
+  type: peer-reviewed
+  date_checked: 2026-12-29
 - id: hellfeld-2024
   citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
   url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
@@ -199,7 +279,7 @@
   type: peer-reviewed
 - id: hupfeld-2019
   citation: "Hupfeld, Abagis and Shah 2019: hyperfocus in adult ADHD"
-  url: https://www.doi.org/10.1007/S12402-018-0272-Y
+  url: https://pubmed.ncbi.nlm.nih.gov/30267329/
   type: peer-reviewed
   date_checked: 2026-12-27
 - id: irvine-2024
@@ -212,6 +292,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7159231/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: jenkinson-2020
+  citation: "Jenkinson, Milne and Thompson 2020: intolerance of uncertainty and anxiety in autism, a meta-analysis"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7539603
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: johnson-2023
   citation: "Johnson and Saunderson 2023: anxiety and pathological demand avoidance in adults"
   url: https://www.frontiersin.org/articles/10.3389/feduc.2023.1179015
@@ -222,6 +307,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6751156/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: jurek-2025
+  citation: "Jurek et al. 2025: sensory processing in ADHD, a meta-analysis"
+  url: https://sensoryproject.org/wp-content/uploads/2025/04/Jurek-et-al-2025.pdf
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: kapp-2019
   citation: "Kapp et al. 2019: autistic adults' views and experiences of stimming"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747
@@ -261,9 +351,34 @@
   date_checked: 2026-12-26
 - id: krahn-2012
   citation: "Krahn and Fenton 2012: a critique of the extreme male brain theory of autism"
-  url: https://link.springer.com/article/10.1007/s11673-011-9350-y
+  url: https://pubmed.ncbi.nlm.nih.gov/23180205/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: kyriacou-2021
+  citation: "Kyriacou, Forrester-Jones and Triantafyllopoulou 2021: clothes, sensory experiences and autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10066095
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: leicspart-change
+  citation: "Leicestershire Partnership NHS Trust: coping with change and transition"
+  url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-coping-with-change-and-transition/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: leicspart-senses
+  citation: "Leicestershire Partnership NHS Trust: autism and sensory processing"
+  url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: maclennan-2021
+  citation: "MacLennan, O'Brien and Tavassoli 2021: the complex sensory experiences of autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9213348
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: maclennan-2023
+  citation: "MacLennan et al. 2023: sensory experiences of autistic adults in public spaces"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726197
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: martz-2023
   citation: "Martz et al. 2023: racing thoughts and mind wandering in adult ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10507474/
@@ -316,6 +431,16 @@
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4466141-Does-anyone-else-live-like-this
   type: lived-experience
   date_checked: 2026-12-28
+- id: mumsnet-eyes-2024
+  citation: "Neurodiverse Mumsnetters 2024: can ADHD explain a struggle with eye contact?"
+  url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4997588-can-adhd-explain-struggle-with-eye-contact
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: mumsnet-seek-2022
+  citation: "Neurodiverse Mumsnetters 2022: does anyone here sensory seek?"
+  url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4458818-does-anyone-here-sensory-seek
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: murray-2005
   citation: "Murray, Lesser and Lawson 2005: attention, monotropism and the diagnostic criteria for autism"
   url: https://monotropism.org/murray-lesser-lawson/
@@ -324,6 +449,16 @@
 - id: murray-f-2018
   citation: "Fergus Murray 2018: me and monotropism, a unified theory of autism (The Psychologist)"
   url: https://bps.org.uk/psychologist/me-and-monotropism-unified-theory-autism
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: murray-f-2022
+  citation: "Fergus Murray 2022: how routines can help autistic people (Thinking Person's Guide to Autism)"
+  url: https://thinkingautismguide.com/2022/04/understanding-how-routines-can-help-autistic-people.html
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: musings-2013
+  citation: "Musings of an Aspie 2013: sensory seeking"
+  url: https://musingsofanaspie.com/2013/05/24/sensory-seeking/
   type: lived-experience
   date_checked: 2026-12-28
 - id: nas-forum-alexithymia
@@ -336,14 +471,34 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-haircuts
+  citation: "National Autistic Society community: adult haircutting experiences"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22606/adult-haircutting-experiences/189471
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: nas-forum-monotropism
   citation: "National Autistic Society community: the pros and cons of monotropism"
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-space
+  citation: "National Autistic Society community: personal space"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
+  type: lived-experience
+  date_checked: 2026-12-29
+- id: nas-harper
+  citation: "National Autistic Society: Harper's story of public transport"
+  url: https://autism.org.uk/what-we-do/who-we-are/research/empowering-autistic-travel/case-studies/harper
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: nas-monotropism-2025
   citation: "Helen Edgar and Tanya Adkin 2025: what is monotropism? (National Autistic Society)"
   url: https://www.autism.org.uk/learn/knowledge-hub/professional-practice/what-is-monotropism
+  type: clinical-guidance
+  date_checked: 2026-12-28
+- id: nas-routine
+  citation: "National Autistic Society: preference for order, predictability or routine"
+  url: https://www.autism.org.uk/advice-and-guidance/about-autism/preference-for-order-predictability-or-routine
   type: clinical-guidance
   date_checked: 2026-12-28
 - id: neuroclastic-2019
@@ -356,6 +511,16 @@
   url: https://neurodivergentrebel.substack.com/p/monotropism-and-autism-what-is-monotropism
   type: lived-experience
   date_checked: 2026-12-28
+- id: neurodivergent-rebel-2024
+  citation: "NeuroDivergent Rebel 2024: my autistic experience with eye contact"
+  url: https://neurodivergentrebel.substack.com/p/my-autistic-experience-with-eye-contact
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: news-medical-seeking
+  citation: "News-Medical: sensory overload and sensory seeking"
+  url: https://www.news-medical.net/health/Sensory-Overload-vs-Sensory-Seeking-Causes-Symptoms-and-Treatment-Explained.aspx
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: newson-2003
   citation: Newson et al. 2003, the first paper on PDA
   type: peer-reviewed
@@ -411,11 +576,31 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11928355/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: rodgers-2017
+  citation: "Rodgers et al. 2017: developing a programme for coping with uncertainty in autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5676830
+  type: peer-reviewed
+  date_checked: 2026-12-28
 - id: rowney-smith-2026
   citation: "Rowney-Smith et al. 2026: the lived experience of rejection sensitivity in ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12822938
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: rupert-2024
+  citation: "Dave Rupert 2024: ADHD"
+  url: https://daverupert.com/2024/12/adhd/
+  type: lived-experience
+  date_checked: 2026-12-28
+- id: sala-2023
+  citation: "Sala et al. 2023: physical intimacy and relationships of autistic and non-autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11461547/
+  type: peer-reviewed
+  date_checked: 2026-12-28
+- id: sarris-2014
+  citation: "Marina Sarris 2014: personal space and autism (Kennedy Krieger Institute)"
+  url: https://www.kennedykrieger.org/stories/interactive-autism-network-ian/personal-space-autism
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: schafer-2012
   citation: "Schäfer and Kraneburg 2012: justice sensitivity in adults with ADHD, a pilot study"
   url: https://journals.sagepub.com/doi/abs/10.1177/1087054712466914
@@ -425,6 +610,11 @@
   url: https://www.frontiersin.org/articles/10.3389/fpsyt.2022.922788/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: scriptautistic-routine
+  citation: "ScriptAutistic: answers about routines"
+  url: https://www.tumblr.com/scriptautistic/tagged/routine
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: shauna-jane-2024
   citation: "Shauna Jane 2024: pattern recognition is inherently traumatic"
   url: https://medium.com/@shaunaudhd/pattern-recognition-is-inherently-traumatic-8cb12e5f0d4d
@@ -448,14 +638,31 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8969743
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: thaddeus-2023
+  citation: "Thaddeus 2023: I want touch, don't touch me (Artfully Autistic)"
+  url: https://medium.com/artfullyautistic/i-want-touch-dont-touch-me-c5dfb83ae1f5
+  type: lived-experience
+  date_checked: 2026-12-28
 - id: townes-2023
   citation: "Townes et al. 2023: executive function in autism and ADHD compared, a meta-analysis"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10637091/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: treece-2020
+  citation: "Lindy Treece 2020: why I think social distancing should be respected (Rooted in Rights)"
+  url: https://rootedinrights.org/im-autistic-heres-why-i-think-social-distancing-should-be-respected-regardless-of-covid-19/
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: trevisan-2017
-  citation: Trevisan et al. 2017, first-hand accounts of eye contact in autism
+  citation: "Trevisan et al. 2017: first-hand accounts of eye contact from autistic adults and teens"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5705114
   type: peer-reviewed
+  date_checked: 2026-12-28
+- id: understood-seeking
+  citation: "Understood: sensory seeking and sensory avoiding"
+  url: https://www.understood.org/articles/sensory-seeking-and-sensory-avoiding-what-you-need-to-know
+  type: clinical-guidance
+  date_checked: 2026-12-28
 - id: van-asselt-2025
   citation: "van Asselt et al. 2025: \"feeling constantly kicked down\", rejection sensitivity in autistic adults (Simply Psychology's summary of the study)"
   url: https://www.simplypsychology.org/how-autistic-people-describe-the-pain-behind-rejection.html

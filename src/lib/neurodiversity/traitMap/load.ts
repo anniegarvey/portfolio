@@ -150,6 +150,7 @@ export function citedSources(trait: Trait): string[] {
     ...(trait.scale?.sources ?? []),
     ...trait.can_help.flatMap(({ sources }) => sources),
     ...trait.can_be_hard.flatMap(({ sources }) => sources),
+    ...trait.strategies.flatMap(({ sources }) => sources),
     ...trait.examples.flatMap(({ source }) => source ?? []),
   ];
 }

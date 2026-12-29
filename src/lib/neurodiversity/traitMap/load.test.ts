@@ -188,6 +188,16 @@ describe("loadTraitMap", () => {
       "can_be_hard.0",
     ],
     [
+      "a source for a strategy",
+      { strategies: [{ text: "Humming quietly" }] },
+      "strategies.0",
+    ],
+    [
+      "a checked source for a strategy",
+      { strategies: [{ text: "Humming quietly", sources: ["lead-2021"] }] },
+      `source "lead-2021" hasn't been checked`,
+    ],
+    [
       "a checked source for how it helps",
       { can_help: [{ text: "Feeling cheerful", sources: ["lead-2021"] }] },
       `source "lead-2021" hasn't been checked`,

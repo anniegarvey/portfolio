@@ -21,6 +21,7 @@ const trait = (over: Partial<Trait> & { id: string }): Trait => ({
   examples: [],
   can_help: [],
   can_be_hard: [],
+  strategies: [],
   status: "draft",
   description: "A trait.",
   ...over,
