@@ -8,7 +8,7 @@ import { PageHeader, PageTitle } from "@/components/PageHeader";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "How the Energy Planner and the games on this site handle your data.",
+    "How the Energy Planner, games and trait map on this site handle your data.",
 };
 
 export default function PrivacyPage() {
@@ -18,11 +18,12 @@ export default function PrivacyPage() {
         <PageTitle>Privacy</PageTitle>
       </PageHeader>
       <Content>
-        <Updated>Last updated 13 December 2026</Updated>
+        <Updated>Last updated 29 December 2026</Updated>
         <p>
-          The Energy Planner and the games on this site keep your data in your
-          own browser. There are no accounts and no tracking cookies, and the
-          only analytics is an anonymous count of planner visits.
+          The Energy Planner, the games and the trait map on this site keep your
+          data in your own browser. There are no accounts and no tracking
+          cookies, and the only analytics is an anonymous count of planner
+          visits.
         </p>
 
         <h2>What stays on your device</h2>
@@ -32,6 +33,13 @@ export default function PrivacyPage() {
           browser on your device. It isn&apos;t sent to this site&apos;s server.
           Clearing your browser data deletes it, so use a backup if you want to
           keep it.
+        </p>
+        <p>
+          Your answers on the trait map stay in your browser too, and are never
+          sent to this site&apos;s server or counted. They&apos;re left out of
+          the planner&apos;s backups, including Google Drive. The trait
+          map&apos;s My map page has its own buttons to export, import and
+          delete them.
         </p>
 
         <h2>Google Drive backup (optional)</h2>

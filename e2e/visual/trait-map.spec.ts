@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "./visual-test";
 
 // Visual snapshot tests are sensitive to concurrent server load; run this
@@ -5,6 +6,36 @@ import { expect, test } from "./visual-test";
 test.describe.configure({ mode: "serial" });
 
 const PATH = "/neurodiversity/trait-map";
+
+/** One trait with an answer from before its scale changed, and one without. */
+async function openMyMap(page: Page) {
+  await page.evaluate(() => {
+    localStorage.setItem("trait-map-drafts", "hide");
+    localStorage.setItem(
+      "trait-map-my-map",
+      JSON.stringify({
+        format: 1,
+        answers: { stimming: { answer: 3, scaleVersion: 99, effect: "both" } },
+      }),
+    );
+  });
+  await page.goto(`${PATH}/my-map`);
+  await page.addStyleTag({
+    content: `
+      main section:not([aria-labelledby="group-sensory"], [aria-labelledby="your-map"]),
+      section[aria-labelledby="group-sensory"] > div:has(fieldset):not(:has(
+        a[href$="/stimming"], a[href$="/eye-contact"], a[href$="/touch-sensitivity"]
+      )) { display: none; }
+      main div:has(> [role="status"] + button),
+      #group-sensory + p { visibility: hidden; }
+    `,
+  });
+  await expect(
+    page
+      .getByRole("group", { name: "Stimming" })
+      .getByRole("radio", { name: /^3/ }),
+  ).toBeChecked();
+}
 
 for (const theme of ["light", "dark"] as const) {
   test.describe(`trait map, ${theme} theme`, () => {
@@ -65,6 +96,14 @@ for (const theme of ["light", "dark"] as const) {
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });
 
+    // Only three traits and no counts, so reviewing others doesn't change it
+    test("my map", async ({ page }) => {
+      await openMyMap(page);
+      await expect(page.locator("main > div").last()).toHaveScreenshot(
+        `trait-map-my-map-${theme}.png`,
+      );
+    });
+
     test.describe("phone", () => {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -76,6 +115,15 @@ for (const theme of ["light", "dark"] as const) {
         await expect(page.locator("main")).toHaveScreenshot(
           `trait-map-phone-list-${theme}.png`,
         );
+      });
+
+      test("my map", async ({ page }) => {
+        await openMyMap(page);
+        await expect(
+          page.locator("section", {
+            has: page.getByRole("heading", { name: "Sensory" }),
+          }),
+        ).toHaveScreenshot(`trait-map-phone-my-map-${theme}.png`);
       });
     });
   });
