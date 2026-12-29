@@ -50,6 +50,9 @@
 - { traits: [muscle-tension, masking], kind: overlaps }
 - { traits: [muscle-tension, sensory-processing], kind: overlaps }
 - { traits: [need-for-predictability, demand-avoidance], kind: overlaps }
+- { traits: [need-for-personal-space, sensory-processing], kind: overlaps }
+- { traits: [need-for-personal-space, social-anxiety], kind: overlaps }
+- { traits: [need-for-personal-space, touch-sensitivity], kind: overlaps }
 - { traits: [novelty-seeking, hyperactivity], kind: overlaps }
 - { traits: [novelty-seeking, impulsivity], kind: overlaps }
 - { traits: [novelty-seeking, need-for-predictability], kind: contrasts }

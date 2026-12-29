@@ -15,6 +15,11 @@
   url: https://add.org/rejection-sensitivity/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: addforums-2005
+  citation: "ADD Forums 2005 to 2007: people standing too close?"
+  url: http://www.addforums.com/forums/archive/index.php/t-21389.html
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: alice-2024
   citation: "Jessica Alice 2024: on being inflexible (Neurodivergent Notes)"
   url: https://neurodivergentnotes.substack.com/p/on-being-inflexible
@@ -45,6 +50,11 @@
   url: https://www.autism.org.uk/advice-and-guidance/behaviour/demand-avoidance
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: autismforums-queue
+  citation: "Autism Forums: waiting in line"
+  url: https://www.autismforums.com/threads/waiting-in-line.10430/
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: ball-cbc
   citation: "David P. Ball: how symphonies, soundwaves and sitcoms help some adults with ADHD (CBC News)"
   url: https://www.cbc.ca/1.6983258
@@ -185,6 +195,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: fusaro-2023
+  citation: "Fusaro, Fanti and Chakrabarti 2023: greater interpersonal distance in adults with autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10947437
+  type: peer-reviewed
+  date_checked: 2026-12-29
 - id: giles-2022
   citation: "Rhiannon Giles 2022: I used to be ashamed of my messy house until I got diagnosed with ADHD"
   url: https://www.yahoo.com/lifestyle/used-ashamed-messy-house-until-143736693.html
@@ -216,6 +231,11 @@
 - id: happe-frith-2006
   citation: Happé and Frith 2006, the weak coherence account
   type: peer-reviewed
+- id: healthunlocked-close
+  citation: "HealthUnlocked, CHADD adult ADHD community: does anyone else experience this?"
+  url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: hellfeld-2024
   citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
   url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
@@ -431,6 +451,11 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-space
+  citation: "National Autistic Society community: personal space"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: nas-monotropism-2025
   citation: "Helen Edgar and Tanya Adkin 2025: what is monotropism? (National Autistic Society)"
   url: https://www.autism.org.uk/learn/knowledge-hub/professional-practice/what-is-monotropism
@@ -531,6 +556,11 @@
   url: https://link.springer.com/doi/10.1007/s10803-023-06109-0
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: sarris-2014
+  citation: "Marina Sarris 2014: personal space and autism (Kennedy Krieger Institute)"
+  url: https://www.kennedykrieger.org/stories/interactive-autism-network-ian/personal-space-autism
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: schafer-2012
   citation: "Schäfer and Kraneburg 2012: justice sensitivity in adults with ADHD, a pilot study"
   url: https://journals.sagepub.com/doi/abs/10.1177/1087054712466914
@@ -573,6 +603,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10637091/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: treece-2020
+  citation: "Lindy Treece 2020: why I think social distancing should be respected (Rooted in Rights)"
+  url: https://rootedinrights.org/im-autistic-heres-why-i-think-social-distancing-should-be-respected-regardless-of-covid-19/
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: trevisan-2017
   citation: "Trevisan et al. 2017: first-hand accounts of eye contact from autistic adults and teens"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5705114

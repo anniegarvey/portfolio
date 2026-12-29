@@ -1,7 +1,7 @@
 ---
 id: touch-sensitivity
 name: Touch Sensitivity
-subtitle: Finding touch or closeness uncomfortable or overwhelming
+subtitle: Finding touch uncomfortable or overwhelming
 kind: trait
 names:
   - term: touch aversion
@@ -27,9 +27,9 @@ neurotypes:
     note: Few studies of adults so far. A review found the difference mainly in children
 scale:
   version: 1
-  low: Everyday touch and people standing close feel fine
-  mid: Some touch or closeness is uncomfortable, depending on the person and the situation
-  high: Unexpected touch or closeness is distressing, and affects where you go or who you see
+  low: Everyday touch feels fine
+  mid: Some touch is uncomfortable, depending on the person and the situation
+  high: Unexpected touch is distressing, and affects where you go or who you see
   sources: [maclennan-2021, maclennan-2023, farnan-2018, thaddeus-2023]
 examples:
   - text: Stiffening when a colleague goes in for a hug
@@ -37,10 +37,9 @@ examples:
   - text: Feeling a light tap on the arm long after it happened
     level: high
   - text: Loving a firm hug but hating a gentle stroke
-  - text: Taking the stairs to avoid a full lift
 can_help: []
 can_be_hard:
-  - text: Crowds, and people brushing past you, feeling overwhelming
+  - text: People brushing past you in crowds feeling overwhelming
     sources: [maclennan-2023, leicspart-senses]
   - text: Worrying that a partner will feel rejected when you need a break from touch
     sources: [sala-2023]
