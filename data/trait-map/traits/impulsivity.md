@@ -42,8 +42,15 @@ can_be_hard:
     sources: [kooij-2019, brod-2012]
   - text: Agreeing to things too quickly, then regretting it
     sources: [adda-impulse-2026]
+strategies:
+  - text: Making time before you answer, such as counting to five or having a stock phrase ready
+    sources: [adda-impulse-2026]
+  - text: Waiting 24 hours before bigger decisions
+    sources: [adda-impulse-2026]
+  - text: Making spending harder, such as by deleting shopping apps and saved card details
+    sources: [adda-impulse-2026]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - Whether it's linked with autism. Townes 2023 found autistic children did worse than others on response inhibition tests, but that isn't the same as everyday impulsivity
 ---

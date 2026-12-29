@@ -51,8 +51,13 @@ can_be_hard:
     sources: [kooij-2019, morley-2023]
   - text: Being criticised or teased for talking a lot or being restless
     sources: [beaton-2022]
+strategies:
+  - text: Fidgeting, or moving your feet while you sit
+    sources: [ginapp-2023, morley-2023]
+  - text: Taking short breaks to do something else
+    sources: [morley-2023]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 ---
 
 Restlessness in the body or mind: fidgeting, talking a lot, constant thoughts, or finding it hard to relax. In adults it's often felt on the inside more than it shows.

@@ -486,6 +486,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-forum-stims
+  citation: "National Autistic Society community: can we change our stims?"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22444/can-we-change-our-stims/186212
+  type: lived-experience
+  date_checked: 2026-12-29
 - id: nas-harper
   citation: "National Autistic Society: Harper's story of public transport"
   url: https://autism.org.uk/what-we-do/who-we-are/research/empowering-autistic-travel/case-studies/harper
@@ -529,6 +534,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10551976/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: notts-stimming
+  citation: "Nottinghamshire Healthcare NHS Foundation Trust: stimming"
+  url: https://www.nottinghamshirehealthcare.nhs.uk/ness-stimming
+  type: clinical-guidance
+  date_checked: 2026-12-29
 - id: novotni-2025
   citation: "Michele Novotni 2025: are you listening? (ADDitude)"
   url: https://www.additudemag.com/adhd-listening-problems/

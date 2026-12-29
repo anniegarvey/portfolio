@@ -57,8 +57,17 @@ can_be_hard:
     sources: [johnson-2023]
   - text: Extra pressure making it worse, sometimes to the point of meltdown
     sources: [price-2023, neuroclastic-2019]
+strategies:
+  - text: Cutting down demands when you're anxious or overwhelmed
+    sources: [neuroclastic-2019, autism-org-demand]
+  - text: Giving yourself a way out, so that things feel optional
+    sources: [autism-org-demand, neuroclastic-2019]
+  - text: Asking for choices and indirect wording instead of direct orders
+    sources: [autism-org-demand]
+  - text: Paying bills by direct debit
+    sources: [neuroclastic-2019, autism-org-demand]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - newson-2003 and onions-2014 couldn't be opened, so nothing cites them yet
 ---

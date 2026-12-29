@@ -48,8 +48,13 @@ can_be_hard:
     sources: [stephens-2026, farkas-2026]
   - text: Sometimes seeing patterns that aren't there, or worrying about what they mean
     sources: [autism-forums-2025, shauna-jane-2024]
+strategies:
+  - text: Asking whether the evidence supports a pattern, or whether you're seeing it because you're afraid
+    sources: [farkas-2026]
+  - text: Checking it with someone you trust who isn't caught up in it
+    sources: [stephens-2026]
 status: reviewed
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-29
 to_check:
   - mottron-2006 only showed its abstract, which doesn't mention patterns, so nothing cites it yet
 ---

@@ -39,8 +39,15 @@ can_be_hard:
     sources: [jager-2020]
   - text: Strain on relationships, and shame or guilt about reacting
     sources: [jager-2020, swedo-2022]
+strategies:
+  - text: Covering the sound with music, or wearing earplugs
+    sources: [jager-2020, edelstein-2013]
+  - text: Leaving the room when you need to
+    sources: [jager-2020, edelstein-2013]
+  - text: Making the same sound yourself, to cancel it out
+    sources: [jager-2020, edelstein-2013]
 status: reviewed
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 to_check:
   - Reactions to repeated movements are called misokinesia, which could be a name variant or its own trait
 ---
