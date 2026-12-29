@@ -9,6 +9,7 @@ names:
   - term: compensation
   - term: assimilation
   - term: passing
+star: 1
 neurotypes: []
 scale:
   version: 1

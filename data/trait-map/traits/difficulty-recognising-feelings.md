@@ -18,6 +18,7 @@ names:
     used_by: research
     sources: [kinnaird-2019]
 domain: social-and-emotional
+star: 1
 neurotypes:
   - id: autism
     evidence: research

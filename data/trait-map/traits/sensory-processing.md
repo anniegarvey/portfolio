@@ -10,6 +10,7 @@ names:
   - term: sensory issues
   - term: sensory processing disorder
 domain: sensory
+star: 9
 neurotypes:
   - id: autism
     evidence: diagnostic

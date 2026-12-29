@@ -10,6 +10,7 @@ names:
   - term: listening difficulties
   - term: processing delay
 domain: social-and-emotional
+star: 8
 neurotypes:
   - id: autism
     evidence: research

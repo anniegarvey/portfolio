@@ -1,10 +1,17 @@
+# A domain's seat is where its circle sits on the constellation: 0 at the top, then
+# clockwise to 6. Moving one moves its stars, so new domains take a free seat.
 - id: executive-function
   name: Executive function
+  seat: 6
 - id: attention
   name: Attention
+  seat: 0
 - id: sensory
   name: Sensory
+  seat: 4
 - id: social-and-emotional
   name: Social and emotional
+  seat: 5
 - id: thinking
   name: Thinking
+  seat: 1

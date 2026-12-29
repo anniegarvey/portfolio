@@ -18,6 +18,7 @@ names:
     sources: [martz-2023]
     note: Also describes a symptom of mania in bipolar disorder
 domain: attention
+star: 2
 neurotypes:
   - id: adhd
     evidence: diagnostic

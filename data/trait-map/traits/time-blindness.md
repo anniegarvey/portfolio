@@ -8,6 +8,7 @@ names:
   - term: time perception differences
   - term: poor sense of time
 domain: executive-function
+star: 4
 neurotypes:
   - id: adhd
     evidence: research

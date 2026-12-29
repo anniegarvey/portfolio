@@ -8,6 +8,7 @@ names:
   - term: object permanence issues
   - term: object constancy
 domain: executive-function
+star: 3
 neurotypes:
   - id: adhd
     evidence: reported

@@ -11,6 +11,7 @@ names:
   - term: meltdowns and shutdowns
     note: Related
 domain: social-and-emotional
+star: 4
 neurotypes:
   - id: adhd
     evidence: research

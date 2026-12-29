@@ -9,6 +9,7 @@ names:
   - term: moral sensitivity
     note: Related
 domain: social-and-emotional
+star: 5
 neurotypes:
   - id: adhd
     evidence: research

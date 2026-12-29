@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "../utils/accessibility-test";
 
 const PATH = "/neurodiversity/trait-map";
@@ -38,6 +39,15 @@ test.describe("Trait map", () => {
       await stimming.getByRole("radio", { name: /^3/ }).check();
       const myMap = await makeAxeBuilder().include("main").analyze();
       expect(myMap.violations).toEqual([]);
+
+      await page.getByRole("link", { name: "See your constellation" }).click();
+      await page.getByText("What the stars mean").click();
+      await page
+        .getByRole("combobox", { name: "Find a trait" })
+        .selectOption("Stimming");
+      await expect(page.getByText("3 out of 4.")).toBeVisible();
+      const stars = await makeAxeBuilder().include("main").analyze();
+      expect(stars.violations).toEqual([]);
     });
   }
 
@@ -145,6 +155,42 @@ test.describe("Trait map", () => {
     await expectAnswers();
   });
 
+  /** Where a trait's star is on the page. */
+  const starAt = async (page: Page, id: string) => {
+    const box = await page.locator(`[data-star="${id}"]`).boundingBox();
+    if (!box) throw new Error(`No star for ${id}`);
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  test("moves and zooms the constellation with a mouse", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${PATH}/my-map/constellation`);
+    const gap = async () =>
+      (await starAt(page, "pattern-recognition")).x -
+      (await starAt(page, "hyperfocus")).x;
+    const gapBefore = await gap();
+    const before = await starAt(page, "pattern-recognition");
+    await page.mouse.move(before.x, before.y);
+    await page.mouse.wheel(0, -400);
+    // The star under the pointer stays there, and the others spread out
+    await expect.poll(gap).toBeGreaterThan(gapBefore * 1.2);
+    const zoomed = await starAt(page, "pattern-recognition");
+    expect(zoomed.x).toBeCloseTo(before.x, 0);
+
+    await page.mouse.down();
+    await page.mouse.move(before.x + 60, before.y + 100, { steps: 4 });
+    await page.mouse.up();
+    const dragged = await starAt(page, "pattern-recognition");
+    expect(dragged.x).toBeCloseTo(before.x + 60, 0);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+
+    await page.mouse.click(dragged.x, dragged.y);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Pattern Recognition" }),
+    ).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test("stays out of search engines and the menu until launch", async ({
     page,
   }) => {
@@ -152,6 +198,7 @@ test.describe("Trait map", () => {
       PATH,
       `${PATH}/compare`,
       `${PATH}/my-map`,
+      `${PATH}/my-map/constellation`,
       `${PATH}/stimming`,
     ]) {
       await page.goto(path);
@@ -167,6 +214,42 @@ test.describe("Trait map", () => {
   test("a trait that doesn't exist is not found", async ({ page }) => {
     const response = await page.goto(`${PATH}/no-such-trait`);
     expect(response?.status()).toBe(404);
+  });
+
+  test.describe("on a phone", () => {
+    test.use({ viewport: { width: 390, height: 760 }, hasTouch: true });
+
+    test("pinches to zoom the constellation", async ({ page }) => {
+      await page.goto(`${PATH}/my-map/constellation`);
+      const gap = async () =>
+        (await starAt(page, "monotropism")).x -
+        (await starAt(page, "impulsivity")).x;
+      const before = await gap();
+
+      // Playwright has no pinch of its own
+      const devtools = await page.context().newCDPSession(page);
+      const touch = (type: string, ...xs: number[]) =>
+        devtools.send("Input.dispatchTouchEvent", {
+          type: type as "touchStart",
+          touchPoints: xs.map((x, id) => ({ x, y: 420, id })),
+        });
+      await touch("touchStart", 170, 220);
+      await touch("touchMove", 145, 245);
+      await touch("touchMove", 120, 270);
+      await touch("touchEnd");
+      await expect.poll(gap).toBeCloseTo(before * 3, 0);
+
+      // One finger moves it
+      const from = await starAt(page, "monotropism");
+      await touch("touchStart", 200);
+      await touch("touchMove", 160);
+      await touch("touchMove", 120);
+      await touch("touchEnd");
+      const to = await starAt(page, "monotropism");
+      expect(from.x - to.x).toBeGreaterThan(60);
+      // The page itself is still at its usual size
+      expect(await page.evaluate(() => visualViewport?.scale)).toBe(1);
+    });
   });
 
   test("fits a phone without sideways scrolling", async ({ page }) => {

@@ -6,6 +6,7 @@ kind: related-experience
 names:
   - term: social phobia
   - term: social anxiety disorder
+star: 2
 neurotypes: []
 scale:
   version: 1

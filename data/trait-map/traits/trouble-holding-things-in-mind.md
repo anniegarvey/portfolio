@@ -8,6 +8,7 @@ names:
   - term: short-term memory problems
     note: Not strictly the same thing
 domain: executive-function
+star: 6
 neurotypes:
   - id: adhd
     evidence: research

@@ -18,6 +18,7 @@ names:
     sources: [chadd-stimming-2022, ansah-2020]
     note: Not everyone counts fidgeting as stimming
 domain: sensory
+star: 5
 neurotypes:
   - id: autism
     evidence: diagnostic

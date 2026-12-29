@@ -7,6 +7,7 @@ names:
   - term: hyper-independence
   - term: help-seeking difficulties
 domain: social-and-emotional
+star: 7
 neurotypes:
   - id: adhd
     evidence: reported

@@ -9,6 +9,7 @@ names:
   - term: body awareness
   - term: internal body signals
 domain: sensory
+star: 7
 neurotypes:
   - id: autism
     evidence: research

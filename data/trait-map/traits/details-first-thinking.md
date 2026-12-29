@@ -10,6 +10,7 @@ names:
   - term: local processing
   - term: weak central coherence
 domain: thinking
+star: 4
 neurotypes:
   - id: autism
     evidence: research

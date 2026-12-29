@@ -63,7 +63,7 @@ const REVIEWED: Trait = {
 };
 
 const map = (trait: Trait): TraitMap => ({
-  domains: [{ id: "sensory", name: "Sensory" }],
+  domains: [{ id: "sensory", name: "Sensory", seat: 0 }],
   neurotypes: [{ id: "adhd", name: "ADHD" }],
   sources: [
     { id: "a", citation: "Paper A", type: "peer-reviewed" },

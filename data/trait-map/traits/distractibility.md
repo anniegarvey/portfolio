@@ -15,6 +15,7 @@ names:
     used_by: clinical
     sources: [chadd-2021]
 domain: attention
+star: 1
 neurotypes:
   - id: adhd
     evidence: diagnostic

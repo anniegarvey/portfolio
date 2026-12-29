@@ -9,6 +9,7 @@ names:
   - term: jagged profile
   - term: scattered skills
 domain: thinking
+star: 8
 neurotypes:
   - id: adhd
     evidence: research

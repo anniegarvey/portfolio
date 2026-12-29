@@ -8,6 +8,7 @@ names:
     used_by: research
     sources: [brod-2012]
 domain: executive-function
+star: 2
 neurotypes:
   - id: adhd
     evidence: diagnostic

@@ -8,6 +8,7 @@ names:
   - term: bracing
   - term: jaw clenching
 domain: sensory
+star: 8
 neurotypes:
   - id: autism
     evidence: reported

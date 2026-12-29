@@ -9,6 +9,7 @@ names:
   - term: emotional contagion
     note: Related
 domain: social-and-emotional
+star: 3
 neurotypes:
   - id: autism
     evidence: reported

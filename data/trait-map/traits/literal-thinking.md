@@ -8,6 +8,7 @@ names:
   - term: concrete thinking
   - term: difficulty with figurative language
 domain: thinking
+star: 5
 neurotypes:
   - id: autism
     evidence: research

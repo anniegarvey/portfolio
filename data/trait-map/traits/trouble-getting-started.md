@@ -10,6 +10,7 @@ names:
   - term: autistic inertia
   - term: initiation difficulties
 domain: executive-function
+star: 5
 neurotypes:
   - id: adhd
     evidence: research
