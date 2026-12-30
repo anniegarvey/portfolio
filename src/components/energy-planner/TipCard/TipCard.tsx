@@ -5,46 +5,111 @@ import Link from "next/link";
 import { styled } from "next-yak";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
+import { colourThemeCss, useTheme } from "@/components/ThemeProvider";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { getTodayDateString } from "@/lib/date";
+import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import { currentDevice } from "@/lib/energy-planner/device";
+import { loadDriveState } from "@/lib/energy-planner/driveBackup";
 import {
   isInstallTipDismissed,
   recordVisit,
   shouldShowInstallTip,
 } from "@/lib/energy-planner/installTip";
+import { FINISHED_LOOK_KEY } from "@/lib/energy-planner/preferences";
 import {
+  hideTip,
   hideTipToday,
   isTipHiddenToday,
+  loadHiddenTips,
+  loadTipLog,
+  recordTipShown,
   TIPS_KEY,
-  tipForVisit,
+  tipsDue,
+  unhideTip,
 } from "@/lib/energy-planner/tips";
 import { isInstalledApp } from "@/lib/energy-planner/utils";
+import { useWellnessCheck } from "@/lib/wellness/context";
 
-/** One tip a visit, with a link to the part of the app it's about. */
+interface Visit {
+  today: string;
+  visitCount: number;
+  log: ReturnType<typeof loadTipLog>;
+  hiddenTips: string[];
+  driveConnected: boolean;
+}
+
+/** A tip on the visits when one is due, with a link to what it's about. */
 export function TipCard() {
   const [enabled] = useLocalPreference(TIPS_KEY, "on");
-  const [visitCount, setVisitCount] = useState(0);
-  const [hidden, setHidden] = useState(true);
+  // As it was when the check-in opened, so the tip doesn't change under you
+  const [visit, setVisit] = useState<Visit | null>(null);
+  const [closed, setClosed] = useState(true);
   const [offset, setOffset] = useState(0);
+  const [dismissed, setDismissed] = useState(false);
+  const { oneOffActivities, repeatingActivities, energyTypes, zones } =
+    useEnergyPlanner();
+  const { config, isLoading } = useWellnessCheck();
+  const [finishedLook] = useLocalPreference(FINISHED_LOOK_KEY, "");
+  const { colourTheme } = useTheme();
 
   useEffect(() => {
     const today = getTodayDateString();
-    const count = recordVisit(today);
-    setVisitCount(count);
+    const visitCount = recordVisit(today);
+    setVisit({
+      today,
+      visitCount,
+      log: loadTipLog(),
+      hiddenTips: loadHiddenTips(),
+      driveConnected: loadDriveState().connected,
+    });
     // The install tip is this visit's tip when it shows
     const installTipShowing = shouldShowInstallTip({
-      visitCount: count,
+      visitCount,
       installed: isInstalledApp(),
       dismissed: isInstallTipDismissed(),
       device: currentDevice(),
       canPrompt: false,
     });
-    setHidden(installTipShowing || isTipHiddenToday(today));
+    setClosed(installTipShowing || isTipHiddenToday(today));
   }, []);
 
-  const tip = tipForVisit(visitCount, offset);
-  if (enabled === "off" || hidden || !tip) return null;
+  const due =
+    visit && !isLoading
+      ? tipsDue({
+          today: visit.today,
+          visitCount: visit.visitCount,
+          log: visit.log,
+          hidden: visit.hiddenTips,
+          setup: {
+            oneOffActivities,
+            repeatingActivities,
+            energyTypes,
+            zones,
+            burnoutOn: config.burnout?.enabled ?? false,
+            driveConnected: visit.driveConnected,
+            finishedLookChosen: finishedLook !== "",
+            coloursChosen: colourThemeCss(colourTheme) !== "",
+          },
+        })
+      : [];
+  const tip =
+    enabled === "off" || closed || due.length === 0
+      ? null
+      : due[offset % due.length];
+
+  const tipId = tip?.id;
+  useEffect(() => {
+    if (tipId) recordTipShown(tipId, getTodayDateString());
+  }, [tipId]);
+
+  if (!tip) return null;
+
+  const toggleDismissed = () => {
+    if (dismissed) unhideTip(tip.id);
+    else hideTip(tip.id);
+    setDismissed(!dismissed);
+  };
 
   return (
     <Card aria-label="Tip" role="note">
@@ -58,7 +123,7 @@ export function TipCard() {
           intent="secondary"
           onClick={() => {
             hideTipToday(getTodayDateString());
-            setHidden(true);
+            setClosed(true);
           }}
           size="icon"
           variant="ghost"
@@ -66,16 +131,33 @@ export function TipCard() {
           <X size={14} />
         </Button>
       </Top>
-      <Message>{tip.text}</Message>
+      <Message aria-live="polite">
+        {dismissed
+          ? "That tip won't show again. You can bring it back in settings."
+          : tip.text}
+      </Message>
       <Actions>
-        {tip.cta && <CtaLink href={tip.cta.href}>{tip.cta.label}</CtaLink>}
+        {!dismissed && tip.cta && (
+          <CtaLink href={tip.cta.href}>{tip.cta.label}</CtaLink>
+        )}
+        {!dismissed && due.length > 1 && (
+          <Button
+            intent="secondary"
+            onClick={() => setOffset(offset + 1)}
+            size="sm"
+            variant="ghost"
+          >
+            Next tip
+          </Button>
+        )}
+        {/* One button for both, so it keeps the focus when it changes */}
         <Button
           intent="secondary"
-          onClick={() => setOffset(offset + 1)}
+          onClick={toggleDismissed}
           size="sm"
           variant="ghost"
         >
-          Next tip
+          {dismissed ? "Undo" : "Don't show again"}
         </Button>
       </Actions>
     </Card>

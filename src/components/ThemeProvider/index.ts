@@ -1,5 +1,6 @@
 export {
   type ColourTheme,
+  colourThemeCss,
   colourVariables,
   PRESETS,
   type PresetId,

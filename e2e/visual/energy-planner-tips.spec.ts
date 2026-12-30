@@ -19,6 +19,10 @@ for (const theme of ["light", "dark"] as const) {
     await expect(
       page.getByRole("dialog", { name: "Starting pace" }),
     ).toHaveScreenshot(`tip-${theme}.png`);
+
+    const tip = page.getByRole("note", { name: "Tip" });
+    await tip.getByRole("button", { name: "Don't show again" }).click();
+    await expect(tip).toHaveScreenshot(`tip-dismissed-${theme}.png`);
   });
 }
 

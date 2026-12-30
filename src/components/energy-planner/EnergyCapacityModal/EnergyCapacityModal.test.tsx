@@ -9,6 +9,9 @@ import { EnergyCapacityModal } from "./EnergyCapacityModal";
 vi.mock("@/lib/energy-planner/context");
 vi.mock("@/lib/points/context");
 
+// Tested on its own, and it needs the wellness check too
+vi.mock("../TipCard", () => ({ TipCard: () => null }));
+
 vi.mock("../EnergyTypeManager", () => ({
   EnergyTypeManagerModal: ({ onClose }: { onClose: () => void }) => (
     <div data-testid="energy-type-manager">

@@ -6,7 +6,7 @@ import {
 import { DEFAULT_CAPACITY, TODAY } from "../../utils/mocks";
 import { goToEnergyPlannerWithSeed } from "../../utils/seed-storage";
 
-test.describe("A tip each visit", () => {
+test.describe("Tips", () => {
   test.beforeEach(async ({ page }) => {
     // Tests start with tips off; turn them on as they are by default
     await page.goto("/");
@@ -59,10 +59,37 @@ test.describe("A tip each visit", () => {
     await expect(tip).toHaveCount(0);
 
     await page.goto("/energy-planner/settings");
-    await page.getByRole("switch", { name: "Show a tip each visit" }).click();
+    await page.getByRole("switch", { name: "Show tips" }).click();
     await expect(
-      page.getByRole("switch", { name: "Show a tip each visit" }),
+      page.getByRole("switch", { name: "Show tips" }),
     ).not.toBeChecked();
+  });
+
+  test("can be hidden for good, and brought back in settings", async ({
+    page,
+  }) => {
+    const tip = page.getByRole("note", { name: "Tip" });
+    const dismiss = tip.getByRole("button", { name: "Don't show again" });
+    await dismiss.click();
+    await expect(tip).toContainText("won't show again");
+    // The keyboard stays put, so it can be undone straight away
+    await expect(tip.getByRole("button", { name: "Undo" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(tip).toContainText("Low energy readings are fine");
+    await dismiss.click();
+
+    await page.reload();
+    await page.getByRole("button", { name: "Change" }).click();
+    await expect(tip).toContainText("tiny first step");
+
+    await page.goto("/energy-planner/settings");
+    await expect(page.getByText("You've hidden 1 tip.")).toBeVisible();
+    await page.getByRole("button", { name: "Bring back hidden tips" }).click();
+    await expect(page.getByText("You haven't hidden any tips.")).toBeVisible();
+
+    await page.goto("/energy-planner");
+    await page.getByRole("button", { name: "Change" }).click();
+    await expect(tip).toContainText("Low energy readings are fine");
   });
 
   test("has no automatically detectable accessibility issues", async ({
