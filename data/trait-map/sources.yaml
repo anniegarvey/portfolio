@@ -25,9 +25,19 @@
   url: https://add.org/adhd-impulse-control/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: adda-masking
+  citation: "ADDA: ADHD masking"
+  url: https://add.org/adhd-masking/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: adda-meltdown
   citation: "ADDA: ADHD meltdowns"
   url: https://add.org/adhd-meltdown/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: adda-paralysis
+  citation: "ADDA: ADHD paralysis"
+  url: https://add.org/adhd-paralysis/
   type: clinical-guidance
   date_checked: 2026-12-30
 - id: adda-rejection-2026
@@ -38,6 +48,11 @@
 - id: adda-time
   citation: "ADDA: ADHD time blindness"
   url: https://add.org/adhd-time-blindness/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: adda-understimulated
+  citation: "ADDA: understimulation and ADHD"
+  url: https://add.org/understimulated-adhd/
   type: clinical-guidance
   date_checked: 2026-12-30
 - id: addforums-2005
@@ -114,6 +129,11 @@
   citation: "Bemmouna, Lagzouli and Weiner 2023: emotion dysregulation in autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726572/
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: bercovici-2022
+  citation: "Debra Bercovici 2022: executive challenges in autism and ADHD (Embrace Autism)"
+  url: https://embrace-autism.com/executive-challenges-in-autism-and-adhd/
+  type: clinical-guidance
   date_checked: 2026-12-30
 - id: berkshire-meltdowns
   citation: "Berkshire Healthcare NHS Foundation Trust: meltdowns and shutdowns"
@@ -222,6 +242,11 @@
   url: https://health.clevelandclinic.org/adhd-and-emotional-dysregulation
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: cleveland-paralysis-2023
+  citation: "Cleveland Clinic 2023: ADHD paralysis"
+  url: https://health.clevelandclinic.org/adhd-paralysis
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: cleveland-rsd-2022
   citation: "Cleveland Clinic 2022: rejection sensitive dysphoria"
   url: https://my.clevelandclinic.org/health/diseases/24099-rejection-sensitive-dysphoria-rsd
@@ -247,6 +272,16 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8992926
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: crompton-2020
+  citation: "Crompton et al. 2020: how well autistic people share information with each other"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7545656
+  type: peer-reviewed
+  date_checked: 2026-12-30
+- id: crompton-friends-2020
+  citation: "Crompton et al. 2020: autistic adults on their autistic and neurotypical friends and family"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7376620
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: doyle-2020
   citation: Doyle 2020, neurodiversity at work (British Medical Bulletin)
   type: peer-reviewed
@@ -300,6 +335,11 @@
   url: https://gomakethings.com/i-dont-make-eye-contact/
   type: lived-experience
   date_checked: 2026-12-28
+- id: fletcher-2015
+  citation: "Jenna Fletcher 2015: ADHD and beating boredom (Psych Central)"
+  url: https://psychcentral.com/blog/adhd-and-adults-helpful-tips-for-beating-boredom/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: fletcher-watson-2020
   citation: Fletcher-Watson and Bird 2020, autism and empathy
   type: peer-reviewed
@@ -338,6 +378,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10569543
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: ginapp-relationships-2023
+  citation: "Ginapp et al. 2023: ADHD, relationships and online communities, described by young adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10399076
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: goodwin-2022
   citation: "Goodwin et al. 2022: caregivers on how uncertainty affects autistic children and their families"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
@@ -378,11 +423,31 @@
   url: https://www.simplypsychology.org/autism-justice-sensitivity.html
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: guy-evans-paralysis-2025
+  citation: "Olivia Guy-Evans 2025: ADHD paralysis (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-paralysis.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: guy-evans-social-2025
+  citation: "Olivia Guy-Evans 2025: ADHD and social skills (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-social-skills.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: guy-evans-social-life-2026
+  citation: "Olivia Guy-Evans 2026: managing my social life as an autistic adult (Simply Psychology)"
+  url: https://www.simplypsychology.org/how-i-am-managing-my-social-life-as-an-autistic-adult.html
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: guy-evans-strengths-2025
   citation: "Olivia Guy-Evans 2025: autistic strengths (Simply Psychology)"
   url: https://www.simplypsychology.org/autistic-strengths.html
   type: clinical-guidance
   date_checked: 2026-12-29
+- id: guy-evans-unmasking-2026
+  citation: "Olivia Guy-Evans 2026: how to unmask autism (Simply Psychology)"
+  url: https://www.simplypsychology.org/how-to-unmask-autism.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: haire-2024
   citation: "Haire et al. 2024: methods of studying pathological demand avoidance in children and adolescents"
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
@@ -441,6 +506,11 @@
   url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: hendrickx-2026
+  citation: "Sarah Hendrickx 2026: the mixed-up, joyful world of AuDHD (Aeon)"
+  url: https://aeon.co/essays/welcome-to-the-mixed-up-joyful-world-of-audhd
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: herdi-2024
   citation: "Herdi and Yıldırım 2024: misophonia, ADHD, OCD and autistic traits in adolescent outpatients"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11382567
@@ -448,10 +518,14 @@
   date_checked: 2026-12-26
 - id: hull-2017
   citation: Hull et al. 2017, social camouflaging in autistic adults
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5509825/
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: hull-2019
   citation: Hull et al. 2019, development of the CAT-Q
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6394586
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: hupfeld-2019
   citation: "Hupfeld, Abagis and Shah 2019: hyperfocus in adult ADHD"
   url: https://pubmed.ncbi.nlm.nih.gov/30267329/
@@ -559,6 +633,16 @@
   url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-understanding-differences/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: leicspart-executive
+  citation: "Leicestershire Partnership NHS Trust: autism and executive functioning skills"
+  url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-executive-functioning-skills/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: leicspart-masking
+  citation: "Leicestershire Partnership NHS Trust: autistic masking"
+  url: https://leicspart.nhs.uk/autism-space/health-and-lifestyle/autistic-masking
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: leicspart-meltdowns
   citation: "Leicestershire Partnership NHS Trust: autistic meltdowns and shutdowns"
   url: https://leicspart.nhs.uk/autism-space/health-and-lifestyle/meltdowns-and-shutdowns
@@ -569,6 +653,11 @@
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: leicspart-social-support
+  citation: "Leicestershire Partnership NHS Trust: autism and communication, what helps"
+  url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-impact-support-and-what-helps/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: lewis-stevens-2023
   citation: "Lewis and Stevens 2023: the lived experience of meltdowns for autistic adults"
   url: https://pubmed.ncbi.nlm.nih.gov/36632658/
@@ -577,6 +666,11 @@
 - id: lin-2025
   citation: "Jaye Lin 2025: changing hobbies with ADHD (Understood)"
   url: https://www.understood.org/en/podcasts/adhd-channel/adhd-coach-tips-changing-hobbies
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: lin-careers-2025
+  citation: "Jaye Lin 2025: changing careers often with ADHD (Understood)"
+  url: https://www.understood.org/en/podcasts/adhd-channel/changing-careers-often-adhd-coach
   type: clinical-guidance
   date_checked: 2026-12-30
 - id: lopez-2018
@@ -614,6 +708,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726197
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: maras-2020
+  citation: "Maras et al. 2020: adapted job interview questions for autistic candidates"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108109
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: martz-2023
   citation: "Martz et al. 2023: racing thoughts and mind wandering in adult ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10507474/
@@ -654,12 +753,19 @@
   date_checked: 2026-12-30
 - id: milton-2012
   citation: Milton 2012, the double empathy problem
+  url: https://kar.kent.ac.uk/62639
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: monotropism-adhd-2023
   citation: "Fergus Murray and Sonny Hallett 2023: ADHD and monotropism"
   url: https://monotropism.org/adhd/
   type: lived-experience
   date_checked: 2026-12-28
+- id: morellini-2022
+  citation: "Morellini et al. 2022: social cognition in adult ADHD, a systematic review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9311421/
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: morley-2023
   citation: "Morley and Tyrrell 2023: female students' experiences of ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10302366/
@@ -733,6 +839,11 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-communication
+  citation: "National Autistic Society community: why communication can be exhausting"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/37227/why-communication-can-be-exhausting
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-concentration
   citation: "National Autistic Society forum: comprehension and concentration"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/25738/comprehension-and-concentration
@@ -806,6 +917,11 @@
 - id: nas-forum-shutdown
   citation: "National Autistic Society community: quite an intense shutdown"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/26286/quite-an-intense-shutdown/231450
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-small-talk
+  citation: "National Autistic Society community: I find small talk hard"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/33126/i-find-small-talk-hard/310085
   type: lived-experience
   date_checked: 2026-12-30
 - id: nas-forum-space
@@ -896,6 +1012,11 @@
   url: https://www.nhs.uk/tests-and-treatments/talking-therapies/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: nissim-matheis-2025
+  citation: "Liz Nissim-Matheis 2025: why getting started is so difficult with ADHD (Psychology Today)"
+  url: https://www.psychologytoday.com/us/blog/special-matters/202511/why-is-getting-started-so-difficult-with-adhd
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: nordby-2023
   citation: "Nordby et al. 2023: adults' positive experiences of living with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10551976/
@@ -919,6 +1040,11 @@
 - id: onions-2014
   citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
   type: peer-reviewed
+- id: orban-2025
+  citation: "Orban et al. 2025: ADHD traits and boredom (PsyPost's summary of the study)"
+  url: https://www.psypost.org/why-people-with-adhd-may-get-bored-more-easily-according-to-new-research/
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: oxford-coaching
   citation: "Oxford Health NHS Foundation Trust: coaching for ADHD"
   url: https://www.oxfordhealth.nhs.uk/mindset/adjustments/coaching
@@ -934,11 +1060,21 @@
   url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
   type: lived-experience
   date_checked: 2026-12-28
+- id: pedersen-2023
+  citation: "Traci Pedersen 2023: ADHD and boredom (Healthline)"
+  url: https://www.healthline.com/health/adhd/adhd-and-boredom
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: penot-2023
   citation: "Jessica Penot 2023: what it's like to live with alexithymia (Psychology Today)"
   url: https://www.psychologytoday.com/us/blog/the-forgotten-women/202308/what-its-like-to-live-with-alexithymia
   type: lived-experience
   date_checked: 2026-12-28
+- id: perroud-2016
+  citation: "Perroud et al. 2016: personality profiles in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4908674
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: phung-2021
   citation: "Phung et al. 2021: burnout, inertia, meltdown and shutdown, described by autistic young people"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8595127
@@ -957,6 +1093,11 @@
 - id: rapaport-2023
   citation: 'Rapaport et al. 2023: "I live in extremes" (inertia)'
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11067417/
+  type: peer-reviewed
+  date_checked: 2026-12-30
+- id: raymaker-2020
+  citation: "Raymaker et al. 2020: autistic burnout, described by autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7313636
   type: peer-reviewed
   date_checked: 2026-12-30
 - id: remington-2012
@@ -1047,6 +1188,11 @@
   url: https://thinkingautismguide.com/2017/11/autism-and-intense-interests-why-we.html
   type: lived-experience
   date_checked: 2026-12-30
+- id: stavraki-2026
+  citation: "Ioanna Stavraki 2026: ADHD masking (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-masking.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: stephens-2026
   citation: "Chris Stephens 2026: your patterns are not distortions"
   url: https://almoststructured.substack.com/p/your-patterns-are-not-distortions
@@ -1082,6 +1228,11 @@
   url: https://chadd.org/attention-article/manage-those-big-adhd-emotions-at-work/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: tuckman-copper-2020
+  citation: "Ari Tuckman and Jeff Copper 2020: what to do about boredom (CHADD)"
+  url: https://chadd.org/what-can-you-do-about-boredom-at-a-time-like-this/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: understood-caffeine-2026
   citation: "Kelli Dunham 2026: ADHD and caffeine (Understood)"
   url: https://www.understood.org/en/articles/adhd-caffeine
@@ -1102,6 +1253,16 @@
   url: https://www.simplypsychology.org/how-autistic-people-describe-the-pain-behind-rejection.html
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: van-der-putten-2024
+  citation: "van der Putten et al. 2024: camouflaging in adults with autism and with ADHD"
+  url: https://dare.uva.nl/id/44392fac-7675-4bb9-b3d3-44d584c46168
+  type: peer-reviewed
+  date_checked: 2026-12-30
+- id: vuijk-2018
+  citation: "Vuijk et al. 2018: temperament and personality in autistic adults, a meta-analysis"
+  url: https://pure.uva.nl/ws/files/35707880/10.1007_s40489_018_0131_y.pdf
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: wain-2026
   citation: "Wain et al. 2026: transitioning in and out of autistic flow"
   url: https://kar.kent.ac.uk/112495/19/Couns%20and%20Psychother%20Res%20-%202026%20-%20Wain%20-%20Transitioning%20in%20and%20out%20of%20Autistic%20Flow%20%20A%20Qualitative%20Study%20Presenting%20a.pdf

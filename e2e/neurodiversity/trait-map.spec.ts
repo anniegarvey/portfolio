@@ -69,18 +69,18 @@ test.describe("Trait map", () => {
     page,
   }) => {
     await page.goto(PATH);
-    await page.getByRole("searchbox").fill("camouflaging");
+    await page.getByRole("searchbox").fill("lining things up");
     await expect(page.getByText("1 draft hidden")).toBeVisible();
     await page.getByRole("button", { name: "Show drafts" }).click();
 
-    await page.getByRole("link", { name: "Masking" }).click();
+    await page.getByRole("link", { name: "Ordering and Arranging" }).click();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Masking" }),
+      page.getByRole("heading", { level: 1, name: "Ordering and Arranging" }),
     ).toBeVisible();
     await expect(page.getByText("This is a draft.")).toBeVisible();
 
     await page.goBack();
-    await expect(page.getByRole("searchbox")).toHaveValue("camouflaging");
+    await expect(page.getByRole("searchbox")).toHaveValue("lining things up");
     await expect(page.getByText("1 trait shown")).toBeVisible();
   });
 

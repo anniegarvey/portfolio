@@ -5,20 +5,39 @@ subtitle: The mental skills behind getting things done
 kind: overview
 names:
   - term: executive function
+    used_by: research
+    sources: [townes-2023, johnston-2019, leicspart-executive]
   - term: executive dysfunction
-  - term: executive functioning difficulties
+    used_by: clinical
+    sources: [leicspart-executive, townes-2023]
+    note: When these skills are harder to use
+  - term: executive challenges
+    used_by: community
+    sources: [bercovici-2022]
 domain: executive-function
 neurotypes:
   - id: adhd
     evidence: research
+    sources: [townes-2023, bercovici-2022]
+    note: In a review of tests with children and teenagers, the ADHD groups did worse at stopping, switching and working memory, but not at planning
   - id: autism
     evidence: research
+    sources: [townes-2023, johnston-2019, kenny-remington-2024]
 can_help: []
 can_be_hard: []
-status: draft
-to_check:
-  - Which traits it should point to
-  - It covers most of this group, plus Distractibility and Impulsivity
+strategies:
+  - text: Writing things down, on lists, whiteboards or sticky notes
+    sources: [leicspart-executive]
+  - text: Starting from the deadline and planning backwards
+    sources: [leicspart-executive]
+  - shared: small-steps
+    sources: [leicspart-executive]
+  - text: Keeping routines for mornings, evenings and meals
+    sources: [leicspart-executive]
+  - text: Asking people you trust for reminders and check-ins
+    sources: [leicspart-executive]
+status: reviewed
+last_reviewed: 2026-12-30
 ---
 
-The brain's management skills: planning, starting, organising, remembering, switching and regulating. Differences often get worse under stress and in burnout.
+The brain's management skills: planning, starting, organising, remembering, switching and regulating. They're often harder to use under stress or in burnout.
