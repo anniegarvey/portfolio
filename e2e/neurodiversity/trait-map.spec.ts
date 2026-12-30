@@ -48,6 +48,13 @@ test.describe("Trait map", () => {
       await expect(page.getByText("3 out of 4.")).toBeVisible();
       const stars = await makeAxeBuilder().include("main").analyze();
       expect(stars.violations).toEqual([]);
+
+      await page.getByRole("link", { name: "See as lines" }).click();
+      await expect(
+        page.getByRole("img", { name: /^3 out of 4/ }),
+      ).toBeVisible();
+      const lines = await makeAxeBuilder().include("main").analyze();
+      expect(lines.violations).toEqual([]);
     });
   }
 
@@ -199,6 +206,7 @@ test.describe("Trait map", () => {
       `${PATH}/compare`,
       `${PATH}/my-map`,
       `${PATH}/my-map/constellation`,
+      `${PATH}/my-map/lines`,
       `${PATH}/stimming`,
     ]) {
       await page.goto(path);

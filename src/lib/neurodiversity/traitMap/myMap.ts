@@ -27,6 +27,20 @@ const TraitAnswerSchema = z.object({
   effect: z.enum(EFFECT_IDS).optional(),
 });
 
+/** An answer in words, such as "3 out of 4. Mostly helps." */
+export function describeAnswer(answer: TraitAnswer | undefined): string {
+  if (!answer) return "Not answered yet.";
+  if (answer.answer === "skip") return "Skipped.";
+  const score =
+    answer.answer === "not-sure" ? "Not sure." : `${answer.answer} out of 4.`;
+  if (!answer.effect) return score;
+  const effect =
+    answer.effect === "both"
+      ? "Both helps and gets in the way"
+      : EFFECTS[answer.effect];
+  return `${score} ${effect}.`;
+}
+
 /** One person's answers by trait id, described in docs/my-trait-map-file.md. */
 const MyMapSchema = z.object({
   /** Goes up if a change means that older code would misread a map. */

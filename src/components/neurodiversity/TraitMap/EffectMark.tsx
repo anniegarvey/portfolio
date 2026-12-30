@@ -1,4 +1,4 @@
-import type { Effect } from "@/lib/neurodiversity/traitMap/myMap";
+import { EFFECTS, type Effect } from "@/lib/neurodiversity/traitMap/myMap";
 
 const HELPS = "light-dark(var(--color-teal-700), var(--color-teal-300))";
 const HARD = "light-dark(var(--color-orange-700), var(--color-orange-300))";
@@ -46,4 +46,27 @@ export function EffectMark({ effect, r }: { effect?: Effect; r: number }) {
     default:
       return null;
   }
+}
+
+const MARKED: Effect[] = ["helps", "hard", "both", "depends"];
+
+/** What each mark means. */
+export function EffectKey() {
+  return (
+    <ul>
+      {MARKED.map((effect) => (
+        <li key={effect}>
+          <svg
+            aria-hidden="true"
+            height="20"
+            viewBox="-10 -10 20 20"
+            width="20"
+          >
+            <EffectMark effect={effect} r={8} />
+          </svg>
+          {EFFECTS[effect]}
+        </li>
+      ))}
+    </ul>
+  );
 }

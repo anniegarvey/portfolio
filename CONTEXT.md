@@ -369,6 +369,9 @@ A visitor's optional answer on whether a trait mostly helps, mostly gets in the 
 **Constellation**
 A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
 
+**Lines**
+The other way to see a visitor's answers: a thickening line for each score, grouped by domain with the highest first. Easier to read and compare than the constellation, but it doesn't show how traits connect.
+
 **Star number** / **Seat**
 What fixes those places. A trait's `star` is its place in its domain's circle, counting outwards from the middle, and a domain's `seat` is its circle's place in the ring. Related experiences go in the middle of the ring. New traits and domains take the next free number, and nobody else's stars move.
 

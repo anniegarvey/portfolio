@@ -14,16 +14,15 @@ import {
   zoomView,
 } from "@/lib/neurodiversity/traitMap/constellation";
 import {
-  EFFECTS,
-  type Effect,
+  describeAnswer,
   type TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
-import { EffectMark } from "./EffectMark";
+import { EffectKey } from "./EffectMark";
 import { Sky } from "./Sky";
 import { DraftTag } from "./Tags";
 import { useMyMap } from "./useMyMap";
-import { useShowDrafts } from "./useShowDrafts";
+import { useShownGroups } from "./useShowDrafts";
 import { useSkyView } from "./useSkyView";
 
 const MY_MAP = "/neurodiversity/trait-map/my-map";
@@ -31,25 +30,14 @@ const MY_MAP = "/neurodiversity/trait-map/my-map";
 /** A visitor's answers as stars, each trait always in the same place. */
 export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
   const { map } = useMyMap();
-  const [showDrafts] = useShowDrafts();
   const [selectedId, setSelectedId] = useState("");
   // Only move focus to the panel when the button that opened it has gone
   const [focusPanel, setFocusPanel] = useState(false);
   const skyRef = useRef<SVGSVGElement>(null);
 
   const answers = map?.answers ?? {};
-  const shown = groups
-    .map((group) => ({
-      ...group,
-      traits: group.traits.filter(
-        ({ status }) => showDrafts || status === "reviewed",
-      ),
-    }))
-    .filter(({ traits }) => traits.length > 0);
+  const { shown, draftCount } = useShownGroups(groups);
   const traits = shown.flatMap((group) => group.traits);
-  const draftCount = groups
-    .flatMap((group) => group.traits)
-    .filter(({ status }) => status === "draft").length;
   // Hiding drafts can take the selected trait away
   const selected = traits.find(({ id }) => id === selectedId);
 
@@ -70,6 +58,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
           My map
         </BackLink>
         <h1>My constellation</h1>
+        <BackLink href={`${MY_MAP}/lines`}>See as lines</BackLink>
         <Find
           aria-label="Find a trait"
           onChange={(event) => goTo(event.target.value, false)}
@@ -176,19 +165,6 @@ function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
   );
 }
 
-function describe(answer: TraitAnswer | undefined): string {
-  if (!answer) return "Not answered yet.";
-  if (answer.answer === "skip") return "Skipped.";
-  const score =
-    answer.answer === "not-sure" ? "Not sure." : `${answer.answer} out of 4.`;
-  if (!answer.effect) return score;
-  const effect =
-    answer.effect === "both"
-      ? "Both helps and gets in the way"
-      : EFFECTS[answer.effect];
-  return `${score} ${effect}.`;
-}
-
 function Details({
   trait,
   answer,
@@ -227,7 +203,7 @@ function Details({
         </Button>
       </CardTop>
       <p>
-        {describe(answer)}{" "}
+        {describeAnswer(answer)}{" "}
         <NextLink
           aria-label={`Read more about ${trait.name}`}
           href={`/neurodiversity/trait-map/${trait.id}`}
@@ -250,8 +226,6 @@ function Details({
   );
 }
 
-const MARKED: Effect[] = ["helps", "hard", "both", "depends"];
-
 function Key({ draftCount }: { draftCount: number }) {
   return (
     <KeyBox>
@@ -260,16 +234,7 @@ function Key({ draftCount }: { draftCount: number }) {
         A bigger star applies to you more. A dot is a score of 0, and a dotted
         circle has no score.
       </p>
-      <ul>
-        {MARKED.map((effect) => (
-          <li key={effect}>
-            <svg aria-hidden="true" height="20" viewBox="-10 -10 20 20">
-              <EffectMark effect={effect} r={8} />
-            </svg>
-            {EFFECTS[effect]}
-          </li>
-        ))}
-      </ul>
+      <EffectKey />
       <p>
         Zoom in to see those marks and more names. Lines join related traits
         that both score 3 or more. Choose a star to see all its links, or a
@@ -330,6 +295,12 @@ const BackLink = styled(NextLink)`
 const Find = styled.select`
   flex: 0 1 240px;
   min-width: 150px;
+
+  /* Shares its row with the link, to leave more room for the sky */
+  @media (max-width: 600px) {
+    flex: 1 1 150px;
+  }
+
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--color-grey-500);
