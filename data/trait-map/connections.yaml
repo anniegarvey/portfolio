@@ -3,6 +3,7 @@
 - { traits: [body-signals, difficulty-recognising-feelings], kind: overlaps }
 - { traits: [body-signals, intense-emotions], kind: overlaps }
 - { traits: [body-signals, sensory-processing], kind: overlaps }
+- { traits: [demand-avoidance, meltdowns], kind: overlaps }
 - { traits: [demand-avoidance, trouble-getting-started], kind: overlaps }
 - { traits: [details-first-thinking, hyperfocus], kind: overlaps }
 - { traits: [details-first-thinking, literal-thinking], kind: overlaps }
@@ -27,6 +28,11 @@
 - { traits: [hyperactivity, masking], kind: overlaps }
 - { traits: [hyperactivity, stimming], kind: overlaps }
 - { traits: [hyperactivity, trouble-staying-focused], kind: overlaps }
+- { traits: [hyperfixation, hyperfocus], kind: overlaps }
+- { traits: [hyperfixation, impulsivity], kind: overlaps }
+- { traits: [hyperfixation, novelty-seeking], kind: overlaps }
+- { traits: [hyperfixation, special-interests], kind: overlaps }
+- { traits: [hyperfixation, trouble-finishing-things], kind: overlaps }
 - { traits: [hyperfocus, special-interests], kind: overlaps }
 - { traits: [hyperfocus, time-blindness], kind: overlaps }
 - { traits: [hyperfocus, trouble-getting-started], kind: overlaps }
@@ -34,8 +40,10 @@
 - { traits: [impulsivity, social-communication], kind: overlaps }
 - { traits: [impulsivity, special-interests], kind: overlaps }
 - { traits: [intense-emotions, difficulty-recognising-feelings], kind: overlaps }
+- { traits: [intense-emotions, meltdowns], kind: overlaps }
 - { traits: [intense-emotions, rejection-sensitivity], kind: overlaps }
 - { traits: [intense-emotions, sensory-processing], kind: overlaps }
+- { traits: [intense-emotions, shutdowns], kind: overlaps }
 - { traits: [justice-sensitivity, intense-emotions], kind: overlaps }
 - { traits: [justice-sensitivity, rejection-sensitivity], kind: overlaps }
 - { traits: [literal-thinking, difficulty-recognising-feelings], kind: overlaps }
@@ -48,6 +56,7 @@
 - { traits: [masking, repeating-words], kind: overlaps }
 - { traits: [masking, social-communication], kind: overlaps }
 - { traits: [masking, stimming], kind: overlaps }
+- { traits: [meltdowns, shutdowns], kind: overlaps }
 - { traits: [misophonia, sensory-processing], kind: overlaps }
 - { traits: [monotropism, distractibility], kind: overlaps }
 - { traits: [monotropism, hyperfocus], kind: overlaps }
@@ -62,6 +71,7 @@
 - { traits: [need-for-personal-space, social-anxiety], kind: overlaps }
 - { traits: [need-for-personal-space, touch-sensitivity], kind: overlaps }
 - { traits: [need-for-predictability, demand-avoidance], kind: overlaps }
+- { traits: [need-for-predictability, meltdowns], kind: overlaps }
 - { traits: [need-for-predictability, trouble-switching-tasks], kind: overlaps }
 - { traits: [novelty-seeking, hyperactivity], kind: overlaps }
 - { traits: [novelty-seeking, impulsivity], kind: overlaps }
@@ -87,6 +97,8 @@
 - { traits: [planning-and-managing-tasks, trouble-switching-tasks], kind: overlaps }
 - { traits: [repeating-words, social-communication], kind: overlaps }
 - { traits: [repeating-words, stimming], kind: overlaps }
+- { traits: [sensory-processing, meltdowns], kind: feeds-into, sources: [phung-2021, leicspart-meltdowns] }
+- { traits: [sensory-processing, shutdowns], kind: feeds-into, sources: [phung-2021, leicspart-meltdowns] }
 - { traits: [sensory-processing, stimming], kind: overlaps }
 - { traits: [sensory-seeking, hyperactivity], kind: overlaps }
 - { traits: [sensory-seeking, sensory-processing], kind: overlaps }

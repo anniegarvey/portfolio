@@ -94,13 +94,18 @@ for (const theme of ["light", "dark"] as const) {
       await expect(
         page.getByRole("link", { name: "Special Interests" }),
       ).toBeVisible();
+      // The sticky filters get their own layer, which the browser rounds up or
+      // down a pixel depending on timing
+      await page.addStyleTag({
+        content: `main div:has(> div input[type="search"]) { position: static; }`,
+      });
       await expect(page.locator("main > div").last()).toHaveScreenshot(
         `trait-map-list-${theme}.png`,
       );
     });
 
     test("a trait", async ({ page }) => {
-      await page.goto(`${PATH}/time-blindness`);
+      await page.goto(`${PATH}/out-of-sight`);
       await expect(page.getByText(/Includes \d+ draft/)).toBeVisible();
       await expect(page.locator("main")).toHaveScreenshot(
         `trait-map-trait-${theme}.png`,
@@ -147,7 +152,7 @@ for (const theme of ["light", "dark"] as const) {
           )) { display: none; }
         `,
       });
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(4);
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(5);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });
