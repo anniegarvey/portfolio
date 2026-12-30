@@ -86,8 +86,8 @@ export function Sky(props: SkyProps) {
   );
 }
 
-/** A sheet of paper, in units that make the names about 8pt on A4. */
-const PAPER: Size = { width: 900, height: 940 };
+/** A sheet of paper, in units that make the names about 7pt on A4. */
+const PAPER: Size = { width: 1000, height: 1040 };
 
 /** All of the constellation, naming every score as paper can't zoom in. */
 export function PaperSky({
@@ -287,17 +287,54 @@ function Star({
 
 const LINE_HEIGHT = 15;
 
-function moveAbove<Name extends { star: DrawnStar; y: number; box: Box }>(
-  name: Name,
-): Name {
-  const up = name.box.bottom - name.star.at.y + Math.max(name.star.radius, 5);
+interface PlacedName {
+  star: DrawnStar;
+  lines: string[];
+  x: number;
+  y: number;
+  box: Box;
+}
+
+function moveName(name: PlacedName, dx: number, dy: number): PlacedName {
   const { left, right, top, bottom } = name.box;
   return {
     ...name,
-    y: name.y - up,
-    box: { left, right, top: top - up, bottom: bottom - up },
+    x: name.x + dx,
+    y: name.y + dy,
+    box: {
+      left: left + dx,
+      right: right + dx,
+      top: top + dy,
+      bottom: bottom + dy,
+    },
   };
 }
+
+/** Other places for a name that doesn't fit below its star, best first. */
+const ELSEWHERE = [
+  function above(name: PlacedName) {
+    const reach = Math.max(name.star.radius, 5);
+    return moveName(name, 0, name.star.at.y - reach - name.box.bottom);
+  },
+  function right(name: PlacedName) {
+    const { box, star } = name;
+    const middle = (box.top + box.bottom) / 2;
+    return moveName(
+      name,
+      star.at.x + star.radius + 3 - box.left,
+      star.at.y - middle,
+    );
+  },
+  function left(name: PlacedName) {
+    const { box, star } = name;
+    const middle = (box.top + box.bottom) / 2;
+    return moveName(
+      name,
+      star.at.x - star.radius - 3 - box.right,
+      star.at.y - middle,
+    );
+  },
+];
 
 function Names({
   stars,
@@ -316,14 +353,20 @@ function Names({
   zoom: number;
   isPaper: boolean;
 }) {
+  const isInside = ({ box }: { box: Box }) =>
+    box.left >= 0 &&
+    box.right <= size.width &&
+    box.top >= 0 &&
+    box.bottom <= size.height;
   const wanted = stars
-    .filter(
-      ({ trait, score }) =>
+    .filter(({ trait, score }) => {
+      if (isPaper) return score !== undefined;
+      return (
         bright.has(trait.id) ||
         zoom > 0.6 ||
-        (isPaper && score !== undefined) ||
-        (bright.size === 0 && (zoom > FAR || (score ?? 0) >= LINK_FROM)),
-    )
+        (bright.size === 0 && (zoom > FAR || (score ?? 0) >= LINK_FROM))
+      );
+    })
     .map((star) => {
       const lines = splitName(star.trait.name);
       const half = Math.max(...lines.map((line) => line.length)) * 3.8;
@@ -338,13 +381,7 @@ function Names({
         box: { left: x - half, right: x + half, top: y - 12, bottom },
       };
     })
-    .filter(
-      ({ box }) =>
-        box.left >= 0 &&
-        box.right <= size.width &&
-        box.top >= 0 &&
-        box.bottom <= size.height,
-    )
+    .filter(isInside)
     .sort(
       (a, b) =>
         Number(bright.has(b.star.trait.id)) -
@@ -364,16 +401,20 @@ function Names({
     });
 
   const used = [...taken, ...starBoxes];
-  const below = namesThatFit(wanted, used);
-  // On paper, try above the star too. On screen, people can zoom in instead
-  const above = isPaper
-    ? namesThatFit(
-        wanted.filter((name) => !below.includes(name)).map(moveAbove),
-        [...used, ...below.map(({ box }) => box)],
-      )
-    : [];
+  const placed: PlacedName[] = namesThatFit(wanted, used);
+  // On screen, people can zoom in to make room instead
+  for (const move of isPaper ? ELSEWHERE : []) {
+    const done = new Set(placed.map(({ star }) => star));
+    const rest = wanted
+      .filter(({ star }) => !done.has(star))
+      .map(move)
+      .filter(isInside);
+    placed.push(
+      ...namesThatFit(rest, [...used, ...placed.map(({ box }) => box)]),
+    );
+  }
 
-  return [...below, ...above].map(({ star, lines, x, y }) => (
+  return placed.map(({ star, lines, x, y }) => (
     <Name
       data-draft={star.trait.status === "draft"}
       key={star.trait.id}

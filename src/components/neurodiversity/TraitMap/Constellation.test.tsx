@@ -186,10 +186,12 @@ describe("on paper", () => {
     expect(paper().innerHTML).toBe(before);
   });
 
-  it("names every score, above the star if there's no room below", () => {
+  it("names every score, beside or above the star if there's no room below", () => {
     const close = [
       trait("Clicking", 0, 0),
       trait("Clapping", 24, 0),
+      trait("Snapping", 90, 0),
+      trait("Humming", -80, 0),
       trait("Unscored", 0, 300),
     ];
     localStorage.setItem(
@@ -199,17 +201,27 @@ describe("on paper", () => {
         answers: {
           clicking: { answer: 1, scaleVersion: 1 },
           clapping: { answer: 0, scaleVersion: 1 },
+          snapping: { answer: 0, scaleVersion: 1 },
+          humming: { answer: 0, scaleVersion: 1 },
         },
       }),
     );
     // Far away, so that everything has to be drawn small
-    const far = { ...GROUPS[1], centre: { x: 0, y: 2000 } };
+    const far = {
+      ...GROUPS[1],
+      centre: { x: 0, y: 2000 },
+      traits: [trait("Patterns", 0, 2000)],
+    };
     render(<Constellation groups={[{ ...GROUPS[0], traits: close }, far]} />);
     const y = (name: string) =>
       Number(
         within(paper()).getByText(name).closest("text")?.getAttribute("y"),
       );
     expect(y("Clapping")).toBeLessThan(y("Clicking"));
+    const x = (name: string) =>
+      Number(within(paper()).getByText(name).getAttribute("x"));
+    expect(x("Snapping")).toBeGreaterThan(x("Clicking"));
+    expect(x("Humming")).toBeLessThan(x("Clicking"));
     expect(within(paper()).queryByText("Unscored")).toBeNull();
   });
 
