@@ -19,7 +19,7 @@ import {
   SLIDER_START_OPTIONS,
 } from "@/lib/energy-planner/preferences";
 import { spoons } from "@/lib/energy-planner/spoons";
-import { TIPS_KEY } from "@/lib/energy-planner/tips";
+import { FINISHED_LOOK_ANCHOR, TIPS_KEY } from "@/lib/energy-planner/tips";
 import { usePointsToast } from "@/lib/points/toastPreference";
 import { DriveBackup } from "../DriveBackup";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
@@ -142,7 +142,7 @@ export function PlannerSettings() {
 
       <Section>
         <SectionTitle>Planning</SectionTitle>
-        <Row>
+        <Row id={FINISHED_LOOK_ANCHOR}>
           <RowText>
             <FieldLabel htmlFor={finishedLookId}>
               When you finish an activity
@@ -321,6 +321,7 @@ const Row = styled.div`
   gap: 12px;
   flex-wrap: wrap;
   padding: 12px 16px;
+  scroll-margin-top: 96px;
 
   &:not(:last-child) {
     border-bottom: 1px solid
