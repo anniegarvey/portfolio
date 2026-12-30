@@ -38,8 +38,8 @@ async function openMyMap(page: Page) {
 }
 
 /** A strong pair, so a link shows, and each kind of effect. */
-async function saveAnswers(page: Page) {
-  await page.evaluate(() => {
+async function saveAnswers(page: Page, twos: string[] = []) {
+  await page.evaluate((ids) => {
     localStorage.setItem("trait-map-drafts", "hide");
     const answers = {
       hyperfocus: { answer: 4, scaleVersion: 1, effect: "both" },
@@ -48,13 +48,26 @@ async function saveAnswers(page: Page) {
       impulsivity: { answer: 1, scaleVersion: 1, effect: "depends" },
       stimming: { answer: 2, scaleVersion: 1 },
       "touch-sensitivity": { answer: 0, scaleVersion: 1 },
+      ...Object.fromEntries(
+        ids.map((id) => [id, { answer: 2, scaleVersion: 1 }]),
+      ),
     };
     localStorage.setItem(
       "trait-map-my-map",
       JSON.stringify({ format: 1, answers }),
     );
-  });
+  }, twos);
 }
+
+const CROWDED = [
+  "eye-contact",
+  "misophonia",
+  "need-for-personal-space",
+  "sensory-seeking",
+  "demand-avoidance",
+  "need-for-predictability",
+  "pattern-recognition",
+];
 
 async function openConstellation(page: Page) {
   await saveAnswers(page);
@@ -209,7 +222,8 @@ test.describe("trait map on paper", () => {
     test(view, async ({ page }) => {
       await page.goto("/");
       await page.evaluate(() => localStorage.setItem("theme", "dark"));
-      await saveAnswers(page);
+      // Enough close together that some names need a number
+      await saveAnswers(page, view === "constellation" ? CROWDED : []);
       await page.goto(`${PATH}/my-map/${view}`);
       await page.emulateMedia({ media: "print" });
       await expect(page.getByText("Hyperfocus").first()).toBeVisible();

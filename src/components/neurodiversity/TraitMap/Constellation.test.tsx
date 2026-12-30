@@ -225,6 +225,62 @@ describe("on paper", () => {
     expect(within(paper()).queryByText("Unscored")).toBeNull();
   });
 
+  it("doesn't cover the dot of a zero with another name", () => {
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: {
+          clicking: { answer: 1, scaleVersion: 1 },
+          clapping: { answer: 0, scaleVersion: 1 },
+        },
+      }),
+    );
+    // Scoring nothing, but right where the first name would go
+    const traits = [trait("Clicking", 0, 0), trait("Clapping", 0, 14)];
+    render(<Constellation groups={[{ ...GROUPS[0], traits }]} />);
+    const y = (element: Element | null) => Number(element?.getAttribute("y"));
+    const star = paper().querySelector('[data-star="clicking"]');
+    const [, starY] = star?.getAttribute("transform")?.match(/ ([\d.]+)/) ?? [];
+    const name = within(paper()).getByText("Clicking").closest("text");
+    expect(y(name)).toBeLessThan(Number(starY) + 5);
+  });
+
+  it("numbers the stars with no room for a name, and lists them below", () => {
+    const names = ["Clicking", "Clapping", "Snapping", "Humming", "Tapping"];
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: Object.fromEntries(
+          names.map((name) => [
+            name.toLowerCase(),
+            { answer: 2, scaleVersion: 1 },
+          ]),
+        ),
+      }),
+    );
+    // All in the same place, with room for a name on each side
+    const traits = names.map((name) => trait(name, 0, 0));
+    render(<Constellation groups={[{ ...GROUPS[0], traits }]} />);
+    const list = screen.getByRole("list", {
+      name: "Numbered stars",
+      hidden: true,
+    });
+    const items = within(list).getAllByRole("listitem", { hidden: true });
+    expect(items.map((item) => item.textContent)).toEqual(["1 Tapping"]);
+    expect(within(paper()).getByText("1")).toBeInTheDocument();
+    expect(within(paper()).getByText("Humming")).toBeInTheDocument();
+    expect(within(paper()).queryByText("Tapping")).toBeNull();
+  });
+
+  it("has no numbered list when every name fits", () => {
+    setup();
+    expect(
+      screen.queryByRole("list", { name: "Numbered stars", hidden: true }),
+    ).toBeNull();
+  });
+
   it("prints", async () => {
     const print = vi.fn();
     vi.stubGlobal("print", print);
