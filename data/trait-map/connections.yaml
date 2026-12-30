@@ -28,6 +28,11 @@
 - { traits: [hyperactivity, masking], kind: overlaps }
 - { traits: [hyperactivity, stimming], kind: overlaps }
 - { traits: [hyperactivity, trouble-staying-focused], kind: overlaps }
+- { traits: [hyperfixation, hyperfocus], kind: overlaps }
+- { traits: [hyperfixation, impulsivity], kind: overlaps }
+- { traits: [hyperfixation, novelty-seeking], kind: overlaps }
+- { traits: [hyperfixation, special-interests], kind: overlaps }
+- { traits: [hyperfixation, trouble-finishing-things], kind: overlaps }
 - { traits: [hyperfocus, special-interests], kind: overlaps }
 - { traits: [hyperfocus, time-blindness], kind: overlaps }
 - { traits: [hyperfocus, trouble-getting-started], kind: overlaps }

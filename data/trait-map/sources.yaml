@@ -85,6 +85,11 @@
   url: https://autismunderstood.co.uk/struggling-as-an-autistic-person/shutdowns/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: autismforums-hyperfixations
+  citation: "Autism Forums: hyperfixations that come and go"
+  url: https://www.autismforums.com/threads/weird-thing-happening-with-hyperfixations.44650/latest
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: autismforums-queue
   citation: "Autism Forums: waiting in line"
   url: https://www.autismforums.com/threads/waiting-in-line.10430/
@@ -167,6 +172,11 @@
   citation: "Buckle et al. 2021: first-hand accounts of autistic inertia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8314008
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: callaway-2023
+  citation: "Brandon Callaway 2023: ADHD and hyperfixation (Medium)"
+  url: https://medium.com/adulting-with-adhd/adhd-and-hyperfixation-the-art-of-obsession-86c42e8e0c58
+  type: lived-experience
   date_checked: 2026-12-30
 - id: casassus-2019
   citation: "Casassus et al. 2019: time perception and autism, a systematic review"
@@ -348,6 +358,16 @@
   url: https://www.simplypsychology.org/alexithymia-and-adhd.html
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: guy-evans-hobbies-2026
+  citation: "Olivia Guy-Evans 2026: ADHD and jumping through hobbies (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-hobby-jumping.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: guy-evans-hyperfixation-2026
+  citation: "Olivia Guy-Evans 2026: hyperfixations in ADHD (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-hyperfixation.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: guy-evans-interests-2025
   citation: "Olivia Guy-Evans 2025: autistic special interests and ADHD hyperfixations (Simply Psychology)"
   url: https://www.simplypsychology.org/autistic-special-interests-vs-adhd-hyperfixations.html
@@ -394,6 +414,11 @@
 - id: healthunlocked-focus
   citation: "HealthUnlocked adult ADHD forum: help to sustain a work session"
   url: https://healthunlocked.com/adult-adhd/posts/146169869/resources-to-help-sustain-a-work-session
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: healthunlocked-shifting
+  citation: "HealthUnlocked adult ADHD forum: frequently shifting hyperfocus"
+  url: https://healthunlocked.com/adult-adhd/posts/144353642/frequently-shifting-hyper-focus
   type: lived-experience
   date_checked: 2026-12-30
 - id: healthunlocked-shutdown
@@ -548,6 +573,11 @@
   citation: "Lewis and Stevens 2023: the lived experience of meltdowns for autistic adults"
   url: https://pubmed.ncbi.nlm.nih.gov/36632658/
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: lin-2025
+  citation: "Jaye Lin 2025: changing hobbies with ADHD (Understood)"
+  url: https://www.understood.org/en/podcasts/adhd-channel/adhd-coach-tips-changing-hobbies
+  type: clinical-guidance
   date_checked: 2026-12-30
 - id: lopez-2018
   citation: "Lopez et al. 2018: CBT for ADHD in adults, a Cochrane review"
@@ -823,6 +853,11 @@
   url: https://www.autism.org.uk/advice-and-guidance/about-autism/preference-for-order-predictability-or-routine
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: neff-interests-2025
+  citation: "Megan Anna Neff 2025: special interest or hyperfixation (Neurodivergent Insights)"
+  url: https://neurodivergentinsights.com/hyperfixated-interests/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: neuroclastic-2019
   citation: "NeuroClastic 2019: 15 life hacks for PDA"
   url: https://neuroclastic.com/15-life-hacks-for-pda-pathological-demand-avoidance/
@@ -1072,6 +1107,11 @@
   url: https://kar.kent.ac.uk/112495/19/Couns%20and%20Psychother%20Res%20-%202026%20-%20Wain%20-%20Transitioning%20in%20and%20out%20of%20Autistic%20Flow%20%20A%20Qualitative%20Study%20Presenting%20a.pdf
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: watkins-2024
+  citation: "Christina Watkins 2024: an ADHD coach's guide to hobbies (Noomii)"
+  url: https://noomii.com/articles/14749-unlocking-the-joy-of-hobbies-an-adhd-coachs-guide-to-sustainable-pursuits
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: weatherford-2020
   citation: "Matthew Weatherford 2020: living with echolalia as an autistic adult (The Mighty)"
   url: https://themighty.com/2020/10/living-with-echolalia-autistic-adult
@@ -1082,6 +1122,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9015283
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: wild-2025
+  citation: "Alice Wild 2025: when a hyperfixation wears off (Substack)"
+  url: https://alicewild.substack.com/p/i-had-a-hyperfixation-wear-off-and
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: williams-2022
   citation: "Williams, Cascio and Woynaroski 2022: a misophonia questionnaire, tested with autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9355318

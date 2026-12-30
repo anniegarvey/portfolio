@@ -17,10 +17,6 @@ names:
   - term: SpIns
     used_by: community
     sources: [lynch-2019, bloodywinter-2023]
-  - term: hyperfixation
-    used_by: community
-    sources: [guy-evans-interests-2025, adda-hyperfixation]
-    note: Usually shorter-lived, and more often linked with ADHD
 domain: thinking
 star: 7
 neurotypes:
@@ -31,7 +27,7 @@ neurotypes:
     sources: [cdc-autism, msd-autism, grove-2018]
   - id: adhd
     evidence: reported
-    sources: [adda-hyperfixation, guy-evans-interests-2025]
+    sources: [guy-evans-interests-2025, neff-interests-2025]
     note: Interests are often described as changing more quickly
 scale:
   version: 1
@@ -66,15 +62,12 @@ can_be_hard:
 strategies:
   - text: Making time for it during the day, so it doesn't eat into the night
     sources: [hass-2017]
-  - text: Setting timers and reminders for breaks, food and sleep
-    sources: [adda-hyperfixation]
   - text: Finding people who enjoy hearing about it
     sources: [lynch-2019, autism-understood-interests]
 status: reviewed
 last_reviewed: 2026-12-30
 to_check:
   - "Grove 2018 found lower wellbeing with very intense interests, but can't say which causes which, so it isn't listed as a hard part"
-  - "Hyperfixation could become its own trait"
 ---
 
 Deep, intense interests that bring energy and joy. They can be about anything, and may last for months or a lifetime.
