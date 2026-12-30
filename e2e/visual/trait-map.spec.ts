@@ -100,7 +100,7 @@ for (const theme of ["light", "dark"] as const) {
     });
 
     test("a trait", async ({ page }) => {
-      await page.goto(`${PATH}/time-blindness`);
+      await page.goto(`${PATH}/out-of-sight`);
       await expect(page.getByText(/Includes \d+ draft/)).toBeVisible();
       await expect(page.locator("main")).toHaveScreenshot(
         `trait-map-trait-${theme}.png`,
@@ -147,7 +147,7 @@ for (const theme of ["light", "dark"] as const) {
           )) { display: none; }
         `,
       });
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(4);
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(5);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });

@@ -137,7 +137,7 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   "time-blindness, version 1
   0: Usually know roughly how long things take and how much time has passed
   2: Often lose track of time when absorbed, or misjudge how long tasks take
-  4: Time regularly disappears unnoticed, leading to lateness or missed meals and deadlines despite real effort",
+  4: Time regularly disappears unnoticed, leading to lateness or missed deadlines despite real effort",
   "touch-sensitivity, version 1
   0: Everyday touch feels fine
   2: Some touch is uncomfortable, depending on the person and the situation

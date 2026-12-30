@@ -1,8 +1,18 @@
 # date_checked is when someone confirmed the source exists and read what it
 # supports. Until then it's only a lead, and a reviewed trait can't cite it.
+- id: adda-emotions
+  citation: "ADDA: ADHD and emotional dysregulation"
+  url: https://add.org/emotional-dysregulation-adhd/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: adda-focus-2026
   citation: "ADDA 2026: tips for focusing with ADHD"
   url: https://add.org/tips-for-focusing-with-adhd/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: adda-hyperfixation
+  citation: "ADDA: ADHD hyperfixation"
+  url: https://add.org/adhd-hyperfixation/
   type: clinical-guidance
   date_checked: 2026-12-30
 - id: adda-hyperfocus-2026
@@ -20,6 +30,11 @@
   url: https://add.org/rejection-sensitivity/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: adda-time
+  citation: "ADDA: ADHD time blindness"
+  url: https://add.org/adhd-time-blindness/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: addforums-2005
   citation: "ADD Forums 2005 to 2007: people standing too close?"
   url: http://www.addforums.com/forums/archive/index.php/t-21389.html
@@ -55,6 +70,11 @@
   url: https://www.autism.org.uk/advice-and-guidance/behaviour/demand-avoidance
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: autism-understood-interests
+  citation: "Autism Understood: special interests"
+  url: https://autismunderstood.co.uk/social-stuff/special-interests/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: autismforums-queue
   citation: "Autism Forums: waiting in line"
   url: https://www.autismforums.com/threads/waiting-in-line.10430/
@@ -75,6 +95,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8856522/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: bemmouna-2023
+  citation: "Bemmouna, Lagzouli and Weiner 2023: emotion dysregulation in autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726572/
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: beusman-2015
   citation: "Callie Beusman 2015: living with \"sound rage\" (Vice)"
   url: https://www.vice.com/en/article/every-little-breath-you-take-makes-me-furious-living-with-sound-rage/
@@ -90,10 +115,16 @@
   url: https://notebook.zoeblade.com/Scripting.html
   type: lived-experience
   date_checked: 2026-12-30
+- id: bloodywinter-2023
+  citation: "BloodyWinter01 2023: having special interests is essential (Artfully Autistic)"
+  url: https://medium.com/artfullyautistic/having-special-interests-spins-is-essential-for-autistic-nd-self-preservation-c97171098166
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: bondu-2015
-  citation: "Bondü and Esser: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
+  citation: "Bondü and Esser 2015: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: boulter-2014
   citation: Boulter et al. 2014, intolerance of uncertainty in autism
   type: peer-reviewed
@@ -124,8 +155,9 @@
   date_checked: 2026-12-30
 - id: casassus-2019
   citation: "Casassus et al. 2019: time perception and autism, a systematic review"
-  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6852160/
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6852160/
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: cdc-adhd
   citation: "CDC: diagnosing ADHD"
   url: https://www.cdc.gov/adhd/diagnosis/index.html
@@ -155,11 +187,26 @@
   url: https://www.gold.ac.uk/news/stimming-and-social-acceptance/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: cleveland-emotions-2025
+  citation: "Cleveland Clinic 2025: ADHD and emotional dysregulation"
+  url: https://health.clevelandclinic.org/adhd-and-emotional-dysregulation
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: cleveland-rsd-2022
   citation: "Cleveland Clinic 2022: rejection sensitive dysphoria"
   url: https://my.clevelandclinic.org/health/diseases/24099-rejection-sensitive-dysphoria-rsd
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: cleveland-spd-2025
+  citation: "Cleveland Clinic 2025: sensory processing disorder"
+  url: https://my.clevelandclinic.org/health/diseases/sensory-processing-disorder-spd
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: cleveland-time-2023
+  citation: "Cleveland Clinic 2023: time blindness"
+  url: https://health.clevelandclinic.org/time-blindness
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: conners-2014
   citation: "Conners 2014: Conners 3 DSM-5 update, which labels each ADHD criterion"
   url: https://paa.com.au/wp-content/uploads/2018/11/C3_DSM5_Update.pdf
@@ -266,14 +313,31 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: greenberg-2023
+  citation: "Sarah Greenberg 2023: ADHD and time blindness (Understood)"
+  url: https://www.understood.org/en/articles/adhd-time-blindness
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: grove-2018
-  citation: Grove et al. 2018, special interests and wellbeing in autistic adults
+  citation: "Grove et al. 2018: special interests and wellbeing in autistic adults"
+  url: https://opus.lib.uts.edu.au/handle/10453/128415
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: guy-evans-2025
   citation: "Olivia Guy-Evans 2025: ADHD and alexithymia (Simply Psychology)"
   url: https://www.simplypsychology.org/alexithymia-and-adhd.html
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: guy-evans-interests-2025
+  citation: "Olivia Guy-Evans 2025: autistic special interests and ADHD hyperfixations (Simply Psychology)"
+  url: https://www.simplypsychology.org/autistic-special-interests-vs-adhd-hyperfixations.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: guy-evans-justice-2025
+  citation: "Olivia Guy-Evans 2025: justice sensitivity in autism (Simply Psychology)"
+  url: https://www.simplypsychology.org/autism-justice-sensitivity.html
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: guy-evans-strengths-2025
   citation: "Olivia Guy-Evans 2025: autistic strengths (Simply Psychology)"
   url: https://www.simplypsychology.org/autistic-strengths.html
@@ -287,6 +351,21 @@
 - id: happe-frith-2006
   citation: Happé and Frith 2006, the weak coherence account
   type: peer-reviewed
+- id: hass-2017
+  citation: "Thøger Kari Hass 2017: what special interests are like (The Mighty)"
+  url: https://themighty.com/2017/06/special-interests-autism-spectrum
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: hassall-2020
+  citation: "Jonathan Hassall 2020: adult ADHD and emotions (CHADD)"
+  url: https://chadd.org/attention-article/adult-adhd-and-emotions/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: healthline-waiting
+  citation: "Healthline: ADHD waiting mode"
+  url: https://www.healthline.com/health/adhd/adhd-waiting-mode
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: healthunlocked-close
   citation: "HealthUnlocked, CHADD adult ADHD community: does anyone else experience this?"
   url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
@@ -410,6 +489,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10066095
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: laber-warren-2021
+  citation: "Emily Laber-Warren 2021: the benefits of special interests in autism (The Transmitter)"
+  url: https://www.thetransmitter.org/spectrum/the-benefits-of-special-interests-in-au/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: leicspart-change
   citation: "Leicestershire Partnership NHS Trust: coping with change and transition"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-coping-with-change-and-transition/
@@ -420,11 +504,21 @@
   url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-understanding-differences/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: leicspart-meltdowns
+  citation: "Leicestershire Partnership NHS Trust: autistic meltdowns and shutdowns"
+  url: https://leicspart.nhs.uk/autism-space/health-and-lifestyle/meltdowns-and-shutdowns
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: leicspart-senses
   citation: "Leicestershire Partnership NHS Trust: autism and sensory processing"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: lewis-stevens-2023
+  citation: "Lewis and Stevens 2023: the lived experience of meltdowns for autistic adults"
+  url: https://pubmed.ncbi.nlm.nih.gov/36632658/
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: lopez-2018
   citation: "Lopez et al. 2018: CBT for ADHD in adults, a Cochrane review"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6494390
@@ -434,6 +528,16 @@
   citation: "Luna-Rodriguez et al. 2018: shifting attention in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6230251
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: ly-2024
+  citation: "Adam Ly 2024: managing time blindness at work (CHADD)"
+  url: https://chadd.org/adhd-news/adhd-news-adults/attention-time-unbound-managing-time-blindness-at-work/
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: lynch-2019
+  citation: "C.L. Lynch 2019: 7 cool aspects of autistic culture (NeuroClastic)"
+  url: https://neuroclastic.com/7-cool-aspects-of-autistic-culture/
+  type: lived-experience
   date_checked: 2026-12-30
 - id: maclennan-2021
   citation: "MacLennan, O'Brien and Tavassoli 2021: the complex sensory experiences of autistic adults"
@@ -451,9 +555,15 @@
   type: peer-reviewed
   date_checked: 2026-12-26
 - id: marx-2021
-  citation: "Marx et al.: meta-analysis of perceptual timing in ADHD"
+  citation: "Marx et al. 2021: timing in ADHD, a meta-analysis"
   url: https://eprints.soton.ac.uk/456003
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: masters-2022
+  citation: "Tom Masters 2022: ADHD and justice sensitivity (Edge Foundation)"
+  url: https://edgefoundation.org/the-fairness-imperative-adhd-and-justice-sensitivity/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: maurand-2021
   citation: "Taylor Maurand 2021: RSD has blessed me with an immense capacity for feeling (ADDitude)"
   url: https://www.additudemag.com/adhd-rejection-sensitive-dysphoria-grateful/
@@ -474,8 +584,9 @@
   date_checked: 2026-12-26
 - id: mette-2023
   citation: "Mette 2023: time perception in adult ADHD, a review"
-  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9962130/
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9962130/
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: milton-2012
   citation: Milton 2012, the double empathy problem
   type: peer-reviewed
@@ -567,6 +678,21 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22606/adult-haircutting-experiences/189471
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-forum-injustice
+  citation: "National Autistic Society community: does your sense of injustice get you in trouble?"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/39123/does-your-sense-of-injustice-get-you-in-trouble/382488
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-interest
+  citation: "National Autistic Society community: observing the progress of a new focused interest"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30386/observing-the-progress-of-a-new-focused-interest
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-let-go
+  citation: "National Autistic Society community: 'let it go', how?"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/41612/let-it-go-how
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-losing
   citation: "National Autistic Society forum: forever losing track of my things"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/21106/forever-losing-track-of-my-things
@@ -582,6 +708,11 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-overload
+  citation: "National Autistic Society community: managing sensory overload in everyday life"
+  url: https://community.autism.org.uk/f/health-and-wellbeing/37014/advice-on-managing-sensory-overload-in-everyday-life
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-projects
   citation: "National Autistic Society forum: unfinished projects"
   url: https://community.autism.org.uk/f/miscellaneous-and-chat/34065/unfinished-projects
@@ -607,11 +738,26 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22444/can-we-change-our-stims/186212
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-forum-time
+  citation: "National Autistic Society community: time perception, or lack thereof"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/12746/time-perception-or-lack-thereof/74852
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-time-2
+  citation: "National Autistic Society community: time"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20529/time/158367
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-harper
   citation: "National Autistic Society: Harper's story of public transport"
   url: https://autism.org.uk/what-we-do/who-we-are/research/empowering-autistic-travel/case-studies/harper
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-interests
+  citation: "National Autistic Society: focused and dedicated interests"
+  url: https://www.autism.org.uk/advice-and-guidance/about-autism/focused-and-dedicated-interests
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: nas-monotropism-2025
   citation: "Helen Edgar and Tanya Adkin 2025: what is monotropism? (National Autistic Society)"
   url: https://www.autism.org.uk/learn/knowledge-hub/professional-practice/what-is-monotropism
@@ -637,6 +783,11 @@
   url: https://neurodivergentrebel.substack.com/p/my-autistic-experience-with-eye-contact
   type: lived-experience
   date_checked: 2026-12-28
+- id: neville-2024
+  citation: "Neville et al. 2024: how autistic adults use time alone for wellbeing"
+  url: https://uwe-repository.worktribe.com/OutputFile/12782787
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: news-medical-seeking
   citation: "News-Medical: sensory overload and sensory seeking"
   url: https://www.news-medical.net/health/Sensory-Overload-vs-Sensory-Seeking-Causes-Symptoms-and-Treatment-Explained.aspx
@@ -688,6 +839,11 @@
   url: https://www.psychologytoday.com/us/blog/the-forgotten-women/202308/what-its-like-to-live-with-alexithymia
   type: lived-experience
   date_checked: 2026-12-28
+- id: phung-2021
+  citation: "Phung et al. 2021: burnout, inertia, meltdown and shutdown, described by autistic young people"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8595127
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: price-2023
   citation: "Devon Price 2023: I'm pathologically demand avoidant"
   url: https://drdevonprice.substack.com/p/im-pathologically-demand-avoidant
@@ -747,11 +903,17 @@
   citation: "Schäfer and Kraneburg 2012: justice sensitivity in adults with ADHD, a pilot study"
   url: https://journals.sagepub.com/doi/abs/10.1177/1087054712466914
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: schippers-2022
   citation: "Schippers et al. 2022: self-reported positive characteristics of people with ADHD"
   url: https://www.frontiersin.org/articles/10.3389/fpsyt.2022.922788/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: scope-justice
+  citation: "Scope community: sense of justice"
+  url: https://forum.scope.org.uk/discussion/92053/sense-of-justice
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: scriptautistic-routine
   citation: "ScriptAutistic: answers about routines"
   url: https://www.tumblr.com/scriptautistic/tagged/routine
@@ -770,6 +932,16 @@
   url: https://embrace-autism.com/the-experience-of-alexithymia/
   type: lived-experience
   date_checked: 2026-12-28
+- id: soler-gutierrez-2023
+  citation: "Soler-Gutiérrez, Pérez-González and Mayas 2023: emotion dysregulation in adult ADHD, a systematic review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9821724/
+  type: peer-reviewed
+  date_checked: 2026-12-30
+- id: sparrow-2017
+  citation: "Maxfield Sparrow 2017: autism and intense interests (Thinking Person's Guide to Autism)"
+  url: https://thinkingautismguide.com/2017/11/autism-and-intense-interests-why-we.html
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: stephens-2026
   citation: "Chris Stephens 2026: your patterns are not distortions"
   url: https://almoststructured.substack.com/p/your-patterns-are-not-distortions
@@ -800,6 +972,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5705114
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: tuckman-2025
+  citation: "Ari Tuckman 2025: manage those big ADHD emotions at work (CHADD)"
+  url: https://chadd.org/attention-article/manage-those-big-adhd-emotions-at-work/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: understood-caffeine-2026
   citation: "Kelli Dunham 2026: ADHD and caffeine (Understood)"
   url: https://www.understood.org/en/articles/adhd-caffeine
