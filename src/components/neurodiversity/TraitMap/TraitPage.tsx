@@ -21,6 +21,7 @@ import {
 import type { Source, Trait } from "@/lib/neurodiversity/traitMap/schema";
 import { Prose } from "../DocParts";
 import { RelatedTraits } from "./RelatedTraits";
+import { SourceLink } from "./SourceLink";
 import { EvidenceTag } from "./Tags";
 
 const USED_BY = {
@@ -146,9 +147,9 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
           {cited.length > 0 && (
             <Section title="Sources">
               <ol>
-                {cited.map(({ id, citation, url }) => (
-                  <li id={`source-${id}`} key={id}>
-                    {url ? <a href={url}>{citation}</a> : citation}
+                {cited.map((source) => (
+                  <li id={`source-${source.id}`} key={source.id}>
+                    <SourceLink source={source} />
                   </li>
                 ))}
               </ol>

@@ -29,6 +29,13 @@ test.describe("Trait map", () => {
       const trait = await makeAxeBuilder().include("main").analyze();
       expect(trait.violations).toEqual([]);
 
+      await page.goto(`${PATH}/sources`);
+      await expect(
+        page.getByRole("heading", { name: /^Research/ }),
+      ).toBeVisible();
+      const sources = await makeAxeBuilder().include("main").analyze();
+      expect(sources.violations).toEqual([]);
+
       await page.goto(`${PATH}/compare`);
       await page.getByRole("button", { name: "Monotropism" }).click();
       const compare = await makeAxeBuilder().include("main").analyze();

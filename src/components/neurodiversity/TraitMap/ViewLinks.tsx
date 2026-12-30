@@ -9,6 +9,11 @@ const VIEWS = [
     name: "Compare ADHD and autism",
   },
   { id: "my-map", href: "/neurodiversity/trait-map/my-map", name: "My map" },
+  {
+    id: "sources",
+    href: "/neurodiversity/trait-map/sources",
+    name: "Sources",
+  },
 ] as const;
 
 /** Switches between the trait map's pages. */
