@@ -7,8 +7,13 @@ import { useDriveSyncPaused } from "@/hooks/useDriveSyncPaused";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
 import {
+  DEFAULT_FINISHED_LOOK,
   DEFAULT_SLIDER_START,
+  FINISHED_LOOK_KEY,
+  FINISHED_LOOKS,
+  type FinishedLook,
   JOT_AUTOFOCUS_KEY,
+  parseFinishedLook,
   parseSliderStart,
   SLIDER_START_KEY,
   SLIDER_START_OPTIONS,
@@ -22,6 +27,12 @@ import { EnergyTypeManagerModal } from "../EnergyTypeManager";
 import { HardToStartSettings } from "../HardToStartSettings";
 import { WellnessConfigModal } from "../WellnessConfigModal";
 import { ZoneManagerModal } from "../ZoneManagerModal";
+
+const FINISHED_LOOK_LABELS: Record<FinishedLook, string> = {
+  flower: "A flower grows",
+  paint: "The colour soaks in",
+  plain: "Just cross it out",
+};
 
 type Dialog = "energy-types" | "zones" | "wellness" | null;
 
@@ -46,6 +57,12 @@ export function PlannerSettings() {
     JOT_AUTOFOCUS_KEY,
     "on",
   );
+  const [finishedLook, setFinishedLook] = useLocalPreference(
+    FINISHED_LOOK_KEY,
+    DEFAULT_FINISHED_LOOK,
+  );
+  const finishedLookId = useId();
+  const finishedLookHintId = useId();
   const syncPaused = useDriveSyncPaused();
   const [pointsToast, setPointsToast] = usePointsToast();
   const pointsToastId = useId();
@@ -125,6 +142,28 @@ export function PlannerSettings() {
 
       <Section>
         <SectionTitle>Planning</SectionTitle>
+        <Row>
+          <RowText>
+            <FieldLabel htmlFor={finishedLookId}>
+              When you finish an activity
+            </FieldLabel>
+            <Hint id={finishedLookHintId}>
+              Flowers and colours come from the energy the activity takes.
+            </Hint>
+          </RowText>
+          <Select
+            aria-describedby={finishedLookHintId}
+            id={finishedLookId}
+            onChange={(e) => setFinishedLook(e.target.value)}
+            value={parseFinishedLook(finishedLook)}
+          >
+            {FINISHED_LOOKS.map((look) => (
+              <option key={look} value={look}>
+                {FINISHED_LOOK_LABELS[look]}
+              </option>
+            ))}
+          </Select>
+        </Row>
         <Row>
           <RowText>
             <FieldLabel htmlFor={jotId}>

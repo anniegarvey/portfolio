@@ -18,7 +18,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { css, styled } from "next-yak";
-import type { MouseEvent, ReactNode } from "react";
+import { type MouseEvent, type ReactNode, useState } from "react";
 import { Button } from "@/components/Button";
 import type { MoveOptions } from "@/hooks/useDayPlan";
 import { getNextDay } from "@/lib/date";
@@ -30,6 +30,7 @@ import type {
 import { POINTS_FOR } from "../../../lib/points/awards";
 import { usePoints } from "../../../lib/points/context";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
+import { useFinishFlourish } from "../FinishFlourish";
 
 export type DragHandleProps = {
   listeners: DraggableSyntheticListeners;
@@ -64,11 +65,19 @@ export function PlannedActivityCard({
   dragHandleProps,
 }: PlannedActivityCardProps) {
   const { awardPoints } = usePoints();
+  // Only a tick here plays the animation, not opening a day with finished
+  // activities on it
+  const [justFinished, setJustFinished] = useState(false);
+  const { flower, paint } = useFinishFlourish(activity, {
+    completed,
+    animate: justFinished,
+  });
   const isToday = dayContext === "today";
   const isPast = dayContext === "past";
 
   return (
     <Card $completed={completed} $isProjected={instance.isProjected} $selected>
+      {paint}
       {dragHandleProps ? (
         <DragHandle
           {...dragHandleProps.listeners}
@@ -107,6 +116,7 @@ export function PlannedActivityCard({
         </EnergyBadges>
         <HelperList helpers={activity.helpers} />
       </ActivityContent>
+      {flower}
       <Actions>
         {onToggleCompletion && isToday ? (
           <CompletionButton
@@ -124,6 +134,7 @@ export function PlannedActivityCard({
                   `for finishing "${activity.title}"`,
                 );
               }
+              setJustFinished(!completed);
               onToggleCompletion(instance.id);
             }}
             size="icon"
@@ -480,6 +491,8 @@ const Card = styled.article<{
   $completed?: boolean;
   $isProjected?: boolean;
 }>`
+  position: relative;
+  isolation: isolate;
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
   border-radius: 6px;

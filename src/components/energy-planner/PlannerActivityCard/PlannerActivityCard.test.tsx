@@ -4,6 +4,7 @@ import type {
 } from "@dnd-kit/core";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EnergyPlannerProvider } from "../../../lib/energy-planner/context";
 import type {
@@ -82,6 +83,54 @@ describe("PlannedActivityCard", () => {
 
     await user.click(screen.getByText("Test Activity"));
     expect(mockOnEdit).toHaveBeenCalledWith(mockActivity);
+  });
+
+  describe("finished look", () => {
+    afterEach(() => localStorage.clear());
+
+    const look = () =>
+      document
+        .querySelector("[data-finished-look]")
+        ?.getAttribute("data-finished-look");
+
+    function FinishableCard() {
+      const [completed, setCompleted] = useState(false);
+      return (
+        <PlannedActivityCard
+          activity={mockActivity}
+          completed={completed}
+          dayContext="today"
+          instance={{ ...mockInstance, completed }}
+          onEdit={vi.fn()}
+          onToggleCompletion={() => setCompleted((c) => !c)}
+        />
+      );
+    }
+
+    it("grows a flower, and takes it back when undone", async () => {
+      const user = userEvent.setup();
+      render(<FinishableCard />, { wrapper });
+      expect(look()).toBeUndefined();
+
+      await user.click(screen.getByRole("button", { name: "Mark as done" }));
+      expect(look()).toBe("flower");
+
+      await user.click(
+        screen.getByRole("button", { name: "Mark as not done" }),
+      );
+      expect(look()).toBeUndefined();
+    });
+
+    it.each([
+      ["paint", "paint"],
+      ["plain", undefined],
+    ])("follows the setting: %s", async (setting, expected) => {
+      localStorage.setItem("energy-planner-finished-look", setting);
+      const user = userEvent.setup();
+      render(<FinishableCard />, { wrapper });
+      await user.click(screen.getByRole("button", { name: "Mark as done" }));
+      expect(look()).toBe(expected);
+    });
   });
 
   describe("getting-started help", () => {
