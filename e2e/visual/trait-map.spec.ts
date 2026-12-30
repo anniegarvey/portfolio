@@ -94,6 +94,11 @@ for (const theme of ["light", "dark"] as const) {
       await expect(
         page.getByRole("link", { name: "Special Interests" }),
       ).toBeVisible();
+      // The sticky filters get their own layer, which the browser rounds up or
+      // down a pixel depending on timing
+      await page.addStyleTag({
+        content: `main div:has(> div input[type="search"]) { position: static; }`,
+      });
       await expect(page.locator("main > div").last()).toHaveScreenshot(
         `trait-map-list-${theme}.png`,
       );
