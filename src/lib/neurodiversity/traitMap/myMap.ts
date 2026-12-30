@@ -41,6 +41,28 @@ export function describeAnswer(answer: TraitAnswer | undefined): string {
   return `${score} ${effect}.`;
 }
 
+/** Changes the score, and keeps what was said about the effect. */
+export function withScore(
+  current: TraitAnswer | undefined,
+  answer: TraitAnswer["answer"],
+  scaleVersion: number,
+): TraitAnswer {
+  return {
+    answer,
+    scaleVersion,
+    // Skipping a trait skips both questions
+    ...(answer !== "skip" && current?.effect && { effect: current.effect }),
+  };
+}
+
+/** Changes the effect. An empty string takes it away. */
+export function withEffect(
+  { effect: _old, ...rest }: TraitAnswer,
+  effect: Effect | "",
+): TraitAnswer {
+  return effect ? { ...rest, effect } : rest;
+}
+
 /** One person's answers by trait id, described in docs/my-trait-map-file.md. */
 const MyMapSchema = z.object({
   /** Goes up if a change means that older code would misread a map. */

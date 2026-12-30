@@ -172,6 +172,17 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("scoring a trait in the constellation", async ({ page }) => {
+      await openConstellation(page);
+      await page
+        .getByRole("combobox", { name: "Find a trait" })
+        .selectOption("Hyperfocus");
+      await expect(page.getByRole("radio", { name: /^4/ })).toBeChecked();
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-constellation-score-${theme}.png`,
+      );
+    });
+
     // Shows only scored traits, so new ones don't change it, apart from counts
     const openLines = async (page: Page) => {
       await saveAnswers(page);

@@ -14,6 +14,7 @@ import type {
 } from "@/lib/neurodiversity/traitMap/constellation";
 import {
   MY_MAP_KEY,
+  parseMyMap,
   type TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { Constellation } from "./Constellation";
@@ -141,7 +142,7 @@ describe("what it shows", () => {
 
   it("points to My map when there's nothing scored", () => {
     setup({});
-    expect(screen.getByText(/they’ll light up/)).toBeInTheDocument();
+    expect(screen.getByText(/it’ll light up/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go to My map" })).toHaveAttribute(
       "href",
       "/neurodiversity/trait-map/my-map",
@@ -312,8 +313,11 @@ describe("choosing a trait", () => {
     );
     expect(screen.getByRole("heading", { name: "Patterns" })).toBeVisible();
     expect(screen.getByText(/0 out of 4/)).toBeVisible();
-    expect(starAt("patterns").x).toBeCloseTo(500);
-    expect(screen.getByRole("combobox")).toHaveFocus();
+    // In the middle of the space beside the panel
+    expect(starAt("patterns").x).toBeCloseTo(270);
+    expect(
+      screen.getByRole("combobox", { name: "Find a trait" }),
+    ).toHaveFocus();
   });
 
   it("goes to a related trait, taking the keyboard along", async () => {
@@ -344,6 +348,83 @@ describe("choosing a trait", () => {
     setup({ humming: { answer: 2, scaleVersion: 1, effect: "helps" } });
     click(starAt("tapping"));
     expect(screen.getByText(/Not answered yet/)).toBeVisible();
+  });
+
+  it.each([
+    ["at the bottom of a phone", 390, 260],
+    ["at the side of a wide screen", 1000, 351],
+  ])("moves a star clear of the panel %s", (_where, width, below) => {
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(width);
+    setup();
+    act(() => sky().focus());
+    // Drag it to where the panel goes
+    const { x, y } = starAt("patterns");
+    pointer("pointerDown", 10, 10);
+    pointer("pointerMove", 10 + width - 60 - x, 10 + 600 - y);
+    pointer("pointerUp", 10 + width - 60 - x, 10 + 600 - y);
+    expect(starAt("patterns").y).toBeCloseTo(600);
+    click(starAt("patterns"));
+    expect(starAt("patterns").y).toBeLessThan(below);
+    expect(starAt("patterns").x).toBeLessThan(width - 100);
+  });
+
+  it("leaves the sky still if the star is clear of the panel", () => {
+    setup();
+    const before = starAt("humming");
+    click(before);
+    expect(starAt("humming")).toEqual(before);
+  });
+});
+
+describe("scoring a trait", () => {
+  const saved = () =>
+    parseMyMap(localStorage.getItem(MY_MAP_KEY) ?? "")?.answers;
+
+  it("lights up its star, and keeps the other answers", async () => {
+    const user = setup({ humming: ANSWERS.humming });
+    click(starAt("tapping"));
+    await user.click(screen.getByRole("radio", { name: "4 Always" }));
+    expect(saved()).toEqual({
+      humming: ANSWERS.humming,
+      tapping: { answer: 4, scaleVersion: 1 },
+    });
+    expect(screen.getByText("Tapping. 4 out of 4.")).toBeInTheDocument();
+    expect(links()).toHaveLength(1);
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: /affect you/ }),
+      "Mostly helps",
+    );
+    expect(saved()?.tapping).toMatchObject({ answer: 4, effect: "helps" });
+    await user.click(screen.getByRole("radio", { name: "Skip" }));
+    expect(saved()?.tapping).toEqual({ answer: "skip", scaleVersion: 1 });
+    expect(screen.queryByRole("combobox", { name: /affect you/ })).toBeNull();
+  });
+
+  it("asks whether an answer to an older scale still fits", async () => {
+    const user = setup({ humming: { answer: 3, scaleVersion: 9 } });
+    click(starAt("humming"));
+    await user.click(screen.getByRole("button", { name: "It still fits" }));
+    expect(saved()?.humming).toEqual({ answer: 3, scaleVersion: 1 });
+    expect(screen.getByRole("radio", { checked: true })).toHaveFocus();
+  });
+
+  it("says so when an answer can't be saved", async () => {
+    const user = setup();
+    click(starAt("humming"));
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    await user.click(screen.getByRole("radio", { name: "Not sure" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("couldn’t be saved");
+  });
+
+  it("doesn't score over a map that can't be read", () => {
+    localStorage.setItem(MY_MAP_KEY, "{ not json");
+    render(<Constellation groups={GROUPS} />);
+    click(starAt("humming"));
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.getByText(/can’t be read/)).toBeVisible();
   });
 });
 

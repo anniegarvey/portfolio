@@ -48,7 +48,12 @@ test.describe("Trait map", () => {
       expect(myMap.violations).toEqual([]);
 
       await page.getByRole("link", { name: "See your constellation" }).click();
-      await page.getByText("What the stars mean").click();
+      const key = page.getByText("What the stars mean");
+      await key.click();
+      const keyOpen = await makeAxeBuilder().include("main").analyze();
+      expect(keyOpen.violations).toEqual([]);
+      // It covers some of the stars
+      await key.click();
       await page
         .getByRole("combobox", { name: "Find a trait" })
         .selectOption("Stimming");
@@ -206,6 +211,30 @@ test.describe("Trait map", () => {
       page.getByRole("heading", { level: 2, name: "Pattern Recognition" }),
     ).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("scores a trail of traits from the constellation", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${PATH}/my-map/constellation`);
+    const star = await starAt(page, "stimming");
+    await page.mouse.click(star.x, star.y);
+    await page.getByRole("radio", { name: /^4/ }).check();
+    await page.getByRole("button", { name: /Hyperactivity$/ }).click();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Hyperactivity" }),
+    ).toBeFocused();
+    await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+    await page.getByRole("radio", { name: /^3/ }).check();
+
+    await page.getByRole("link", { name: "My map" }).click();
+    for (const [name, score] of [
+      ["Stimming", /^4/],
+      ["Hyperactivity", /^3/],
+    ] as const) {
+      await expect(
+        page.getByRole("group", { name }).getByRole("radio", { name: score }),
+      ).toBeChecked();
+    }
   });
 
   test("prints each view on one page, in light colours", async ({ page }) => {

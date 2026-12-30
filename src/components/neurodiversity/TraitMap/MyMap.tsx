@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { styled } from "next-yak";
-import {
-  type MyMap as Answers,
-  EMPTY_MAP,
-  type ScorableGroup,
-  type TraitAnswer,
+import type {
+  MyMap as Answers,
+  ScorableGroup,
+  TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
 import { MyMapFile } from "./MyMapFile";
@@ -16,7 +15,7 @@ import { useShownGroups } from "./useShowDrafts";
 
 /** Where a visitor scores the traits for themselves. */
 export function MyMap({ groups }: { groups: ScorableGroup[] }) {
-  const { map, saved, failed, save, remove } = useMyMap();
+  const { map, saved, failed, save, answer, remove } = useMyMap();
   const { shown, draftCount } = useShownGroups(groups);
 
   return (
@@ -61,7 +60,7 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
       {map ? (
         <>
           <DraftsToggle count={draftCount} />
-          <Groups groups={shown} map={map} onChange={save} />
+          <Groups groups={shown} map={map} onAnswer={answer} />
         </>
       ) : (
         <Problem role="alert">
@@ -78,15 +77,12 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
 function Groups({
   groups,
   map,
-  onChange,
+  onAnswer,
 }: {
   groups: ScorableGroup[];
   map: Answers;
-  onChange: (map: Answers) => unknown;
+  onAnswer: (id: string, answer: TraitAnswer) => void;
 }) {
-  const answer = (id: string, next: TraitAnswer) =>
-    onChange({ ...EMPTY_MAP, answers: { ...map.answers, [id]: next } });
-
   return groups.map(({ id, name, traits }) => (
     <section aria-labelledby={`group-${id}`} key={id}>
       <GroupHeader>
@@ -100,7 +96,7 @@ function Groups({
         <ScoreTrait
           current={map.answers[trait.id]}
           key={trait.id}
-          onAnswer={(next) => answer(trait.id, next)}
+          onAnswer={(next) => onAnswer(trait.id, next)}
           trait={trait}
         />
       ))}

@@ -367,7 +367,7 @@ How much a trait applies to a visitor, from 0 to 4. They can answer "not sure" o
 A visitor's optional answer on whether a trait mostly helps, mostly gets in the way, both, depends or neither. Never changes the score.
 
 **Constellation**
-A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
+A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score, and choosing one lets them score it there. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
 
 **Lines**
 The other way to see a visitor's answers: a thickening line for each score, grouped by domain with the highest first. Easier to read and compare than the constellation, but it doesn't show how traits connect.
