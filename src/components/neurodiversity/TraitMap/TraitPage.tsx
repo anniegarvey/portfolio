@@ -131,8 +131,8 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
             <Section title="Strategies that can help">
               <EffectList effects={trait.strategies} refs={refs} />
               <Small>
-                These are things people do themselves. Prescription medication
-                isn’t covered here, and nor is anything that may be illegal.
+                Prescription medication isn’t covered here, and nor is anything
+                that may be illegal.
               </Small>
             </Section>
           )}
@@ -241,17 +241,18 @@ function EffectList({
   effects,
   refs,
 }: {
-  effects: Trait["can_help"];
+  effects: Trait["strategies"];
   refs: RenderRefs;
 }) {
   if (effects.length === 0) return <p>Nothing listed so far.</p>;
   return (
     <ul>
-      {effects.map(({ text, when, sources }) => (
+      {effects.map(({ text, when, caveat, sources }) => (
         <li key={text}>
           {text}
           {refs(sources)}
           {when && <Small>When {when}</Small>}
+          {caveat && <Small>{caveat}</Small>}
         </li>
       ))}
     </ul>

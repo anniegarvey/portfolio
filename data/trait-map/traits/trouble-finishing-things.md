@@ -41,12 +41,14 @@ can_be_hard:
 strategies:
   - text: Setting a timer for 20 minutes and only aiming to start, not to finish
     sources: [brown-2015]
-  - text: Breaking off a small piece to do next
+  - shared: small-steps
     sources: [brown-2015]
   - text: Letting some things go, or calling them finished for now
     sources: [nas-forum-finishing, nas-forum-projects]
   - text: Setting yourself rules or deadlines
     sources: [nas-forum-finishing]
+  - shared: coaching
+    sources: [mcgavern-2021]
 status: reviewed
 last_reviewed: 2026-12-30
 ---

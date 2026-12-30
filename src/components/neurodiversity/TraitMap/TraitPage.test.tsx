@@ -57,7 +57,9 @@ const REVIEWED: Trait = {
     },
   ],
   can_help: [{ text: "Feeling calm", when: "it's quiet", sources: ["a"] }],
-  strategies: [{ text: "Humming quietly", sources: ["b"] }],
+  strategies: [
+    { text: "Humming quietly", caveat: "Not in a library", sources: ["b"] },
+  ],
   status: "reviewed",
   last_reviewed: "2026-12-24",
 };
@@ -120,6 +122,7 @@ describe("TraitPage", () => {
     expect(page).toHaveTextContent("SomewhatOftenFor example: At the bus stop");
     expect(page).toHaveTextContent("When it's quiet");
     expect(page).toHaveTextContent("Nothing listed so far.");
+    expect(page).toHaveTextContent("Not in a library");
     expect(page).toHaveTextContent("Prescription medication isn’t covered");
   });
 

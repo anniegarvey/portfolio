@@ -61,9 +61,11 @@ strategies:
     sources: [guy-evans-2025]
   - text: Phone prompts that ask what you're feeling
     sources: [guy-evans-2025]
-  - text: Short body scans or breathing exercises
+  - shared: breathing-or-mindfulness
     sources: [guy-evans-2025]
   - text: Making art or music
+    sources: [guy-evans-2025]
+  - shared: therapy
     sources: [guy-evans-2025]
 status: reviewed
 last_reviewed: 2026-12-30

@@ -9,9 +9,12 @@ import {
   DomainSchema,
   type Group,
   GroupSchema,
+  type SharedStrategy,
+  SharedStrategySchema,
   type Source,
   SourceSchema,
   type Trait,
+  type TraitFile,
   TraitSchema,
 } from "./schema";
 
@@ -69,17 +72,31 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
   const neurotypes = readList("neurotypes.yaml", GroupSchema, byId);
   const sources = readList("sources.yaml", SourceSchema, byId);
 
+  const strategies = readList("strategies.yaml", SharedStrategySchema, byId);
+  for (const problem of unknownIds(
+    "source",
+    strategies.flatMap((strategy) => strategy.sources),
+    sources,
+  )) {
+    problems.push(`strategies.yaml: ${problem}`);
+  }
+
   const traits = readdirSync(path.join(/*turbopackIgnore: true*/ dir, "traits"))
     .filter((name) => name.endsWith(".md"))
     .sort()
     .flatMap((name) => {
       const file = `traits/${name}`;
-      const trait = check(file, TraitSchema, () =>
+      const written = check(file, TraitSchema, () =>
         parseTraitFile(
           readFileSync(path.join(/*turbopackIgnore: true*/ dir, file), "utf8"),
         ),
       );
-      if (!trait) return [];
+      if (!written) return [];
+      const shared = written.strategies.flatMap((item) => item.shared ?? []);
+      for (const problem of unknownIds("strategy", shared, strategies)) {
+        problems.push(`${file}: ${problem}`);
+      }
+      const trait = fillStrategies(written, strategies);
       if (name !== `${trait.id}.md`) {
         problems.push(`${file}: the file should be named ${trait.id}.md`);
       }
@@ -141,6 +158,22 @@ export function loadTraitMap(dir = DATA_DIR): TraitMap {
 function repeats<T>(items: T[], keyOf: (item: T) => string): T[] {
   const keys = items.map(keyOf);
   return items.filter((_, i) => keys.indexOf(keys[i]) !== i);
+}
+
+/** Swaps each shared strategy's id for its text, caveat and sources. */
+function fillStrategies(trait: TraitFile, known: SharedStrategy[]): Trait {
+  const strategies = trait.strategies.map(
+    ({ shared, text = "", when, sources }) => {
+      const found = known.find(({ id }) => id === shared);
+      return {
+        text: found?.text ?? text,
+        when,
+        caveat: found?.caveat,
+        sources: [...new Set([...sources, ...(found?.sources ?? [])])],
+      };
+    },
+  );
+  return { ...trait, strategies };
 }
 
 /** YAML between two `---` lines, then the description in plain paragraphs. */

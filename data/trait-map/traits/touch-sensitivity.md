@@ -54,7 +54,7 @@ strategies:
     sources: [blackwater-2022, hedlund-2025]
   - text: Asking for firm pressure instead of light touch
     sources: [thaddeus-2023]
-  - text: Going to busy places at quieter times
+  - shared: quieter-times
     sources: [maclennan-2023]
 status: reviewed
 last_reviewed: 2026-12-29

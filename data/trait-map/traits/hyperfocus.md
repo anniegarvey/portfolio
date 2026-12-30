@@ -53,9 +53,11 @@ strategies:
     sources: [adda-hyperfocus-2026]
   - text: Saving absorbing activities for when you have time to spare
     sources: [adda-hyperfocus-2026]
-  - text: Planning short breaks into long projects
+  - shared: short-breaks
     sources: [adda-hyperfocus-2026]
   - text: Linking a dull task to something you enjoy, to help you get absorbed in it
+    sources: [adda-hyperfocus-2026]
+  - shared: coaching
     sources: [adda-hyperfocus-2026]
 status: reviewed
 last_reviewed: 2026-12-30

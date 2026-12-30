@@ -40,7 +40,7 @@ can_be_hard:
   - text: Feeling frustrated, exhausted or panicked
     sources: [mumsnet-losing-2026, nas-forum-losing]
 strategies:
-  - text: Giving each important thing one home, and putting it back straight away
+  - shared: one-home
     sources: [mumsnet-losing-2026, kincella-2022, nas-forum-losing, ginapp-2023]
   - text: Putting trackers on keys, bags and wallets
     sources: [mumsnet-losing-2026, nas-forum-misplacing]

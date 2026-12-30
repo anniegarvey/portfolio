@@ -52,17 +52,20 @@ can_be_hard:
   - text: Being criticised at work for getting distracted
     sources: [beaton-2022]
 strategies:
-  - text: Background noise or light music, if silence makes it harder
+  - shared: background-sound
     sources: [ginapp-2023]
   - text: Clearing your space, and working when you feel rested
     sources: [ginapp-2023]
   - text: Taking notes, or repeating back what you heard
     sources: [novotni-2025]
-  - text: A cup or two of coffee or tea
-    when: it doesn't affect your sleep, and it mixes safely with any medication you take
-    sources: [ginapp-2023, chadd-caffeine-2024, understood-caffeine-2026]
+  - shared: caffeine
+    sources: [ginapp-2023, chadd-caffeine-2024]
   - text: Silencing notifications, and keeping your phone out of reach
     sources: [adda-focus-2026]
+  - shared: therapy
+    sources: [lopez-2018]
+  - shared: coaching
+    sources: [understood-coach-2026, oxford-coaching]
 status: reviewed
 last_reviewed: 2026-12-30
 to_check:

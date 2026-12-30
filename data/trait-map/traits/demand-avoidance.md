@@ -69,7 +69,7 @@ strategies:
     sources: [neuroclastic-2019, autism-org-demand]
   - text: Answering by text or email, to give yourself time
     sources: [neuroclastic-2019]
-  - text: Breaking chores into small steps through the day
+  - shared: small-steps
     sources: [neuroclastic-2019]
   - text: Taking regular breaks with no demands at all
     sources: [neuroclastic-2019]

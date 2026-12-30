@@ -47,8 +47,11 @@ strategies:
     sources: [jager-2020, edelstein-2013]
   - text: Making the same sound yourself, to cancel it out
     sources: [jager-2020, edelstein-2013]
+  - shared: therapy
+    when: it's adapted for misophonia
+    sources: [jager-2021]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 to_check:
   - Reactions to repeated movements are called misokinesia, which could be a name variant or its own trait
 ---

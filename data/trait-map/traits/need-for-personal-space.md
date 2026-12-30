@@ -42,7 +42,9 @@ can_be_hard:
   - text: Avoiding places and people, so your world gets smaller
     sources: [nas-forum-space]
 strategies:
-  - text: Going out at quieter times, or shopping online
+  - shared: quieter-times
+    sources: [nas-forum-space]
+  - text: Shopping online
     sources: [nas-forum-space]
   - text: Joining classes by video, so that nobody is sitting too close
     sources: [treece-2020]

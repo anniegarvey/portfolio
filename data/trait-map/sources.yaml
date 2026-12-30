@@ -333,6 +333,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7159231/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: jager-2021
+  citation: "Jager et al. 2021: a trial of CBT for misophonia"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8359510
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: jenkinson-2020
   citation: "Jenkinson, Milne and Thompson 2020: intolerance of uncertainty and anxiety in autism, a meta-analysis"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7539603
@@ -420,6 +425,11 @@
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: lopez-2018
+  citation: "Lopez et al. 2018: CBT for ADHD in adults, a Cochrane review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6494390
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: luna-rodriguez-2018
   citation: "Luna-Rodriguez et al. 2018: shifting attention in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6230251
@@ -452,6 +462,11 @@
 - id: mazefsky-2013
   citation: Mazefsky et al. 2013, emotion regulation in autism
   type: peer-reviewed
+- id: mcgavern-2021
+  citation: "Katherine McGavern 2021: would an ADHD coach make sense for me? (CHADD)"
+  url: https://chadd.org/attention-article/would-an-adhd-coach-make-sense-for-me/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: merck-adhd
   citation: "MSD Manual (Merck Manual in the US and Canada): ADHD, listing the DSM-5-TR symptoms"
   url: https://www.msdmanuals.com/professional/pediatrics/learning-and-developmental-disorders/attention-deficit-hyperactivity-disorder-adhd
@@ -630,6 +645,11 @@
 - id: newson-2003
   citation: Newson et al. 2003, the first paper on PDA
   type: peer-reviewed
+- id: nhs-talking-therapies
+  citation: "NHS: talking therapies, and referring yourself"
+  url: https://www.nhs.uk/tests-and-treatments/talking-therapies/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: nordby-2023
   citation: "Nordby et al. 2023: adults' positive experiences of living with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10551976/
@@ -653,6 +673,11 @@
 - id: onions-2014
   citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
   type: peer-reviewed
+- id: oxford-coaching
+  citation: "Oxford Health NHS Foundation Trust: coaching for ADHD"
+  url: https://www.oxfordhealth.nhs.uk/mindset/adjustments/coaching
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: pda-reflections-2024
   citation: "AJ 2024: PDA reflections from a PDAer (PDA North America)"
   url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
@@ -778,6 +803,11 @@
 - id: understood-caffeine-2026
   citation: "Kelli Dunham 2026: ADHD and caffeine (Understood)"
   url: https://www.understood.org/en/articles/adhd-caffeine
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: understood-coach-2026
+  citation: "Sherri Gordon 2026: what an ADHD coach is (Understood)"
+  url: https://understood.org/en/articles/what-is-an-adhd-coach-and-do-you-need-one
   type: clinical-guidance
   date_checked: 2026-12-30
 - id: understood-seeking

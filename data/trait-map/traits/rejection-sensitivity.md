@@ -50,10 +50,14 @@ strategies:
     sources: [adda-rejection-2026]
   - text: Spending time with people who understand, such as neurodivergent friends or a support group
     sources: [rowney-smith-2026, adda-rejection-2026]
-  - text: Calming your body, such as with slow breathing, a walk or a jog
+  - shared: breathing-or-mindfulness
+    sources: [adda-rejection-2026]
+  - shared: exercise
     sources: [adda-rejection-2026]
   - text: Knowing there's a name for it, and reminding yourself it may not be personal
     sources: [ginapp-2023]
+  - shared: therapy
+    sources: [adda-rejection-2026]
 status: reviewed
 last_reviewed: 2026-12-30
 to_check:

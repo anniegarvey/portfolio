@@ -50,11 +50,15 @@ strategies:
     sources: [adda-impulse-2026]
   - text: Making spending harder, such as by deleting shopping apps and saved card details
     sources: [adda-impulse-2026]
-  - text: Exercise, such as cycling
+  - shared: exercise
     sources: [yang-2025]
-  - text: Slow breathing, or a short mindfulness exercise
+  - shared: breathing-or-mindfulness
     sources: [adda-impulse-2026]
-  - text: Keeping regular sleep times
+  - shared: sleep
+    sources: [adda-impulse-2026]
+  - shared: therapy
+    sources: [adda-impulse-2026, lopez-2018]
+  - shared: coaching
     sources: [adda-impulse-2026]
 status: reviewed
 last_reviewed: 2026-12-30

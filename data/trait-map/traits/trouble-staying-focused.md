@@ -44,21 +44,28 @@ can_be_hard:
 strategies:
   - text: Working in short, timed sessions with breaks in between
     sources: [adda-focus-2026, healthunlocked-focus]
-  - text: Fidgeting, doodling or light background music
+  - shared: fidgeting
     sources: [adda-focus-2026, ginapp-2023]
-  - text: Working alongside someone else, in person or online
+  - shared: background-sound
+    sources: [ginapp-2023]
+  - shared: company
     sources: [adda-focus-2026, healthunlocked-focus]
   - text: Reading aloud, or listening to an audiobook instead
     sources: [nas-forum-reading]
-  - text: A cup or two of coffee or tea
-    when: it doesn't affect your sleep, and it mixes safely with any medication you take
-    sources: [ginapp-2023, chadd-caffeine-2024, understood-caffeine-2026]
+  - shared: caffeine
+    sources: [ginapp-2023, chadd-caffeine-2024]
   - text: Jotting down stray thoughts to come back to later
     sources: [adda-focus-2026, nas-forum-reading]
   - text: Turning a dull task into a game, or a race against the clock
     sources: [adda-focus-2026]
-  - text: Exercising, and looking after your sleep
+  - shared: exercise
     sources: [adda-focus-2026]
+  - shared: sleep
+    sources: [adda-focus-2026]
+  - shared: therapy
+    sources: [lopez-2018]
+  - shared: coaching
+    sources: [understood-coach-2026, oxford-coaching]
 status: reviewed
 last_reviewed: 2026-12-30
 ---

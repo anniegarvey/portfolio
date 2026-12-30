@@ -57,6 +57,7 @@ describe("loadTraitMap", () => {
       filter: (file) => !file.endsWith(".md"),
     });
     write("connections.yaml", "[]");
+    write("strategies.yaml", "[]");
     write(
       "sources.yaml",
       stringify([
@@ -88,6 +89,48 @@ describe("loadTraitMap", () => {
   it("accepts a reviewed trait whose claims all have checked sources", () => {
     writeTrait(REVIEWED);
     expect(loadTraitMap(dir).traits[0].status).toBe("reviewed");
+  });
+
+  it("fills in a shared strategy, with its caveat and sources", () => {
+    write(
+      "strategies.yaml",
+      stringify([
+        {
+          id: "tea",
+          text: "Tea",
+          caveat: "It can keep you awake",
+          sources: ["read-2020", "lead-2021"],
+        },
+      ]),
+    );
+    const own = { text: "Humming quietly" };
+    const shared = { shared: "tea", when: "it's cold", sources: ["read-2020"] };
+    writeTrait({ ...DRAFT, strategies: [own, shared] });
+    expect(loadTraitMap(dir).traits[0].strategies).toEqual([
+      { text: "Humming quietly", sources: [] },
+      {
+        text: "Tea",
+        when: "it's cold",
+        caveat: "It can keep you awake",
+        sources: ["read-2020", "lead-2021"],
+      },
+    ]);
+  });
+
+  it.each([
+    [
+      "an unknown source",
+      { caveat: "Hot", sources: ["nobody-1999"] },
+      'strategies.yaml: unknown source "nobody-1999"',
+    ],
+    ["a caveat without a source", { caveat: "Hot" }, "A caveat must have"],
+  ])("rejects a shared strategy with %s", (_, change, message) => {
+    writeTrait(DRAFT);
+    write(
+      "strategies.yaml",
+      stringify([{ id: "tea", text: "Tea", ...change }]),
+    );
+    expect(() => loadTraitMap(dir)).toThrow(message);
   });
 
   it("accepts an overview without a scale", () => {
@@ -127,6 +170,17 @@ describe("loadTraitMap", () => {
       "an unknown source for a way it can be hard",
       { can_be_hard: [{ text: "Sore throat", sources: ["nobody-1999"] }] },
       'unknown source "nobody-1999"',
+    ],
+    [
+      "an unknown shared strategy",
+      { strategies: [{ shared: "tee" }] },
+      'unknown strategy "tee"',
+    ],
+    ["a strategy with no text", { strategies: [{}] }, "needs either text or"],
+    [
+      "a strategy that's shared and has its own text",
+      { strategies: [{ shared: "exercise", text: "Running" }] },
+      "needs either text or",
     ],
     ["no scale", { scale: undefined }, "scale: Everything except"],
     ["no domain", { domain: undefined }, "domain: Everything except"],
