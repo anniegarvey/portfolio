@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as dailyLimit from "@/lib/dailyLimit";
 import { countVisit } from "./visitTotals";
 
 const visit = {
@@ -52,6 +53,12 @@ describe("countVisit", () => {
     ["IS_PULL_REQUEST", "true"],
   ])("counts nothing when %s is '%s'", async (name, value) => {
     vi.stubEnv(name, value);
+    await countVisit(visit);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("counts nothing once over the daily limit", async () => {
+    vi.spyOn(dailyLimit, "withinDailyLimit").mockReturnValueOnce(false);
     await countVisit(visit);
     expect(fetchMock).not.toHaveBeenCalled();
   });

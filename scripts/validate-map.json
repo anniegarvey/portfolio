@@ -44,6 +44,7 @@
     "src/components/ThemeProvider/**": "e2e",
     "src/lib/constants.ts": "e2e",
     "src/lib/date.ts": "e2e",
+    "src/lib/dailyLimit.ts": "e2e/energy-planner",
     "src/lib/redis.ts": "e2e/energy-planner",
     "src/lib/sound.ts": "e2e",
     "e2e/energy-planner/**": "e2e/energy-planner",
