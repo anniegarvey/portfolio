@@ -19,7 +19,8 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
-import { Sky } from "./Sky";
+import { PaperHeading, PrintIconButton } from "./Paper";
+import { PaperSky, Sky } from "./Sky";
 import { DraftTag } from "./Tags";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
@@ -52,13 +53,22 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
 
   return (
     <Page>
-      <Bar>
+      <Paper>
+        <PaperHeading>
+          Each star is a trait, bigger the more it applies to me, and lines join
+          related traits that are both strong.
+        </PaperHeading>
+        <EffectKey />
+        <PaperSky answers={answers} groups={shown} />
+      </Paper>
+      <Bar data-no-print>
         <BackLink href={MY_MAP}>
           <ArrowLeft aria-hidden="true" size={18} />
           My map
         </BackLink>
         <h1>My constellation</h1>
         <BackLink href={`${MY_MAP}/lines`}>See as lines</BackLink>
+        <PrintIconButton />
         <Find
           aria-label="Find a trait"
           onChange={(event) => goTo(event.target.value, false)}
@@ -76,7 +86,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
           ))}
         </Find>
       </Bar>
-      <Area>
+      <Area data-no-print>
         <Sky
           answers={answers}
           groups={shown}
@@ -256,6 +266,36 @@ const Page = styled.main`
   flex-direction: column;
   height: calc(100dvh - 65px);
   min-height: 420px;
+
+  @media print {
+    display: block;
+    height: auto;
+  }
+`;
+
+/* The whole constellation, whatever part of it is on screen */
+const Paper = styled.div`
+  display: none;
+
+  @media print {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 10px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 `;
 
 const Bar = styled.div`
@@ -264,6 +304,11 @@ const Bar = styled.div`
   align-items: center;
   gap: 4px 20px;
   padding: 8px 16px;
+
+  @media (max-width: 600px) {
+    column-gap: 12px;
+  }
+
   border-bottom: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
 
   h1 {

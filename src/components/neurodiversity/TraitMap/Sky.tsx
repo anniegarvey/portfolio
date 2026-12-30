@@ -11,9 +11,12 @@ import {
   useState,
 } from "react";
 import {
+  type Box,
   type ConstellationGroup,
   type ConstellationTrait,
   dragView,
+  fitView,
+  groupCorners,
   groupRadius,
   namesThatFit,
   type Point,
@@ -83,6 +86,32 @@ export function Sky(props: SkyProps) {
   );
 }
 
+/** A sheet of paper, in units that make the names about 8pt on A4. */
+const PAPER: Size = { width: 900, height: 940 };
+
+/** All of the constellation, naming every score as paper can't zoom in. */
+export function PaperSky({
+  groups,
+  answers,
+}: Pick<SkyProps, "groups" | "answers">) {
+  return (
+    <Sheet
+      aria-label="Your constellation"
+      role="img"
+      viewBox={`0 0 ${PAPER.width} ${PAPER.height}`}
+    >
+      <Drawing
+        answers={answers}
+        groups={groups}
+        isPaper
+        selectedId=""
+        size={PAPER}
+        view={fitView(groups.flatMap(groupCorners), PAPER)}
+      />
+    </Sheet>
+  );
+}
+
 /** Where a group's name goes: on its circle, but kept on screen. */
 function groupName(group: ConstellationGroup, view: View, size: Size) {
   const at = toScreen(view, size, group.centre);
@@ -106,9 +135,11 @@ function Drawing({
   selectedId,
   view,
   size,
+  isPaper = false,
 }: Pick<SkyProps, "groups" | "answers" | "selectedId"> & {
   view: View;
   size: Size;
+  isPaper?: boolean;
 }) {
   const stars = groups
     .flatMap(({ traits }) => traits)
@@ -151,7 +182,11 @@ function Drawing({
       <Links byId={byId} selectedId={selected ? selectedId : ""} />
       {stars.map((star) => (
         <Star
-          effect={view.zoom > FAR ? answers[star.trait.id]?.effect : undefined}
+          effect={
+            isPaper || view.zoom > FAR
+              ? answers[star.trait.id]?.effect
+              : undefined
+          }
           isDim={isDim(star)}
           isSelected={star === selected}
           key={star.trait.id}
@@ -161,6 +196,7 @@ function Drawing({
       <Names
         bright={selected ? bright : new Set()}
         isDim={isDim}
+        isPaper={isPaper}
         size={size}
         stars={stars}
         taken={names.map(({ box }) => box)}
@@ -251,6 +287,18 @@ function Star({
 
 const LINE_HEIGHT = 15;
 
+function moveAbove<Name extends { star: DrawnStar; y: number; box: Box }>(
+  name: Name,
+): Name {
+  const up = name.box.bottom - name.star.at.y + Math.max(name.star.radius, 5);
+  const { left, right, top, bottom } = name.box;
+  return {
+    ...name,
+    y: name.y - up,
+    box: { left, right, top: top - up, bottom: bottom - up },
+  };
+}
+
 function Names({
   stars,
   bright,
@@ -258,6 +306,7 @@ function Names({
   taken,
   size,
   zoom,
+  isPaper,
 }: {
   stars: DrawnStar[];
   bright: Set<string>;
@@ -265,13 +314,15 @@ function Names({
   taken: Parameters<typeof namesThatFit>[1];
   size: Size;
   zoom: number;
+  isPaper: boolean;
 }) {
   const wanted = stars
     .filter(
-      ({ trait, score = 0 }) =>
+      ({ trait, score }) =>
         bright.has(trait.id) ||
         zoom > 0.6 ||
-        (bright.size === 0 && (zoom > FAR || score >= LINK_FROM)),
+        (isPaper && score !== undefined) ||
+        (bright.size === 0 && (zoom > FAR || (score ?? 0) >= LINK_FROM)),
     )
     .map((star) => {
       const lines = splitName(star.trait.name);
@@ -312,23 +363,31 @@ function Names({
       };
     });
 
-  return namesThatFit(wanted, [...taken, ...starBoxes]).map(
-    ({ star, lines, x, y }) => (
-      <Name
-        data-draft={star.trait.status === "draft"}
-        key={star.trait.id}
-        opacity={isDim(star) ? 0.4 : undefined}
-        x={x}
-        y={y}
-      >
-        {lines.map((line, i) => (
-          <tspan dy={i * LINE_HEIGHT} key={line} x={x}>
-            {line}
-          </tspan>
-        ))}
-      </Name>
-    ),
-  );
+  const used = [...taken, ...starBoxes];
+  const below = namesThatFit(wanted, used);
+  // On paper, try above the star too. On screen, people can zoom in instead
+  const above = isPaper
+    ? namesThatFit(
+        wanted.filter((name) => !below.includes(name)).map(moveAbove),
+        [...used, ...below.map(({ box }) => box)],
+      )
+    : [];
+
+  return [...below, ...above].map(({ star, lines, x, y }) => (
+    <Name
+      data-draft={star.trait.status === "draft"}
+      key={star.trait.id}
+      opacity={isDim(star) ? 0.4 : undefined}
+      x={x}
+      y={y}
+    >
+      {lines.map((line, i) => (
+        <tspan dy={i * LINE_HEIGHT} key={line} x={x}>
+          {line}
+        </tspan>
+      ))}
+    </Name>
+  ));
 }
 
 /** Dragging, pinching, scrolling, clicking and the keyboard. */
@@ -500,6 +559,13 @@ const Canvas = styled.svg`
     outline: 3px solid var(--color-primary-500);
     outline-offset: -3px;
   }
+`;
+
+const Sheet = styled.svg`
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  color: var(--color-grey-900);
 `;
 
 const Circle = styled.circle`

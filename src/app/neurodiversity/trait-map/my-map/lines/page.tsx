@@ -22,20 +22,24 @@ export const metadata: Metadata = {
 export default function LinesPage() {
   return (
     <main>
-      <ProjectHeader>
-        <MaxWidthWrapper padding="24px">
-          <HeaderText>
-            <ProjectSubtitle>Trait Map</ProjectSubtitle>
-            <ProjectTitle>My Lines</ProjectTitle>
-            <ProjectTagline>
-              Your answers from My map, side by side. They’re for reflection,
-              and can’t diagnose anything.
-            </ProjectTagline>
-          </HeaderText>
-        </MaxWidthWrapper>
-      </ProjectHeader>
+      <div data-no-print>
+        <ProjectHeader>
+          <MaxWidthWrapper padding="24px">
+            <HeaderText>
+              <ProjectSubtitle>Trait Map</ProjectSubtitle>
+              <ProjectTitle>My Lines</ProjectTitle>
+              <ProjectTagline>
+                Your answers from My map, side by side. They’re for reflection,
+                and can’t diagnose anything.
+              </ProjectTagline>
+            </HeaderText>
+          </MaxWidthWrapper>
+        </ProjectHeader>
+      </div>
       <MaxWidthWrapper padding="24px">
-        <ViewLinks current="my-map" />
+        <div data-no-print>
+          <ViewLinks current="my-map" />
+        </div>
         <Lines groups={scorableTraits(loadTraitMap())} />
       </MaxWidthWrapper>
     </main>

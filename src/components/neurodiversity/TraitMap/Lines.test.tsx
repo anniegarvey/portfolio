@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MY_MAP_KEY,
   type ScorableTrait,
@@ -55,6 +55,7 @@ const lines = (domain: string) =>
     ]);
 
 beforeEach(() => localStorage.clear());
+afterEach(() => vi.unstubAllGlobals());
 
 describe("Lines", () => {
   it("puts the highest scores first in each domain", () => {
@@ -96,6 +97,14 @@ describe("Lines", () => {
     expect(screen.getByText("1 trait isn’t answered yet.")).toBeVisible();
   });
 
+  it("prints", async () => {
+    const print = vi.fn();
+    vi.stubGlobal("print", print);
+    const user = setup({ humming: { answer: 1 } });
+    await user.click(screen.getByRole("button", { name: "Print" }));
+    expect(print).toHaveBeenCalledOnce();
+  });
+
   it("hides drafts until asked", async () => {
     const user = setup({ counting: { answer: 4 }, patterns: { answer: 1 } });
     expect(lines("Thinking")).toHaveLength(1);
@@ -109,6 +118,7 @@ describe("Lines", () => {
   it("points to My map when nothing is scored", () => {
     setup({});
     expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Print" })).toBeNull();
     expect(screen.getByText("4 traits aren’t answered yet.")).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Change your answers" }),

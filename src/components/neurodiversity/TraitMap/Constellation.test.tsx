@@ -174,6 +174,54 @@ describe("what it shows", () => {
   });
 });
 
+describe("on paper", () => {
+  const paper = () =>
+    screen.getByRole("img", { name: "Your constellation", hidden: true });
+
+  it("shows the whole constellation, whatever is on screen", async () => {
+    const user = setup();
+    const before = paper().innerHTML;
+    await user.click(screen.getByRole("button", { name: "Zoom in" }));
+    click(starAt("humming"));
+    expect(paper().innerHTML).toBe(before);
+  });
+
+  it("names every score, above the star if there's no room below", () => {
+    const close = [
+      trait("Clicking", 0, 0),
+      trait("Clapping", 24, 0),
+      trait("Unscored", 0, 300),
+    ];
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: {
+          clicking: { answer: 1, scaleVersion: 1 },
+          clapping: { answer: 0, scaleVersion: 1 },
+        },
+      }),
+    );
+    // Far away, so that everything has to be drawn small
+    const far = { ...GROUPS[1], centre: { x: 0, y: 2000 } };
+    render(<Constellation groups={[{ ...GROUPS[0], traits: close }, far]} />);
+    const y = (name: string) =>
+      Number(
+        within(paper()).getByText(name).closest("text")?.getAttribute("y"),
+      );
+    expect(y("Clapping")).toBeLessThan(y("Clicking"));
+    expect(within(paper()).queryByText("Unscored")).toBeNull();
+  });
+
+  it("prints", async () => {
+    const print = vi.fn();
+    vi.stubGlobal("print", print);
+    const user = setup();
+    await user.click(screen.getByRole("button", { name: "Print" }));
+    expect(print).toHaveBeenCalledOnce();
+  });
+});
+
 describe("choosing a trait", () => {
   it("shows its answer and all its links when clicked", () => {
     setup();

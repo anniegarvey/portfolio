@@ -16,7 +16,7 @@ export function Navigation() {
   const pathname = usePathname();
 
   return (
-    <Header>
+    <Header data-no-print>
       <Side>
         <LogoLink aria-label="Home" href="/">
           <StyledImage

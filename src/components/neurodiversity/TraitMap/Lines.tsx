@@ -12,6 +12,7 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey, EffectMark } from "./EffectMark";
+import { PaperHeading, PrintButton } from "./Paper";
 import { DraftTag } from "./Tags";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
@@ -44,7 +45,10 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
 
   return (
     <Page>
-      <Intro>
+      <PaperHeading>
+        Each line is a trait, longer and thicker the more it applies to me.
+      </PaperHeading>
+      <Intro data-no-print>
         <p>
           A longer, thicker line means that a trait applies to you more. It
           isn’t better or worse. The highest scores come first.
@@ -56,8 +60,11 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
           </Link>
           .
         </p>
+        {scored.length > 0 && <PrintButton />}
       </Intro>
-      <DraftsToggle count={draftCount} />
+      <div data-no-print>
+        <DraftsToggle count={draftCount} />
+      </div>
       {scored.length > 0 && (
         <Key>
           <EffectKey />
@@ -154,6 +161,11 @@ const Page = styled.div`
   gap: 28px;
   padding-block: 32px 64px;
 
+  @media print {
+    gap: 16px;
+    padding-block: 0;
+  }
+
   a {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));
     text-decoration: underline;
@@ -164,6 +176,7 @@ const Page = styled.div`
 const Intro = styled.div`
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   max-width: 65ch;
 `;
@@ -190,6 +203,12 @@ const Groups = styled.div`
   columns: 2 400px;
   column-gap: 56px;
 
+  @media print {
+    columns: 2;
+    column-gap: 40px;
+    font-size: 0.85rem;
+  }
+
   section {
     break-inside: avoid;
     padding-bottom: 28px;
@@ -215,6 +234,11 @@ const Row = styled.li`
   min-height: 40px;
   padding-block: 5px;
   line-height: 1.35;
+
+  @media print {
+    min-height: 30px;
+    padding-block: 3px;
+  }
 
   a {
     color: inherit;

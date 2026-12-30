@@ -59,7 +59,9 @@ async function saveAnswers(page: Page) {
 async function openConstellation(page: Page) {
   await saveAnswers(page);
   await page.goto(`${PATH}/my-map/constellation`);
-  await expect(page.locator('[data-star="hyperfocus"]')).toBeVisible();
+  await expect(
+    page.getByRole("application").locator('[data-star="hyperfocus"]'),
+  ).toBeVisible();
 }
 
 for (const theme of ["light", "dark"] as const) {
@@ -197,3 +199,27 @@ for (const theme of ["light", "dark"] as const) {
     });
   });
 }
+
+// Starts from the dark theme, as paper always gets light colours
+test.describe("trait map on paper", () => {
+  // The width of A4 with 1cm margins
+  test.use({ viewport: { width: 718, height: 1047 } });
+
+  for (const view of ["constellation", "lines"]) {
+    test(view, async ({ page }) => {
+      await page.goto("/");
+      await page.evaluate(() => localStorage.setItem("theme", "dark"));
+      await saveAnswers(page);
+      await page.goto(`${PATH}/my-map/${view}`);
+      await page.emulateMedia({ media: "print" });
+      await expect(page.getByText("Hyperfocus").first()).toBeVisible();
+      // Its count changes with every new trait
+      await page.addStyleTag({
+        content: "main div:last-child > p:last-child { visibility: hidden; }",
+      });
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-paper-${view}.png`,
+      );
+    });
+  }
+});
