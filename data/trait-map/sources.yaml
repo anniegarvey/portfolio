@@ -25,6 +25,11 @@
   url: https://add.org/adhd-impulse-control/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: adda-meltdown
+  citation: "ADDA: ADHD meltdowns"
+  url: https://add.org/adhd-meltdown/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: adda-rejection-2026
   citation: "ADDA 2026: rejection sensitivity and RSD"
   url: https://add.org/rejection-sensitivity/
@@ -75,6 +80,11 @@
   url: https://autismunderstood.co.uk/social-stuff/special-interests/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: autism-understood-shutdowns
+  citation: "Autism Understood: shutdowns"
+  url: https://autismunderstood.co.uk/struggling-as-an-autistic-person/shutdowns/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: autismforums-queue
   citation: "Autism Forums: waiting in line"
   url: https://www.autismforums.com/threads/waiting-in-line.10430/
@@ -99,6 +109,11 @@
   citation: "Bemmouna, Lagzouli and Weiner 2023: emotion dysregulation in autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726572/
   type: peer-reviewed
+  date_checked: 2026-12-30
+- id: berkshire-meltdowns
+  citation: "Berkshire Healthcare NHS Foundation Trust: meltdowns and shutdowns"
+  url: https://www.berkshirehealthcare.nhs.uk/media/ybledt5b/meltdowns-and-shutdowns.pdf
+  type: clinical-guidance
   date_checked: 2026-12-30
 - id: beusman-2015
   citation: "Callie Beusman 2015: living with \"sound rage\" (Vice)"
@@ -187,6 +202,11 @@
   url: https://www.gold.ac.uk/news/stimming-and-social-acceptance/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: choosing-therapy-meltdown
+  citation: "Chelsea Twiss 2025: ADHD meltdowns (Choosing Therapy)"
+  url: https://www.choosingtherapy.com/adhd-meltdown/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: cleveland-emotions-2025
   citation: "Cleveland Clinic 2025: ADHD and emotional dysregulation"
   url: https://health.clevelandclinic.org/adhd-and-emotional-dysregulation
@@ -376,6 +396,16 @@
   url: https://healthunlocked.com/adult-adhd/posts/146169869/resources-to-help-sustain-a-work-session
   type: lived-experience
   date_checked: 2026-12-30
+- id: healthunlocked-shutdown
+  citation: "HealthUnlocked adult ADHD forum: brain shutdown"
+  url: https://healthunlocked.com/adult-adhd/posts/146059837/brain-shutdown
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: healthunlocked-slowing
+  citation: "HealthUnlocked adult ADHD forum: slowing things down"
+  url: https://healthunlocked.com/adult-adhd/posts/150049307/slowing-things-down
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: hedlund-2025
   citation: "Hedlund et al. 2025: autistic adults' experiences of physical healthcare, a review"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12205838/
@@ -524,6 +554,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6494390
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: louise-2021
+  citation: "Katie Louise 2021: what autistic shutdowns feel like (The Mighty)"
+  url: https://themighty.com/2021/08/what-autistic-shutdowns-feel-like
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: luna-rodriguez-2018
   citation: "Luna-Rodriguez et al. 2018: shifting attention in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6230251
@@ -653,6 +688,11 @@
   url: https://musingsofanaspie.com/2013/05/24/sensory-seeking/
   type: lived-experience
   date_checked: 2026-12-28
+- id: musings-meltdown-2012
+  citation: "Musings of an Aspie 2012: anatomy of a meltdown"
+  url: https://musingsofanaspie.com/2012/12/13/anatomy-of-a-meltdown/
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-alexithymia
   citation: "National Autistic Society community: alexithymia, difficulty feeling emotions"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28718/alexithymia----difficulty-feeling-emotions
@@ -678,6 +718,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22606/adult-haircutting-experiences/189471
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-forum-hangover
+  citation: "National Autistic Society community: the comedown from a meltdown"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/31910/how-to-you-manage-the-comedown-or-hangover-from-a-meltdown/294450
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-injustice
   citation: "National Autistic Society community: does your sense of injustice get you in trouble?"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/39123/does-your-sense-of-injustice-get-you-in-trouble/382488
@@ -728,6 +773,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28704/scripting-and-rehearsing-conversations
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-shutdown
+  citation: "National Autistic Society community: quite an intense shutdown"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/26286/quite-an-intense-shutdown/231450
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-space
   citation: "National Autistic Society community: personal space"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
@@ -758,6 +808,11 @@
   url: https://www.autism.org.uk/advice-and-guidance/about-autism/focused-and-dedicated-interests
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: nas-meltdowns
+  citation: "National Autistic Society: meltdowns"
+  url: https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: nas-monotropism-2025
   citation: "Helen Edgar and Tanya Adkin 2025: what is monotropism? (National Autistic Society)"
   url: https://www.autism.org.uk/learn/knowledge-hub/professional-practice/what-is-monotropism
@@ -783,6 +838,11 @@
   url: https://neurodivergentrebel.substack.com/p/my-autistic-experience-with-eye-contact
   type: lived-experience
   date_checked: 2026-12-28
+- id: neurodivergent-rebel-2026
+  citation: "NeuroDivergent Rebel 2026: the reality of an autistic shutdown"
+  url: https://neurodivergentrebel.com/2026/08/31/the-terrifying-reality-of-an-autistic-shutdown-its-not-the-silent-treatment/
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: neville-2024
   citation: "Neville et al. 2024: how autistic adults use time alone for wellbeing"
   url: https://uwe-repository.worktribe.com/OutputFile/12782787
@@ -829,6 +889,11 @@
   url: https://www.oxfordhealth.nhs.uk/mindset/adjustments/coaching
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: paris-2025
+  citation: "Paris et al. 2025: how autistic adults describe shutdowns"
+  url: https://journals.sagepub.com/doi/abs/10.1089/aut.2024.0193
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: pda-reflections-2024
   citation: "AJ 2024: PDA reflections from a PDAer (PDA North America)"
   url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
@@ -849,6 +914,11 @@
   url: https://drdevonprice.substack.com/p/im-pathologically-demand-avoidant
   type: lived-experience
   date_checked: 2026-12-28
+- id: pryal-2024
+  citation: "Katie Rose Guest Pryal 2024: autistic meltdowns help me live a better life (Psychology Today)"
+  url: https://psychologytoday.com/sg/blog/living-neurodivergence/202406/autistic-meltdowns-help-me-live-a-better-life
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: rapaport-2023
   citation: 'Rapaport et al. 2023: "I live in extremes" (inertia)'
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11067417/
