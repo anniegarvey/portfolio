@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { redis } from "@/lib/redis";
 import type { ScheduleRequest } from "./schema";
 
 // Every stored device, scored by when its next reminder is due, so a send run
@@ -23,23 +24,6 @@ const COMPARE_AND_SET = `if redis.call('GET', KEYS[1]) == ARGV[1] then
   return redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])
 end
 return false`;
-
-// Upstash Redis over its REST API: plain fetch, no client library or open
-// connection, which suits a server that sleeps between requests.
-async function redis<T>(command: (string | number)[]): Promise<T> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!(url && token)) throw new Error("Upstash Redis is not configured");
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify(command),
-    cache: "no-store",
-  });
-  if (!response.ok) throw new Error(`Redis ${command[0]} failed`);
-  const { result } = (await response.json()) as { result: T };
-  return result;
-}
 
 /** When a schedule next needs a send run: its earliest reminder, or never. */
 const nextDue = (schedule: ScheduleRequest): number | string =>

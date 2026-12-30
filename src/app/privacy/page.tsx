@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <PageTitle>Privacy</PageTitle>
       </PageHeader>
       <Content>
-        <Updated>Last updated 29 December 2026</Updated>
+        <Updated>Last updated 30 December 2026</Updated>
         <p>
           The Energy Planner, the games and the trait map on this site keep your
           data in your own browser. There are no accounts and no tracking
@@ -91,7 +91,9 @@ export default function PrivacyPage() {
           The note has no identifier, no IP address and nothing you&apos;ve
           entered, so visits can&apos;t be linked to you or to each other.
           It&apos;s written to the server&apos;s logs, which are kept only for a
-          short time.
+          short time. The number of visits each day is also saved in the Upstash
+          database, split only by first or return visit, device type and whether
+          the planner is installed.
         </p>
 
         <h2>Hosting</h2>
