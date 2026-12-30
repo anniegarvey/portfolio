@@ -164,7 +164,10 @@ test.describe("Trait map", () => {
 
   /** Where a trait's star is on the page. */
   const starAt = async (page: Page, id: string) => {
-    const box = await page.locator(`[data-star="${id}"]`).boundingBox();
+    const box = await page
+      .getByRole("application")
+      .locator(`[data-star="${id}"]`)
+      .boundingBox();
     if (!box) throw new Error(`No star for ${id}`);
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };
@@ -196,6 +199,38 @@ test.describe("Trait map", () => {
       page.getByRole("heading", { level: 2, name: "Pattern Recognition" }),
     ).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("prints each view on one page, in light colours", async ({ page }) => {
+    await page.goto(PATH);
+    await page.evaluate(() => {
+      const stimming = { answer: 3, scaleVersion: 1 };
+      localStorage.setItem("theme", "dark");
+      localStorage.setItem(
+        "trait-map-my-map",
+        JSON.stringify({ format: 1, answers: { stimming } }),
+      );
+    });
+    for (const view of ["constellation", "lines"]) {
+      await page.goto(`${PATH}/my-map/${view}`);
+      await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+      await page.emulateMedia({ media: "print" });
+      const heading = page.getByRole("heading", { level: 1 });
+      await expect(heading).toHaveText("My trait map");
+      const lightness = await heading.evaluate((element) => {
+        const canvas = document.createElement("canvas").getContext("2d");
+        if (!canvas) return 255;
+        canvas.fillStyle = getComputedStyle(element).color;
+        canvas.fillRect(0, 0, 1, 1);
+        return canvas.getImageData(0, 0, 1, 1).data[0];
+      });
+      expect(lightness).toBeLessThan(80);
+      await expect(page.getByRole("banner")).toBeHidden();
+      await expect(page.getByText("Stimming").first()).toBeVisible();
+      const pdf = (await page.pdf({ format: "A4" })).toString("latin1");
+      expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+      await page.emulateMedia({ media: null });
+    }
   });
 
   test("stays out of search engines and the menu until launch", async ({

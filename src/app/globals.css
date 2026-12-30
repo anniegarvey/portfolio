@@ -388,6 +388,16 @@ a {
 }
 
 @media print {
+  /* Light text would be lost on paper, as browsers leave out backgrounds */
+  html,
+  html[data-theme] {
+    color-scheme: light;
+  }
+
+  html [data-no-print] {
+    display: none;
+  }
+
   .fade-in-element {
     opacity: 1;
     transform: none;

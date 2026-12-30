@@ -38,8 +38,8 @@ async function openMyMap(page: Page) {
 }
 
 /** A strong pair, so a link shows, and each kind of effect. */
-async function saveAnswers(page: Page) {
-  await page.evaluate(() => {
+async function saveAnswers(page: Page, twos: string[] = []) {
+  await page.evaluate((ids) => {
     localStorage.setItem("trait-map-drafts", "hide");
     const answers = {
       hyperfocus: { answer: 4, scaleVersion: 1, effect: "both" },
@@ -48,18 +48,33 @@ async function saveAnswers(page: Page) {
       impulsivity: { answer: 1, scaleVersion: 1, effect: "depends" },
       stimming: { answer: 2, scaleVersion: 1 },
       "touch-sensitivity": { answer: 0, scaleVersion: 1 },
+      ...Object.fromEntries(
+        ids.map((id) => [id, { answer: 2, scaleVersion: 1 }]),
+      ),
     };
     localStorage.setItem(
       "trait-map-my-map",
       JSON.stringify({ format: 1, answers }),
     );
-  });
+  }, twos);
 }
+
+const CROWDED = [
+  "eye-contact",
+  "misophonia",
+  "need-for-personal-space",
+  "sensory-seeking",
+  "demand-avoidance",
+  "need-for-predictability",
+  "pattern-recognition",
+];
 
 async function openConstellation(page: Page) {
   await saveAnswers(page);
   await page.goto(`${PATH}/my-map/constellation`);
-  await expect(page.locator('[data-star="hyperfocus"]')).toBeVisible();
+  await expect(
+    page.getByRole("application").locator('[data-star="hyperfocus"]'),
+  ).toBeVisible();
 }
 
 for (const theme of ["light", "dark"] as const) {
@@ -197,3 +212,28 @@ for (const theme of ["light", "dark"] as const) {
     });
   });
 }
+
+// Starts from the dark theme, as paper always gets light colours
+test.describe("trait map on paper", () => {
+  // The width of A4 with 1cm margins
+  test.use({ viewport: { width: 718, height: 1047 } });
+
+  for (const view of ["constellation", "lines"]) {
+    test(view, async ({ page }) => {
+      await page.goto("/");
+      await page.evaluate(() => localStorage.setItem("theme", "dark"));
+      // Enough close together that some names need a number
+      await saveAnswers(page, view === "constellation" ? CROWDED : []);
+      await page.goto(`${PATH}/my-map/${view}`);
+      await page.emulateMedia({ media: "print" });
+      await expect(page.getByText("Hyperfocus").first()).toBeVisible();
+      // Its count changes with every new trait
+      await page.addStyleTag({
+        content: "main div:last-child > p:last-child { visibility: hidden; }",
+      });
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-paper-${view}.png`,
+      );
+    });
+  }
+});

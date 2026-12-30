@@ -174,6 +174,122 @@ describe("what it shows", () => {
   });
 });
 
+describe("on paper", () => {
+  const paper = () =>
+    screen.getByRole("img", { name: "Your constellation", hidden: true });
+
+  it("shows the whole constellation, whatever is on screen", async () => {
+    const user = setup();
+    const before = paper().innerHTML;
+    await user.click(screen.getByRole("button", { name: "Zoom in" }));
+    click(starAt("humming"));
+    expect(paper().innerHTML).toBe(before);
+  });
+
+  it("names every score, beside or above the star if there's no room below", () => {
+    const close = [
+      trait("Clicking", 0, 0),
+      trait("Clapping", 24, 0),
+      trait("Snapping", 90, 0),
+      trait("Humming", -80, 0),
+      trait("Unscored", 0, 300),
+    ];
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: {
+          clicking: { answer: 1, scaleVersion: 1 },
+          clapping: { answer: 0, scaleVersion: 1 },
+          snapping: { answer: 0, scaleVersion: 1 },
+          humming: { answer: 0, scaleVersion: 1 },
+        },
+      }),
+    );
+    // Far away, so that everything has to be drawn small
+    const far = {
+      ...GROUPS[1],
+      centre: { x: 0, y: 2000 },
+      traits: [trait("Patterns", 0, 2000)],
+    };
+    render(<Constellation groups={[{ ...GROUPS[0], traits: close }, far]} />);
+    const y = (name: string) =>
+      Number(
+        within(paper()).getByText(name).closest("text")?.getAttribute("y"),
+      );
+    expect(y("Clapping")).toBeLessThan(y("Clicking"));
+    const x = (name: string) =>
+      Number(within(paper()).getByText(name).getAttribute("x"));
+    expect(x("Snapping")).toBeGreaterThan(x("Clicking"));
+    expect(x("Humming")).toBeLessThan(x("Clicking"));
+    expect(within(paper()).queryByText("Unscored")).toBeNull();
+  });
+
+  it("doesn't cover the dot of a zero with another name", () => {
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: {
+          clicking: { answer: 1, scaleVersion: 1 },
+          clapping: { answer: 0, scaleVersion: 1 },
+        },
+      }),
+    );
+    // Scoring nothing, but right where the first name would go
+    const traits = [trait("Clicking", 0, 0), trait("Clapping", 0, 14)];
+    render(<Constellation groups={[{ ...GROUPS[0], traits }]} />);
+    const y = (element: Element | null) => Number(element?.getAttribute("y"));
+    const star = paper().querySelector('[data-star="clicking"]');
+    const [, starY] = star?.getAttribute("transform")?.match(/ ([\d.]+)/) ?? [];
+    const name = within(paper()).getByText("Clicking").closest("text");
+    expect(y(name)).toBeLessThan(Number(starY) + 5);
+  });
+
+  it("numbers the stars with no room for a name, and lists them below", () => {
+    const names = ["Clicking", "Clapping", "Snapping", "Humming", "Tapping"];
+    localStorage.setItem(
+      MY_MAP_KEY,
+      JSON.stringify({
+        format: 1,
+        answers: Object.fromEntries(
+          names.map((name) => [
+            name.toLowerCase(),
+            { answer: 2, scaleVersion: 1 },
+          ]),
+        ),
+      }),
+    );
+    // All in the same place, with room for a name on each side
+    const traits = names.map((name) => trait(name, 0, 0));
+    render(<Constellation groups={[{ ...GROUPS[0], traits }]} />);
+    const list = screen.getByRole("list", {
+      name: "Numbered stars",
+      hidden: true,
+    });
+    const items = within(list).getAllByRole("listitem", { hidden: true });
+    expect(items.map((item) => item.textContent)).toEqual(["1 Tapping"]);
+    expect(within(paper()).getByText("1")).toBeInTheDocument();
+    expect(within(paper()).getByText("Humming")).toBeInTheDocument();
+    expect(within(paper()).queryByText("Tapping")).toBeNull();
+  });
+
+  it("has no numbered list when every name fits", () => {
+    setup();
+    expect(
+      screen.queryByRole("list", { name: "Numbered stars", hidden: true }),
+    ).toBeNull();
+  });
+
+  it("prints", async () => {
+    const print = vi.fn();
+    vi.stubGlobal("print", print);
+    const user = setup();
+    await user.click(screen.getByRole("button", { name: "Print" }));
+    expect(print).toHaveBeenCalledOnce();
+  });
+});
+
 describe("choosing a trait", () => {
   it("shows its answer and all its links when clicked", () => {
     setup();

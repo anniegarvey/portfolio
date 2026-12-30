@@ -11,9 +11,12 @@ import {
   useState,
 } from "react";
 import {
+  type Box,
   type ConstellationGroup,
   type ConstellationTrait,
   dragView,
+  fitView,
+  groupCorners,
   groupRadius,
   namesThatFit,
   type Point,
@@ -74,12 +77,61 @@ export function Sky(props: SkyProps) {
         <Drawing
           answers={answers}
           groups={groups}
-          selectedId={selectedId}
+          layout={layOut({ groups, answers, selectedId, view, size })}
           size={size}
           view={view}
         />
       )}
     </Canvas>
+  );
+}
+
+/** A sheet of paper, in units that make the names about 7pt on A4. */
+const PAPER: Size = { width: 1000, height: 1040 };
+
+/**
+ * All of the constellation, naming every score as paper can't zoom in. Stars
+ * with no room for a name get a number, with the name in a list below.
+ */
+export function PaperSky({
+  groups,
+  answers,
+}: Pick<SkyProps, "groups" | "answers">) {
+  const view = fitView(groups.flatMap(groupCorners), PAPER);
+  const layout = layOut({
+    groups,
+    answers,
+    selectedId: "",
+    view,
+    size: PAPER,
+    isPaper: true,
+  });
+  return (
+    <>
+      <Sheet
+        aria-label="Your constellation"
+        role="img"
+        viewBox={`0 0 ${PAPER.width} ${PAPER.height}`}
+      >
+        <Drawing
+          answers={answers}
+          groups={groups}
+          isPaper
+          layout={layout}
+          size={PAPER}
+          view={view}
+        />
+      </Sheet>
+      {layout.numbered.length > 0 && (
+        <ul aria-label="Numbered stars">
+          {layout.numbered.map(({ trait }, i) => (
+            <li key={trait.id}>
+              <b>{i + 1}</b> {trait.name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
 
@@ -100,17 +152,20 @@ function groupName(group: ConstellationGroup, view: View, size: Size) {
   };
 }
 
-function Drawing({
+/** Works out where every star and name goes. */
+function layOut({
   groups,
   answers,
   selectedId,
   view,
   size,
+  isPaper = false,
 }: Pick<SkyProps, "groups" | "answers" | "selectedId"> & {
   view: View;
   size: Size;
+  isPaper?: boolean;
 }) {
-  const stars = groups
+  const stars: DrawnStar[] = groups
     .flatMap(({ traits }) => traits)
     .map((trait) => {
       const answer = answers[trait.id]?.answer;
@@ -122,18 +177,45 @@ function Drawing({
         at: toScreen(view, size, trait.place),
       };
     });
-  const byId = new Map(stars.map((star) => [star.trait.id, star]));
-  const selected = byId.get(selectedId);
-  const bright = new Set([
-    selectedId,
-    ...(selected?.trait.related ?? []).map(({ id }) => id),
-  ]);
-  const isDim = ({ trait }: DrawnStar) =>
-    selected !== undefined && !bright.has(trait.id);
-  const names = groups.map((group) => ({
+  const selected = stars.find(({ trait }) => trait.id === selectedId);
+  const bright = new Set(
+    selected && [selectedId, ...selected.trait.related.map(({ id }) => id)],
+  );
+  const groupNames = groups.map((group) => ({
     group,
     ...groupName(group, view, size),
   }));
+  return {
+    stars,
+    selected,
+    bright,
+    groupNames,
+    ...placeNames({
+      stars,
+      bright,
+      taken: groupNames.map(({ box }) => box),
+      size,
+      zoom: view.zoom,
+      isPaper,
+    }),
+  };
+}
+
+function Drawing({
+  groups,
+  answers,
+  layout: { stars, selected, bright, groupNames, names },
+  view,
+  size,
+  isPaper = false,
+}: Pick<SkyProps, "groups" | "answers"> & {
+  layout: ReturnType<typeof layOut>;
+  view: View;
+  size: Size;
+  isPaper?: boolean;
+}) {
+  const isDim = ({ trait }: DrawnStar) =>
+    selected !== undefined && !bright.has(trait.id);
 
   return (
     <>
@@ -148,25 +230,36 @@ function Drawing({
           />
         );
       })}
-      <Links byId={byId} selectedId={selected ? selectedId : ""} />
+      <Links selectedId={selected?.trait.id ?? ""} stars={stars} />
       {stars.map((star) => (
         <Star
-          effect={view.zoom > FAR ? answers[star.trait.id]?.effect : undefined}
+          effect={
+            isPaper || view.zoom > FAR
+              ? answers[star.trait.id]?.effect
+              : undefined
+          }
           isDim={isDim(star)}
           isSelected={star === selected}
           key={star.trait.id}
           star={star}
         />
       ))}
-      <Names
-        bright={selected ? bright : new Set()}
-        isDim={isDim}
-        size={size}
-        stars={stars}
-        taken={names.map(({ box }) => box)}
-        zoom={view.zoom}
-      />
-      {names.map(({ group, x, y }) => (
+      {names.map(({ star, lines, x, y }) => (
+        <Name
+          data-draft={star.trait.status === "draft"}
+          key={star.trait.id}
+          opacity={isDim(star) ? 0.4 : undefined}
+          x={x}
+          y={y}
+        >
+          {lines.map((line, i) => (
+            <tspan dy={i * LINE_HEIGHT} key={line} x={x}>
+              {line}
+            </tspan>
+          ))}
+        </Name>
+      ))}
+      {groupNames.map(({ group, x, y }) => (
         <GroupName data-group={group.id} key={group.id} x={x} y={y}>
           {group.name}
         </GroupName>
@@ -182,13 +275,14 @@ function starRadius(score: number | undefined, zoom: number): number {
 }
 
 function Links({
-  byId,
+  stars,
   selectedId,
 }: {
-  byId: Map<string, DrawnStar>;
+  stars: DrawnStar[];
   selectedId: string;
 }) {
-  const links = [...byId.values()].flatMap((from) =>
+  const byId = new Map(stars.map((star) => [star.trait.id, star]));
+  const links = stars.flatMap((from) =>
     from.trait.related.flatMap(({ id, relation }) => {
       const to = byId.get(id);
       // Both ends list the link, so draw it from the first
@@ -251,49 +345,105 @@ function Star({
 
 const LINE_HEIGHT = 15;
 
-function Names({
+interface PlacedName {
+  star: DrawnStar;
+  lines: string[];
+  x: number;
+  y: number;
+  box: Box;
+}
+
+function moveName(name: PlacedName, dx: number, dy: number): PlacedName {
+  const { left, right, top, bottom } = name.box;
+  return {
+    ...name,
+    x: name.x + dx,
+    y: name.y + dy,
+    box: {
+      left: left + dx,
+      right: right + dx,
+      top: top + dy,
+      bottom: bottom + dy,
+    },
+  };
+}
+
+/** Other places for a name that doesn't fit below its star, best first. */
+const ELSEWHERE: ((name: PlacedName) => PlacedName)[] = [
+  function above(name: PlacedName) {
+    const reach = Math.max(name.star.radius, 5);
+    return moveName(name, 0, name.star.at.y - reach - name.box.bottom);
+  },
+  function right(name: PlacedName) {
+    const { box, star } = name;
+    const middle = (box.top + box.bottom) / 2;
+    return moveName(
+      name,
+      star.at.x + star.radius + 3 - box.left,
+      star.at.y - middle,
+    );
+  },
+  function left(name: PlacedName) {
+    const { box, star } = name;
+    const middle = (box.top + box.bottom) / 2;
+    return moveName(
+      name,
+      star.at.x - star.radius - 3 - box.right,
+      star.at.y - middle,
+    );
+  },
+];
+
+/** Just off to a corner, for numbers, which can be that close to a star. */
+const CORNERS = ELSEWHERE.slice(1).flatMap((beside) =>
+  [-8, 8].map((dy) => (name: PlacedName) => moveName(beside(name), 0, dy)),
+);
+
+/** Under its star, to start with. */
+function nameBelow(star: DrawnStar, lines: string[]): PlacedName {
+  const half = Math.max(...lines.map((line) => line.length)) * 3.8;
+  const { x } = star.at;
+  const y = star.at.y + Math.max(star.radius, 5) + 14;
+  const bottom = y + 3 + (lines.length - 1) * LINE_HEIGHT;
+  return {
+    star,
+    lines,
+    x,
+    y,
+    box: { left: x - half, right: x + half, top: y - 12, bottom },
+  };
+}
+
+function placeNames({
   stars,
   bright,
-  isDim,
   taken,
   size,
   zoom,
+  isPaper,
 }: {
   stars: DrawnStar[];
   bright: Set<string>;
-  isDim: (star: DrawnStar) => boolean;
-  taken: Parameters<typeof namesThatFit>[1];
+  taken: Box[];
   size: Size;
   zoom: number;
-}) {
+  isPaper: boolean;
+}): { names: PlacedName[]; numbered: DrawnStar[] } {
+  const isInside = ({ box }: { box: Box }) =>
+    box.left >= 0 &&
+    box.right <= size.width &&
+    box.top >= 0 &&
+    box.bottom <= size.height;
   const wanted = stars
-    .filter(
-      ({ trait, score = 0 }) =>
+    .filter(({ trait, score }) => {
+      if (isPaper) return score !== undefined;
+      return (
         bright.has(trait.id) ||
         zoom > 0.6 ||
-        (bright.size === 0 && (zoom > FAR || score >= LINK_FROM)),
-    )
-    .map((star) => {
-      const lines = splitName(star.trait.name);
-      const half = Math.max(...lines.map((line) => line.length)) * 3.8;
-      const { x } = star.at;
-      const y = star.at.y + Math.max(star.radius, 5) + 14;
-      const bottom = y + 3 + (lines.length - 1) * LINE_HEIGHT;
-      return {
-        star,
-        lines,
-        x,
-        y,
-        box: { left: x - half, right: x + half, top: y - 12, bottom },
-      };
+        (bright.size === 0 && (zoom > FAR || (score ?? 0) >= LINK_FROM))
+      );
     })
-    .filter(
-      ({ box }) =>
-        box.left >= 0 &&
-        box.right <= size.width &&
-        box.top >= 0 &&
-        box.bottom <= size.height,
-    )
+    .map((star) => nameBelow(star, splitName(star.trait.name)))
     .sort(
       (a, b) =>
         Number(bright.has(b.star.trait.id)) -
@@ -301,7 +451,8 @@ function Names({
         (b.star.score ?? -1) - (a.star.score ?? -1),
     );
   const starBoxes = stars
-    .filter(({ score }) => score)
+    // Paper can't zoom in to uncover the small dots of a zero
+    .filter(({ score }) => score || (isPaper && score === 0))
     .map(({ at, radius }) => {
       const half = Math.max(radius * 0.4, 3);
       return {
@@ -312,23 +463,35 @@ function Names({
       };
     });
 
-  return namesThatFit(wanted, [...taken, ...starBoxes]).map(
-    ({ star, lines, x, y }) => (
-      <Name
-        data-draft={star.trait.status === "draft"}
-        key={star.trait.id}
-        opacity={isDim(star) ? 0.4 : undefined}
-        x={x}
-        y={y}
-      >
-        {lines.map((line, i) => (
-          <tspan dy={i * LINE_HEIGHT} key={line} x={x}>
-            {line}
-          </tspan>
-        ))}
-      </Name>
-    ),
-  );
+  const used = [...taken, ...starBoxes];
+  const fit = (names: PlacedName[]) =>
+    namesThatFit(names.filter(isInside), used);
+  if (!isPaper) return { names: fit(wanted), numbered: [] };
+
+  // On screen, people can zoom in to make room instead
+  const placed: PlacedName[] = [];
+  const missing = (names: PlacedName[]) =>
+    names.filter(({ star }) => !placed.some((name) => name.star === star));
+  const placeAround = (names: PlacedName[], moves: typeof ELSEWHERE) => {
+    for (const move of [(name: PlacedName) => name, ...moves]) {
+      const fitted = fit(missing(names).map(move));
+      placed.push(...fitted);
+      used.push(...fitted.map(({ box }) => box));
+    }
+  };
+  placeAround(wanted, ELSEWHERE);
+
+  const unnamed = new Set(missing(wanted).map(({ star }) => star));
+  const numbered = stars.filter((star) => unnamed.has(star));
+  const numbers = numbered.map((star, i) => {
+    const name = nameBelow(star, [`${i + 1}`]);
+    // Digits are shorter than letters, so they fit in smaller gaps
+    return { ...name, box: { ...name.box, top: name.y - 10, bottom: name.y } };
+  });
+  placeAround(numbers, [...ELSEWHERE, ...CORNERS]);
+  // Every number has to be on the paper, even where it's crowded
+  placed.push(...missing(numbers));
+  return { names: placed, numbered };
 }
 
 /** Dragging, pinching, scrolling, clicking and the keyboard. */
@@ -500,6 +663,13 @@ const Canvas = styled.svg`
     outline: 3px solid var(--color-primary-500);
     outline-offset: -3px;
   }
+`;
+
+const Sheet = styled.svg`
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  color: var(--color-grey-900);
 `;
 
 const Circle = styled.circle`

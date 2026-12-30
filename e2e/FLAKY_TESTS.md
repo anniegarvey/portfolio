@@ -162,3 +162,15 @@ three extra headless browsers drove the same dev server from another terminal.
 It passed in 2.2s in isolation immediately afterwards, on a branch that touches
 no bonsai file. Recorded because the load was unusual, not because the failure
 was — it is the same class as the rest of this table, just with a known cause.
+
+---
+
+## Hover before hydration: link preview never appears
+
+**Symptom:** `getByTestId('link-preview')` isn't found within 5s of hovering a link. Seen once in the pre-commit hook, while `tsc` and vitest ran beside it. Passed 10 of 10 runs alone.
+
+**Root cause (suspected):** the link is in the server-rendered page, so the test can hover it before React is listening. The pointer enters only once, so the preview never opens.
+
+| Test | Failures |
+|------|----------|
+| `e2e/neurodiversity/work-boundaries.spec.ts` > "hovering a link previews its section, and the pointer can move onto it" | 1 |
