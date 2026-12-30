@@ -20,6 +20,16 @@ export function parseSliderStart(value: string): number {
     : DEFAULT_SLIDER_START;
 }
 
+/** How an activity looks once it's finished: see FinishFlourish. */
+export const FINISHED_LOOK_KEY = "energy-planner-finished-look";
+export const FINISHED_LOOKS = ["flower", "paint", "plain"] as const;
+export type FinishedLook = (typeof FINISHED_LOOKS)[number];
+export const DEFAULT_FINISHED_LOOK: FinishedLook = "flower";
+
+export function parseFinishedLook(value: string): FinishedLook {
+  return FINISHED_LOOKS.find((look) => look === value) ?? DEFAULT_FINISHED_LOOK;
+}
+
 /** The order ideas are listed in on the ideas shelf. */
 export const IDEA_SORT_KEY = "energy-planner-idea-sort";
 
@@ -35,6 +45,7 @@ export const BACKED_UP_SETTINGS: readonly string[] = [
   POINTS_TOAST_KEY,
   HARD_TO_START_STORAGE_KEY,
   IDEA_SORT_KEY,
+  FINISHED_LOOK_KEY,
   // How many ideas the shelf shows a page
   "energy-planner-ideas-per-page",
 ];

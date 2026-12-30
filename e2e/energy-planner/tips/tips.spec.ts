@@ -34,6 +34,20 @@ test.describe("A tip each visit", () => {
     ).toBeVisible();
   });
 
+  test("leads to the setting for how finished activities look", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    const tip = page.getByRole("note", { name: "Tip" });
+    for (let i = 0; i < 3; i++) {
+      await tip.getByRole("button", { name: "Next tip" }).click();
+    }
+    await tip.getByRole("link", { name: "Choose an effect" }).click();
+    await expect(
+      page.getByLabel("When you finish an activity"),
+    ).toBeInViewport();
+  });
+
   test("can be hidden for the day, or switched off in settings", async ({
     page,
   }) => {

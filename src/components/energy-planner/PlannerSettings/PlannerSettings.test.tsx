@@ -120,6 +120,17 @@ describe("PlannerSettings", () => {
     expect(localStorage.getItem("energy-planner-slider-start")).toBe("25");
   });
 
+  it("keeps how finished activities look", () => {
+    render(<PlannerSettings />);
+    const select = screen.getByLabelText("When you finish an activity");
+    expect(select).toHaveValue("flower");
+
+    fireEvent.change(select, { target: { value: "paint" } });
+
+    expect(select).toHaveValue("paint");
+    expect(localStorage.getItem("energy-planner-finished-look")).toBe("paint");
+  });
+
   it("switches the jot box focus off and on", () => {
     render(<PlannerSettings />);
     const toggle = screen.getByRole("switch", {

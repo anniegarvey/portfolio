@@ -7,6 +7,9 @@ const TIP_HIDDEN_ON_KEY = "energy-planner-tip-hidden-on";
 
 export const TIPS_FROM_VISIT = 2;
 
+/** The id of the setting for how finished activities look, for links to it. */
+export const FINISHED_LOOK_ANCHOR = "finished-look";
+
 export interface Tip {
   id: string;
   text: string;
@@ -33,6 +36,14 @@ export const TIPS: Tip[] = [
     cta: {
       label: "Ideas, repeats and trends",
       href: "/energy-planner/about/ideas-repeats-trends",
+    },
+  },
+  {
+    id: "finished-look",
+    text: 'Finished activities can grow a flower, soak in colour or just be crossed out. Pick one under "When you finish an activity" in settings.',
+    cta: {
+      label: "Choose an effect",
+      href: `/energy-planner/settings#${FINISHED_LOOK_ANCHOR}`,
     },
   },
   {
