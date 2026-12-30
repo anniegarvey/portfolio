@@ -59,8 +59,14 @@ strategies:
     sources: [nas-forum-alexithymia, guy-evans-2025]
   - text: Telling people close to you, so they don't mistake it for not caring
     sources: [guy-evans-2025]
+  - text: Phone prompts that ask what you're feeling
+    sources: [guy-evans-2025]
+  - text: Short body scans or breathing exercises
+    sources: [guy-evans-2025]
+  - text: Making art or music
+    sources: [guy-evans-2025]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 to_check:
   - Explain how it differs from Body Signal Differences when that one is reviewed
 ---

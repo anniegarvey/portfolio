@@ -50,6 +50,15 @@ strategies:
     sources: [adda-focus-2026, healthunlocked-focus]
   - text: Reading aloud, or listening to an audiobook instead
     sources: [nas-forum-reading]
+  - text: A cup or two of coffee or tea
+    when: it doesn't affect your sleep, and it mixes safely with any medication you take
+    sources: [ginapp-2023, chadd-caffeine-2024, understood-caffeine-2026]
+  - text: Jotting down stray thoughts to come back to later
+    sources: [adda-focus-2026, nas-forum-reading]
+  - text: Turning a dull task into a game, or a race against the clock
+    sources: [adda-focus-2026]
+  - text: Exercising, and looking after your sleep
+    sources: [adda-focus-2026]
 status: reviewed
 last_reviewed: 2026-12-30
 ---

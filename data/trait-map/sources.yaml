@@ -140,6 +140,11 @@
   url: https://chadd.org/attention-article/the-attention-deficit-myth/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: chadd-caffeine-2024
+  citation: "CHADD 2024: can caffeine decrease ADHD symptoms?"
+  url: https://chadd.org/adhd-weekly/can-caffeine-decrease-adhd-symptoms/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: chadd-stimming-2022
   citation: "CHADD 2022: stimming and fidgeting helps some people with ADHD to pay attention"
   url: https://chadd.org/adhd-weekly/stimming-and-fidgeting-helps-some-people-with-adhd-to-pay-attention/
@@ -770,6 +775,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5705114
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: understood-caffeine-2026
+  citation: "Kelli Dunham 2026: ADHD and caffeine (Understood)"
+  url: https://www.understood.org/en/articles/adhd-caffeine
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: understood-seeking
   citation: "Understood: sensory seeking and sensory avoiding"
   url: https://www.understood.org/articles/sensory-seeking-and-sensory-avoiding-what-you-need-to-know
@@ -800,6 +810,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9355318
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: yang-2025
+  citation: "Yang et al. 2025: physical activity and inhibitory control in adults with ADHD, a meta-analysis"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11907377
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: young-2020
   citation: "Young et al. 2020: expert consensus on ADHD in girls and women"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7422602

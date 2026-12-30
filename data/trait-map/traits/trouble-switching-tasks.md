@@ -57,6 +57,10 @@ strategies:
     sources: [brown-2026]
   - text: Leaving time to recover after something demanding
     sources: [brown-2026]
+  - text: Making the first step very small
+    sources: [buckle-2021, rapaport-2023]
+  - text: Having someone with you, or working side by side
+    sources: [buckle-2021]
 status: reviewed
 last_reviewed: 2026-12-30
 to_check:

@@ -130,6 +130,10 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
           {trait.strategies.length > 0 && (
             <Section title="Strategies that can help">
               <EffectList effects={trait.strategies} refs={refs} />
+              <Small>
+                These are things people do themselves. Prescription medication
+                isn’t covered here, and nor is anything that may be illegal.
+              </Small>
             </Section>
           )}
 

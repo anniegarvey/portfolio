@@ -58,8 +58,13 @@ strategies:
     sources: [ginapp-2023]
   - text: Taking notes, or repeating back what you heard
     sources: [novotni-2025]
+  - text: A cup or two of coffee or tea
+    when: it doesn't affect your sleep, and it mixes safely with any medication you take
+    sources: [ginapp-2023, chadd-caffeine-2024, understood-caffeine-2026]
+  - text: Silencing notifications, and keeping your phone out of reach
+    sources: [adda-focus-2026]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 to_check:
   - '"inattention" covers nine ADHD criteria, so it may need a pointer page'
 ---

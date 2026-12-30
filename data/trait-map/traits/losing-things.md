@@ -48,6 +48,9 @@ strategies:
     sources: [nas-forum-losing, nas-forum-misplacing]
   - text: Carrying less, and checking your pockets when you leave a place
     sources: [mumsnet-losing-2026]
+  - text: Drinking less alcohol, or none
+    when: you tend to lose things while drinking
+    sources: [kincella-2022]
 status: reviewed
 last_reviewed: 2026-12-30
 ---

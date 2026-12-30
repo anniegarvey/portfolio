@@ -67,8 +67,14 @@ strategies:
     sources: [autism-org-demand]
   - text: Paying bills by direct debit
     sources: [neuroclastic-2019, autism-org-demand]
+  - text: Answering by text or email, to give yourself time
+    sources: [neuroclastic-2019]
+  - text: Breaking chores into small steps through the day
+    sources: [neuroclastic-2019]
+  - text: Taking regular breaks with no demands at all
+    sources: [neuroclastic-2019]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 to_check:
   - newson-2003 and onions-2014 couldn't be opened, so nothing cites them yet
 ---

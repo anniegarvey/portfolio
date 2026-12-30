@@ -45,6 +45,8 @@ strategies:
     sources: [brown-2015]
   - text: Letting some things go, or calling them finished for now
     sources: [nas-forum-finishing, nas-forum-projects]
+  - text: Setting yourself rules or deadlines
+    sources: [nas-forum-finishing]
 status: reviewed
 last_reviewed: 2026-12-30
 ---
