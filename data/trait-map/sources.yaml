@@ -1,5 +1,10 @@
 # date_checked is when someone confirmed the source exists and read what it
 # supports. Until then it's only a lead, and a reviewed trait can't cite it.
+- id: adda-focus-2026
+  citation: "ADDA 2026: tips for focusing with ADHD"
+  url: https://add.org/tips-for-focusing-with-adhd/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: adda-hyperfocus-2026
   citation: "ADDA 2026: what ADHD hyperfocus is"
   url: https://add.org/adhd-hyperfocus/
@@ -80,6 +85,11 @@
   url: https://themighty.com/2022/02/haircut-hairdresser-autism
   type: lived-experience
   date_checked: 2026-12-29
+- id: blade-scripting
+  citation: "Zoë Blade: scripting, by an autistic writer"
+  url: https://notebook.zoeblade.com/Scripting.html
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: bondu-2015
   citation: "Bondü and Esser: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
@@ -97,10 +107,21 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3489580
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: brown-2015
+  citation: "Alan Brown 2015: how to finish (CHADD's Attention magazine)"
+  url: https://chadd.org/wp-content/uploads/2018/06/ATTN_04_15_HowToFinish.pdf
+  type: clinical-guidance
+  date_checked: 2026-12-30
+- id: brown-2026
+  citation: "Dawn Brown 2026: ADHD and switching between tasks (ADDitude)"
+  url: https://www.additudemag.com/task-switching-transitions-adhd/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: buckle-2021
   citation: "Buckle et al. 2021: first-hand accounts of autistic inertia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8314008
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: casassus-2019
   citation: "Casassus et al. 2019: time perception and autism, a systematic review"
   url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6852160/
@@ -167,6 +188,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11636743/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: engelbrecht-2020
+  citation: "Natalie Engelbrecht 2020: autism and movie talk (NeuroClastic)"
+  url: https://neuroclastic.com/autism-and-movie-talk/
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: enright-adhd
   citation: "Jillian Enright: externalizing and internalizing symptoms of ADHD"
   url: https://buymeacoffee.com/jillianlindsay/adhd-women-girls
@@ -200,6 +226,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: fuermaier-2022
+  citation: "Fuermaier et al. 2022: vigilance and sustained attention tests in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9102294
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: fukuyama-2017
   citation: "Fukuyama et al. 2017: tactile hypersensitivity in autism"
   url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5557757/
@@ -256,6 +287,11 @@
   url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
   type: lived-experience
   date_checked: 2026-12-29
+- id: healthunlocked-focus
+  citation: "HealthUnlocked adult ADHD forum: help to sustain a work session"
+  url: https://healthunlocked.com/adult-adhd/posts/146169869/resources-to-help-sustain-a-work-session
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: hedlund-2025
   citation: "Hedlund et al. 2025: autistic adults' experiences of physical healthcare, a review"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12205838/
@@ -330,6 +366,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11408970/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: kincella-2022
+  citation: "Michael Thomas Kincella 2022: I have lost 4 passports (HealthyPlace)"
+  url: https://www.healthyplace.com/blogs/livingwithadultadhd/2022/8/i-have-lost-4-passports-thanks-to-adhd
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: kinnaird-2019
   citation: "Kinnaird et al. 2019: alexithymia in autism, a meta-analysis"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6331035
@@ -364,11 +405,21 @@
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-coping-with-change-and-transition/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: leicspart-communication
+  citation: "Leicestershire Partnership NHS Trust: autism and communication"
+  url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-understanding-differences/
+  type: clinical-guidance
+  date_checked: 2026-12-30
 - id: leicspart-senses
   citation: "Leicestershire Partnership NHS Trust: autism and sensory processing"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: luna-rodriguez-2018
+  citation: "Luna-Rodriguez et al. 2018: shifting attention in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6230251
+  type: peer-reviewed
+  date_checked: 2026-12-30
 - id: maclennan-2021
   citation: "MacLennan, O'Brien and Tavassoli 2021: the complex sensory experiences of autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9213348
@@ -436,6 +487,16 @@
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4997588-can-adhd-explain-struggle-with-eye-contact
   type: lived-experience
   date_checked: 2026-12-28
+- id: mumsnet-finishing-2019
+  citation: "Mumsnet 2019: why can I never finish anything?"
+  url: https://www.mumsnet.com/talk/_chat/3673690-Why-can-I-never-finish-anything
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: mumsnet-losing-2026
+  citation: "Mumsnet 2026: constantly losing keys, purse and essentials with ADHD"
+  url: https://www.mumsnet.com/talk/_chat/5505721-constantly-losing-keys-purse-and-essentials-with-adhd-how-do-you-cope
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: mumsnet-seek-2022
   citation: "Neurodiverse Mumsnetters 2022: does anyone here sensory seek?"
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4458818-does-anyone-here-sensory-seek
@@ -471,16 +532,51 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-concentration
+  citation: "National Autistic Society forum: comprehension and concentration"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/25738/comprehension-and-concentration
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-finishing
+  citation: "National Autistic Society forum: not finishing things"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/37964/not-finishing-things
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-haircuts
   citation: "National Autistic Society community: adult haircutting experiences"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/22606/adult-haircutting-experiences/189471
   type: lived-experience
   date_checked: 2026-12-29
+- id: nas-forum-losing
+  citation: "National Autistic Society forum: forever losing track of my things"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/21106/forever-losing-track-of-my-things
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-misplacing
+  citation: "National Autistic Society forum: consistently misplacing my belongings"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/36552/consistently-misplacing-my-belongings
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-monotropism
   citation: "National Autistic Society community: the pros and cons of monotropism"
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-projects
+  citation: "National Autistic Society forum: unfinished projects"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/34065/unfinished-projects
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-reading
+  citation: "National Autistic Society forum: focus and taking in information when reading"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/29025/focus-and-taking-in-information-when-reading
+  type: lived-experience
+  date_checked: 2026-12-30
+- id: nas-forum-scripting
+  citation: "National Autistic Society forum: scripting and rehearsing conversations"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28704/scripting-and-rehearsing-conversations
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: nas-forum-space
   citation: "National Autistic Society community: personal space"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/2951/personal-space-autism
@@ -569,13 +665,19 @@
   date_checked: 2026-12-28
 - id: rapaport-2023
   citation: 'Rapaport et al. 2023: "I live in extremes" (inertia)'
-  url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11067417/
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11067417/
   type: peer-reviewed
+  date_checked: 2026-12-30
 - id: remington-2012
   citation: "Remington, Swettenham and Lavie 2012: perceptual load and visual detection in autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3357114
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: riley-2025
+  citation: "Ren Riley 2025: echolalia, sounds worth repeating"
+  url: https://buttondown.com/RenRiley/archive/echolalia-sounds-worth-repeating/
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: rinaldi-2022
   citation: Rinaldi et al. 2022, autistic traits, emotion regulation and sensory sensitivities in misophonia
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9986206/
@@ -683,6 +785,11 @@
   url: https://kar.kent.ac.uk/112495/19/Couns%20and%20Psychother%20Res%20-%202026%20-%20Wain%20-%20Transitioning%20in%20and%20out%20of%20Autistic%20Flow%20%20A%20Qualitative%20Study%20Presenting%20a.pdf
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: weatherford-2020
+  citation: "Matthew Weatherford 2020: living with echolalia as an autistic adult (The Mighty)"
+  url: https://themighty.com/2020/10/living-with-echolalia-autistic-adult
+  type: lived-experience
+  date_checked: 2026-12-30
 - id: white-2022
   citation: "White et al. 2022: autistic traits, anxiety and extreme demand avoidance in adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9015283

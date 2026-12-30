@@ -131,7 +131,7 @@ for (const theme of ["light", "dark"] as const) {
           )) { display: none; }
         `,
       });
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(3);
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(4);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });

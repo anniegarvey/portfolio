@@ -54,6 +54,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Hints, sarcasm and figures of speech are easy to follow
   2: Sometimes miss jokes or implied meaning, or need instructions clarified
   4: Regularly take things at face value, and vague instructions cause real problems",
+  "losing-things, version 1
+  0: Usually know where your things are
+  2: Often have to hunt for everyday things such as keys, glasses or a phone
+  4: Lose things most days, or keep having to replace important ones",
   "masking, version 1
   0: Behave much the same alone and with others
   2: Often adjust how you act around others, and need time to recover
@@ -98,6 +102,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Criticism or rejection stings, but passes fairly quickly
   2: Often replay criticism, or avoid situations where rejection might happen
   4: Real or possible rejection causes overwhelming pain and shapes major decisions",
+  "repeating-words, version 1
+  0: Rarely repeat words or lines, or plan what to say
+  2: Often repeat words that feel good, quote things, or practise what you'll say
+  4: Repeating happens without meaning to, or most of what you say is borrowed or prepared",
   "sensory-processing, version 1
   0: Everyday sounds, lights, textures and smells rarely bother you or go unnoticed
   2: Some senses are noticeably stronger or weaker, and you avoid or prepare for certain places
@@ -138,6 +146,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Asking for and accepting help feels ordinary
   2: Usually try alone first, and find asking or accepting uncomfortable
   4: Avoid asking even when it causes real harm, and turn down help you'd benefit from",
+  "trouble-finishing-things, version 1
+  0: Usually finish what you start, or decide to stop
+  2: Often leave things nearly done, and need a deadline or a push to finish them
+  4: Most things you start are left unfinished, including ones that matter to you",
   "trouble-following-speech, version 1
   0: Follow conversations easily, even in noisy places
   2: Often need repetition, subtitles or extra time, especially in noise or on the phone
@@ -150,9 +162,17 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can usually hold a few things in mind while doing something else
   2: Often lose track of instructions, or why you came into a room, unless it's written down
   4: Information regularly vanishes mid-task or mid-sentence, and everything needs writing down",
+  "trouble-staying-focused, version 1
+  0: Can usually keep your mind on something until it's done, even if it's dull
+  2: Often drift off during long or dull things, and need breaks or something to fiddle with
+  4: Attention fades within minutes unless something really interests you, even when it matters",
   "trouble-staying-organised, version 1
   0: Systems for belongings and information mostly look after themselves
   2: Systems get set up but tend to slip, or only make sense to you
   4: Keeping things in order feels out of reach, and finding things regularly costs time or money",
+  "trouble-switching-tasks, version 1
+  0: Can usually stop and move on to something else when you need to
+  2: Often need time, a warning or a push to change what you're doing
+  4: Stopping or changing feels impossible or painful, even when you want or need to",
 ]
 `;
