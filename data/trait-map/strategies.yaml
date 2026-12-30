@@ -1,0 +1,36 @@
+# Strategies that more than one trait uses, so that the wording and caveats stay
+# the same everywhere. A trait points to one with "shared: its-id", and cites its
+# own sources for how it helps. Sources here are for the caveat. A strategy that
+# only suits one trait goes in that trait's file.
+- id: background-sound
+  text: Background noise or light music, if silence makes it harder
+- id: breathing-or-mindfulness
+  text: Slow breathing, or a short mindfulness exercise
+- id: caffeine
+  text: A cup or two of coffee or tea
+  caveat: It doesn't help everyone, and too much can affect sleep. If you take ADHD medication, check with your doctor or pharmacist first
+  sources: [chadd-caffeine-2024, understood-caffeine-2026]
+- id: coaching
+  text: Coaching
+  caveat: Needs a professional, but probably not a diagnosis. Anyone can call themselves an ADHD coach, so ask about their training
+  sources: [mcgavern-2021, understood-coach-2026]
+- id: company
+  text: Working alongside someone else, in person or online
+- id: exercise
+  text: Exercise
+- id: fidgeting
+  text: Fidgeting, such as doodling or moving your feet
+- id: one-home
+  text: Giving each important thing one home, and putting it back straight away
+- id: quieter-times
+  text: Going to busy places at quieter times
+- id: short-breaks
+  text: Taking short breaks
+- id: sleep
+  text: Looking after your sleep
+- id: small-steps
+  text: Breaking things into small steps
+- id: therapy
+  text: Therapy, such as CBT
+  caveat: Needs a professional, but often not a diagnosis. In some places you can refer yourself
+  sources: [nhs-talking-therapies]

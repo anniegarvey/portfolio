@@ -21,6 +21,7 @@ import {
 import type { Source, Trait } from "@/lib/neurodiversity/traitMap/schema";
 import { Prose } from "../DocParts";
 import { RelatedTraits } from "./RelatedTraits";
+import { SourceLink } from "./SourceLink";
 import { EvidenceTag } from "./Tags";
 
 const USED_BY = {
@@ -130,6 +131,10 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
           {trait.strategies.length > 0 && (
             <Section title="Strategies that can help">
               <EffectList effects={trait.strategies} refs={refs} />
+              <Small>
+                Prescription medication isn’t covered here, and nor is anything
+                that may be illegal.
+              </Small>
             </Section>
           )}
 
@@ -142,9 +147,9 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
           {cited.length > 0 && (
             <Section title="Sources">
               <ol>
-                {cited.map(({ id, citation, url }) => (
-                  <li id={`source-${id}`} key={id}>
-                    {url ? <a href={url}>{citation}</a> : citation}
+                {cited.map((source) => (
+                  <li id={`source-${source.id}`} key={source.id}>
+                    <SourceLink source={source} />
                   </li>
                 ))}
               </ol>
@@ -237,17 +242,18 @@ function EffectList({
   effects,
   refs,
 }: {
-  effects: Trait["can_help"];
+  effects: Trait["strategies"];
   refs: RenderRefs;
 }) {
   if (effects.length === 0) return <p>Nothing listed so far.</p>;
   return (
     <ul>
-      {effects.map(({ text, when, sources }) => (
+      {effects.map(({ text, when, caveat, sources }) => (
         <li key={text}>
           {text}
           {refs(sources)}
           {when && <Small>When {when}</Small>}
+          {caveat && <Small>{caveat}</Small>}
         </li>
       ))}
     </ul>

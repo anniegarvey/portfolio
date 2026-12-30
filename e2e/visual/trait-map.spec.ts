@@ -116,6 +116,22 @@ for (const theme of ["light", "dark"] as const) {
       ).toHaveScreenshot(`trait-map-strategies-${theme}.png`);
     });
 
+    // Only one trait's own sources and no counts, so adding others doesn't change it.
+    // Visited links can't show, as this browser keeps no history.
+    test("sources", async ({ page }) => {
+      await page.goto(`${PATH}/sources`);
+      await page.addStyleTag({
+        content: `
+          main section li:not(:has(
+            span > span:only-child > a[href$="/misophonia"]
+          )), main h2 span { display: none; }
+        `,
+      });
+      await expect(page.locator("main > div").last()).toHaveScreenshot(
+        `trait-map-sources-${theme}.png`,
+      );
+    });
+
     // Only one trait, its connections and an unconnected one, so editing the
     // others doesn't change it
     test("comparison", async ({ page }) => {
@@ -131,7 +147,7 @@ for (const theme of ["light", "dark"] as const) {
           )) { display: none; }
         `,
       });
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(3);
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(4);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });

@@ -50,8 +50,18 @@ strategies:
     sources: [adda-impulse-2026]
   - text: Making spending harder, such as by deleting shopping apps and saved card details
     sources: [adda-impulse-2026]
+  - shared: exercise
+    sources: [yang-2025]
+  - shared: breathing-or-mindfulness
+    sources: [adda-impulse-2026]
+  - shared: sleep
+    sources: [adda-impulse-2026]
+  - shared: therapy
+    sources: [adda-impulse-2026, lopez-2018]
+  - shared: coaching
+    sources: [adda-impulse-2026]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 to_check:
   - Whether it's linked with autism. Townes 2023 found autistic children did worse than others on response inhibition tests, but that isn't the same as everyday impulsivity
 ---

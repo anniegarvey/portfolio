@@ -53,8 +53,14 @@ strategies:
     sources: [adda-hyperfocus-2026]
   - text: Saving absorbing activities for when you have time to spare
     sources: [adda-hyperfocus-2026]
+  - shared: short-breaks
+    sources: [adda-hyperfocus-2026]
+  - text: Linking a dull task to something you enjoy, to help you get absorbed in it
+    sources: [adda-hyperfocus-2026]
+  - shared: coaching
+    sources: [adda-hyperfocus-2026]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 Intense, absorbed focus on something interesting, to the point of losing track of everything else.

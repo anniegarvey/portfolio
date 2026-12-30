@@ -41,7 +41,7 @@ can_be_hard:
   - text: Feeling ashamed of your home, or not wanting visitors
     sources: [giles-2022, mumsnet-2022]
 strategies:
-  - text: Keeping important things in the same place every time
+  - shared: one-home
     sources: [ginapp-2023]
   - text: Owning less, so there's less to sort and clean
     sources: [mumsnet-2022]
@@ -49,8 +49,12 @@ strategies:
     sources: [mumsnet-2022]
   - text: Getting instructions one step at a time
     sources: [kenny-remington-2024]
+  - text: Making chores simpler, such as buying only one type of sock
+    sources: [mumsnet-2022]
+  - shared: coaching
+    sources: [understood-coach-2026, oxford-coaching]
 status: reviewed
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 Difficulty creating and keeping up systems for possessions, files, time and information.

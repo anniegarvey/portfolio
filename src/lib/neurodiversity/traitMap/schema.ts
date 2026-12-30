@@ -78,12 +78,36 @@ const ExampleSchema = z
     message: "A lived-experience example must have a source",
   });
 
-/** One way a trait can help or be hard, or a strategy for the hard parts. */
+/** One way a trait can help or be hard. */
 const EffectSchema = z.strictObject({
   text: TextSchema,
   /** What makes the difference, reading on from "when". */
   when: TextSchema.optional(),
   sources: SourceIdsSchema,
+});
+
+/** A strategy that several traits share, so its caveat is only written once. */
+export const SharedStrategySchema = z
+  .strictObject({
+    id: IdSchema,
+    text: TextSchema,
+    /** What to know before trying it, whichever trait it's for. */
+    caveat: TextSchema.optional(),
+    /** For the caveat. Each trait cites its own for how the strategy helps. */
+    sources: SourceIdsSchema,
+  })
+  .refine(({ caveat, sources }) => !caveat || sources.length, {
+    path: ["sources"],
+    message: "A caveat must have a source",
+  });
+
+/** What people do about a trait's hard parts: a shared strategy, or its own. */
+const StrategySchema = EffectSchema.extend({
+  text: TextSchema.optional(),
+  /** The id of a shared strategy, instead of text. */
+  shared: IdSchema.optional(),
+}).refine(({ text, shared }) => !text !== !shared, {
+  message: "A strategy needs either text or the id of a shared one",
 });
 
 /**
@@ -113,7 +137,7 @@ export const TraitSchema = z
     can_help: z.array(EffectSchema),
     can_be_hard: z.array(EffectSchema),
     /** What people do about the hard parts, not what the trait is good for. */
-    strategies: z.array(EffectSchema).default([]),
+    strategies: z.array(StrategySchema).default([]),
     status: z.enum(["draft", "reviewed"]),
     last_reviewed: z.iso.date().optional(),
     to_check: z.array(TextSchema).default([]),
@@ -189,4 +213,10 @@ export type Domain = z.infer<typeof DomainSchema>;
 export type Connection = z.infer<typeof ConnectionSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export type Source = z.infer<typeof SourceSchema>;
-export type Trait = z.infer<typeof TraitSchema>;
+export type SharedStrategy = z.infer<typeof SharedStrategySchema>;
+export type Effect = z.infer<typeof EffectSchema>;
+/** A trait as its file has it, before shared strategies are filled in. */
+export type TraitFile = z.infer<typeof TraitSchema>;
+export type Trait = Omit<TraitFile, "strategies"> & {
+  strategies: (Effect & { caveat?: string })[];
+};

@@ -212,9 +212,13 @@ for (const file of staged) {
   }
 
   if (file.startsWith("src/")) {
-    // Source file → also run its co-located test
+    // Source file or test snapshot → also run its co-located test
+    const source = file.replace(
+      /__snapshots__\/(.+)\.test\.(tsx?)\.snap$/,
+      "$1.$2",
+    );
     for (const ext of ["ts", "tsx"]) {
-      const candidate = file.replace(/\.(ts|tsx)$/, `.test.${ext}`);
+      const candidate = source.replace(/\.(ts|tsx)$/, `.test.${ext}`);
       if (
         fs.existsSync(path.join(ROOT, candidate)) &&
         !vitestFiles.includes(candidate)

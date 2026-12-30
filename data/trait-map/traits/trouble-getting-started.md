@@ -37,7 +37,7 @@ can_be_hard:
 status: draft
 to_check:
   - buckle-2021 and rapaport-2023 for inertia
-  - Is inertia a separate trait?
+  - Is inertia a separate trait? Trouble Switching Tasks now covers the stopping and switching side
   - Avoiding tasks that need sustained effort is an ADHD criterion (A1f), but it isn't the same thing
 ---
 

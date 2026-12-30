@@ -37,7 +37,7 @@ to_check:
   - '"object permanence" is the common community name, but in developmental psychology it means a baby learning that hidden things still exist'
   - '"Object constancy" also has a separate psychological meaning'
   - Keep both searchable, with a note explaining this
-  - Losing things (A1g) and forgetfulness (A1i) are ADHD criteria, and will be separate traits
+  - Forgetfulness (A1i) is an ADHD criterion, and will be a separate trait. Losing things (A1g) already is
 ---
 
 Things, tasks, plans or people that aren't in view drop out of awareness. Often called "object permanence" online, which means something different in psychology.
