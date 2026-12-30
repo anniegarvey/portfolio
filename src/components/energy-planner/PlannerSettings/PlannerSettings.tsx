@@ -19,7 +19,13 @@ import {
   SLIDER_START_OPTIONS,
 } from "@/lib/energy-planner/preferences";
 import { spoons } from "@/lib/energy-planner/spoons";
-import { FINISHED_LOOK_ANCHOR, TIPS_KEY } from "@/lib/energy-planner/tips";
+import {
+  FINISHED_LOOK_ANCHOR,
+  forgetTipsShown,
+  HIDDEN_TIPS_KEY,
+  parseHiddenTips,
+  TIPS_KEY,
+} from "@/lib/energy-planner/tips";
 import { usePointsToast } from "@/lib/points/toastPreference";
 import { DriveBackup } from "../DriveBackup";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
@@ -33,6 +39,11 @@ const FINISHED_LOOK_LABELS: Record<FinishedLook, string> = {
   paint: "The colour soaks in",
   plain: "Just cross it out",
 };
+
+function hiddenTipsHint(count: number): string {
+  if (count === 0) return "You haven't hidden any tips.";
+  return count === 1 ? "You've hidden 1 tip." : `You've hidden ${count} tips.`;
+}
 
 type Dialog = "energy-types" | "zones" | "wellness" | null;
 
@@ -72,6 +83,11 @@ export function PlannerSettings() {
   const [tips, setTips] = useLocalPreference(TIPS_KEY, "on");
   const tipsId = useId();
   const tipsHintId = useId();
+  const [storedHiddenTips, setStoredHiddenTips] = useLocalPreference(
+    HIDDEN_TIPS_KEY,
+    "[]",
+  );
+  const hiddenTips = parseHiddenTips(storedHiddenTips);
   const jotId = useId();
   const jotHintId = useId();
 
@@ -202,10 +218,10 @@ export function PlannerSettings() {
         </Row>
         <Row>
           <RowText>
-            <FieldLabel htmlFor={tipsId}>Show a tip each visit</FieldLabel>
+            <FieldLabel htmlFor={tipsId}>Show tips</FieldLabel>
             <Hint id={tipsHintId}>
-              One short tip when you check in on your energy, with a link to try
-              it.
+              A short tip when you check in on your energy. Tips about a feature
+              show up to twice, and gentle reminders come back now and then.
             </Hint>
           </RowText>
           <Switch
@@ -216,6 +232,25 @@ export function PlannerSettings() {
             role="switch"
             type="checkbox"
           />
+        </Row>
+        <Row>
+          <RowText>
+            <RowLabel>Hidden tips</RowLabel>
+            <Hint role="status">{hiddenTipsHint(hiddenTips.length)}</Hint>
+          </RowText>
+          <Button
+            disabled={hiddenTips.length === 0}
+            intent="secondary"
+            onClick={() => {
+              // Otherwise one already shown twice would stay away
+              forgetTipsShown(hiddenTips);
+              setStoredHiddenTips("[]");
+            }}
+            size="sm"
+            variant="outline"
+          >
+            Bring back hidden tips
+          </Button>
         </Row>
         <Row>
           <RowText>

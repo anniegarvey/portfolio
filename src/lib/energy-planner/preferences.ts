@@ -1,6 +1,6 @@
 import { HARD_TO_START_STORAGE_KEY } from "@/hooks/useHardToStartSettings";
 import { POINTS_TOAST_KEY } from "@/lib/points/toastPreference";
-import { TIPS_KEY } from "./tips";
+import { HIDDEN_TIPS_KEY, TIP_LOG_KEY, TIPS_KEY } from "./tips";
 
 /** Planner settings kept in localStorage (see useLocalPreference). */
 
@@ -42,6 +42,9 @@ export const BACKED_UP_SETTINGS: readonly string[] = [
   SLIDER_START_KEY,
   JOT_AUTOFOCUS_KEY,
   TIPS_KEY,
+  HIDDEN_TIPS_KEY,
+  // So a second device doesn't start the tips again
+  TIP_LOG_KEY,
   POINTS_TOAST_KEY,
   HARD_TO_START_STORAGE_KEY,
   IDEA_SORT_KEY,

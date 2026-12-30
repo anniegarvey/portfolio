@@ -167,7 +167,7 @@ describe("PlannerSettings", () => {
   it("switches tips off and on", () => {
     render(<PlannerSettings />);
     const toggle = screen.getByRole("switch", {
-      name: "Show a tip each visit",
+      name: "Show tips",
     });
     expect(toggle).toBeChecked();
 
@@ -177,6 +177,27 @@ describe("PlannerSettings", () => {
 
     fireEvent.click(toggle);
     expect(localStorage.getItem("energy-planner-tips")).toBe("on");
+  });
+
+  it("brings back hidden tips, even ones already shown twice", () => {
+    localStorage.setItem("energy-planner-hidden-tips", '["jot","zones"]');
+    localStorage.setItem(
+      "energy-planner-tip-log",
+      '{"jot":["2026-12-01","2026-12-02"],"points":["2026-12-03"]}',
+    );
+    render(<PlannerSettings />);
+    expect(screen.getByText("You've hidden 2 tips.")).toBeVisible();
+
+    const button = screen.getByRole("button", {
+      name: "Bring back hidden tips",
+    });
+    fireEvent.click(button);
+    expect(screen.getByText("You haven't hidden any tips.")).toBeVisible();
+    expect(button).toBeDisabled();
+    expect(localStorage.getItem("energy-planner-hidden-tips")).toBe("[]");
+    expect(localStorage.getItem("energy-planner-tip-log")).toBe(
+      '{"points":["2026-12-03"]}',
+    );
   });
 
   it("changes the hard-to-start settings", () => {
