@@ -75,14 +75,10 @@ test.describe("Trait map", () => {
   }) => {
     await page.goto(PATH);
     await page.getByRole("searchbox").fill("lining things up");
-    await expect(page.getByText("1 draft hidden")).toBeVisible();
-    await page.getByRole("button", { name: "Show drafts" }).click();
-
     await page.getByRole("link", { name: "Ordering and Arranging" }).click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Ordering and Arranging" }),
     ).toBeVisible();
-    await expect(page.getByText("This is a draft.")).toBeVisible();
 
     await page.goBack();
     await expect(page.getByRole("searchbox")).toHaveValue("lining things up");
@@ -91,7 +87,6 @@ test.describe("Trait map", () => {
 
   test("filters with the keyboard", async ({ page }) => {
     await page.goto(PATH);
-    await page.getByRole("button", { name: "Show drafts" }).click();
     await page.getByRole("searchbox").focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("ArrowRight");
@@ -389,8 +384,6 @@ test.describe("Trait map", () => {
 
   test("fits a phone without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto(PATH);
-    await page.getByRole("button", { name: "Show drafts" }).click();
     for (const path of [
       PATH,
       `${PATH}/compare`,
@@ -398,7 +391,7 @@ test.describe("Trait map", () => {
       `${PATH}/difficulty-recognising-feelings`,
     ]) {
       await page.goto(path);
-      await expect(page.getByText(/Includes \d+ draft/)).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const overflow = await page.evaluate(() =>
         [...document.querySelectorAll("main *")]
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)

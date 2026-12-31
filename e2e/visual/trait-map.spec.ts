@@ -106,7 +106,7 @@ for (const theme of ["light", "dark"] as const) {
 
     test("a trait", async ({ page }) => {
       await page.goto(`${PATH}/out-of-sight`);
-      await expect(page.getByText(/Includes \d+ draft/)).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator("main")).toHaveScreenshot(
         `trait-map-trait-${theme}.png`,
       );
