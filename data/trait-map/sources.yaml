@@ -267,6 +267,11 @@
   url: https://paa.com.au/wp-content/uploads/2018/11/C3_DSM5_Update.pdf
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: contillo-2015
+  citation: "Cat Contillo 2015: three things that help when I have a shutdown (The Mighty)"
+  url: https://themighty.com/2015/09/3-things-that-help-me-as-an-adult-who-experiences-shutdowns
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: cope-2022
   citation: "Cope and Remington 2022: the strengths and abilities of autistic people in the workplace"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8992926
@@ -741,6 +746,11 @@
   url: https://chadd.org/attention-article/would-an-adhd-coach-make-sense-for-me/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: mckenzie-2018
+  citation: "Kourtnie McKenzie 2018: autism and the freeze loop (The Mighty)"
+  url: https://themighty.com/2018/04/autism-shutdown-meltdown-freeze-loop
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: merck-adhd
   citation: "MSD Manual (Merck Manual in the US and Canada): ADHD, listing the DSM-5-TR symptoms"
   url: https://www.msdmanuals.com/professional/pediatrics/learning-and-developmental-disorders/attention-deficit-hyperactivity-disorder-adhd
@@ -1052,9 +1062,9 @@
   date_checked: 2026-12-30
 - id: paris-2025
   citation: "Paris et al. 2025: how autistic adults describe shutdowns"
-  url: https://journals.sagepub.com/doi/abs/10.1089/aut.2024.0193
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13315293/
   type: peer-reviewed
-  date_checked: 2026-12-30
+  date_checked: 2026-12-31
 - id: pda-reflections-2024
   citation: "AJ 2024: PDA reflections from a PDAer (PDA North America)"
   url: https://pdanorthamerica.org/pda-reflections-from-a-pdaer/
