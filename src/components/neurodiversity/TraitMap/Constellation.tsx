@@ -469,8 +469,8 @@ const Panel = styled.div`
   left: 12px;
   display: flex;
   max-width: 520px;
-  /* Always leaves some of the sky to follow a link in */
-  max-height: 70%;
+  /* Leaves room for the chosen star. roomBesidePanel in useSkyView matches this. */
+  max-height: max(70%, 100% - 156px);
   margin-inline: auto;
 
   /* Beside the stars instead of over them. WIDE in useSkyView matches this. */
@@ -511,7 +511,8 @@ const Card = styled.div`
   padding: 14px 16px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 12px;
-  background: light-dark(white, var(--color-grey-800));
+  --card: light-dark(white, var(--color-grey-800));
+  background: var(--card);
   pointer-events: auto;
 
   a {
@@ -529,6 +530,11 @@ const Questions = styled.div`
   overflow-y: auto;
   font-size: 0.95rem;
   line-height: 1.4;
+  /* A shadow at the bottom edge until everything has been scrolled into view */
+  background:
+    linear-gradient(var(--card), var(--card)) bottom / 100% 14px no-repeat local,
+    linear-gradient(transparent, light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6)))
+      bottom / 100% 10px no-repeat scroll;
 `;
 
 const CardTop = styled.div`
@@ -555,7 +561,7 @@ const Related = styled.ul`
   display: flex;
   flex: none;
   gap: 8px;
-  margin: 8px -4px 0;
+  margin: 12px -4px 0;
   padding: 4px;
   overflow-x: auto;
   list-style: none;

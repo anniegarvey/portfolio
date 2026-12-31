@@ -15,13 +15,20 @@ const TRAVEL_MS = 350;
 /** Screens at least this wide have the panel for a trait on the right. */
 const WIDE = 900;
 
+/** About how tall the panel is with everything showing. */
+const PANEL_HEIGHT = 530;
+
 /** About where the panel for a trait starts, and the best place beside it. */
 function roomBesidePanel({ width, height }: Size) {
   if (width >= WIDE) {
     const left = width - 460;
-    return { left, top: height - 440, middle: { x: left / 2, y: height / 2 } };
+    return {
+      left,
+      top: height - PANEL_HEIGHT,
+      middle: { x: left / 2, y: height / 2 },
+    };
   }
-  const top = Math.max(height * 0.3, height - 440);
+  const top = Math.max(Math.min(144, height * 0.3), height - PANEL_HEIGHT);
   // Below the buttons at the top
   return { left: 0, top, middle: { x: width / 2, y: top * 0.62 } };
 }
