@@ -60,6 +60,11 @@
   url: http://www.addforums.com/forums/archive/index.php/t-21389.html
   type: lived-experience
   date_checked: 2026-12-29
+- id: adhd-40-plus-2025
+  citation: "ADHD 40+ 2025: ADHD won't steal your day today"
+  url: https://adhdint.substack.com/p/adhd-wont-steal-your-day-today
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: alice-2024
   citation: "Jessica Alice 2024: on being inflexible (Neurodivergent Notes)"
   url: https://neurodivergentnotes.substack.com/p/on-being-inflexible
@@ -140,6 +145,11 @@
   url: https://www.berkshirehealthcare.nhs.uk/media/ybledt5b/meltdowns-and-shutdowns.pdf
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: berrett-2026
+  citation: "Nan Berrett 2026: the ADHD rabbit hole"
+  url: https://www.beyondthebusybrain.com.au/p/the-adhd-rabbit-hole
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: beusman-2015
   citation: "Callie Beusman 2015: living with \"sound rage\" (Vice)"
   url: https://www.vice.com/en/article/every-little-breath-you-take-makes-me-furious-living-with-sound-rage/
@@ -531,6 +541,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11382567
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: hill-2025
+  citation: "Nathalie Hill 2025: a guide to hobby hopping"
+  url: https://nathaliehill.substack.com/p/a-guide-to-hobby-hopping
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: hull-2017
   citation: Hull et al. 2017, social camouflaging in autistic adults
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5509825/
@@ -594,6 +609,11 @@
 - id: kasper-2012
   citation: Kasper et al. 2012, working memory in ADHD, a meta-analysis
   type: peer-reviewed
+- id: kcl-curiosity-2026
+  citation: "King's College London 2026: the curious side of ADHD, a study of 521 adults"
+  url: https://www.kcl.ac.uk/the-curious-side-of-adhd-how-hyperactive-impulsive-traits-may-fuel-the-urge-to-explore
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: kenny-2024
   citation: "Kenny and Doyle 2024: the lived experience of adults with pathological demand avoidance"
   url: https://doras.dcu.ie/30963/
@@ -643,6 +663,26 @@
   url: https://www.thetransmitter.org/spectrum/the-benefits-of-special-interests-in-au/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: le-cunff-2024
+  citation: "Le Cunff 2024: ADHD as an evolutionary mismatch of high trait curiosity"
+  url: https://link.springer.com/article/10.1007/s40806-024-00400-8
+  type: peer-reviewed
+  date_checked: 2026-12-31
+- id: le-cunff-aeon-2026
+  citation: "Anne-Laure Le Cunff 2026: how the hypercuriosity of ADHD may have helped humans thrive (Aeon)"
+  url: https://aeon.co/essays/how-the-hypercuriosity-of-adhd-may-have-helped-humans-thrive
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: le-cunff-conflict
+  citation: "Anne-Laure Le Cunff: the curiosity conflict (Ness Labs)"
+  url: https://nesslabs.com/curiosity-conflict
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: le-cunff-snacks-2025
+  citation: "Anne-Laure Le Cunff 2025: curiosity snacks (Ness Labs)"
+  url: https://nesslabs.com/?p=16587
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: leicspart-change
   citation: "Leicestershire Partnership NHS Trust: coping with change and transition"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-coping-with-change-and-transition/
@@ -718,11 +758,6 @@
   url: https://neuroclastic.com/7-cool-aspects-of-autistic-culture/
   type: lived-experience
   date_checked: 2026-12-30
-- id: lynne-landsman-2010
-  citation: "Lynne-Landsman et al. 2010: does sensation seeking change over time?"
-  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3640329/
-  type: peer-reviewed
-  date_checked: 2026-12-31
 - id: maclennan-2021
   citation: "MacLennan, O'Brien and Tavassoli 2021: the complex sensory experiences of autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9213348
@@ -1213,6 +1248,16 @@
   url: https://embrace-autism.com/the-experience-of-alexithymia/
   type: lived-experience
   date_checked: 2026-12-28
+- id: simply-psychology-hobbies
+  citation: "Simply Psychology: ADHD and jumping through hobbies"
+  url: https://www.simplypsychology.org/adhd-hobby-jumping.html
+  type: clinical-guidance
+  date_checked: 2026-12-31
+- id: smith-2019
+  citation: "Brittany Smith 2019: avoiding internet rabbit holes (Devise and Conquer)"
+  url: https://conquer.consulting/blog/no-unprotected-googling
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: soler-gutierrez-2023
   citation: "Soler-Gutiérrez, Pérez-González and Mayas 2023: emotion dysregulation in adult ADHD, a systematic review"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9821724/

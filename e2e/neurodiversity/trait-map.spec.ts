@@ -192,7 +192,8 @@ test.describe("Trait map", () => {
       (await starAt(page, "hyperfocus")).x;
     const gapBefore = await gap();
     const before = await starAt(page, "pattern-recognition");
-    await page.mouse.move(before.x, before.y);
+    // Wheel events drop fractions of a pixel, and zooming would magnify them
+    await page.mouse.move(Math.round(before.x), Math.round(before.y));
     await page.mouse.wheel(0, -400);
     // The star under the pointer stays there, and the others spread out
     await expect.poll(gap).toBeGreaterThan(gapBefore * 1.2);
