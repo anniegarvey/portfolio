@@ -180,6 +180,11 @@
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: booth-happe-2016
+  citation: "Booth and Happé 2016: evidence of reduced global processing in autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5861162
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: boulter-2014
   citation: Boulter et al. 2014, intolerance of uncertainty in autism
   type: peer-reviewed
@@ -282,6 +287,11 @@
   url: https://health.clevelandclinic.org/time-blindness
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: coleman-fountain-2020
+  citation: "Coleman-Fountain et al. 2020: what stops autistic young adults seeking help with their mental health"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7176358
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: conners-2014
   citation: "Conners 2014: Conners 3 DSM-5 update, which labels each ADHD criterion"
   url: https://paa.com.au/wp-content/uploads/2018/11/C3_DSM5_Update.pdf
@@ -297,6 +307,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8992926
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: creatively-adhd-help
+  citation: "Creatively ADHD: I can do it myself, dammit"
+  url: https://creativelyadhd.substack.com/p/i-can-do-it-myself-dammit
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: crompton-2020
   citation: "Crompton et al. 2020: how well autistic people share information with each other"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7545656
@@ -330,6 +345,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11636743/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: embrace-contagion-2022
+  citation: "Embrace Autism 2022: catching other people's emotions"
+  url: https://embrace-autism.com/empathic-attunement-catching-others-emotions/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: engelbrecht-2020
   citation: "Natalie Engelbrecht 2020: autism and movie talk (NeuroClastic)"
   url: https://neuroclastic.com/autism-and-movie-talk/
@@ -373,6 +393,16 @@
 - id: fletcher-watson-2020
   citation: Fletcher-Watson and Bird 2020, autism and empathy
   type: peer-reviewed
+- id: flynn-2025
+  citation: "Catherine Flynn 2025: how bottom-up processing comes up"
+  url: https://neurofriendlytherapy.substack.com/p/how-bottom-up-processing-comes-up
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: frost-2024
+  citation: "Frost, Nagano and Zane 2024: how autistic and non-autistic adults understand hints"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11897084/
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: frost-karlsson-2024
   citation: "Frost-Karlsson et al. 2024: touch processing in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
@@ -413,6 +443,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10399076
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: gonzalez-2024
+  citation: "callmemanatee, shared by Eileen Gonzalez 2024: what literal interpretation is really like"
+  url: https://www.goodreads.com/author_blog_posts/25011100-the-way-most-autism-literature-describes-ldquo-literal-interpretation-r
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: goodwin-2022
   citation: "Goodwin et al. 2022: caregivers on how uncertainty affects autistic children and their families"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
@@ -423,6 +458,11 @@
   url: https://www.understood.org/en/articles/adhd-time-blindness
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: groen-2017
+  citation: "Groen et al. 2017: emotional empathy in adults with ADHD traits"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5973978/
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: grove-2018
   citation: "Grove et al. 2018: special interests and wellbeing in autistic adults"
   url: https://opus.lib.uts.edu.au/handle/10453/128415
@@ -433,6 +473,11 @@
   url: https://www.simplypsychology.org/alexithymia-and-adhd.html
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: guy-evans-clarity-2025
+  citation: "Olivia Guy-Evans 2025: why autistic people need clarity (Simply Psychology)"
+  url: https://www.simplypsychology.org/autism-and-needing-clarity.html
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: guy-evans-hobbies-2026
   citation: "Olivia Guy-Evans 2026: ADHD and jumping through hobbies (Simply Psychology)"
   url: https://www.simplypsychology.org/adhd-hobby-jumping.html
@@ -483,6 +528,16 @@
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: hanson-empathy-2026
+  citation: "Chris Hanson 2026: signs of hyper-empathy in autistic and ADHD adults (Life Skills Advocate)"
+  url: https://lifeskillsadvocate.com/blog/hyperempathy/
+  type: clinical-guidance
+  date_checked: 2026-12-31
+- id: hanson-thinking-2026
+  citation: "Chris Hanson 2026: examples of bottom-up thinking, and what helps (Life Skills Advocate)"
+  url: https://lifeskillsadvocate.com/blog/bottom-up-thinking-and-autism/
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: happe-frith-2006
   citation: Happé and Frith 2006, the weak coherence account
   type: peer-reviewed
@@ -496,6 +551,11 @@
   url: https://chadd.org/attention-article/adult-adhd-and-emotions/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: healthline-empathy
+  citation: "Healthline 2025: ADHD and empathy"
+  url: https://www.healthline.com/health/adhd/adhd-and-empathy
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: healthline-waiting
   citation: "Healthline: ADHD waiting mode"
   url: https://www.healthline.com/health/adhd/adhd-waiting-mode
@@ -506,11 +566,21 @@
   url: https://healthunlocked.com/adult-adhd/posts/143327777/does-anyone-else-experience-this
   type: lived-experience
   date_checked: 2026-12-29
+- id: healthunlocked-empathy
+  citation: "HealthUnlocked adult ADHD forum: empathy sunburn"
+  url: https://healthunlocked.com/adult-adhd/posts/146649696/adhd-empathy-sunburn
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: healthunlocked-focus
   citation: "HealthUnlocked adult ADHD forum: help to sustain a work session"
   url: https://healthunlocked.com/adult-adhd/posts/146169869/resources-to-help-sustain-a-work-session
   type: lived-experience
   date_checked: 2026-12-30
+- id: healthunlocked-help
+  citation: "HealthUnlocked adult ADHD forum: being embarrassed to get help"
+  url: https://healthunlocked.com/adult-adhd/posts/145702714/advice
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: healthunlocked-shifting
   citation: "HealthUnlocked adult ADHD forum: frequently shifting hyperfocus"
   url: https://healthunlocked.com/adult-adhd/posts/144353642/frequently-shifting-hyper-focus
@@ -531,6 +601,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12205838/
   type: peer-reviewed
   date_checked: 2026-12-29
+- id: heidel-2019
+  citation: "Jaime Heidel 2019: a dozen ways you might be misunderstanding an autistic person (NeuroClastic)"
+  url: https://neuroclastic.com/a-dozen-ways-you-might-be-misunderstanding-the-autistic-person-in-your-life/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: hellfeld-2024
   citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
   url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
@@ -550,6 +625,11 @@
   citation: "Nathalie Hill 2025: a guide to hobby hopping"
   url: https://nathaliehill.substack.com/p/a-guide-to-hobby-hopping
   type: lived-experience
+  date_checked: 2026-12-31
+- id: hollocks-2019
+  citation: "Hollocks et al. 2019: anxiety and depression in autistic adults, a review"
+  url: https://ueaeprints.uea.ac.uk/id/eprint/68116/1/Anxiety_and_Depression_in_Adults_with_Autism_Spectrum_Disorder_A_Systematic_Review_and_Meta_analysis.pdf
+  type: peer-reviewed
   date_checked: 2026-12-31
 - id: hull-2017
   citation: Hull et al. 2017, social camouflaging in autistic adults
@@ -576,6 +656,11 @@
   url: https://discovery.ucl.ac.uk/10187561/1/irvine-et-al-2024-a-storm-of-post-it-notes-experiences-of-perceptual-capacity-in-autism-and-adhd.pdf
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: jae-2021
+  citation: "Jae L 2021: bottom-up thinking, from an autistic writer (Medium)"
+  url: https://medium.com/autistic-discovery/the-thinking-style-that-gives-autistic-people-a-different-approach-9558945d6aa9
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: jager-2020
   citation: "Jager et al. 2020: misophonia in a large sample"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7159231/
@@ -606,6 +691,11 @@
   url: https://sensoryproject.org/wp-content/uploads/2025/04/Jurek-et-al-2025.pdf
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: kalandadze-2016
+  citation: "Kalandadze et al. 2016: understanding figurative language in autism, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5843023
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: kapp-2019
   citation: "Kapp et al. 2019: autistic adults' views and experiences of stimming"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747
@@ -629,6 +719,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11408970/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: kimber-2024
+  citation: "Kimber, Verrier and Connolly 2024: autistic people's experience of empathy"
+  url: https://pure.ul.ie/en/publications/autistic-peoples-experience-of-empathy-and-the-autistic-empathy-d/
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: kincella-2022
   citation: "Michael Thomas Kincella 2022: I have lost 4 passports (HealthyPlace)"
   url: https://www.healthyplace.com/blogs/livingwithadultadhd/2022/8/i-have-lost-4-passports-thanks-to-adhd
@@ -688,6 +783,11 @@
   url: https://nesslabs.com/?p=16587
   type: lived-experience
   date_checked: 2026-12-31
+- id: lee-2025
+  citation: "Crystal Lee 2025: bottom-up thinking and autism"
+  url: https://laconciergepsychologist.com/?p=4438
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: leicspart-change
   citation: "Leicestershire Partnership NHS Trust: coping with change and transition"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-coping-with-change-and-transition/
@@ -698,6 +798,11 @@
   url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-understanding-differences/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: leicspart-communication-help
+  citation: "Leicestershire Partnership NHS Trust: what helps with communication"
+  url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-impact-support-and-what-helps/
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: leicspart-executive
   citation: "Leicestershire Partnership NHS Trust: autism and executive functioning skills"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/autism-executive-functioning-skills/
@@ -899,11 +1004,21 @@
   url: https://musingsofanaspie.com/2013/05/24/sensory-seeking/
   type: lived-experience
   date_checked: 2026-12-28
+- id: musings-help-2013
+  citation: "Musings of an Aspie 2013: asking for help"
+  url: https://musingsofanaspie.com/2013/10/15/asking-for-help/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: musings-meltdown-2012
   citation: "Musings of an Aspie 2012: anatomy of a meltdown"
   url: https://musingsofanaspie.com/2012/12/13/anatomy-of-a-meltdown/
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-after
+  citation: "National Autistic Society forum: anxiety after socialising"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/4815/anxiety-after-socialising/26910
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: nas-forum-alexithymia
   citation: "National Autistic Society community: alexithymia, difficulty feeling emotions"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28718/alexithymia----difficulty-feeling-emotions
@@ -914,6 +1029,16 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/30559/alexithymia/275616
   type: lived-experience
   date_checked: 2026-12-28
+- id: nas-forum-asking
+  citation: "National Autistic Society forum: asking makes me feel really uncomfortable"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/33681/asking-makes-me-feel-really-uncomfortable/320541
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: nas-forum-cancelling
+  citation: "National Autistic Society forum: cancelling plans at the last minute"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/31906/cancelling-plans-last-minute-due-to-fear-of-social-aspect/294436
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: nas-forum-communication
   citation: "National Autistic Society community: why communication can be exhausting"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/37227/why-communication-can-be-exhausting
@@ -939,6 +1064,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/31910/how-to-you-manage-the-comedown-or-hangover-from-a-meltdown/294450
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-hyper-empathy
+  citation: "National Autistic Society forum: hyper-empathy"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/41585/hyper-empathy/409564
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: nas-forum-injustice
   citation: "National Autistic Society community: does your sense of injustice get you in trouble?"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/39123/does-your-sense-of-injustice-get-you-in-trouble/382488
@@ -954,6 +1084,16 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/41612/let-it-go-how
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-literal
+  citation: "National Autistic Society forum: the thinking literally thread"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/29722/the-thinking-literally-thread
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: nas-forum-literally
+  citation: "National Autistic Society forum: taking things literally"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/42504/taking-things-literally/418795
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: nas-forum-losing
   citation: "National Autistic Society forum: forever losing track of my things"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/21106/forever-losing-track-of-my-things
@@ -984,6 +1124,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/29025/focus-and-taking-in-information-when-reading
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-room
+  citation: "National Autistic Society forum: feeling others' emotions in the room"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/42971/feeling-others-emotions-in-the-room
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: nas-forum-scripting
   citation: "National Autistic Society forum: scripting and rehearsing conversations"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28704/scripting-and-rehearsing-conversations
@@ -1069,6 +1214,11 @@
   url: https://neurodivergentrebel.com/2026/08/31/the-terrifying-reality-of-an-autistic-shutdown-its-not-the-silent-treatment/
   type: lived-experience
   date_checked: 2026-12-30
+- id: neurodivergent-rebel-humour
+  citation: "NeuroDivergent Rebel 2023: autism, humour and sarcasm"
+  url: https://neurodivergentrebel.substack.com/p/can-autistic-people-understand-humor
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: neville-2024
   citation: "Neville et al. 2024: how autistic adults use time alone for wellbeing"
   url: https://uwe-repository.worktribe.com/OutputFile/12782787
@@ -1082,6 +1232,11 @@
 - id: newson-2003
   citation: Newson et al. 2003, the first paper on PDA
   type: peer-reviewed
+- id: nhs-social-anxiety
+  citation: "NHS: social anxiety"
+  url: https://www.nhs.uk/mental-health/conditions/social-anxiety/
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: nhs-talking-therapies
   citation: "NHS: talking therapies, and referring yourself"
   url: https://www.nhs.uk/tests-and-treatments/talking-therapies/
@@ -1112,6 +1267,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12662942
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: olivier-2025
+  citation: "Helen Olivier 2025: bottom-up processing, from a writer with autism and ADHD"
+  url: https://helen-olivier.com/bottom-up-processing-explains-why-you-think-differently-and-how-to-work-with-your-brain-not-against-it/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: onions-2014
   citation: O'Nions et al. 2014, the Extreme Demand Avoidance Questionnaire
   type: peer-reviewed
@@ -1160,6 +1320,11 @@
   url: https://drdevonprice.substack.com/p/im-pathologically-demand-avoidant
   type: lived-experience
   date_checked: 2026-12-28
+- id: prismatic-2025
+  citation: "Prismatic Compassion 2025: bottom-up and top-down thinking in ADHD and autism"
+  url: https://www.prismaticcompassion.com/blog/bottom-up-thinking
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: pryal-2024
   citation: "Katie Rose Guest Pryal 2024: autistic meltdowns help me live a better life (Psychology Today)"
   url: https://psychologytoday.com/sg/blog/living-neurodivergence/202406/autistic-meltdowns-help-me-live-a-better-life
@@ -1215,11 +1380,21 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11461547/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: saline-2023
+  citation: "Sharon Saline 2023: why it's hard to ask for help with ADHD (YourTango)"
+  url: https://www.yourtango.com/self/how-ask-help-adhd
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: sarris-2014
   citation: "Marina Sarris 2014: personal space and autism (Kennedy Krieger Institute)"
   url: https://www.kennedykrieger.org/stories/interactive-autism-network-ian/personal-space-autism
   type: clinical-guidance
   date_checked: 2026-12-29
+- id: saxena-2026
+  citation: "Silvi Saxena 2026: hyper-independence and trauma (Choosing Therapy)"
+  url: https://www.choosingtherapy.com/hyper-independence-trauma/
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: schafer-2012
   citation: "Schäfer and Kraneburg 2012: justice sensitivity in adults with ADHD, a pilot study"
   url: https://journals.sagepub.com/doi/abs/10.1177/1087054712466914
@@ -1253,11 +1428,21 @@
 - id: shaw-2014
   citation: Shaw et al. 2014, emotion dysregulation in ADHD
   type: peer-reviewed
+- id: shu-2024
+  citation: "Sheffield Hallam University 2024: autistic people and overwhelming hyper-empathy"
+  url: https://shu.ac.uk/news/all-articles/latest-news/autism-and-hyper-empathy-study
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: silvertant-2018
   citation: "Martin Silvertant 2018: the experience of alexithymia (Embrace Autism)"
   url: https://embrace-autism.com/the-experience-of-alexithymia/
   type: lived-experience
   date_checked: 2026-12-28
+- id: silvertant-2023
+  citation: "Eva Silvertant 2023: taking things literally (Embrace Autism)"
+  url: https://embrace-autism.com/taking-things-literally/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: simply-psychology-hobbies
   citation: "Simply Psychology: ADHD and jumping through hobbies"
   url: https://www.simplypsychology.org/adhd-hobby-jumping.html
@@ -1273,11 +1458,21 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9821724/
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: spain-2020
+  citation: "Spain et al. 2020: autistic adults' experiences of social anxiety"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7482774
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: sparrow-2017
   citation: "Maxfield Sparrow 2017: autism and intense interests (Thinking Person's Guide to Autism)"
   url: https://thinkingautismguide.com/2017/11/autism-and-intense-interests-why-we.html
   type: lived-experience
   date_checked: 2026-12-30
+- id: specialisterne-questions
+  citation: "Specialisterne: autistic employees need to be allowed to ask clarifying questions"
+  url: https://us.specialisterne.com/your-autistic-employees-need-to-be-allowed-to-ask-clarifying-questions/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: stavraki-2026
   citation: "Ioanna Stavraki 2026: ADHD masking (Simply Psychology)"
   url: https://www.simplypsychology.org/adhd-masking.html
@@ -1288,6 +1483,16 @@
   url: https://almoststructured.substack.com/p/your-patterns-are-not-distortions
   type: lived-experience
   date_checked: 2026-12-28
+- id: stimpunks-2023
+  citation: "Stimpunks 2023: quotes from autistic people about empathy, from Kimber's study"
+  url: https://stimpunks.org/2023/09/29/autistic-peoples-experience-of-empathy-autistic-people-have-on-average-a-heightened-affective-empathic-response-relative-to-non-autistic-people/
+  type: lived-experience
+  date_checked: 2026-12-31
+- id: store-2024
+  citation: "Støre et al. 2024: social anxiety disorder and ADHD, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11168018/
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: swedo-2022
   citation: "Swedo et al. 2022: consensus definition of misophonia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8969743
@@ -1333,11 +1538,21 @@
   url: https://understood.org/en/articles/what-is-an-adhd-coach-and-do-you-need-one
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: understood-help-2025
+  citation: "Understood 2025: ADHD and asking for help"
+  url: https://www.understood.org/en/podcasts/adhd-channel/adhd-women-symptoms-asking-for-help
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: understood-seeking
   citation: "Understood: sensory seeking and sensory avoiding"
   url: https://www.understood.org/articles/sensory-seeking-and-sensory-avoiding-what-you-need-to-know
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: understood-social-anxiety-2024
+  citation: "Understood 2024: ADHD and social anxiety"
+  url: https://www.understood.org/en/podcasts/adhd-channel/adhd-in-women-social-anxiety
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: van-asselt-2025
   citation: "van Asselt et al. 2025: \"feeling constantly kicked down\", rejection sensitivity in autistic adults (Simply Psychology's summary of the study)"
   url: https://www.simplypsychology.org/how-autistic-people-describe-the-pain-behind-rejection.html
