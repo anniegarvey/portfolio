@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { TraitMap } from "@/lib/neurodiversity/traitMap/load";
@@ -139,6 +139,20 @@ describe("TraitPage", () => {
       expect(refs.length).toBeGreaterThan(1);
       expect(refs[0]).toHaveAttribute("href", `#${id}`);
     }
+  });
+
+  it("goes to a source without losing the page's place in the history", async () => {
+    show(REVIEWED);
+    window.history.replaceState({ page: 1 }, "", "/");
+    const [ref] = screen.getAllByRole("link", { name: "Source 1" });
+    await userEvent.click(ref);
+    expect(window.location.hash).toBe("#source-b");
+    expect(window.history.state).toEqual({ page: 1 });
+
+    // A new tab is left to the browser
+    window.history.replaceState(null, "", "/");
+    fireEvent.click(ref, { ctrlKey: true });
+    expect(window.history.state).toBeNull();
   });
 
   it("hides related drafts until they're asked for", async () => {

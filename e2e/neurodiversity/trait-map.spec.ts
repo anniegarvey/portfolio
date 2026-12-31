@@ -238,6 +238,61 @@ test.describe("Trait map", () => {
     }
   });
 
+  test("shows that traits can be chosen, in fullscreen too", async ({
+    page,
+  }) => {
+    await page.goto(`${PATH}/my-map/constellation`);
+    const sky = page.getByRole("application");
+    const star = await starAt(page, "stimming");
+    await page.mouse.move(star.x, star.y);
+    await expect(sky).toHaveCSS("cursor", "pointer");
+    await page.mouse.move(20, 700);
+    await expect(sky).toHaveCSS("cursor", "grab");
+
+    await page.getByRole("button", { name: "Fullscreen" }).click();
+    await expect(page.getByRole("combobox")).toHaveCount(0);
+    const { width, height } = await page.evaluate(() => ({
+      width: innerWidth,
+      height: innerHeight,
+    }));
+    await expect
+      .poll(() => sky.boundingBox())
+      .toEqual({ x: 0, y: 0, width, height });
+    await page.getByRole("button", { name: "Leave fullscreen" }).click();
+    await expect(page.getByRole("combobox")).toBeVisible();
+  });
+
+  test("reads about a trait in the constellation, and comes back to it", async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${PATH}/my-map/constellation`);
+    await starAt(page, "stimming");
+    await page
+      .getByRole("combobox", { name: "Find a trait" })
+      .selectOption("Stimming");
+    await page.getByRole("button", { name: /^Read more/ }).click();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "How it can help" }),
+    ).toBeVisible();
+    const reading = await makeAxeBuilder().include("main").analyze();
+    expect(reading.violations).toEqual([]);
+
+    // The number goes to the source, inside the panel
+    await page.getByRole("link", { name: "Source 2" }).first().click();
+    await expect(page.locator("ol li").nth(1)).toBeInViewport();
+
+    await page.getByRole("link", { name: "Open full page" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Stimming" }),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Stimming" }),
+    ).toBeVisible();
+  });
+
   test("prints each view on one page, in light colours", async ({ page }) => {
     await page.goto(PATH);
     await page.evaluate(() => {

@@ -35,6 +35,8 @@ const LINK_FROM = 3;
 const FAR = 0.4;
 /** How near to a star a click or a tap has to be, in pixels. */
 const REACH = 26;
+/** Nearer than this, it's the star that's meant and not a name beside it. */
+const ON_STAR = 10;
 
 interface SkyProps {
   ref: RefObject<SVGSVGElement | null>;
@@ -62,22 +64,25 @@ interface DrawnStar {
 /** The constellation itself, which can be dragged and zoomed. */
 export function Sky(props: SkyProps) {
   const { ref, groups, answers, selectedId, view, size } = props;
-  const gestures = useGestures(props);
+  const layout =
+    view && size && layOut({ groups, answers, selectedId, view, size });
+  const { over, gestures } = useGestures(props, layout);
 
   return (
     <Canvas
-      aria-label="Your constellation. Arrow keys move it, plus and minus zoom, and 0 shows everything. Find a trait with the menu above."
+      aria-label="Your constellation. Arrow keys move it, plus and minus zoom, and 0 shows everything. Outside fullscreen, there’s a menu to find a trait."
       // Arrow keys are for moving, not for reading what's inside
       role="application"
       tabIndex={0}
       {...gestures}
       ref={ref}
     >
-      {view && size && (
+      {layout && (
         <Drawing
           answers={answers}
           groups={groups}
-          layout={layOut({ groups, answers, selectedId, view, size })}
+          layout={layout}
+          overId={over?.trait?.id}
           size={size}
           view={view}
         />
@@ -152,6 +157,8 @@ function groupName(group: ConstellationGroup, view: View, size: Size) {
   };
 }
 
+type Layout = ReturnType<typeof layOut>;
+
 /** Works out where every star and name goes. */
 function layOut({
   groups,
@@ -207,11 +214,14 @@ function Drawing({
   layout: { stars, selected, bright, groupNames, names },
   view,
   size,
+  overId,
   isPaper = false,
 }: Pick<SkyProps, "groups" | "answers"> & {
-  layout: ReturnType<typeof layOut>;
+  layout: Layout;
   view: View;
   size: Size;
+  /** The trait the mouse would choose. */
+  overId?: string;
   isPaper?: boolean;
 }) {
   const isDim = ({ trait }: DrawnStar) =>
@@ -239,6 +249,7 @@ function Drawing({
               : undefined
           }
           isDim={isDim(star)}
+          isOver={star.trait.id === overId}
           isSelected={star === selected}
           key={star.trait.id}
           star={star}
@@ -317,20 +328,24 @@ function Star({
   star: { trait, score, radius, at },
   effect,
   isDim,
+  isOver,
   isSelected,
 }: {
   star: DrawnStar;
   effect?: MyMap["answers"][string]["effect"];
   isDim: boolean;
+  isOver: boolean;
   isSelected: boolean;
 }) {
   return (
     <g
       data-star={trait.id}
-      opacity={isDim ? 0.22 : undefined}
+      opacity={isDim && !isOver ? 0.22 : undefined}
       transform={`translate(${at.x} ${at.y})`}
     >
-      {isSelected && <Ring r={radius + 7} />}
+      {(isSelected || isOver) && (
+        <Ring data-over={!isSelected} r={radius + 7} />
+      )}
       {score ? (
         <Shape d={STAR_PATH} transform={`scale(${radius})`} />
       ) : (
@@ -494,21 +509,42 @@ function placeNames({
   return { names: placed, numbered };
 }
 
+interface Target {
+  group?: ConstellationGroup;
+  trait?: ConstellationTrait;
+}
+
+const isInBox = ({ x, y }: Point, { left, right, top, bottom }: Box) =>
+  x > left && x < right && y > top && y < bottom;
+
+/** What a click here would choose: a circle's name, a star or its name. */
+function targetAt(at: Point, layout: Layout | null): Target | null {
+  if (!layout) return null;
+  const group = layout.groupNames.find(({ box }) => isInBox(at, box));
+  if (group) return { group: group.group };
+  const [nearest] = layout.stars
+    .map((star) => ({
+      trait: star.trait,
+      away: Math.hypot(star.at.x - at.x, star.at.y - at.y),
+    }))
+    .filter(({ away }) => away < REACH)
+    .sort((a, b) => a.away - b.away);
+  // A name can be nearer to another star than to its own
+  const name = layout.names.find(({ box }) => isInBox(at, box));
+  if (name && !(nearest?.away < ON_STAR)) return { trait: name.star.trait };
+  return nearest ? { trait: nearest.trait } : null;
+}
+
 /** Dragging, pinching, scrolling, clicking and the keyboard. */
-function useGestures({
-  ref,
-  groups,
-  view,
-  size,
-  onView,
-  onShowEverything,
-  onGroup,
-  onSelect,
-}: SkyProps) {
+function useGestures(
+  { ref, onView, onShowEverything, onGroup, onSelect }: SkyProps,
+  layout: Layout | null,
+) {
   const pointersRef = useRef(new Map<number, Point>());
   const startRef = useRef<Point>({ x: 0, y: 0 });
   const movedRef = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [over, setOver] = useState<Target | null>(null);
 
   const place = (event: { clientX: number; clientY: number }): Point => {
     const box = ref.current?.getBoundingClientRect();
@@ -548,29 +584,9 @@ function useGestures({
   };
 
   const click = (at: Point) => {
-    if (!(view && size)) return;
-    const named = groups.find((group) => {
-      const { box } = groupName(group, view, size);
-      return (
-        at.x > box.left &&
-        at.x < box.right &&
-        at.y > box.top &&
-        at.y < box.bottom
-      );
-    });
-    if (named) return onGroup(named);
-    const [nearest] = groups
-      .flatMap(({ traits }) => traits)
-      .map((trait) => {
-        const star = toScreen(view, size, trait.place);
-        return {
-          id: trait.id,
-          away: Math.hypot(star.x - at.x, star.y - at.y),
-        };
-      })
-      .filter(({ away }) => away < REACH)
-      .sort((a, b) => a.away - b.away);
-    onSelect(nearest?.id ?? "");
+    const target = targetAt(at, layout);
+    if (target?.group) onGroup(target.group);
+    else onSelect(target?.trait?.id ?? "");
   };
 
   const release = (event: PointerEvent) => {
@@ -578,8 +594,9 @@ function useGestures({
     if (pointersRef.current.size === 0) setIsDragging(false);
   };
 
-  return {
+  const gestures = {
     "data-dragging": isDragging,
+    "data-over": over && (over.group ? "group" : "trait"),
     onPointerDown: (event: PointerEvent) => {
       const at = place(event);
       if (pointersRef.current.size === 0) {
@@ -591,8 +608,14 @@ function useGestures({
       event.currentTarget.setPointerCapture?.(event.pointerId);
     },
     onPointerMove: (event: PointerEvent) => {
-      if (!pointersRef.current.has(event.pointerId)) return;
       const at = place(event);
+      if (!pointersRef.current.has(event.pointerId)) {
+        const target = targetAt(at, layout);
+        const isSame =
+          target?.group === over?.group && target?.trait === over?.trait;
+        if (!isSame) setOver(target);
+        return;
+      }
       const start = startRef.current;
       // A click is rarely perfectly still
       if (
@@ -620,6 +643,7 @@ function useGestures({
       if (wasDown && !movedRef.current) click(place(event));
     },
     onPointerCancel: release,
+    onPointerLeave: () => setOver(null),
     onKeyDown: (event: KeyboardEvent) => {
       const step = 70;
       const actions: Record<string, () => void> = {
@@ -641,6 +665,7 @@ function useGestures({
       action();
     },
   };
+  return { over, gestures };
 }
 
 // ─── Styles ─────────────────────────────────────────────────────────────────
@@ -654,6 +679,14 @@ const Canvas = styled.svg`
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
+
+  &[data-over="trait"] {
+    cursor: pointer;
+  }
+
+  &[data-over="group"] {
+    cursor: zoom-in;
+  }
 
   &[data-dragging="true"] {
     cursor: grabbing;
@@ -711,6 +744,11 @@ const Ring = styled.circle`
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;
+
+  &[data-over="true"] {
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+  }
 `;
 
 const Name = styled.text`
@@ -730,5 +768,4 @@ const Name = styled.text`
 const GroupName = styled(Name)`
   font-size: 15px;
   font-weight: 600;
-  cursor: zoom-in;
 `;

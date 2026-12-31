@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, Minus, Plus, X } from "lucide-react";
+import { ArrowLeft, Maximize, Minimize, Minus, Plus, X } from "lucide-react";
 import NextLink from "next/link";
 import { styled } from "next-yak";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import type {
   ConstellationGroup,
@@ -19,10 +19,12 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
+import { PanelDetails } from "./PanelDetails";
 import { PaperHeading, PrintIconButton } from "./Paper";
 import { ScorePicker } from "./ScorePicker";
 import { PaperSky, Sky } from "./Sky";
 import { DraftTag } from "./Tags";
+import { useFullscreen } from "./useFullscreen";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
 import { useSkyView } from "./useSkyView";
@@ -35,7 +37,9 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
   const [selectedId, setSelectedId] = useState("");
   // Only move focus to the panel when the button that opened it has gone
   const [focusPanel, setFocusPanel] = useState(false);
+  const pageRef = useRef<HTMLElement>(null);
   const skyRef = useRef<SVGSVGElement>(null);
+  const [isFull, toggleFull] = useFullscreen(pageRef);
 
   const answers = map?.answers ?? {};
   const { shown, draftCount } = useShownGroups(groups);
@@ -45,15 +49,31 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
 
   const sky = useSkyView(shown.flatMap(groupCorners), skyRef);
 
-  const goTo = (id: string, focus: boolean) => {
+  /** Kept in the address too, so that coming back to the page finds it. */
+  const select = (id: string) => {
     setSelectedId(id);
+    const { pathname } = window.location;
+    window.history.replaceState(null, "", id ? `?trait=${id}` : pathname);
+  };
+
+  const goTo = (id: string, focus: boolean) => {
+    select(id);
     setFocusPanel(focus);
     const trait = traits.find((item) => item.id === id);
     if (trait) sky.showClosely(trait.place);
   };
 
+  const openFromAddress = useEffectEvent(() => {
+    const id = new URLSearchParams(window.location.search).get("trait");
+    if (id) goTo(id, false);
+  });
+  const isMeasured = sky.size !== null;
+  useEffect(() => {
+    if (isMeasured) openFromAddress();
+  }, [isMeasured]);
+
   return (
-    <Page>
+    <Page data-full={isFull} ref={pageRef}>
       <Paper>
         <PaperHeading>
           Each star is a trait, bigger the more it applies to me, and lines join
@@ -62,38 +82,40 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
         <EffectKey />
         <PaperSky answers={answers} groups={shown} />
       </Paper>
-      <Bar data-no-print>
-        <BackLink href={MY_MAP}>
-          <ArrowLeft aria-hidden="true" size={18} />
-          My map
-        </BackLink>
-        <h1>My constellation</h1>
-        <BackLink href={`${MY_MAP}/lines`}>See as lines</BackLink>
-        <PrintIconButton />
-        <Find
-          aria-label="Find a trait"
-          onChange={(event) => goTo(event.target.value, false)}
-          value={selected?.id ?? ""}
-        >
-          <option value="">Find a trait…</option>
-          {shown.map((group) => (
-            <optgroup key={group.id} label={group.name}>
-              {group.traits.map(({ id, name }) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </Find>
-      </Bar>
+      {!isFull && (
+        <Bar data-no-print>
+          <BackLink href={MY_MAP}>
+            <ArrowLeft aria-hidden="true" size={18} />
+            My map
+          </BackLink>
+          <h1>My constellation</h1>
+          <BackLink href={`${MY_MAP}/lines`}>See as lines</BackLink>
+          <PrintIconButton />
+          <Find
+            aria-label="Find a trait"
+            onChange={(event) => goTo(event.target.value, false)}
+            value={selected?.id ?? ""}
+          >
+            <option value="">Find a trait…</option>
+            {shown.map((group) => (
+              <optgroup key={group.id} label={group.name}>
+                {group.traits.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </Find>
+        </Bar>
+      )}
       <Area data-no-print>
         <Sky
           answers={answers}
           groups={shown}
           onGroup={(group) => sky.show(groupCorners(group))}
           onSelect={(id) => {
-            setSelectedId(id);
+            select(id);
             setFocusPanel(false);
             const trait = traits.find((item) => item.id === id);
             if (trait) sky.keepClear(trait.place);
@@ -105,7 +127,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
           size={sky.size}
           view={sky.view}
         />
-        <Key draftCount={draftCount} />
+        {!isFull && <Key draftCount={draftCount} />}
         <ZoomButtons>
           <Button
             aria-label="Zoom in"
@@ -129,12 +151,24 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
             aria-label="Show everything"
             intent="secondary"
             onClick={() => {
-              setSelectedId("");
+              select("");
               sky.showEverything();
             }}
             size="icon"
           >
             All
+          </Button>
+          <Button
+            aria-label={isFull ? "Leave fullscreen" : "Fullscreen"}
+            intent="secondary"
+            onClick={toggleFull}
+            size="icon"
+          >
+            {isFull ? (
+              <Minimize aria-hidden="true" size={20} />
+            ) : (
+              <Maximize aria-hidden="true" size={20} />
+            )}
           </Button>
         </ZoomButtons>
         <Unseen role="status">
@@ -150,7 +184,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
               key={selected.id}
               onAnswer={(next) => answer(selected.id, next)}
               onClose={() => {
-                setSelectedId("");
+                select("");
                 skyRef.current?.focus({ preventScroll: true });
               }}
               onRelated={(id) => goTo(id, true)}
@@ -162,7 +196,9 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
               trait={selected}
             />
           ) : (
-            <Prompt answered={Object.keys(answers).length} isLost={!map} />
+            !isFull && (
+              <Prompt answered={Object.keys(answers).length} isLost={!map} />
+            )
           )}
         </Panel>
       </Area>
@@ -204,13 +240,15 @@ function Details({
   onRelated: (id: string) => void;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const questionsRef = useRef<HTMLDivElement>(null);
+  const [isReading, setIsReading] = useState(false);
 
   useEffect(() => {
     if (focusFirst) headingRef.current?.focus({ preventScroll: true });
   }, [focusFirst]);
 
   return (
-    <Card>
+    <Card data-reading={isReading}>
       <CardTop>
         <h2 ref={headingRef} tabIndex={-1}>
           {trait.name}
@@ -225,23 +263,36 @@ function Details({
           <X aria-hidden="true" size={20} />
         </Button>
       </CardTop>
-      <Questions>
-        <p>
-          {trait.subtitle}.{" "}
-          <NextLink
-            aria-label={`Read more about ${trait.name}`}
-            href={`/neurodiversity/trait-map/${trait.id}`}
+      <Questions ref={questionsRef}>
+        <Intro>
+          <p>{trait.subtitle}.</p>
+          <TextButton
+            aria-label={isReading ? undefined : `Read more about ${trait.name}`}
+            onClick={() => {
+              setIsReading(!isReading);
+              questionsRef.current?.scrollTo?.(0, 0);
+            }}
+            type="button"
           >
-            Read more
-          </NextLink>
-        </p>
+            {isReading ? "Back to scoring" : "Read more"}
+          </TextButton>
+          {isReading && (
+            <NextLink href={`/neurodiversity/trait-map/${trait.id}`}>
+              Open full page
+            </NextLink>
+          )}
+        </Intro>
         {failed && (
           <Unsaved role="alert">
             That change couldn’t be saved. Your browser may be blocking storage
             for this site, or be out of space.
           </Unsaved>
         )}
-        <ScorePicker current={answer} onAnswer={onAnswer} trait={trait} />
+        {isReading ? (
+          <PanelDetails id={trait.id} />
+        ) : (
+          <ScorePicker current={answer} onAnswer={onAnswer} trait={trait} />
+        )}
       </Questions>
       {related.length > 0 && (
         <Related aria-label="Related traits">
@@ -289,9 +340,23 @@ const Page = styled.main`
   height: calc(100dvh - 65px);
   min-height: 420px;
 
-  @media print {
-    display: block;
+  &[data-full="true"] {
+    position: fixed;
+    inset: 0;
+    /* Over the site's menu */
+    z-index: 30;
     height: auto;
+    min-height: 0;
+    background: light-dark(var(--color-grey-100), var(--color-grey-900));
+  }
+
+  @media print {
+    &,
+    &[data-full="true"] {
+      position: static;
+      display: block;
+      height: auto;
+    }
   }
 `;
 
@@ -387,7 +452,8 @@ const Area = styled.div`
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  /* Unlike hidden, a link to a source can't scroll it */
+  overflow: clip;
 `;
 
 const ZoomButtons = styled.div`
@@ -400,7 +466,10 @@ const ZoomButtons = styled.div`
 
   /* There's more room above the stars than beside them */
   @media (max-width: 600px) {
-    flex-direction: row;
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    /* Three in a row */
+    max-width: 144px;
   }
 
   button {
@@ -481,6 +550,13 @@ const Panel = styled.div`
     max-height: calc(100% - 24px);
   }
 
+  /* Reading matters more than the star does, but not than the buttons */
+  @media (max-width: 899px) {
+    &:has([data-reading="true"]) {
+      max-height: calc(100% - 74px);
+    }
+  }
+
   /* Lets the sky be dragged when there's nothing here */
   pointer-events: none;
 `;
@@ -522,6 +598,48 @@ const Card = styled.div`
   }
 `;
 
+/* Stays in reach however far down the details someone reads */
+const Intro = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  align-items: center;
+
+  > p {
+    flex-basis: 100%;
+  }
+
+  > a,
+  > button {
+    min-height: 44px;
+    align-content: center;
+  }
+
+  [data-reading="true"] & {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--card);
+    border-bottom: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  }
+`;
+
+const TextButton = styled.button`
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  color: light-dark(var(--color-primary-700), var(--color-primary-300));
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+`;
+
 /* Scrolls if it has to, so the links to follow are always in reach */
 const Questions = styled.div`
   min-height: 0;
@@ -530,6 +648,8 @@ const Questions = styled.div`
   overflow-y: auto;
   font-size: 0.95rem;
   line-height: 1.4;
+  /* So that following a source's number doesn't land under the intro */
+  scroll-padding-top: 90px;
   /* A shadow at the bottom edge until everything has been scrolled into view */
   background:
     linear-gradient(var(--card), var(--card)) bottom / 100% 14px no-repeat local,

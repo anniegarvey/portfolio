@@ -12,6 +12,7 @@ import type {
   ConstellationGroup,
   ConstellationTrait,
 } from "@/lib/neurodiversity/traitMap/constellation";
+import type { TraitDetails } from "@/lib/neurodiversity/traitMap/explore";
 import {
   MY_MAP_KEY,
   parseMyMap,
@@ -107,6 +108,7 @@ function click({ x, y }: { x: number; y: number }) {
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
   vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(1000);
   vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(700);
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
@@ -373,6 +375,189 @@ describe("choosing a trait", () => {
     const before = starAt("humming");
     click(before);
     expect(starAt("humming")).toEqual(before);
+  });
+});
+
+describe("keeping the place", () => {
+  it("puts the chosen trait in the address, and takes it out again", async () => {
+    const user = setup();
+    click(starAt("humming"));
+    expect(window.location.search).toBe("?trait=humming");
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(window.location.href).toBe("http://localhost:3000/");
+  });
+
+  it("opens the trait that's in the address, close up", () => {
+    window.history.replaceState(null, "", "/?trait=patterns");
+    setup();
+    expect(screen.getByRole("heading", { name: "Patterns" })).toBeVisible();
+    expect(starAt("patterns").x).toBeCloseTo(270);
+  });
+
+  it("ignores a trait that doesn't exist", () => {
+    window.history.replaceState(null, "", "/?trait=nope");
+    setup();
+    expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+  });
+});
+
+describe("reading about a trait", () => {
+  const details: TraitDetails = {
+    trait: {
+      id: "humming",
+      name: "Humming",
+      subtitle: "Something people do",
+      kind: "trait",
+      names: [],
+      domain: "sensory",
+      neurotypes: [
+        { id: "adhd", evidence: "research", criteria: [], sources: ["a"] },
+      ],
+      examples: [],
+      can_help: [],
+      can_be_hard: [],
+      strategies: [],
+      status: "reviewed",
+      description: "A low tune.",
+    },
+    cited: [{ id: "a", citation: "Paper A", type: "peer-reviewed" }],
+    neurotypeNames: { adhd: "ADHD" },
+  };
+  const readMore = () =>
+    screen.getByRole("button", { name: "Read more about Humming" });
+
+  it("shows its page's details in place of the score, and goes back", async () => {
+    const fetched = vi.fn(async (_url: string) => Response.json(details));
+    vi.stubGlobal("fetch", fetched);
+    const user = setup();
+    click(starAt("humming"));
+    await user.click(readMore());
+    expect(await screen.findByText("A low tune.")).toBeVisible();
+    expect(fetched.mock.calls[0][0]).toBe(
+      "/neurodiversity/trait-map/humming/details",
+    );
+    expect(screen.getByText("ADHD")).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Sources" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Open full page" }),
+    ).toHaveAttribute("href", "/neurodiversity/trait-map/humming");
+    expect(screen.queryByRole("radio")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Back to scoring" }));
+    expect(screen.getByRole("radio", { checked: true })).toBeVisible();
+    expect(readMore()).toHaveFocus();
+  });
+
+  it("says so when they can't be loaded", async () => {
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 500 }));
+    const user = setup();
+    click(starAt("humming"));
+    await user.click(readMore());
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "couldn’t be loaded",
+    );
+  });
+});
+
+describe("under a mouse", () => {
+  const over = () => sky().getAttribute("data-over");
+
+  it("shows what a click would choose", () => {
+    setup();
+    const { x, y } = starAt("humming");
+    pointer("pointerMove", x + 12, y - 12);
+    expect(over()).toBe("trait");
+    expect(
+      sky().querySelector('[data-star="humming"] [data-over]'),
+    ).toBeInTheDocument();
+    pointer("pointerMove", 5, 690);
+    expect(over()).toBeNull();
+
+    const name = within(sky()).getByText("Sensory");
+    pointer(
+      "pointerMove",
+      Number(name.getAttribute("x")),
+      Number(name.getAttribute("y")) - 4,
+    );
+    expect(over()).toBe("group");
+    fireEvent.pointerLeave(sky());
+    expect(over()).toBeNull();
+  });
+
+  it("chooses a trait by its name too, even beside another star", () => {
+    localStorage.setItem("trait-map-drafts", "show");
+    const beside = trait("Clicking", -78, 26);
+    render(
+      <Constellation
+        groups={[{ ...GROUPS[0], traits: [...GROUPS[0].traits, beside] }]}
+      />,
+    );
+    const name = within(sky()).getByText("Humming").closest("text");
+    click({
+      x: Number(name?.getAttribute("x")) + 20,
+      y: Number(name?.getAttribute("y")) - 5,
+    });
+    expect(screen.getByRole("heading", { name: "Humming" })).toBeVisible();
+  });
+});
+
+describe("fullscreen", () => {
+  const leave = () => screen.getByRole("button", { name: "Leave fullscreen" });
+
+  it("leaves only the stars and the zoom buttons, where the browser can't help", async () => {
+    const user = setup({});
+    await user.click(screen.getByRole("button", { name: "Fullscreen" }));
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByText("What the stars mean")).toBeNull();
+    expect(screen.queryByText(/it’ll light up/)).toBeNull();
+    expect(leave()).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Zoom in" })).toBeVisible();
+
+    click(starAt("humming"));
+    expect(screen.getByRole("heading", { name: "Humming" })).toBeVisible();
+    await user.click(leave());
+    expect(
+      screen.getByRole("combobox", { name: "Find a trait" }),
+    ).toBeVisible();
+  });
+
+  it("follows the browser in and out of fullscreen", async () => {
+    let filling: Element | null = null;
+    const change = (element: Element | null) => {
+      filling = element;
+      act(() => {
+        document.dispatchEvent(new Event("fullscreenchange"));
+      });
+    };
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => filling,
+    });
+    const page = Element.prototype;
+    page.requestFullscreen = vi.fn(async function (this: Element) {
+      change(this);
+    });
+    document.exitFullscreen = vi.fn(async () => change(null));
+
+    const user = setup();
+    const enter = () =>
+      user.click(screen.getByRole("button", { name: "Fullscreen" }));
+    await enter();
+    expect(filling).toBe(screen.getByRole("main"));
+    // Escape
+    change(null);
+    await enter();
+    await user.click(leave());
+    expect(document.exitFullscreen).toHaveBeenCalledOnce();
+    expect(
+      screen.getByRole("combobox", { name: "Find a trait" }),
+    ).toBeVisible();
+
+    Reflect.deleteProperty(document, "fullscreenElement");
+    Reflect.deleteProperty(document, "exitFullscreen");
+    Reflect.deleteProperty(page, "requestFullscreen");
   });
 });
 
