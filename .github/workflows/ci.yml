@@ -27,10 +27,16 @@ jobs:
       - run: pnpm test
 
   # Screenshots run in the pinned Playwright image (see scripts/visual-snapshots.sh),
-  # the same one Claude's cloud sessions and local runs use.
-  visual:
+  # the same one Claude's cloud sessions and local runs use. Split over three
+  # machines, because more workers on one made full-page screenshots time out.
+  visual-part:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      # Let every part finish, so one run shows all the changed screenshots.
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -39,12 +45,22 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm snapshots
+      - run: pnpm snapshots --shard=${{ matrix.part }}/${{ strategy.job-total }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: visual-diffs
+          name: visual-diffs-${{ matrix.part }}
           path: test-results/
+
+  # Branch protection requires a check called "visual", so this one passes only
+  # if every part did. Without always(), a failed part would skip it, and
+  # GitHub counts a skipped check as passed.
+  visual:
+    if: always()
+    needs: visual-part
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.visual-part.result }}" = success
 
   mutation:
     if: github.event_name == 'pull_request'
