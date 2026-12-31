@@ -19,10 +19,6 @@ neurotypes:
     evidence: research
     sources: [perroud-2016, ginapp-2023, nordby-2023]
     note: Linked more with being hyperactive or impulsive than with being inattentive
-  - id: autism
-    evidence: reported
-    sources: [hendrickx-2026, vuijk-2018]
-    note: Autistic adults scored slightly lower on average in a review of studies. Some people with both autism and ADHD describe needing novelty and routine
 scale:
   version: 1
   low: Comfortable with familiar or repetitive activities
@@ -69,6 +65,7 @@ status: reviewed
 last_reviewed: 2026-12-30
 to_check:
   - '"Dopamine seeking" is popular shorthand, so avoid presenting it as established brain science'
+  - 'No autism link, on purpose. Autistic adults scored lower on average (Vuijk 2018 review, PMC6151855, PMC4995175), and every account found of an autistic person seeking novelty was from someone who also has ADHD, or did not say'
   - Orban 2025 studied students with many ADHD traits, not diagnoses, and was read through PsyPost's summary
 ---
 
