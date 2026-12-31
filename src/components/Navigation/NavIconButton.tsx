@@ -7,9 +7,12 @@ export const NavIconButton = styled.button`
   border-radius: 6px;
   color: light-dark(var(--color-grey-700), var(--color-grey-100));
   cursor: pointer;
-  padding: 0.4rem 0.6rem;
+  padding: 8px;
+  min-width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
+  justify-content: center;
   touch-action: manipulation;
   transition: background-color 200ms ease, color 200ms ease,
     border-color 200ms ease;

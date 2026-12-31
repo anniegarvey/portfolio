@@ -125,7 +125,7 @@ const NameInput = styled.input`
   font: inherit;
   font-size: 0.9rem;
   color: inherit;
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
 
   &:focus-visible {

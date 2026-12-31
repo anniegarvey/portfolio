@@ -259,6 +259,7 @@ const QuestsButton = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 44px;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -299,6 +300,7 @@ const SeedChip = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 44px;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   font-size: 0.9rem;

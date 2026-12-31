@@ -18,12 +18,21 @@
 // declaration on one line, and multi-line light-dark() calls carry the
 // `border`/`background` keyword on the same line as `light-dark(`.
 //
+// It also flags:
+//
+// - `var(--color-…)` with a name globals.css doesn't define. The browser drops
+//   the declaration without a word, so the text falls back to its parent's
+//   colour.
+// - A white light-mode `background*`. It ignores the visitor's colour theme;
+//   var(--surface) is white by default and follows the theme.
+// - A `font-family` set by name, so the text drops out of the site's fonts.
+//
 // Usage:
 //   node scripts/check-theme-tokens.mjs                # scan all of src/
 //   node scripts/check-theme-tokens.mjs a.tsx b.tsx    # scan given files
 //
 // Escape hatch: add `/* theme-static */` on the offending line to allow a
-// deliberate single-theme value.
+// deliberate single-theme value. The birthday pages keep their own white cards.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -32,7 +41,16 @@ const EXTREME_GREY = /var\(--color-grey-(?:50|100|200|300|700|800|900|950)\)/;
 // A border / background CSS declaration (property followed by a colon).
 // `[a-z-]*` keeps this from matching camelCase JS like `backgroundColor:`.
 const DECLARATION = /\b(?:border|background)[a-z-]*\s*:/;
+const WHITE_BACKGROUND =
+  /\bbackground[a-z-]*\s*:\s*(?:light-dark\(\s*)?(?:white|#fff(?:fff)?)\b/i;
+const COLOUR_TOKEN = /var\((--color-[a-z0-9-]+)\s*[,)]/g;
+const OTHER_FONT = /\bfont-family\s*:(?!\s*(?:inherit|var\(|monospace))/;
+const ONE_OFF_PAGES = /happy-(?:birthday|33rd)/;
 const ALLOW_MARKER = "theme-static";
+
+const DEFINED_COLOURS = new Set(
+  readFileSync("src/app/globals.css", "utf8").match(/--color-[a-z0-9-]+(?=:)/g),
+);
 
 function* walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -54,28 +72,44 @@ for (const file of files) {
     continue; // file was deleted/renamed in the staged set
   }
   text.split("\n").forEach((line, i) => {
-    if (line.includes("light-dark") || line.includes(ALLOW_MARKER)) return;
-    if (DECLARATION.test(line) && EXTREME_GREY.test(line)) {
-      violations.push({ file, line: i + 1, text: line.trim() });
+    if (line.includes(ALLOW_MARKER)) return;
+    const flag = (problem) =>
+      violations.push({ file, line: i + 1, text: line.trim(), problem });
+
+    for (const [, token] of line.matchAll(COLOUR_TOKEN)) {
+      if (!DEFINED_COLOURS.has(token)) {
+        flag(`${token} isn't defined in globals.css`);
+      }
+    }
+    if (WHITE_BACKGROUND.test(line) && !ONE_OFF_PAGES.test(file)) {
+      flag("white background ignores colour themes: use var(--surface)");
+    }
+    if (OTHER_FONT.test(line) && !ONE_OFF_PAGES.test(file)) {
+      flag("font set by name: inherit the page's, or use a --font-* variable");
+    }
+    if (
+      !line.includes("light-dark") &&
+      DECLARATION.test(line) &&
+      EXTREME_GREY.test(line)
+    ) {
+      flag(
+        "extreme-end grey in border/background: wrap it in" +
+          " light-dark(<light>, <dark>), or use a mid grey (400–600)",
+      );
     }
   });
 }
 
 if (violations.length > 0) {
-  console.error(
-    "\n✖ theme-tokens: extreme-end grey used in border/background without light-dark()\n",
-  );
+  console.error("\n✖ theme-tokens\n");
   for (const v of violations) {
-    console.error(`  ${v.file}:${v.line}\n    ${v.text}`);
+    console.error(`  ${v.file}:${v.line}\n    ${v.text}\n    → ${v.problem}`);
   }
   console.error(
-    `\n${violations.length} issue(s). Wrap the value in light-dark(<light>, <dark>),` +
-      ` use a mid grey (400–600) if it should read the same in both themes,` +
-      ` or add /* theme-static */ if a single-theme value is genuinely intended.\n`,
+    `\n${violations.length} issue(s). Add /* theme-static */ to a line if its` +
+      ` single-theme value is genuinely intended.\n`,
   );
   process.exit(1);
 }
 
-console.log(
-  `✓ theme-tokens: ${files.length} file(s) clean (no extreme-end fixed greys in border/background)`,
-);
+console.log(`✓ theme-tokens: ${files.length} file(s) clean`);

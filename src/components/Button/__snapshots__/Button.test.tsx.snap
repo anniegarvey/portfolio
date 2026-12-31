@@ -11,7 +11,7 @@ exports[`Button > applies fullWidth 1`] = `
 
 exports[`Button > intent > renders intent=danger 1`] = `
 <button
-  style="--btn-bg: var(--color-rose-700); --btn-bg-hover: var(--color-rose-800); --btn-text: white; --btn-border: var(--color-rose-700); --btn-ghost-text: var(--color-rose-700); --btn-ghost-hover-bg: var(--color-rose-50); --btn-outline-text: var(--color-rose-700); --btn-outline-hover-text: var(--color-rose-700);"
+  style="--btn-bg: var(--color-rose-700); --btn-bg-hover: var(--color-rose-800); --btn-text: white; --btn-border: var(--color-rose-700); --btn-ghost-text: light-dark(var(--color-rose-700), var(--color-rose-400)); --btn-ghost-hover-bg: light-dark(var(--color-rose-50), var(--color-rose-950)); --btn-outline-text: light-dark(var(--color-rose-700), var(--color-rose-400)); --btn-outline-hover-text: light-dark(var(--color-rose-700), var(--color-rose-400));"
   type="button"
 >
   Label

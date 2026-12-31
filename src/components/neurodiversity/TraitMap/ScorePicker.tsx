@@ -169,7 +169,7 @@ const Step = styled.label`
     line-height: 24px;
     text-align: center;
     font-weight: 600;
-    background: light-dark(white, var(--color-grey-800));
+    background: light-dark(var(--surface), var(--color-grey-800));
   }
 
   span {
@@ -215,7 +215,7 @@ const Options = styled.div`
     border: 1px solid var(--color-grey-500);
     border-radius: 8px;
     font: inherit;
-    background: light-dark(white, var(--color-grey-900));
+    background: light-dark(var(--surface), var(--color-grey-900));
     color: inherit;
   }
 

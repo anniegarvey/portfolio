@@ -374,7 +374,7 @@ const Find = styled.select`
   border-radius: 8px;
   font: inherit;
   font-size: 1rem;
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   color: inherit;
 
   &:focus-visible {
@@ -420,7 +420,7 @@ const KeyBox = styled.details`
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 8px;
   font-size: 0.9rem;
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
 
   summary {
     padding-block: 11px;
@@ -511,7 +511,7 @@ const Card = styled.div`
   padding: 14px 16px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 12px;
-  --card: light-dark(white, var(--color-grey-800));
+  --card: light-dark(var(--surface), var(--color-grey-800));
   background: var(--card);
   pointer-events: auto;
 

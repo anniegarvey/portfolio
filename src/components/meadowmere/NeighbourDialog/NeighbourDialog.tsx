@@ -323,7 +323,7 @@ const Line = styled.li<{ $met: boolean }>`
   font-size: 0.875rem;
   color: ${({ $met }) =>
     $met
-      ? "light-dark(var(--color-green-700), var(--color-green-400))"
+      ? "light-dark(var(--color-secondary-700), var(--color-secondary-400))"
       : "light-dark(var(--color-grey-700), var(--color-grey-300))"};
 `;
 
@@ -359,7 +359,7 @@ const DoneBadge = styled.p`
   margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: light-dark(var(--color-green-700), var(--color-green-400));
+  color: light-dark(var(--color-secondary-700), var(--color-secondary-400));
 
   &[data-fresh="true"] {
     animation: ${riseIn} 240ms var(--ease-out) both;

@@ -2,7 +2,7 @@ import { EFFECTS, type Effect } from "@/lib/neurodiversity/traitMap/myMap";
 
 const HELPS = "light-dark(var(--color-teal-700), var(--color-teal-300))";
 const HARD = "light-dark(var(--color-orange-700), var(--color-orange-300))";
-const PAPER = "light-dark(white, var(--color-grey-900))";
+const PAPER = "light-dark(var(--surface), var(--color-grey-900))";
 
 /** How a trait affects someone, by shape as well as colour. Goes in an SVG. */
 export function EffectMark({ effect, r }: { effect?: Effect; r: number }) {

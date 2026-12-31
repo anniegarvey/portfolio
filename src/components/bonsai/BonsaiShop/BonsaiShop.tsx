@@ -532,7 +532,7 @@ const OwnedBadge = styled.span`
 
 const FeedbackMsg = styled.p`
   font-size: 1.1rem;
-  color: var(--color-danger-500, #ef4444);
+  color: light-dark(var(--color-rose-700), var(--color-rose-300));
   margin: 0;
   text-align: right;
 `;

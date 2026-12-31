@@ -384,7 +384,7 @@ const Card = styled.button`
   font-size: 0.95rem;
   line-height: 1.35;
   text-align: left;
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   color: inherit;
   cursor: pointer;
 
