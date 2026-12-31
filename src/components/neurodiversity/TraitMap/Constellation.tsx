@@ -20,6 +20,7 @@ import {
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
 import { PaperHeading, PrintIconButton } from "./Paper";
+import { ScorePicker } from "./ScorePicker";
 import { PaperSky, Sky } from "./Sky";
 import { DraftTag } from "./Tags";
 import { useMyMap } from "./useMyMap";
@@ -30,7 +31,7 @@ const MY_MAP = "/neurodiversity/trait-map/my-map";
 
 /** A visitor's answers as stars, each trait always in the same place. */
 export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
-  const { map } = useMyMap();
+  const { map, failed, answer } = useMyMap();
   const [selectedId, setSelectedId] = useState("");
   // Only move focus to the panel when the button that opened it has gone
   const [focusPanel, setFocusPanel] = useState(false);
@@ -94,6 +95,8 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
           onSelect={(id) => {
             setSelectedId(id);
             setFocusPanel(false);
+            const trait = traits.find((item) => item.id === id);
+            if (trait) sky.keepClear(trait.place);
           }}
           onShowEverything={sky.showEverything}
           onView={sky.change}
@@ -134,12 +137,18 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
             All
           </Button>
         </ZoomButtons>
-        <Panel aria-live="polite">
-          {selected ? (
+        <Unseen role="status">
+          {selected &&
+            `${selected.name}. ${describeAnswer(answers[selected.id])}`}
+        </Unseen>
+        <Panel>
+          {selected && map ? (
             <Details
               answer={answers[selected.id]}
+              failed={failed}
               focusFirst={focusPanel}
               key={selected.id}
+              onAnswer={(next) => answer(selected.id, next)}
               onClose={() => {
                 setSelectedId("");
                 skyRef.current?.focus({ preventScroll: true });
@@ -168,7 +177,7 @@ function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
       <p>
         {isLost
           ? "Your saved map can’t be read, so there’s nothing to show here."
-          : "Each circle is a trait you haven’t scored yet. Score some and they’ll light up."}{" "}
+          : "Each circle is a trait you haven’t scored yet. Choose one to score it and it’ll light up, or score them as a list."}{" "}
         <NextLink href={MY_MAP}>Go to My map</NextLink>
       </p>
     </Card>
@@ -179,14 +188,18 @@ function Details({
   trait,
   answer,
   related,
+  failed,
   focusFirst,
+  onAnswer,
   onClose,
   onRelated,
 }: {
   trait: ConstellationTrait;
   answer: TraitAnswer | undefined;
   related: { id: string; name: string; relation: string }[];
+  failed: boolean;
   focusFirst: boolean;
+  onAnswer: (answer: TraitAnswer) => void;
   onClose: () => void;
   onRelated: (id: string) => void;
 }) {
@@ -212,15 +225,24 @@ function Details({
           <X aria-hidden="true" size={20} />
         </Button>
       </CardTop>
-      <p>
-        {describeAnswer(answer)}{" "}
-        <NextLink
-          aria-label={`Read more about ${trait.name}`}
-          href={`/neurodiversity/trait-map/${trait.id}`}
-        >
-          Read more
-        </NextLink>
-      </p>
+      <Questions>
+        <p>
+          {trait.subtitle}.{" "}
+          <NextLink
+            aria-label={`Read more about ${trait.name}`}
+            href={`/neurodiversity/trait-map/${trait.id}`}
+          >
+            Read more
+          </NextLink>
+        </p>
+        {failed && (
+          <Unsaved role="alert">
+            That change couldn’t be saved. Your browser may be blocking storage
+            for this site, or be out of space.
+          </Unsaved>
+        )}
+        <ScorePicker current={answer} onAnswer={onAnswer} trait={trait} />
+      </Questions>
       {related.length > 0 && (
         <Related aria-label="Related traits">
           {related.map(({ id, name, relation }) => (
@@ -445,17 +467,52 @@ const Panel = styled.div`
   right: 12px;
   bottom: 12px;
   left: 12px;
+  display: flex;
   max-width: 520px;
+  /* Leaves room for the chosen star. roomBesidePanel in useSkyView matches this. */
+  max-height: max(70%, 100% - 156px);
   margin-inline: auto;
+
+  /* Beside the stars instead of over them. WIDE in useSkyView matches this. */
+  @media (min-width: 900px) {
+    right: 68px;
+    left: auto;
+    width: 380px;
+    max-height: calc(100% - 24px);
+  }
+
   /* Lets the sky be dragged when there's nothing here */
   pointer-events: none;
 `;
 
+/* For screen readers */
+const Unseen = styled.p`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+`;
+
+const Unsaved = styled.p`
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: light-dark(var(--color-rose-100), var(--color-rose-950));
+`;
+
 const Card = styled.div`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
   padding: 14px 16px;
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 12px;
-  background: light-dark(white, var(--color-grey-800));
+  --card: light-dark(white, var(--color-grey-800));
+  background: var(--card);
   pointer-events: auto;
 
   a {
@@ -463,6 +520,21 @@ const Card = styled.div`
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+`;
+
+/* Scrolls if it has to, so the links to follow are always in reach */
+const Questions = styled.div`
+  min-height: 0;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  /* A shadow at the bottom edge until everything has been scrolled into view */
+  background:
+    linear-gradient(var(--card), var(--card)) bottom / 100% 14px no-repeat local,
+    linear-gradient(transparent, light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6)))
+      bottom / 100% 10px no-repeat scroll;
 `;
 
 const CardTop = styled.div`
@@ -487,8 +559,9 @@ const CardTop = styled.div`
 /* One row that scrolls sideways, so it never covers much of the sky */
 const Related = styled.ul`
   display: flex;
+  flex: none;
   gap: 8px;
-  margin: 8px -4px 0;
+  margin: 12px -4px 0;
   padding: 4px;
   overflow-x: auto;
   list-style: none;

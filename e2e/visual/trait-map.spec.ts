@@ -152,7 +152,7 @@ for (const theme of ["light", "dark"] as const) {
           )) { display: none; }
         `,
       });
-      await expect(page.locator("main path[data-contrast]")).toHaveCount(5);
+      await expect(page.locator("main path[data-contrast]")).toHaveCount(6);
       const map = page.getByRole("complementary").locator("..");
       await expect(map).toHaveScreenshot(`trait-map-compare-${theme}.png`);
     });
@@ -169,6 +169,17 @@ for (const theme of ["light", "dark"] as const) {
       await openConstellation(page);
       await expect(page.locator("main")).toHaveScreenshot(
         `trait-map-constellation-${theme}.png`,
+      );
+    });
+
+    test("scoring a trait in the constellation", async ({ page }) => {
+      await openConstellation(page);
+      await page
+        .getByRole("combobox", { name: "Find a trait" })
+        .selectOption("Hyperfocus");
+      await expect(page.getByRole("radio", { name: /^4/ })).toBeChecked();
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-constellation-score-${theme}.png`,
       );
     });
 

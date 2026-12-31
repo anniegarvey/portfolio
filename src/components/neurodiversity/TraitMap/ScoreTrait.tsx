@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { styled } from "next-yak";
 import { useId, useRef } from "react";
-import { Button } from "@/components/Button";
 import { QUERIES } from "@/lib/constants";
 import {
   EFFECTS,
@@ -11,7 +10,10 @@ import {
   SCORES,
   type ScorableTrait,
   type TraitAnswer,
+  withEffect,
+  withScore,
 } from "@/lib/neurodiversity/traitMap/myMap";
+import { ScaleChanged } from "./ScaleChanged";
 import { DraftTag } from "./Tags";
 
 interface ScoreTraitProps {
@@ -28,12 +30,7 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
   const descriptions = [low, undefined, mid, undefined, high];
 
   const choose = (answer: TraitAnswer["answer"]) =>
-    onAnswer({
-      answer,
-      scaleVersion: version,
-      // Skipping a trait skips both questions
-      ...(answer !== "skip" && current?.effect && { effect: current.effect }),
-    });
+    onAnswer(withScore(current, answer, version));
   const radio = (answer: TraitAnswer["answer"]) => (
     <input
       checked={current?.answer === answer}
@@ -60,25 +57,10 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
           </Link>
         </About>
         {current && current.scaleVersion !== version && (
-          <Changed>
-            <p>
-              These descriptions have changed since you answered. Does your
-              answer still fit?
-            </p>
-            <Button
-              intent="secondary"
-              onClick={() => {
-                onAnswer({ ...current, scaleVersion: version });
-                // This button is about to go, so don't leave focus nowhere
-                fieldsetRef.current
-                  ?.querySelector<HTMLInputElement>("input:checked")
-                  ?.focus();
-              }}
-              size="sm"
-            >
-              It still fits
-            </Button>
-          </Changed>
+          <ScaleChanged
+            fieldsetRef={fieldsetRef}
+            onKeep={() => onAnswer({ ...current, scaleVersion: version })}
+          />
         )}
         <Scale>
           {SCORES.map((score) => (
@@ -105,11 +87,9 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
           </label>
           <select
             id={`${id}-effect`}
-            onChange={({ target }) => {
-              const { effect: _old, ...rest } = current;
-              const effect = target.value as Effect | "";
-              onAnswer(effect ? { ...rest, effect } : rest);
-            }}
+            onChange={({ target }) =>
+              onAnswer(withEffect(current, target.value as Effect | ""))
+            }
             value={current.effect ?? ""}
           >
             <option value="">No answer</option>
@@ -158,18 +138,6 @@ const About = styled.p`
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-`;
-
-const Changed = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-bottom: 14px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background: light-dark(var(--color-orange-100), var(--color-orange-950));
 `;
 
 /* A line that gets thicker as the trait applies more, like on its own page. */

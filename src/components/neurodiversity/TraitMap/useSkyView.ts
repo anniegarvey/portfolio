@@ -6,10 +6,32 @@ import {
   limitView,
   type Point,
   type Size,
+  toScreen,
   type View,
 } from "@/lib/neurodiversity/traitMap/constellation";
 
 const TRAVEL_MS = 350;
+
+/** Screens at least this wide have the panel for a trait on the right. */
+const WIDE = 900;
+
+/** About how tall the panel is with everything showing. */
+const PANEL_HEIGHT = 530;
+
+/** About where the panel for a trait starts, and the best place beside it. */
+function roomBesidePanel({ width, height }: Size) {
+  if (width >= WIDE) {
+    const left = width - 460;
+    return {
+      left,
+      top: height - PANEL_HEIGHT,
+      middle: { x: left / 2, y: height / 2 },
+    };
+  }
+  const top = Math.max(Math.min(144, height * 0.3), height - PANEL_HEIGHT);
+  // Below the buttons at the top
+  return { left: 0, top, middle: { x: width / 2, y: top * 0.62 } };
+}
 
 /** What part of the constellation is on screen, and how to change it. */
 export function useSkyView(places: Point[], skyRef: RefObject<Element | null>) {
@@ -71,6 +93,20 @@ export function useSkyView(places: Point[], skyRef: RefObject<Element | null>) {
     frameRef.current = requestAnimationFrame(step);
   };
 
+  /** Brings one place clear of the panel, close enough to read around it. */
+  const showClosely = ({ x, y }: Point) => {
+    if (!(size && view)) return;
+    const zoom = Math.max(view.zoom, 0.8);
+    const { middle } = roomBesidePanel(size);
+    travel({
+      zoom,
+      centre: {
+        x: x + (size.width / 2 - middle.x) / zoom,
+        y: y + (size.height / 2 - middle.y) / zoom,
+      },
+    });
+  };
+
   return {
     size,
     view,
@@ -79,12 +115,13 @@ export function useSkyView(places: Point[], skyRef: RefObject<Element | null>) {
     show: (some: Point[]) => size && travel(fitView(some, size)),
     showEverything: () =>
       everything && travel(everything, () => setChosen(null)),
-    /** Brings one place near the middle, close enough to read around it. */
-    showClosely: ({ x, y }: Point) => {
+    showClosely,
+    /** Moves only if the panel would cover this place. */
+    keepClear: (place: Point) => {
       if (!(size && view)) return;
-      const zoom = Math.max(view.zoom, 0.8);
-      // A little above the middle, clear of the panel at the bottom
-      travel({ zoom, centre: { x, y: y + (size.height * 0.14) / zoom } });
+      const { x, y } = toScreen(view, size, place);
+      const { left, top } = roomBesidePanel(size);
+      if (x > left && y > top) showClosely(place);
     },
   };
 }

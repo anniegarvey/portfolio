@@ -7,6 +7,7 @@ import {
   MY_MAP_KEY,
   type MyMap,
   parseMyMap,
+  type TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 
 /** The visitor's own map, kept in this browser. */
@@ -26,20 +27,27 @@ export function useMyMap() {
     }
   };
 
+  const map = saved ? parseMyMap(saved) : EMPTY_MAP;
+  const save = (next: MyMap) => attempt(() => setSaved(JSON.stringify(next)));
+
   return {
     /** Null when what's saved can't be read, so nothing overwrites it. */
-    map: saved ? parseMyMap(saved) : EMPTY_MAP,
+    map,
     /** What's saved, as it is, to rescue a map that can't be read. */
     saved,
     /** Whether the last change couldn't be saved. */
     failed,
     /** Both say whether they worked. */
-    save: (map: MyMap) => attempt(() => setSaved(JSON.stringify(map))),
+    save,
     remove: () =>
       attempt(() => {
         localStorage.removeItem(MY_MAP_KEY);
         // Tells this tab, as the browser only tells the others
         window.dispatchEvent(new Event("storage"));
       }),
+    /** Saves the answer for one trait, unless the map can't be read. */
+    answer: (id: string, next: TraitAnswer) => {
+      if (map) save({ ...EMPTY_MAP, answers: { ...map.answers, [id]: next } });
+    },
   };
 }

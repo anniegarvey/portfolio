@@ -345,7 +345,7 @@ Two separate lists on every trait of ways it can be useful or difficult, each wi
 _Avoid_: "strength" as a property of a trait.
 
 **Strategies**
-What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help. Include anything with a source that people can do without a diagnosis or prescription, such as exercise or caffeine. A strategy that several traits use is **shared**: written once with its caveat, while each trait cites its own sources for it. Therapy and coaching count too, with a note that they need a professional but often not a diagnosis. Leave out prescription medication, and drugs or activities that may be illegal.
+What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help. Include anything with a source that people can do without a diagnosis or prescription, such as exercise or caffeine. It doesn't have to help everyone: if it makes things worse for some people, say so in its caveat. A strategy that several traits use is **shared**: written once with its caveat, while each trait cites its own sources for it. Therapy and coaching count too, with a note that they need a professional but often not a diagnosis. Leave out prescription medication, and drugs or activities that may be illegal.
 
 **Connection**
 How two traits relate: they overlap, contrast, or one feeds into the other. Listed once and shown on both.
@@ -367,7 +367,7 @@ How much a trait applies to a visitor, from 0 to 4. They can answer "not sure" o
 A visitor's optional answer on whether a trait mostly helps, mostly gets in the way, both, depends or neither. Never changes the score.
 
 **Constellation**
-A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
+A visitor's answers drawn as stars on one big map that they can zoom and move. A star is bigger the higher its score, and choosing one lets them score it there. Every trait has a permanent place, the same for everyone, so that maps are easy to compare.
 
 **Lines**
 The other way to see a visitor's answers: a thickening line for each score, grouped by domain with the highest first. Easier to read and compare than the constellation, but it doesn't show how traits connect.
