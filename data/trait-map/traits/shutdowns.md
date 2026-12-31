@@ -29,10 +29,20 @@ examples:
   - text: Lying in a dark room all evening, too heavy to get up and unable to say what's wrong
     level: high
   - text: Someone hugging you to help, when touch makes it worse and you can only get a word or two out
+    kind: lived-experience
+    source: contillo-2015
   - text: Looking still and calm from the outside, while on the inside you're on fire
+    kind: lived-experience
+    source: mckenzie-2018
   - text: Feeling cornered, and desperate to get away or make yourself invisible
+    kind: lived-experience
+    source: paris-2025
   - text: Hearing every word people say, but feeling trapped inside your own head
+    kind: lived-experience
+    source: neurodivergent-rebel-2026
   - text: Your mind going completely blank, like a computer that has crashed
+    kind: lived-experience
+    source: paris-2025
 can_help:
   - text: Saving energy and protecting yourself when you can't take in any more
     sources: [louise-2021, paris-2025]
