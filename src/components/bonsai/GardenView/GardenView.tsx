@@ -808,7 +808,7 @@ const PlacementHint = styled.p`
 
 const CancelButton = styled.button`
   pointer-events: all;
-  background: light-dark(white, var(--color-grey-800));
+  background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
   border-radius: 6px;
   color: light-dark(var(--color-grey-600), var(--color-grey-300));

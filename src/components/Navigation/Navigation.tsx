@@ -135,6 +135,7 @@ const StyledImage = styled(Image)`
 
 const NavList = styled.ul`
   display: flex;
+  align-items: baseline;
   gap: 1rem;
   list-style: none;
   padding-left: 1rem;
