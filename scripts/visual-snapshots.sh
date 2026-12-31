@@ -32,7 +32,8 @@ fi
 
 # Three workers more than halve the run in a cloud session (6 min to under 3).
 # GitHub's runners gained little and a full-page screenshot timed out, so CI
-# keeps one. A --workers argument overrides this.
+# keeps one and splits the run over three machines instead (ci.yml). A
+# --workers argument overrides this.
 workers=3
 [[ -n "${CI:-}" ]] && workers=1
 
