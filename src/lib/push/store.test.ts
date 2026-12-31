@@ -23,14 +23,8 @@ const NOW = 1_000;
 function fakeRedis() {
   const strings = new Map<string, string>();
   const ttls = new Map<string, number>();
-  const sets = new Map<string, Set<string>>();
   const zsets = new Map<string, Map<string, number>>();
   const commands: (string | number)[][] = [];
-  const setOf = (key: string) => {
-    const set = sets.get(key) ?? new Set<string>();
-    sets.set(key, set);
-    return set;
-  };
   const zsetOf = (key: string) => {
     const zset = zsets.get(key) ?? new Map<string, number>();
     zsets.set(key, zset);
@@ -56,8 +50,7 @@ function fakeRedis() {
       },
       GET: () => strings.get(args[0]) ?? null,
       MGET: () => args.map((key) => strings.get(key) ?? null),
-      DEL: () => Number(strings.delete(args[0]) || sets.delete(args[0])),
-      SMEMBERS: () => [...setOf(args[0])],
+      DEL: () => Number(strings.delete(args[0])),
       ZADD: () => zadd(args[0], args.slice(1)),
       ZREM: () => args.slice(1).filter((m) => zsetOf(args[0]).delete(m)).length,
       ZCARD: () => zsetOf(args[0]).size,
@@ -78,7 +71,7 @@ function fakeRedis() {
     };
     return new Response(JSON.stringify({ result: handlers[name]() }));
   });
-  return { fetchMock, commands, strings, ttls, setOf, zsetOf };
+  return { fetchMock, commands, strings, ttls, zsetOf };
 }
 
 describe("push schedule store", () => {
@@ -182,21 +175,7 @@ describe("push schedule store", () => {
     await saveSchedule({ ...schedule(), reminders: [] });
     redis.commands.length = 0;
     expect(await loadDueSchedules(NOW)).toEqual([]);
-    expect(redis.commands.map((c) => c[0])).toEqual([
-      "SMEMBERS",
-      "ZRANGEBYSCORE",
-    ]);
-  });
-
-  it("moves schedules from the old device set into the due index", async () => {
-    await saveSchedule(schedule());
-    const [key] = redis.zsetOf("push:due").keys();
-    redis.zsetOf("push:due").clear();
-    redis.setOf("push:schedules").add(key);
-
-    const [loaded] = await loadDueSchedules(NOW);
-    expect(loaded.schedule).toEqual(schedule());
-    expect(redis.setOf("push:schedules").size).toBe(0);
+    expect(redis.commands.map((c) => c[0])).toEqual(["ZRANGEBYSCORE"]);
   });
 
   it("fails when Redis isn't configured", async () => {
@@ -209,6 +188,6 @@ describe("push schedule store", () => {
       "fetch",
       vi.fn(async () => new Response("nope", { status: 500 })),
     );
-    await expect(loadDueSchedules(NOW)).rejects.toThrow("SMEMBERS failed");
+    await expect(loadDueSchedules(NOW)).rejects.toThrow("ZRANGEBYSCORE failed");
   });
 });

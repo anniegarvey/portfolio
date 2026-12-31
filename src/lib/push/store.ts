@@ -5,9 +5,6 @@ import type { ScheduleRequest } from "./schema";
 // Every stored device, scored by when its next reminder is due, so a send run
 // reads only the schedules with something to send.
 const DUE_KEY = "push:due";
-// Before the due index, devices were listed in a plain set. Each run moves any
-// still listed there into the index; this can go once that set is gone.
-const LEGACY_SET_KEY = "push:schedules";
 
 // Abandoned devices drop out on their own. The planner rewrites its schedule
 // every time it's opened, so only one left unopened this long expires.
@@ -70,17 +67,8 @@ export async function deleteSchedule(endpoint: string): Promise<void> {
   await redis(["ZREM", DUE_KEY, key]);
 }
 
-async function moveLegacySchedules(): Promise<void> {
-  const keys = await redis<string[]>(["SMEMBERS", LEGACY_SET_KEY]);
-  if (keys.length === 0) return;
-  // Scored as due now; the send run that reads them sets their real score.
-  await redis(["ZADD", DUE_KEY, ...keys.flatMap((key) => [0, key])]);
-  await redis(["DEL", LEGACY_SET_KEY]);
-}
-
 /** The schedules with a reminder due at or before `now`. */
 export async function loadDueSchedules(now: number): Promise<StoredSchedule[]> {
-  await moveLegacySchedules();
   const keys = await redis<string[]>(["ZRANGEBYSCORE", DUE_KEY, "-inf", now]);
   if (keys.length === 0) return [];
   const values = await redis<(string | null)[]>(["MGET", ...keys]);

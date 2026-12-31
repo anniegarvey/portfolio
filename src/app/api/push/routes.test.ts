@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as dailyLimit from "@/lib/dailyLimit";
 import * as store from "@/lib/push/store";
 import * as webPush from "@/lib/push/webPush";
 import { GET } from "./config/route";
@@ -95,6 +96,19 @@ describe("push API", () => {
     it("refuses a new device once the store is full", async () => {
       vi.mocked(store.saveSchedule).mockResolvedValueOnce(false);
       expect((await PUT(request("PUT", schedule))).status).toBe(429);
+    });
+
+    it("leaves the store alone once over the daily limit", async () => {
+      const limit = vi
+        .spyOn(dailyLimit, "withinDailyLimit")
+        .mockReturnValue(false);
+      expect((await PUT(request("PUT", schedule))).status).toBe(429);
+      expect(
+        (await DELETE(request("DELETE", { endpoint: ENDPOINT }))).status,
+      ).toBe(429);
+      expect(store.saveSchedule).not.toHaveBeenCalled();
+      expect(store.deleteSchedule).not.toHaveBeenCalled();
+      limit.mockRestore();
     });
 
     it("deletes a device's schedule", async () => {
