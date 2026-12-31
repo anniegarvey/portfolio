@@ -172,10 +172,10 @@ const Popover = styled.div`
   border-radius: 8px;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
   background: light-dark(var(--surface), var(--color-grey-800));
   box-shadow: var(--elevation-md, 0 4px 16px rgba(0, 0, 0, 0.12));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 
   &[data-align="start"] {
     left: 0;

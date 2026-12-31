@@ -168,7 +168,7 @@ export function MetricChart({ series }: { series: MetricSeries }) {
 const HistoricalBadge = styled.span`
   font-size: 0.75rem;
   font-weight: 400;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const EmptyChart = styled.div`
@@ -177,5 +177,5 @@ const EmptyChart = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

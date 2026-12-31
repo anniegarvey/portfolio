@@ -26,6 +26,7 @@ import {
   getReorderedItems,
   sortRepeatingByZone,
 } from "@/lib/energy-planner/utils";
+import { TextInput } from "../../Field/Field";
 import { Modal } from "../../Modal";
 import { AvailableActivityCard } from "../PlannerActivityCard";
 import { SortableItem } from "../SortableItem";
@@ -311,12 +312,12 @@ const ModalActions = styled.div`
   justify-content: center;
   padding-bottom: 16px;
   margin-bottom: 16px;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
 `;
 
 const ModalEmptyState = styled.div`
   text-align: center;
-  color: var(--color-grey-500);
+  color: var(--ink-quiet);
   padding: 32px;
   font-style: italic;
 `;
@@ -341,32 +342,18 @@ const SearchIcon = styled.span`
   display: flex;
   align-items: center;
   pointer-events: none;
-  color: var(--color-grey-500);
+  color: var(--ink-quiet);
 `;
 
-const SearchInput = styled.input`
+const SearchInput = styled(TextInput)`
   width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem 0.5rem 0.5rem 2.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
-  background: transparent;
-  color: inherit;
-
-  &::placeholder {
-    color: var(--color-grey-500);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-  }
+  padding-left: 2.5rem;
 `;
 
 const TabList = styled.div`
     display: flex;
     gap: 1rem;
-    border-bottom: 2px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+    border-bottom: 2px solid var(--divider);
     margin-bottom: 1rem;
 `;
 
@@ -378,7 +365,7 @@ const Tab = styled.button<{ $active?: boolean }>`
     color: ${({ $active }) =>
       $active
         ? "light-dark(var(--color-primary-700), var(--color-primary-100))"
-        : "light-dark(var(--color-grey-600), var(--color-grey-400))"};
+        : "var(--ink-quiet)"};
     border-bottom: 2px solid ${({ $active }) =>
       $active ? "var(--color-primary-600)" : "transparent"};
     margin-bottom: -2px;

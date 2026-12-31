@@ -10,7 +10,7 @@ pnpm kill-server    # stop ONLY this worktree's dev server (reads .port). NEVER 
 pnpm build        # production build
 pnpm test         # unit tests (vitest, single run)
 pnpm lint         # biome check (errors on warnings)
-pnpm lint:theme   # flag colours that break a theme: undefined tokens, white backgrounds, fixed greys that need light-dark(), fonts set by name (next-yak templates Biome can't see)
+pnpm lint:theme   # flag colours that break a theme: undefined tokens, white backgrounds, fixed greys that need light-dark(), fonts set by name, greys and focus outlines not using their named token, one-off form fields (next-yak templates Biome can't see)
 pnpm format       # biome format --write
 pnpm validate     # full suite: lint --fix + lint:theme + tsc + vitest + playwright
 pnpm validate:smart  # smart suite: only runs checks relevant to staged files (used by pre-commit)
@@ -45,6 +45,14 @@ All state is client-side; no server-side data fetching in feature pages.
 ### Domain vocabulary
 
 See `CONTEXT.md` for canonical terms (Activity, Planned instance, Projected instance, Day plan, Zone, etc.). Use these exact terms in code, issues, and tests — don't invent synonyms.
+
+### Styling
+
+`src/app/globals.css` names the shared colours and sizes; use them in new and touched styles, and write other values only when none fits:
+
+- Text `--ink`, `--ink-muted`, `--ink-quiet`; lines `--divider`, `--edge`; focus outlines `--focus`
+- Corners `--radius-*`, text sizes `--text-*`, gaps and padding `--space-*`
+- Form fields come from `src/components/Field`, dropdowns from `src/components/Select`
 
 ### Testing
 

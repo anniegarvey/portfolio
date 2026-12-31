@@ -90,9 +90,9 @@ const Toast = styled.div`
   gap: 0.6rem;
   padding: 0.65rem 0.6rem 0.65rem 0.9rem;
   border-radius: 10px;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
   background: light-dark(var(--surface), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-left: 4px solid var(--color-points);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
   font-size: 0.9rem;
@@ -127,7 +127,7 @@ const Amount = styled.strong`
 const Hint = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Close = styled.button`
@@ -147,7 +147,7 @@ const Close = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-points);
+    outline: 2px solid var(--focus);
     outline-offset: 1px;
   }
 `;

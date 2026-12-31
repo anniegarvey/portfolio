@@ -4,6 +4,8 @@ import { styled } from "next-yak";
 export const ProjectHeader = styled.div`
   background-color: var(--project-header-bg, var(--color-primary-950));
   color: var(--color-primary-100);
+  /* Dark in both themes */
+  --focus: var(--color-primary-300);
   padding-top: 56px;
   padding-bottom: 56px;
 `;

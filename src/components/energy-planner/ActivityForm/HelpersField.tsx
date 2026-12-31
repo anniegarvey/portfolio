@@ -5,6 +5,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { styled } from "next-yak";
 import { useState } from "react";
 import { Button } from "@/components/Button";
+import { TextInput } from "../../Field/Field";
 
 interface HelpersFieldProps {
   id: string;
@@ -76,7 +77,7 @@ export function HelpersField({
         </DropdownMenuPrimitive.Portal>
       </DropdownMenuPrimitive.Root>
       <AddRow>
-        <TextInput
+        <WideInput
           aria-label="Add your own helper"
           autoComplete="off"
           onChange={(e) => setNewHelper(e.target.value)}
@@ -112,7 +113,7 @@ const Label = styled.span`
 const Hint = styled.p`
   margin: 0;
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Trigger = styled.button`
@@ -120,31 +121,29 @@ const Trigger = styled.button`
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
   text-align: left;
-  background-color: light-dark(var(--surface), var(--color-grey-700));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  background: var(--field-background);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
   cursor: pointer;
 
   &:hover {
-    background-color: light-dark(var(--color-grey-50), var(--color-grey-600));
+    background: light-dark(var(--color-grey-50), var(--color-grey-800));
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 `;
 
 const TriggerText = styled.span<{ $placeholder: boolean }>`
   color: ${({ $placeholder }) =>
-    $placeholder
-      ? "light-dark(var(--color-grey-600), var(--color-grey-300))"
-      : "inherit"};
+    $placeholder ? "var(--ink-quiet)" : "inherit"};
 `;
 
 const Content = styled(DropdownMenuPrimitive.Content)`
@@ -155,7 +154,7 @@ const Content = styled(DropdownMenuPrimitive.Content)`
   background-color: light-dark(var(--surface), var(--color-grey-800));
   border-radius: 6px;
   box-shadow: var(--elevation-md);
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   z-index: 50;
 `;
 
@@ -167,7 +166,7 @@ const Item = styled(DropdownMenuPrimitive.CheckboxItem)`
   padding: 0 10px 0 32px;
   border-radius: 4px;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   user-select: none;
   outline: none;
   cursor: pointer;
@@ -191,17 +190,7 @@ const AddRow = styled.div`
   margin-top: 0.25rem;
 `;
 
-const TextInput = styled.input`
+const WideInput = styled(TextInput)`
   flex: 1;
   min-width: 0;
-  padding: 0.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
-  background: transparent;
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-  }
 `;

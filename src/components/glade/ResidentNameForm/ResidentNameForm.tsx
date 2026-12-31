@@ -3,6 +3,7 @@
 import { styled } from "next-yak";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button";
+import { TextInput } from "../../Field/Field";
 
 export interface ResidentNameFormProps {
   label: string;
@@ -71,7 +72,7 @@ const Form = styled.form`
 const Label = styled.label`
   font-size: 0.8rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Row = styled.div`
@@ -79,19 +80,8 @@ const Row = styled.div`
   gap: 0.5rem;
 `;
 
-const Input = styled.input`
+const Input = styled(TextInput)`
   flex: 1;
   min-width: 0;
   width: 10rem;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.9rem;
-  border-radius: 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: light-dark(var(--surface), var(--color-grey-900));
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
-    outline-offset: 1px;
-  }
 `;

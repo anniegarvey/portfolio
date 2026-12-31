@@ -282,7 +282,7 @@ const AsksTitle = styled.h3`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Ask = styled.article`
@@ -292,7 +292,7 @@ const Ask = styled.article`
   gap: 0.5rem;
   padding: 0.85rem;
   border-radius: 10px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const AskTitle = styled.h4`
@@ -303,7 +303,7 @@ const AskTitle = styled.h4`
 const AskText = styled.p`
   margin: 0;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Checklist = styled.ul`
@@ -324,18 +324,18 @@ const Line = styled.li<{ $met: boolean }>`
   color: ${({ $met }) =>
     $met
       ? "light-dark(var(--color-secondary-700), var(--color-secondary-400))"
-      : "light-dark(var(--color-grey-700), var(--color-grey-300))"};
+      : "var(--ink-muted)"};
 `;
 
 const Reward = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Asked = styled.details`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 
   & > summary {
     cursor: pointer;
@@ -375,5 +375,5 @@ const DoneBadge = styled.p`
 const Muted = styled.p`
   margin: 0;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

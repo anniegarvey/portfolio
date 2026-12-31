@@ -63,7 +63,7 @@ const Table = styled.table`
   th,
   td {
     padding: 8px 6px;
-    border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+    border-bottom: 1px solid var(--divider);
     text-align: left;
     vertical-align: top;
   }

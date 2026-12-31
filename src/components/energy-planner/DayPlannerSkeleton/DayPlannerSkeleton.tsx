@@ -99,7 +99,7 @@ const Container = styled.section`
     margin-inline: 0;
     padding-inline: 24px;
     border-radius: 8px;
-    border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+    border: 1px solid var(--divider);
   }
 `;
 
@@ -167,7 +167,7 @@ const ZoneHeaderRow = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
+  border-bottom: 1px solid var(--divider);
 `;
 
 const CardList = styled.div`
@@ -181,7 +181,7 @@ const SkeletonCard = styled.div`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
   border-radius: 4px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   display: flex;
   align-items: center;
   gap: 10px;

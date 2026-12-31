@@ -112,7 +112,7 @@ const entryStyles = css`
   padding: 0.75rem 0.5rem;
   border-radius: 10px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   text-align: center;
 
   &[data-new="true"] {
@@ -150,7 +150,7 @@ const EntryButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -173,5 +173,5 @@ const FriendLevel = styled.span`
 const EntryMeta = styled.span`
   font-size: 0.75rem;
   text-transform: capitalize;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

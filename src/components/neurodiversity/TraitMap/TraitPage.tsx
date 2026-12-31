@@ -57,7 +57,7 @@ const BackLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-300);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }

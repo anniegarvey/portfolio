@@ -211,7 +211,7 @@ function useScreens(): Screen[] {
 
 const Body = styled.div`
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   p {
     margin: 0 0 12px;
@@ -231,7 +231,7 @@ const Chips = styled.div`
 
 const Chip = styled.div`
   padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 10px;
   font-size: 0.85rem;
 `;
@@ -241,7 +241,7 @@ const ChipName = styled.span`
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const Aside = styled.p`
@@ -302,7 +302,7 @@ const SkipButton = styled.button`
   padding: 0 4px;
   border: 0;
   background: none;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;

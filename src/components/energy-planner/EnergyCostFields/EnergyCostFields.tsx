@@ -4,6 +4,7 @@ import { styled } from "next-yak";
 import { useId } from "react";
 import { useEnergyPlanner } from "../../../lib/energy-planner/context";
 import type { EnergyCost } from "../../../lib/energy-planner/schema";
+import { TextInput } from "../../Field/Field";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { EnergyTypeInfo } from "../EnergyTypeInfo";
 
@@ -36,7 +37,7 @@ export function EnergyCostFields({
               </Label>
               <EnergyTypeInfo type={type} />
             </LabelRow>
-            <NumberInput
+            <TextInput
               id={`${idPrefix}-${type.id}`}
               max="100"
               min="0"
@@ -68,14 +69,14 @@ const SectionTitle = styled.div`
     font-size: 0.875rem;
     font-weight: bold;
     margin-top: 0.5rem;
-    color: light-dark(var(--color-grey-700), var(--color-grey-300));
+    color: var(--ink-muted);
 `;
 
 const Hint = styled.p`
     margin: -0.25rem 0 0;
     font-size: 0.8125rem;
     line-height: 1.45;
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
 `;
 
 const Field = styled.div`
@@ -97,12 +98,4 @@ const Label = styled.label`
     text-transform: capitalize;
     font-size: 0.875rem;
     font-weight: 500;
-`;
-
-const NumberInput = styled.input`
-    padding: 0.5rem;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 0.25rem;
-    background: transparent;
-    color: inherit;
 `;

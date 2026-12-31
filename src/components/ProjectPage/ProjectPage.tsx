@@ -302,7 +302,7 @@ const SectionHeading = styled.h2`
 const Prose = styled.div`
   font-size: 1rem;
   line-height: 1.8;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 
   p {
     margin-bottom: 16px;
@@ -329,7 +329,7 @@ const HighlightItem = styled.li`
   position: relative;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   &::before {
     content: "→";

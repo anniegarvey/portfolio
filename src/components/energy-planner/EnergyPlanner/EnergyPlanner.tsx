@@ -210,8 +210,8 @@ const WellnessLink = styled(Link)`
   font-size: 0.85rem;
   font-weight: 500;
   border-radius: 6px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  border: 1px solid var(--edge);
+  color: var(--ink-muted);
   white-space: nowrap;
   transition:
     background-color 0.2s,
@@ -220,11 +220,11 @@ const WellnessLink = styled(Link)`
 
   &:hover {
     background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

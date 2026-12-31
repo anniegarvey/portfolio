@@ -136,7 +136,7 @@ const Message = styled.p`
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Actions = styled.div`

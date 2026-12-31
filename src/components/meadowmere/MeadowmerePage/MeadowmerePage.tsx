@@ -183,7 +183,7 @@ const IntroRow = styled.div`
 const Intro = styled.p`
   margin: 0;
   max-width: 60ch;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const HelpTrigger = styled.button`
@@ -197,9 +197,9 @@ const HelpTrigger = styled.button`
   font-size: 0.85rem;
   font-family: inherit;
   cursor: pointer;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   @media (hover: hover) {
     &:hover {
@@ -208,7 +208,7 @@ const HelpTrigger = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -219,7 +219,7 @@ const FirstThing = styled.p`
 
 const ForagingNote = styled.p`
   margin: 0 0 1rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const ModalActions = styled.div`
@@ -254,5 +254,5 @@ const SiteName = styled.span`
 
 const SiteMaterials = styled.span`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

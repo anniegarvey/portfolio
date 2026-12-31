@@ -65,7 +65,7 @@ const Nav = styled.nav`
   }
 
   a:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }

@@ -215,8 +215,11 @@ const ProjectCard = styled(Link)`
     }
   }
 
+  /* The picture is dark in both themes */
+  --focus: var(--color-primary-400);
+
   &:focus-visible {
-    outline: 3px solid var(--color-primary-400);
+    outline: 3px solid var(--focus);
     outline-offset: -3px;
   }
 

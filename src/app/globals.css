@@ -122,6 +122,54 @@
     30% calc(0.09 * var(--accent-strength)) var(--accent-hue)
   );
 
+  /* ── Named colours ─────────────────────────────────────────────── */
+
+  /* Text: main, muted and quiet */
+  --ink: light-dark(var(--color-grey-900), var(--color-grey-100));
+  --ink-muted: light-dark(var(--color-grey-700), var(--color-grey-300));
+  --ink-quiet: light-dark(var(--color-grey-600), var(--color-grey-400));
+
+  /* Lines between things, and round cards */
+  --divider: light-dark(var(--color-grey-200), var(--color-grey-700));
+  /* Outlined buttons, chips and panels, which need to stand out more */
+  --edge: light-dark(var(--color-grey-300), var(--color-grey-600));
+
+  /* Form fields: see components/Field. The border is at least 3:1 */
+  --field-border: var(--color-grey-500);
+  --field-background: light-dark(var(--surface), var(--color-grey-900));
+
+  /* Focus outlines. Set this again on anything dark in both themes */
+  --focus: light-dark(var(--color-primary-600), var(--color-primary-400));
+
+  /* ── Sizes ─────────────────────────────────────────────────────── */
+
+  /* Corners: small items inside a control; buttons and fields; cards and
+     dialogs; chips and pills */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-round: 999px;
+
+  /* Text: fine print; labels and buttons; compact text; body; card headings;
+     section headings; page titles */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-body: 1.1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-title: 2.5rem;
+
+  /* Gaps, padding and margins: 4, 8, 12, 16, 24, 32, 48 and 64px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
   /* ── Shadow system ─────────────────────────────────────────────── */
   /*    Base unit: 4px  |  Ratio: 2  |  Layers: form + ambient       */
 
@@ -270,11 +318,11 @@ html {
 
 body {
   font-family: var(--font-lexend), Arial, Helvetica, sans-serif;
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
   background: light-dark(var(--color-grey-100), var(--color-grey-900));
 }
 

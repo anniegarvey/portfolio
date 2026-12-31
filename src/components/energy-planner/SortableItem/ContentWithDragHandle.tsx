@@ -30,7 +30,7 @@ export function ContentWithDragHandle({
 }
 
 const DragHandle = styled.div`
-  color: light-dark(var(--color-grey-400), var(--color-grey-500));
+  color: var(--ink-quiet);
   cursor: grab;
   padding: 8px;
   touch-action: none;

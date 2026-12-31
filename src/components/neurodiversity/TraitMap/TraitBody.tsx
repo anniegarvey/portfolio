@@ -314,7 +314,7 @@ const DraftNote = styled.div`
 const Small = styled.span`
   display: block;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 /* A line that gets thicker as the trait applies more. */
@@ -350,7 +350,7 @@ const StepExample = styled.span`
   display: block;
   margin-top: 4px;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Effects = styled.div`

@@ -127,13 +127,13 @@ const Content = styled.div`
   max-width: 40rem;
   margin-inline: auto;
   margin-bottom: 3rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   h2 {
     margin-top: 2rem;
     margin-bottom: 0.5rem;
     font-size: 1.25rem;
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
   }
 
   p {

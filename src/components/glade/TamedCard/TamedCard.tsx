@@ -206,7 +206,7 @@ const Name = styled.h3`
 const RoleNote = styled.p`
   margin: 0;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const NamedNote = styled.p`

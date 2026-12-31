@@ -96,7 +96,7 @@ const Section = styled.section`
 const Title = styled.h2`
   font-size: 1.1rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
   margin: 0;
 `;
 
@@ -104,5 +104,5 @@ const Hint = styled.p`
   margin: 4px 0 0;
   font-size: 0.9rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

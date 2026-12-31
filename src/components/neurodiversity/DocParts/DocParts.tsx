@@ -55,7 +55,7 @@ const HeadingRow = styled.div`
 
 const TermRow = styled.div`
   padding-block: 12px;
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
 `;
 
 const TermName = styled.dt`

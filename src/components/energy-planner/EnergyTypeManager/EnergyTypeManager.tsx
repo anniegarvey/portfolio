@@ -15,6 +15,7 @@ import {
   type EnergyTypeIcon,
   PRESET_ENERGY_TYPES,
 } from "../../../lib/energy-planner/schema";
+import { TextArea, TextInput } from "../../Field/Field";
 import { Modal } from "../../Modal";
 import { EnergyTypeIcon as EnergyTypeIconMark, ICONS } from "../EnergyTypeIcon";
 
@@ -161,7 +162,7 @@ function EnergyTypeDialog({
           What this energy covers and what drains it. Shown from the info button
           beside its name.
         </Hint>
-        <TextArea
+        <LongText
           id={descriptionId}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="e.g., Noise, light and busy places. Runs low after a crowded day."
@@ -176,7 +177,7 @@ function EnergyTypeDialog({
           Shown as &ldquo;Not sure? Notice signals&rdquo; when you rate this
           energy.
         </Hint>
-        <TextArea
+        <LongText
           id={signalsId}
           onChange={(e) => setSignals(e.target.value)}
           placeholder="e.g., Can I begin a familiar task?"
@@ -397,13 +398,13 @@ const TypeItem = styled.div`
   padding: 0.75rem;
   background-color: light-dark(var(--surface), var(--color-grey-700));
   border-radius: 0.25rem;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
+  border: 1px solid var(--divider);
 `;
 
 const TypeLabel = styled.span`
   flex: 1;
   font-weight: 500;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const Actions = styled.div`
@@ -420,23 +421,11 @@ const Label = styled.label`
   margin-bottom: 0.5rem;
   font-weight: 500;
   font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
-const Input = styled.input`
+const Input = styled(TextInput)`
   width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
-  background: light-dark(var(--surface), var(--color-grey-700));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-  font-size: 1rem;
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-teal-500);
-    box-shadow: 0 0 0 2px var(--color-teal-200);
-  }
 `;
 
 const PresetGrid = styled.div`
@@ -451,18 +440,16 @@ const ColorPickerWrapper = styled.div`
   gap: 0.75rem;
 `;
 
-const ColorInput = styled.input`
+const ColorInput = styled(TextInput)`
   width: 4rem;
-  height: 2.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
+  padding: 0.25rem;
   cursor: pointer;
 `;
 
 const ColorValue = styled.span`
   font-family: monospace;
   font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const DialogActions = styled.div`
@@ -482,7 +469,7 @@ const TypeIcon = styled.span<{ $color: string }>`
   border-radius: 999px;
   background-color: ${({ $color }) => `${$color}30`};
   border: 1px solid ${({ $color }) => `${$color}80`};
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const IconFieldset = styled.fieldset`
@@ -495,7 +482,7 @@ const Legend = styled.legend`
   margin-bottom: 0.5rem;
   font-weight: 500;
   font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const IconGrid = styled.div`
@@ -512,8 +499,8 @@ const IconOption = styled.label<{ $color: string }>`
   justify-content: center;
   height: 44px;
   border-radius: 6px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  border: 1px solid var(--edge);
+  color: var(--ink-muted);
   cursor: pointer;
 
   input {
@@ -527,11 +514,11 @@ const IconOption = styled.label<{ $color: string }>`
   &:has(input:checked) {
     border: 2px solid ${({ $color }) => $color};
     background-color: ${({ $color }) => `${$color}30`};
-    color: light-dark(var(--color-grey-900), var(--color-grey-50));
+    color: var(--ink);
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -539,22 +526,9 @@ const IconOption = styled.label<{ $color: string }>`
 const Hint = styled.p`
   margin: -0.25rem 0 0.5rem;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
-const TextArea = styled.textarea`
+const LongText = styled(TextArea)`
   width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
-  background: light-dark(var(--surface), var(--color-grey-700));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-  font-family: inherit;
-  font-size: 1rem;
-  resize: vertical;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
-  }
 `;

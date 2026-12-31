@@ -472,17 +472,17 @@ const DragHandle = styled.div`
   padding: 12px;
   margin-left: -14px;
   margin-right: -10px;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: grab;
   touch-action: none;
 
   &:active {
     cursor: grabbing;
-    color: light-dark(var(--color-grey-700), var(--color-grey-200));
+    color: var(--ink-muted);
   }
 
   &:hover {
-    color: light-dark(var(--color-grey-600), var(--color-grey-300));
+    color: var(--ink-muted);
   }
 `;
 
@@ -496,12 +496,12 @@ const Card = styled.article<{
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
   border-radius: 6px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   transition: transform 0.1s;
 
   ${({ $selected }) =>
@@ -523,7 +523,7 @@ const Card = styled.article<{
     $completed &&
     css`
       background-color: light-dark(var(--color-grey-100), var(--color-grey-800));
-      border-color: light-dark(var(--color-grey-300), var(--color-grey-700));
+      border-color: var(--edge);
     `}
 
   &:has(${DragHandle}:hover) {
@@ -541,7 +541,7 @@ const ActivityContent = styled.div<{ $completed?: boolean }>`
     $completed &&
     css`
       text-decoration: line-through;
-      color: light-dark(var(--color-grey-700), var(--color-grey-300));
+      color: var(--ink-muted);
     `}
 `;
 
@@ -569,7 +569,7 @@ const ActivityTitle = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -605,7 +605,7 @@ const StartHint = styled.button`
   text-underline-offset: 2px;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -617,7 +617,7 @@ const ActivityDescription = styled.button`
   border: none;
   cursor: pointer;
   text-align: left;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
   margin-bottom: 0.5rem;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -631,7 +631,7 @@ const ActivityDescription = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -658,7 +658,7 @@ const Helpers = styled.p`
   gap: 4px;
   margin: 6px 0 0;
   font-size: 0.7rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   svg {
     flex-shrink: 0;
@@ -680,7 +680,7 @@ const Badge = styled.span<{ $color: string }>`
   padding: 4px 8px;
   border-radius: 999px;
   background-color: ${({ $color }) => `${$color}30`};
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
   border: 1px solid ${({ $color }) => `${$color}50`};
 `;
 
@@ -720,14 +720,14 @@ const DropdownMenuContent = styled(DropdownMenuPrimitive.Content)`
   border-radius: 6px;
   padding: 5px;
   box-shadow: var(--elevation-md);
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   z-index: 50;
 `;
 
 const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
   font-size: 0.875rem;
   line-height: 1;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   border-radius: 3px;
   display: flex;
   align-items: center;
@@ -746,7 +746,7 @@ const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
 
 const DropdownMenuLabel = styled(DropdownMenuPrimitive.Label)`
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   padding: 4px 10px;
 `;
 

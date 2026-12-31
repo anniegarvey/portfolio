@@ -199,14 +199,14 @@ const TileLabel = styled.span`
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const TileValue = styled.span`
   font-size: 1.25rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
 `;
 
 const Section = styled.section`
@@ -218,7 +218,7 @@ const Section = styled.section`
 const SectionTitle = styled.h2`
   font-size: 1.1rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
   margin: 0;
 `;
 
@@ -229,7 +229,7 @@ const Banner = styled.div`
   gap: 1rem;
   flex-wrap: wrap;
   background-color: light-dark(var(--color-grey-50), var(--tint-quiet));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 12px;
   padding: 16px 20px;
 `;
@@ -238,14 +238,14 @@ const BannerTitle = styled.p`
   margin: 0 0 2px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const BannerText = styled.p`
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   max-width: 44rem;
 `;
 
@@ -256,7 +256,7 @@ const EmptyState = styled.div`
 
 const EmptyStateText = styled.p`
   font-size: 1rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   max-width: 36rem;
   margin: 0 auto;
 `;

@@ -53,7 +53,7 @@ const NameButton = styled.button`
   text-underline-offset: 3px;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -63,5 +63,5 @@ const Hint = styled.span`
   flex-basis: 100%;
   font-size: 0.8rem;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

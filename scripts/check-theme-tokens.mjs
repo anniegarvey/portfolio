@@ -26,13 +26,17 @@
 // - A white light-mode `background*`. It ignores the visitor's colour theme;
 //   var(--surface) is white by default and follows the theme.
 // - A `font-family` set by name, so the text drops out of the site's fonts.
+// - A grey or focus outline that globals.css has a name for, written out by
+//   shade: --ink*, --divider, --edge, --field-border and --focus.
+// - An input, select or textarea with a border of its own, instead of the
+//   shared ones in components/Field.
 //
 // Usage:
 //   node scripts/check-theme-tokens.mjs                # scan all of src/
 //   node scripts/check-theme-tokens.mjs a.tsx b.tsx    # scan given files
 //
 // Escape hatch: add `/* theme-static */` on the offending line to allow a
-// deliberate single-theme value. The birthday pages keep their own white cards.
+// deliberate single-theme value. The birthday pages keep their own look.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -45,6 +49,21 @@ const WHITE_BACKGROUND =
   /\bbackground[a-z-]*\s*:\s*(?:light-dark\(\s*)?(?:white|#fff(?:fff)?)\b/i;
 const COLOUR_TOKEN = /var\((--color-[a-z0-9-]+)\s*[,)]/g;
 const OTHER_FONT = /\bfont-family\s*:(?!\s*(?:inherit|var\(|monospace))/;
+/** Shades that globals.css has a name for. */
+const NAMED = [
+  [
+    /(?<![\w-])color\s*:\s*(?:light-dark\(\s*)?var\(--color-grey-(?:500|600|700|800|900)\)(?:;|, var\(--color-grey-)/,
+    "--ink, --ink-muted or --ink-quiet",
+  ],
+  [
+    /\bborder[a-z-]*\s*:[^;]*light-dark\(var\(--color-grey-(?:200|300)\), var\(--color-grey-(?:600|700|800)\)\)/,
+    "--divider or --edge",
+  ],
+  [/\bborder[a-z-]*\s*:[^;]*solid var\(--color-grey-500\)/, "--field-border"],
+  [/\boutline\s*:[^;]*solid var\(--color-/, "--focus"],
+];
+const FIELD = /styled\.(?:input|select|textarea)\b[^`]*`([^`]*)`/g;
+const OWN_BORDER = /\bborder\s*:\s*[\d.]+px/;
 const ONE_OFF_PAGES = /happy-(?:birthday|33rd)/;
 const ALLOW_MARKER = "theme-static";
 
@@ -71,6 +90,19 @@ for (const file of files) {
   } catch {
     continue; // file was deleted/renamed in the staged set
   }
+  if (!(ONE_OFF_PAGES.test(file) || file.endsWith("Field/Field.tsx"))) {
+    for (const { 0: match, 1: styles, index } of text.matchAll(FIELD)) {
+      if (!OWN_BORDER.test(styles)) continue;
+      violations.push({
+        file,
+        line: text.slice(0, index).split("\n").length,
+        text: match.split("\n")[0],
+        problem:
+          "use TextInput, TextArea or NativeSelect from components/Field",
+      });
+    }
+  }
+  const named = ONE_OFF_PAGES.test(file) ? [] : NAMED;
   text.split("\n").forEach((line, i) => {
     if (line.includes(ALLOW_MARKER)) return;
     const flag = (problem) =>
@@ -86,6 +118,9 @@ for (const file of files) {
     }
     if (OTHER_FONT.test(line) && !ONE_OFF_PAGES.test(file)) {
       flag("font set by name: inherit the page's, or use a --font-* variable");
+    }
+    for (const [pattern, name] of named) {
+      if (pattern.test(line)) flag(`this has a name: use ${name}`);
     }
     if (
       !line.includes("light-dark") &&

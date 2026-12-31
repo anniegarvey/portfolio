@@ -452,7 +452,7 @@ const View = styled.div`
   overscroll-behavior-x: contain;
 
   &:focus-visible {
-    outline: 3px solid var(--color-primary-400);
+    outline: 3px solid var(--focus);
     outline-offset: -3px;
   }
 `;
@@ -478,7 +478,7 @@ const Edge = styled.div`
   display: flex;
   align-items: center;
   pointer-events: none;
-  color: light-dark(var(--color-grey-900), #fff);
+  color: var(--ink);
 `;
 
 const WestEdge = styled(Edge)`
@@ -553,7 +553,7 @@ const EmptyMessage = styled.p`
   text-align: center;
   font-style: italic;
   /* Dark text reads on the daytime scene; light text on the dusk scene. */
-  color: light-dark(var(--color-grey-700), var(--color-grey-100));
+  color: var(--ink-muted);
   /* Scrim so the message stays legible over any part of the illustration
      (e.g. the mid-tone treeline), independent of where the text wraps. */
   background: light-dark(
@@ -611,7 +611,7 @@ const ResidentButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 8px;
   }

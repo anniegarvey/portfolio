@@ -3,9 +3,9 @@ import { styled } from "next-yak";
 /** The bordered icon button the nav's theme and sound toggles share. */
 export const NavIconButton = styled.button`
   background: none;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  color: light-dark(var(--color-grey-700), var(--color-grey-100));
+  color: var(--ink-muted);
   cursor: pointer;
   padding: 8px;
   min-width: 44px;
@@ -24,7 +24,7 @@ export const NavIconButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 

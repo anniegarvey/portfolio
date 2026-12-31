@@ -857,7 +857,7 @@ const LockedToolBtn = styled.button`
   font-family: inherit;
   border: 1.5px solid light-dark(#e0d8d0, #3a3f4a);
   background: transparent;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 
@@ -943,7 +943,7 @@ const WaterStatus = styled.div`
   align-items: center;
   gap: 0.3rem;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 
   &[data-watered] {
     color: light-dark(#4a7a3a, #6ab860);
@@ -952,7 +952,7 @@ const WaterStatus = styled.div`
 
 const Hint = styled.p`
   font-size: 1.1rem;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   margin: 0;
   font-style: italic;
 `;
@@ -1042,7 +1042,7 @@ const EquippedTag = styled.span`
 
 const UnavailableTag = styled.span`
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   flex-shrink: 0;
 `;
 
@@ -1054,7 +1054,7 @@ const FertiliserBtnInner = styled.div`
 
 const FertiliserEffect = styled.span`
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 // ─── Fertiliser Status ────────────────────────────────────────────────────────

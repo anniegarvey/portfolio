@@ -17,6 +17,7 @@ import {
   describeAnswer,
   type TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
+import { NativeSelect } from "../../Field/Field";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
 import { PanelDetails } from "./PanelDetails";
@@ -396,7 +397,7 @@ const Bar = styled.div`
     column-gap: 12px;
   }
 
-  border-bottom: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
 
   h1 {
     flex: 1 1 auto;
@@ -418,33 +419,19 @@ const BackLink = styled(NextLink)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
 `;
 
-const Find = styled.select`
+const Find = styled(NativeSelect)`
   flex: 0 1 240px;
   min-width: 150px;
 
   /* Shares its row with the link, to leave more room for the sky */
   @media (max-width: 600px) {
     flex: 1 1 150px;
-  }
-
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 8px;
-  font: inherit;
-  font-size: 1rem;
-  background: light-dark(var(--surface), var(--color-grey-800));
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
   }
 `;
 
@@ -486,7 +473,7 @@ const KeyBox = styled.details`
   max-height: calc(100% - 24px);
   overflow-y: auto;
   padding-inline: 14px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   border-radius: 8px;
   font-size: 0.9rem;
   background: light-dark(var(--surface), var(--color-grey-800));
@@ -497,7 +484,7 @@ const KeyBox = styled.details`
   }
 
   summary:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     border-radius: 4px;
   }
 
@@ -585,7 +572,7 @@ const Card = styled.div`
   flex-direction: column;
   min-width: 0;
   padding: 14px 16px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   border-radius: 12px;
   --card: light-dark(var(--surface), var(--color-grey-800));
   background: var(--card);
@@ -620,7 +607,7 @@ const Intro = styled.div`
     top: 0;
     z-index: 1;
     background: var(--card);
-    border-bottom: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+    border-bottom: 1px solid var(--divider);
   }
 `;
 
@@ -634,7 +621,7 @@ const TextButton = styled.button`
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
     border-radius: 4px;
   }
@@ -693,7 +680,7 @@ const Related = styled.ul`
   button {
     min-height: 44px;
     padding: 4px 12px;
-    border: 1px solid var(--color-grey-500);
+    border: 1px solid var(--field-border);
     border-radius: 8px;
     font: inherit;
     font-size: 0.9rem;
@@ -709,13 +696,13 @@ const Related = styled.ul`
   }
 
   button:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 1px;
   }
 
   span {
     display: block;
     font-size: 0.8rem;
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
   }
 `;

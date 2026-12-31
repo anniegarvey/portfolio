@@ -297,7 +297,7 @@ const Key = styled.div`
   gap: 6px 16px;
   margin-bottom: 8px;
   font-size: 0.78rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const KeyItem = styled.span`
@@ -310,7 +310,7 @@ const Detail = styled.p`
   margin: 6px 0 0;
   min-height: 1.4em;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Plot = styled.div`

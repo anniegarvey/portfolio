@@ -237,7 +237,7 @@ const TriggerButton = styled.button`
 
   & > svg {
     -webkit-text-fill-color: initial;
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
     transition: transform 200ms var(--ease-out), color 200ms ease;
   }
   & > svg[data-open] {
@@ -253,7 +253,7 @@ const TriggerButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -321,13 +321,13 @@ const Heading = styled.div`
   font-family: var(--font-tangerine);
   font-size: 2.4rem;
   line-height: 1;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   margin-bottom: 6px;
 `;
 
 const Tagline = styled.p`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   margin-bottom: 14px;
 `;
 
@@ -336,13 +336,13 @@ const Name = styled.span`
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const Blurb = styled.span`
   display: block;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   margin-top: 2px;
   line-height: 1.35;
 `;
@@ -410,7 +410,7 @@ const LiveLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -470,7 +470,7 @@ const CaseCard = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 

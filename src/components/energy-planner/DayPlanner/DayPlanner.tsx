@@ -446,7 +446,7 @@ const Container = styled.section`
     margin-inline: 0;
     padding-inline: 24px;
     border-radius: 8px;
-    border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+    border: 1px solid var(--divider);
   }
 `;
 
@@ -468,11 +468,11 @@ const WellnessUndoBanner = styled.div`
   justify-content: space-between;
   gap: 12px;
   background-color: light-dark(var(--color-grey-100), var(--tint-raised));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 1px solid var(--edge);
   border-radius: 8px;
   padding: 10px 16px;
   font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const WellnessUndoActions = styled.div`
@@ -516,7 +516,7 @@ const TipCards = styled.div`
 const TipFoot = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   a {
     color: inherit;
@@ -561,7 +561,7 @@ const TipCard = styled(Link)<{ $accent: TipAccent }>`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

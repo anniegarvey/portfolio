@@ -159,7 +159,7 @@ const HobbyBoard = styled.div`
   min-height: 280px;
   border-radius: 16px;
   background: light-dark(var(--color-grey-100), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   padding: 24px;
   display: flex;
   flex-wrap: wrap;

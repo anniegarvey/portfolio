@@ -28,7 +28,7 @@ const Anchor = styled.a`
   }
 
   &&:visited {
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
   }
 
   &&:visited::after {

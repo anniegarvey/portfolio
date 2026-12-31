@@ -122,7 +122,7 @@ const MonthHeading = styled.h3`
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 
   li:first-child > & {
     margin-top: 0;
@@ -135,7 +135,7 @@ const EntryCard = styled.article`
   gap: 12px;
   padding: 14px 16px 16px 20px;
   background-color: light-dark(var(--surface), var(--tint-card));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+  border: 1px solid var(--divider);
   border-radius: 12px;
 `;
 
@@ -150,7 +150,7 @@ const EntryHead = styled.div`
 const EntryDate = styled.span`
   font-size: 0.95rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const DeleteSlot = styled.div`
@@ -172,7 +172,7 @@ const Rating = styled.div`
 
 const RatingLabel = styled.span`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Meter = styled.span`
@@ -201,12 +201,12 @@ const RatingValue = styled.span`
 const Muted = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Signs = styled.details`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const SignsSummary = styled.summary`
@@ -215,7 +215,7 @@ const SignsSummary = styled.summary`
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -233,7 +233,7 @@ const SignGroup = styled.div`
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
   }
 
   dd {
@@ -252,5 +252,5 @@ const EntryNote = styled.p`
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

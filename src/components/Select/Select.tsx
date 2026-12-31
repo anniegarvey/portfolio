@@ -82,27 +82,27 @@ const StyledTrigger = styled(SelectPrimitive.Trigger)`
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 6px; // Using slightly larger radius for modern look
-  padding: 0 12px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  padding: 0 0.75rem;
+  font-size: var(--text-md);
   line-height: 1;
-  height: 36px;
+  min-height: 44px;
   gap: 8px;
-  background-color: light-dark(var(--surface), var(--color-grey-700)); // Dark mode bg
-  color: light-dark(var(--color-grey-900), var(--color-grey-100)); // Dark mode text
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600)); // Border capable of contrast
+  background: var(--field-background);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
   
   &:hover {
-    background-color: light-dark(var(--color-grey-50), var(--color-grey-600));
+    background: light-dark(var(--color-grey-50), var(--color-grey-800));
   }
   
   &:focus {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
   
   &[data-placeholder] {
-    color: var(--color-grey-500);
+    color: var(--ink-quiet);
   }
 `;
 
@@ -111,7 +111,7 @@ const StyledContent = styled(SelectPrimitive.Content)`
   background-color: light-dark(var(--surface), var(--color-grey-800));
   border-radius: 6px;
   box-shadow: var(--elevation-md);
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   z-index: 50; // Ensure it stays on top
 `;
 
@@ -119,13 +119,13 @@ const StyledLabel = styled(SelectPrimitive.Label)`
   padding: 0 25px;
   font-size: 12px;
   line-height: 25px;
-  color: var(--color-grey-500);
+  color: var(--ink-quiet);
 `;
 
 const StyledItem = styled(SelectPrimitive.Item)`
   font-size: 0.9rem;
   line-height: 1;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   border-radius: 4px;
   display: flex;
   align-items: center;

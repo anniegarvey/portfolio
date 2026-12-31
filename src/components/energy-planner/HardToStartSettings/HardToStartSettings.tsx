@@ -6,6 +6,7 @@ import {
   MAX_PUT_OFF_WINDOW_DAYS,
   type HardToStartSettings as Settings,
 } from "@/lib/energy-planner/utils";
+import { TextInput } from "../../Field/Field";
 
 interface HardToStartSettingsProps {
   settings: Settings;
@@ -70,7 +71,7 @@ export function HardToStartSettings({
 const Explainer = styled.p`
   margin: 0 0 8px;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Fields = styled.div`
@@ -81,16 +82,6 @@ const Fields = styled.div`
   font-size: 0.875rem;
 `;
 
-const NumberInput = styled.input`
-  width: 4.5rem;
-  padding: 0.375rem 0.5rem;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 0.25rem;
-  background: transparent;
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-  }
+const NumberInput = styled(TextInput)`
+  width: 5rem;
 `;

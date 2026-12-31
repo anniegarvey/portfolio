@@ -183,7 +183,7 @@ const Tally = styled.p`
   margin: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const List = styled.div`
@@ -200,7 +200,7 @@ const QuestCard = styled.div<{ $done: boolean }>`
   padding: 1rem;
   border-radius: 12px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 
   ${({ $done }) =>
     $done &&
@@ -222,13 +222,13 @@ const QuestTitle = styled.h3`
 
 const Giver = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const QuestText = styled.p`
   margin: 0;
   font-size: 0.87rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Checklist = styled.ul`
@@ -250,7 +250,7 @@ const ChecklistItem = styled.li<{ $met: boolean }>`
   color: ${({ $met }) =>
     $met
       ? "light-dark(var(--color-secondary-700), var(--color-secondary-300))"
-      : "light-dark(var(--color-grey-600), var(--color-grey-400))"};
+      : "var(--ink-quiet)"};
 `;
 
 const Counts = styled.span`
@@ -260,7 +260,7 @@ const Counts = styled.span`
 
 const Reward = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const DoneBadge = styled.span`
@@ -275,5 +275,5 @@ const DoneBadge = styled.span`
 const Status = styled.span`
   font-size: 0.85rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

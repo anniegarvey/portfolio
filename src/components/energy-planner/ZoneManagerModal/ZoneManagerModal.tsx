@@ -257,7 +257,7 @@ const ZoneList = styled.div`
 
 const Item = styled.div`
   background-color: light-dark(var(--surface), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 6px;
   /* We use handle for drag */
 `;
@@ -274,13 +274,13 @@ const ZoneName = styled.div`
   display: flex;
   flex-direction: column;
   font-weight: 500;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const ZoneDescriptionPreview = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;

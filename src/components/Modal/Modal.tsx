@@ -133,7 +133,7 @@ const Content = styled(Dialog.Content)`
   flex-direction: column;
   box-shadow: var(--elevation-md);
   animation: ${slideIn} 0.3s ease-out;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 
   /* Fixed positioning to center on screen */
   position: fixed;
@@ -156,7 +156,7 @@ const Header = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
 
   @media (${QUERIES.PHABLET_UP}) {
     padding: 1rem 1.5rem;
@@ -168,14 +168,14 @@ const Title = styled.h2`
   font-weight: 600;
   margin: 0;
   line-height: 1.2;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
 `;
 
 const CloseButton = styled.button`
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--color-grey-500);
+  color: var(--ink-quiet);
   padding: 0.5rem;
   min-width: 44px;
   min-height: 44px;
@@ -187,11 +187,11 @@ const CloseButton = styled.button`
 
   &:hover {
     background-color: light-dark(var(--color-grey-200), var(--color-grey-700));
-    color: light-dark(var(--color-grey-700), var(--color-grey-100));
+    color: var(--ink-muted);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

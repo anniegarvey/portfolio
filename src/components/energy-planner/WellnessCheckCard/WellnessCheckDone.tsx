@@ -78,7 +78,7 @@ const Done = styled.span`
   gap: 6px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  color: var(--ink-muted);
 
   svg {
     color: var(--color-secondary-500);
@@ -100,7 +100,7 @@ const EditButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -110,5 +110,5 @@ const Reminder = styled.p`
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

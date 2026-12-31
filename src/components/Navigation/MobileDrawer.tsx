@@ -186,7 +186,7 @@ const MobileNav = styled.div`
 const HamburgerButton = styled.button`
   background: none;
   border: none;
-  color: light-dark(var(--color-grey-700), var(--color-grey-100));
+  color: var(--ink-muted);
   cursor: pointer;
   padding-inline: 0.5rem;
   padding-top: 0.6rem;
@@ -198,7 +198,7 @@ const HamburgerButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -243,7 +243,7 @@ const CloseButton = styled(Dialog.Close)`
   right: 1.5rem;
   background: none;
   border: none;
-  color: light-dark(var(--color-grey-700), var(--color-grey-100));
+  color: var(--ink-muted);
   cursor: pointer;
   touch-action: manipulation;
 
@@ -252,7 +252,7 @@ const CloseButton = styled(Dialog.Close)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -267,7 +267,7 @@ const MobileNavList = styled.ul`
 `;
 
 const MobileNavItem = styled.li`
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+  border-bottom: 1px solid var(--divider);
   padding-bottom: 0.5rem;
 `;
 
@@ -301,7 +301,7 @@ const MobileNavLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -315,7 +315,7 @@ const MobileNavLink = styled(Link)`
 `;
 
 const MobileSection = styled.li`
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+  border-bottom: 1px solid var(--divider);
   padding-bottom: 0.25rem;
   list-style: none;
 `;
@@ -334,11 +334,11 @@ const MobileToggle = styled.button`
   font-family: inherit;
   font-weight: 600;
   font-size: 1.6rem;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   border-radius: 4px;
 
   & > svg {
-    color: light-dark(var(--color-grey-600), var(--color-grey-300));
+    color: var(--ink-muted);
     transition: transform 200ms var(--ease-out), color 200ms ease;
   }
   & > svg[data-open] {
@@ -351,7 +351,7 @@ const MobileToggle = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -394,7 +394,7 @@ const MobileSubLink = styled(Link)`
   font-size: 1.15rem;
   font-weight: 500;
   border-radius: 4px;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   text-decoration: none;
 
   &:hover,
@@ -404,7 +404,7 @@ const MobileSubLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -431,6 +431,6 @@ const MobileThemeSection = styled.div`
 `;
 
 const MobileThemeLabel = styled.span`
-  color: light-dark(var(--color-grey-700), var(--color-grey-100));
+  color: var(--ink-muted);
   font-size: 1.6rem;
 `;

@@ -123,7 +123,7 @@ const ZoneContainer = styled.div`
 const ZoneTitle = styled.h4`
   font-weight: 600;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  color: var(--ink-muted);
   margin: 0;
 `;
 
@@ -136,7 +136,7 @@ const HeaderContent = styled.div`
 const ZoneDescription = styled.p`
   font-size: 0.8rem;
   font-weight: 400;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   margin: 0;
 `;
 
@@ -145,7 +145,7 @@ const ZoneHeaderWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-600));
+  border-bottom: 1px solid var(--divider);
 `;
 
 const ZoneActivityList = styled.div`
@@ -157,7 +157,7 @@ const ZoneActivityList = styled.div`
 
 const EmptyZone = styled.div`
   text-align: center;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   font-style: italic;
   font-size: 0.875rem;
   padding: 16px 0;

@@ -61,7 +61,7 @@ const CopyButton = styled.button`
   border: 0;
   border-radius: 6px;
   background: none;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   touch-action: manipulation;
 
@@ -71,7 +71,7 @@ const CopyButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -84,5 +84,5 @@ const CopyButton = styled.button`
 const Status = styled.span`
   font-size: 0.8rem;
   font-weight: 400;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

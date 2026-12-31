@@ -12,7 +12,7 @@ export const Script = styled.blockquote`
   border-left: 4px solid var(--color-primary-500);
   border-radius: 0 10px 10px 0;
   background: light-dark(var(--color-primary-200), var(--color-primary-950));
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
 
   em {
     font-size: 0.85em;
@@ -30,12 +30,12 @@ const flashTarget = keyframes`
 
 /** Text styles for a document, shared by the page and its link previews. */
 export const Prose = styled.div`
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   overflow-wrap: break-word;
 
   h2,
   h3 {
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
     line-height: 1.25;
     text-wrap: balance;
   }
@@ -79,7 +79,7 @@ export const Prose = styled.div`
 
   strong {
     font-weight: 600;
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
   }
 
   a strong {
@@ -93,7 +93,7 @@ export const Prose = styled.div`
   }
 
   a:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 3px;
   }
