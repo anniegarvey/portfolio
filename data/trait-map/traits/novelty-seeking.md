@@ -4,6 +4,22 @@ name: Novelty Seeking
 subtitle: Being drawn to new things and quickly bored by familiar ones
 kind: trait
 names:
+  - term: shiny object syndrome
+    used_by: community
+    sources: [wingert-2025, chua-2025]
+    note: An informal name for being pulled towards each new idea or project. It isn't a diagnosis
+  - term: dopamine seeking
+    used_by: community
+    sources: [irace-2025, sharp-2022, fink-2026]
+    note: Popular shorthand that also covers things like binge-eating or gambling. A psychiatrist writes that it isn't an accurate explanation of ADHD
+  - term: neophilia
+    used_by: research
+    sources: [whitbourne-2012]
+    note: Means a love of anything new. Not specific to neurodivergence
+  - term: sensation seeking
+    used_by: research
+    sources: [lynne-landsman-2010]
+    note: A wider idea that includes new experiences, but also intense or risky ones
   - term: boredom intolerance
     used_by: clinical
     sources: [pedersen-2023, fletcher-2015]
@@ -62,9 +78,9 @@ strategies:
   - shared: breathing-or-mindfulness
     sources: [pedersen-2023, fletcher-2015, tuckman-copper-2020]
 status: reviewed
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 to_check:
-  - '"Dopamine seeking" is popular shorthand, so avoid presenting it as established brain science'
+  - Hypercuriosity (Le Cunff) overlaps with this, but Le Cunff treats it as a separate idea, so it isn't listed as a name
   - 'No autism link, on purpose. Autistic adults scored lower on average (Vuijk 2018 review, PMC6151855, PMC4995175), and every account found of an autistic person seeking novelty was from someone who also has ADHD, or did not say'
   - Orban 2025 studied students with many ADHD traits, not diagnoses, and was read through PsyPost's summary
 ---

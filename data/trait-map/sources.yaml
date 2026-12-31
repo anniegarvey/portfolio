@@ -237,6 +237,11 @@
   url: https://www.choosingtherapy.com/adhd-meltdown/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: chua-2025
+  citation: "Zac Chua 2025: my ADHD story (Unlocking ADHD)"
+  url: https://www.unlockingadhd.org.sg/adhd-stories-zac-chua/
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: cleveland-emotions-2025
   citation: "Cleveland Clinic 2025: ADHD and emotional dysregulation"
   url: https://health.clevelandclinic.org/adhd-and-emotional-dysregulation
@@ -340,6 +345,11 @@
   url: https://gomakethings.com/i-dont-make-eye-contact/
   type: lived-experience
   date_checked: 2026-12-28
+- id: fink-2026
+  citation: "Candida Fink 2026: the truth about ADHD and dopamine (Psychology Today)"
+  url: https://www.psychologytoday.com/nz/blog/changing-minds/202604/the-truth-about-adhd-and-dopamine
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: fletcher-2015
   citation: "Jenna Fletcher 2015: ADHD and beating boredom (Psych Central)"
   url: https://psychcentral.com/blog/adhd-and-adults-helpful-tips-for-beating-boredom/
@@ -536,6 +546,11 @@
   url: https://pubmed.ncbi.nlm.nih.gov/30267329/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: irace-2025
+  citation: "Carmen Irace 2025: AuDHD and the need for novelty vs. fear of change"
+  url: https://carmenauthenticallyadhd.substack.com/p/audhd-and-the-need-for-novelty-vs
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: irvine-2024
   citation: "Irvine et al. 2024: experiences of perceptual capacity in autism and ADHD"
   url: https://discovery.ucl.ac.uk/10187561/1/irvine-et-al-2024-a-storm-of-post-it-notes-experiences-of-perceptual-capacity-in-autism-and-adhd.pdf
@@ -703,6 +718,11 @@
   url: https://neuroclastic.com/7-cool-aspects-of-autistic-culture/
   type: lived-experience
   date_checked: 2026-12-30
+- id: lynne-landsman-2010
+  citation: "Lynne-Landsman et al. 2010: does sensation seeking change over time?"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3640329/
+  type: peer-reviewed
+  date_checked: 2026-12-31
 - id: maclennan-2021
   citation: "MacLennan, O'Brien and Tavassoli 2021: the complex sensory experiences of autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9213348
@@ -1175,6 +1195,11 @@
   url: https://www.tumblr.com/scriptautistic/tagged/routine
   type: lived-experience
   date_checked: 2026-12-29
+- id: sharp-2022
+  citation: "Blair Sharp 2022: dopamine-seeking behaviour in ADHD (Inflow)"
+  url: https://getinflow.io/post/dopamine-seeking-behavior-adhd
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: shauna-jane-2024
   citation: "Shauna Jane 2024: pattern recognition is inherently traumatic"
   url: https://medium.com/@shaunaudhd/pattern-recognition-is-inherently-traumatic-8cb12e5f0d4d
@@ -1283,6 +1308,11 @@
   url: https://themighty.com/2020/10/living-with-echolalia-autistic-adult
   type: lived-experience
   date_checked: 2026-12-30
+- id: whitbourne-2012
+  citation: "Susan Krauss Whitbourne 2012: are you a neophiliac? (Psychology Today)"
+  url: https://psychologytoday.com/nz/blog/fulfillment-any-age/201203/are-you-neophiliac
+  type: clinical-guidance
+  date_checked: 2026-12-31
 - id: white-2022
   citation: "White et al. 2022: autistic traits, anxiety and extreme demand avoidance in adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9015283
@@ -1298,6 +1328,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9355318
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: wingert-2025
+  citation: "Diann Wingert 2025: shiny object syndrome and ADHD (ADHD-ish podcast)"
+  url: https://player.captivate.fm/episode/0bb0ef27-229b-4f8c-8f08-7809083c15f3
+  type: lived-experience
+  date_checked: 2026-12-31
 - id: yang-2025
   citation: "Yang et al. 2025: physical activity and inhibitory control in adults with ADHD, a meta-analysis"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11907377
