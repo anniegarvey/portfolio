@@ -16,6 +16,10 @@
   sources: [mcgavern-2021, understood-coach-2026]
 - id: company
   text: Working alongside someone else, in person or online
+- id: deadlines
+  text: Deadlines, such as small ones along the way or one agreed with someone else
+  caveat: They can be stressful, and some people find they make it harder to start. Ones you set yourself may not work as well
+  sources: [buckle-2021, mackay-procrastination]
 - id: exercise
   text: Exercise
 - id: fidgeting

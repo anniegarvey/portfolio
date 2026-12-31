@@ -51,6 +51,9 @@ can_be_hard:
     sources: [cleveland-paralysis-2023, rapaport-2023]
   - text: Missing out on things you want to do and would enjoy
     sources: [buckle-2021]
+  - text: Getting stuck more easily
+    when: you're on your own, with no deadline or person to prompt you
+    sources: [rapaport-2023]
   - text: Being seen as lazy when you're actually stuck
     sources: [rapaport-2023, buckle-2021]
 strategies:
@@ -60,6 +63,8 @@ strategies:
     sources: [nissim-matheis-2025]
   - shared: company
     sources: [buckle-2021, nissim-matheis-2025, guy-evans-paralysis-2025]
+  - shared: deadlines
+    sources: [ginapp-2023, buckle-2021, rapaport-2023, adda-procrastination]
   - text: Asking someone to prompt you
     sources: [rapaport-2023, buckle-2021]
   - text: Having routines, so you don't have to decide when to start
@@ -73,10 +78,9 @@ strategies:
   - shared: coaching
     sources: [cleveland-paralysis-2023]
 status: reviewed
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 to_check:
   - Avoiding tasks that need sustained effort is an ADHD criterion (A1f), but it isn't the same thing
-  - One person in Buckle 2021 said deadlines make it harder to start, so they aren't listed as a strategy
 ---
 
 Difficulty getting started on tasks, even wanted ones, and choosing what to do next.

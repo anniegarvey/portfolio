@@ -345,7 +345,7 @@ Two separate lists on every trait of ways it can be useful or difficult, each wi
 _Avoid_: "strength" as a property of a trait.
 
 **Strategies**
-What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help. Include anything with a source that people can do without a diagnosis or prescription, such as exercise or caffeine. A strategy that several traits use is **shared**: written once with its caveat, while each trait cites its own sources for it. Therapy and coaching count too, with a note that they need a professional but often not a diagnosis. Leave out prescription medication, and drugs or activities that may be illegal.
+What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help. Include anything with a source that people can do without a diagnosis or prescription, such as exercise or caffeine. It doesn't have to help everyone: if it makes things worse for some people, say so in its caveat. A strategy that several traits use is **shared**: written once with its caveat, while each trait cites its own sources for it. Therapy and coaching count too, with a note that they need a professional but often not a diagnosis. Leave out prescription medication, and drugs or activities that may be illegal.
 
 **Connection**
 How two traits relate: they overlap, contrast, or one feeds into the other. Listed once and shown on both.

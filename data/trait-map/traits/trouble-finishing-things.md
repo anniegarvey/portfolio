@@ -45,12 +45,14 @@ strategies:
     sources: [brown-2015]
   - text: Letting some things go, or calling them finished for now
     sources: [nas-forum-finishing, nas-forum-projects]
-  - text: Setting yourself rules or deadlines
+  - text: Setting yourself rules
+    sources: [nas-forum-finishing]
+  - shared: deadlines
     sources: [nas-forum-finishing]
   - shared: coaching
     sources: [mcgavern-2021]
 status: reviewed
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 Difficulty seeing tasks and projects through to the end, because interest, energy or attention runs out first.
