@@ -183,6 +183,32 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("reading in the constellation", async ({ page }) => {
+      await openConstellation(page);
+      await page
+        .getByRole("combobox", { name: "Find a trait" })
+        .selectOption("Hyperfocus");
+      await page.getByRole("button", { name: /^Read more/ }).click();
+      await expect(page.getByText("Also called:")).toBeVisible();
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-constellation-reading-${theme}.png`,
+      );
+    });
+
+    test("constellation in fullscreen", async ({ page }) => {
+      await openConstellation(page);
+      await page.getByRole("button", { name: "Fullscreen" }).click();
+      const { x, y } =
+        (await page
+          .getByRole("application")
+          .locator('[data-star="hyperfocus"]')
+          .boundingBox()) ?? {};
+      await page.mouse.move((x ?? 0) + 4, (y ?? 0) + 4);
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-constellation-fullscreen-${theme}.png`,
+      );
+    });
+
     // Shows only scored traits, so new ones don't change it, apart from counts
     const openLines = async (page: Page) => {
       await saveAnswers(page);

@@ -1,5 +1,5 @@
 import type { TraitMap } from "./load";
-import type { Connection, Trait } from "./schema";
+import type { Connection, Source, Trait } from "./schema";
 
 export type Evidence = Trait["neurotypes"][number]["evidence"];
 
@@ -148,6 +148,14 @@ function relationLabel({ kind, traits }: Connection, id: string): string {
   if (kind === "overlaps") return "Overlaps with";
   if (kind === "contrasts") return "Contrasts with";
   return traits[0] === id ? "Feeds into" : "Fed by";
+}
+
+/** What it takes to show everything about one trait. */
+export interface TraitDetails {
+  trait: Trait;
+  /** In the order they're numbered. */
+  cited: Source[];
+  neurotypeNames: Record<string, string>;
 }
 
 /** Every trait connected to this one, from either end, in name order. */

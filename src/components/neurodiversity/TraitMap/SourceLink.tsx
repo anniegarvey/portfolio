@@ -11,7 +11,7 @@ export function SourceLink({ source }: { source: Source }) {
 
 /*
  * For privacy, browsers only let :visited change colours. So the tick is always
- * there, in the page's background colour until the link has been visited.
+ * there, in the page's or card's background colour until the link has been visited.
  */
 const Anchor = styled.a`
   &&::after {
@@ -21,7 +21,10 @@ const Anchor = styled.a`
     width: 0;
     text-indent: 0.35em;
     content: "✓" / "";
-    color: light-dark(var(--color-grey-100), var(--color-grey-900));
+    color: var(
+      --card,
+      light-dark(var(--color-grey-100), var(--color-grey-900))
+    );
   }
 
   &&:visited {

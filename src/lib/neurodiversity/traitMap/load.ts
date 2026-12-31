@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { type ZodType, z } from "zod";
+import type { TraitDetails } from "./explore";
 import {
   type Connection,
   ConnectionSchema,
@@ -207,4 +208,16 @@ export function citedSources(trait: Trait): string[] {
     ...trait.strategies.flatMap(({ sources }) => sources),
     ...trait.examples.flatMap(({ source }) => source ?? []),
   ];
+}
+
+/** A trait with the sources it cites and the names of its neurotypes. */
+export function traitDetails(map: TraitMap, trait: Trait): TraitDetails {
+  const names = map.neurotypes.map(({ id, name }) => [id, name]);
+  return {
+    trait,
+    cited: [...new Set(citedSources(trait))].flatMap((id) =>
+      map.sources.filter((source) => source.id === id),
+    ),
+    neurotypeNames: Object.fromEntries(names),
+  };
 }
