@@ -145,8 +145,11 @@ for (const theme of ["light", "dark"] as const) {
       );
       await page.goto(`${PATH}/compare`);
       await page.getByRole("button", { name: "Monotropism" }).click();
+      // The browser only sometimes gives the side panel its own layer, which
+      // shifts its text by a pixel. This gives it one every time
       await page.addStyleTag({
         content: `
+          main aside { will-change: transform; }
           main :is(section, li):has([data-trait]):not(:has(
             [aria-pressed="true"], [data-related="true"], [data-trait="hyperactivity"]
           )) { display: none; }

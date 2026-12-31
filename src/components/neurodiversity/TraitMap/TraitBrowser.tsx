@@ -305,7 +305,7 @@ const SearchField = styled.div`
     border-radius: 8px;
     font: inherit;
     font-size: 1rem;
-    background: light-dark(white, var(--color-grey-800));
+    background: light-dark(var(--surface), var(--color-grey-800));
     color: inherit;
   }
 

@@ -103,10 +103,14 @@ const intentVariables: Record<string, React.CSSProperties> = {
     "--btn-bg-hover": "var(--color-rose-800)",
     "--btn-text": "white",
     "--btn-border": "var(--color-rose-700)",
-    "--btn-ghost-text": "var(--color-rose-700)",
-    "--btn-ghost-hover-bg": "var(--color-rose-50)",
-    "--btn-outline-text": "var(--color-rose-700)",
-    "--btn-outline-hover-text": "var(--color-rose-700)",
+    "--btn-ghost-text":
+      "light-dark(var(--color-rose-700), var(--color-rose-400))",
+    "--btn-ghost-hover-bg":
+      "light-dark(var(--color-rose-50), var(--color-rose-950))",
+    "--btn-outline-text":
+      "light-dark(var(--color-rose-700), var(--color-rose-400))",
+    "--btn-outline-hover-text":
+      "light-dark(var(--color-rose-700), var(--color-rose-400))",
   } as React.CSSProperties,
 };
 
@@ -165,14 +169,14 @@ const StyledButton = styled.button<{
     outline-offset: 2px;
   }
 
-  /* Sizes */
+  /* Sizes. min-height keeps every touch target at the 44px the product
+     accessibility bar requires, while padding stays compact. */
+  min-height: 44px;
+
   ${({ $size }) => {
     switch ($size) {
       case "sm":
         return css`
-          /* min-height keeps the touch target at the 44px the product
-             accessibility bar requires, while padding stays compact. */
-          min-height: 44px;
           padding: 6px 12px;
           font-size: 0.85rem;
         `;
@@ -232,6 +236,7 @@ const StyledButton = styled.button<{
           border: none;
           padding: 0;
           height: auto;
+          min-height: 0;
           color: var(--btn-ghost-text);
           text-decoration: underline;
 
