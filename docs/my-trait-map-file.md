@@ -1,6 +1,6 @@
 # The My map file
 
-What the trait map's My map page exports and imports, and what it keeps in the browser under `trait-map-my-map`. The schema is in `src/lib/neurodiversity/traitMap/myMap.ts`.
+What the trait map's scoring list exports and imports, and what it keeps in the browser under `trait-map-my-map`. The schema is in `src/lib/neurodiversity/traitMap/myMap.ts`.
 
 ```json
 {

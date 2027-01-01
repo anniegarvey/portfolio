@@ -2,13 +2,12 @@ import Link from "next/link";
 import { styled } from "next-yak";
 
 const VIEWS = [
-  { id: "explore", href: "/neurodiversity/trait-map", name: "All traits" },
   {
-    id: "compare",
-    href: "/neurodiversity/trait-map/compare",
-    name: "Compare ADHD and autism",
+    id: "constellation",
+    href: "/neurodiversity/trait-map",
+    name: "Constellation",
   },
-  { id: "my-map", href: "/neurodiversity/trait-map/my-map", name: "My map" },
+  { id: "all", href: "/neurodiversity/trait-map/all", name: "All traits" },
   {
     id: "sources",
     href: "/neurodiversity/trait-map/sources",
@@ -20,7 +19,8 @@ const VIEWS = [
 export function ViewLinks({
   current,
 }: {
-  current: (typeof VIEWS)[number]["id"];
+  /** Left out on pages that aren't one of these views. */
+  current?: (typeof VIEWS)[number]["id"];
 }) {
   return (
     <Nav aria-label="Trait map views">

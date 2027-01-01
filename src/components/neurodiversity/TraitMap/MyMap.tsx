@@ -39,10 +39,9 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
           <Link href="/privacy">privacy</Link>.
         </p>
         <p>
-          <Link href="/neurodiversity/trait-map/my-map/constellation">
-            See your constellation
-          </Link>
-          , which draws your answers as stars, or{" "}
+          You can also score traits{" "}
+          <Link href="/neurodiversity/trait-map">in the constellation</Link>,
+          which draws your answers as stars. Or{" "}
           <Link href="/neurodiversity/trait-map/my-map/lines">
             see them as lines
           </Link>

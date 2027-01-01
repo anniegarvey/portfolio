@@ -115,7 +115,7 @@ describe("Lines", () => {
     ]);
   });
 
-  it("points to My map when nothing is scored", () => {
+  it("points to the list when nothing is scored", () => {
     setup({});
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.queryByRole("button", { name: "Print" })).toBeNull();
@@ -129,6 +129,8 @@ describe("Lines", () => {
     localStorage.setItem(MY_MAP_KEY, "{ not json");
     render(<Lines groups={GROUPS} />);
     expect(screen.getByText(/can’t be read/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Go to My map" })).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Export or delete it" }),
+    ).toBeVisible();
   });
 });
