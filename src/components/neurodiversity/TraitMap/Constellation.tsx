@@ -209,7 +209,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
 function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
   if (!isLost && answered > 0) return null;
   return (
-    <Card>
+    <Card data-prompt>
       {isLost ? (
         <p>
           Your saved map can’t be read, so there’s nothing to show here.{" "}
@@ -587,6 +587,12 @@ const Panel = styled.div`
     left: auto;
     width: 380px;
     max-height: calc(100% - 24px);
+
+    /* The corner where it covers the groups least */
+    &:has([data-prompt]) {
+      right: auto;
+      left: 12px;
+    }
   }
 
   /* Reading matters more than the star does, but not than the buttons */

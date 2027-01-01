@@ -40,8 +40,18 @@ test.describe("Trait map", () => {
       await page.getByRole("button", { name: "Monotropism" }).click();
       const compare = await makeAxeBuilder().include("main").analyze();
       expect(compare.violations).toEqual([]);
+    });
+
+    test(`scoring has no accessibility violations in the ${theme} theme`, async ({
+      page,
+      makeAxeBuilder,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
+      await page.evaluate((t) => localStorage.setItem("theme", t), theme);
 
       await page.goto(`${PATH}/my-map`);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       const stimming = page.getByRole("group", { name: "Stimming" });
       await stimming.getByRole("radio", { name: /^3/ }).check();
       const myMap = await makeAxeBuilder().include("main").analyze();
@@ -195,10 +205,14 @@ test.describe("Trait map", () => {
     expect(zoomed.x).toBeCloseTo(before.x, 0);
 
     await page.mouse.down();
-    await page.mouse.move(before.x + 60, before.y + 100, { steps: 4 });
+    await page.mouse.move(
+      Math.round(before.x) + 60,
+      Math.round(before.y) + 100,
+      { steps: 4 },
+    );
     await page.mouse.up();
     const dragged = await starAt(page, "pattern-recognition");
-    expect(dragged.x).toBeCloseTo(before.x + 60, 0);
+    expect(dragged.x).toBeCloseTo(zoomed.x + 60, 0);
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
 
     await page.mouse.click(dragged.x, dragged.y);

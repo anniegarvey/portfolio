@@ -58,10 +58,11 @@ describe("scorableTraits", () => {
   });
 
   it("puts related experiences in their own group, last", () => {
-    expect(groups.at(-1)).toMatchObject({
-      id: "related-experiences",
-      traits: [{ id: "masking" }, { id: "social-anxiety" }],
-    });
+    const last = groups.at(-1);
+    expect(last?.id).toBe("related-experiences");
+    expect(last?.traits.map(({ id }) => id)).toEqual(
+      expect.arrayContaining(["masking", "social-anxiety"]),
+    );
   });
 
   it("lists traits by name within a domain", () => {

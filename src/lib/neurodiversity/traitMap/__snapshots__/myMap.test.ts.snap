@@ -2,10 +2,34 @@
 
 exports[`no scale has changed since its version was last recorded 1`] = `
 [
+  "avoiding-mental-effort, version 1
+  0: Can usually sit down to a long or fiddly task without much resistance
+  2: Put off things like forms, reports or long reading until you have to do them
+  4: Avoid them for months, even when they're short or putting them off costs you",
+  "body-position, version 1
+  0: Usually know where your body is without looking
+  2: Sometimes misjudge how close things are, or how hard you're pressing
+  4: Often need to look to know what your body is doing, or keep misjudging space and force",
   "body-signals, version 1
   0: Notice hunger, thirst and tiredness in good time
   2: Often notice needs late, or can't tell what a body signal means
   4: Regularly miss signals until they're urgent or painful, or find them overwhelming",
+  "burnout, version 1
+  0: Rest is usually enough to get your energy back
+  2: Have times when you're worn out for weeks, and everyday things take more effort
+  4: Have been exhausted for months, and can't do things you used to manage",
+  "calm-in-a-crisis, version 1
+  0: Find emergencies harder to handle than everyday life
+  2: Often feel steady when something goes wrong
+  4: At your best in a crisis, and find ordinary days harder",
+  "clumsiness, version 1
+  0: Rarely bump into, drop or spill things
+  2: Bump into, drop or spill things most weeks
+  4: Trip, fall or break things so often that you get hurt, or avoid doing some things",
+  "creativity, version 1
+  0: Prefer ideas that are tried and tested
+  2: Often come up with new ideas or ways of doing things
+  4: Unusual ideas come to you all the time, whether or not you want them",
   "demand-avoidance, version 1
   0: Everyday requests and expectations rarely cause resistance
   2: Often feel a strong urge to resist when something becomes an expectation
@@ -22,14 +46,38 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can usually stay with a task despite noise or passing thoughts
   2: Often pulled off task, and need particular conditions to concentrate
   4: Attention is pulled away almost constantly, even from things that matter to you",
+  "effortful-reading, version 1
+  0: Read easily, and take things in the first time
+  2: Often re-read things, or get tired after a lot of reading
+  4: Reading takes so much effort that you avoid it, or need it read aloud",
   "emotional-empathy, version 1
   0: Other people's feelings rarely stay with you
   2: Often pick up or carry other people's feelings
   4: Others' emotions hit as hard as your own, and can take a long time to shake off",
+  "everyday-forgetfulness, version 1
+  0: Rarely forget plans, or things you meant to do
+  2: Often forget things unless you write them down or get a reminder
+  4: Forget something important most days, even with reminders, and it causes real problems",
   "eye-contact, version 1
   0: Eye contact feels natural and doesn't need thought
   2: Manageable but tiring, or something you do deliberately
   4: Eye contact is distressing, or makes it hard to listen or think",
+  "few-mental-pictures, version 1
+  0: Can picture things clearly in your mind
+  2: Mental pictures are faint or hard to hold on to
+  4: See nothing at all, even when you try to picture someone you love",
+  "finding-words, version 1
+  0: Words usually come when you need them
+  2: Words often get stuck on the tip of your tongue
+  4: Lose words so often that it's hard to say what you mean",
+  "friendship-differences, version 1
+  0: Friendships mostly start and last without much thought
+  2: Friendships take deliberate effort, or fade when you don't see each other
+  4: Making or keeping friends feels out of reach, even when you want to",
+  "getting-ideas-into-writing, version 1
+  0: Get your thoughts into writing without much trouble
+  2: Writing takes much longer than saying the same thing
+  4: Ideas vanish or tangle before you can write them, so you avoid writing",
   "hyperactivity, version 1
   0: Sitting still and resting come easily
   2: Often fidget or feel restless, especially when expected to sit still
@@ -46,6 +94,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can step in and out of absorbing activities easily
   2: Often get so absorbed that time slips by or people have to repeat themselves
   4: Regularly absorbed for hours, missing food, sleep or other people, and stopping is very hard",
+  "hypermobility, version 1
+  0: Your joints bend about as far as most people's
+  2: Some joints bend further than most people's, and sometimes ache or give way
+  4: Joints often hurt, roll or slip out of place, and it limits what you do",
   "impulsivity, version 1
   0: Usually pause before acting, speaking or buying
   2: Sometimes interrupt, buy or agree to things before thinking
@@ -58,10 +110,22 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Unfairness is annoying but easy to let go
   2: Often bothered by unfairness, including when it affects strangers
   4: Injustice feels unbearable, and it's very hard to stay quiet or move on",
+  "learning-new-movements, version 1
+  0: Pick up new movements about as quickly as most people
+  2: Need more practice than most people to learn a new movement
+  4: Take years to learn movements that other people pick up quickly, or never manage some of them",
+  "left-right-confusion, version 1
+  0: Know left from right without thinking
+  2: Get left and right right if you have a moment to think
+  4: Mix them up most of the time, even when you try to work it out",
   "literal-thinking, version 1
   0: Hints, sarcasm and figures of speech are easy to follow
   2: Sometimes miss jokes or implied meaning, or need instructions clarified
   4: Regularly take things at face value, and vague instructions cause real problems",
+  "losing-speech, version 1
+  0: Can speak in most situations if you want to
+  2: Words sometimes won't come when you're stressed or overloaded
+  4: Often can't speak in some situations, and it affects your work, studies or relationships",
   "losing-things, version 1
   0: Usually know where your things are
   2: Often have to hunt for everyday things such as keys, glasses or a phone
@@ -74,10 +138,18 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Rarely get so overwhelmed that you lose control
   2: Sometimes it bursts out, such as by crying or shouting, and you need time to recover
   4: Often lose control when overwhelmed, and it affects your health, relationships or daily life",
+  "mental-arithmetic, version 1
+  0: Do everyday sums in your head
+  2: Need your fingers, paper or a calculator for many everyday sums
+  4: Your mind goes blank at even the simplest sums",
   "misophonia, version 1
   0: Sounds like chewing or tapping are easy to ignore
   2: Certain sounds cause strong irritation and are hard to tune out
   4: Certain sounds trigger immediate rage, disgust or distress, and shape who you can eat or live with",
+  "missing-details, version 1
+  0: Usually catch small mistakes in what you do
+  2: Often miss a step, a date or a typo unless you check carefully
+  4: Mistakes slip through most things you do, even after checking, and cause real problems",
   "monotropism, version 1
   0: Can follow several things at once, and switch between them easily
   2: Often absorbed in one thing at a time, and need time or a warning before switching
@@ -86,6 +158,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Body is usually relaxed at rest
   2: Often notice tight shoulders, jaw or hands, especially when stressed
   4: Tense most of the time, with regular pain, headaches or tiredness from it",
+  "narrow-range-of-foods, version 1
+  0: Happy to eat most foods
+  2: Avoid quite a few foods, often because of texture, taste or smell
+  4: Eat only a few foods, and feel very anxious without them",
   "need-for-personal-space, version 1
   0: People standing or sitting close rarely bothers you
   2: Often step back or pick a seat with more room, depending on the person and the place
@@ -94,10 +170,18 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Unexpected changes are easy to take in your stride
   2: Prefer routines and advance notice, and find sudden changes unsettling
   4: Unexpected change causes real distress or can derail the whole day",
+  "nonverbal-communication, version 1
+  0: Faces, gestures and tone mostly make sense without thinking, and people read yours correctly
+  2: Often work out what a look or tone means, or get asked what's wrong when you're fine
+  4: Other people's signals are overwhelming or a mystery, or yours are misread in most conversations",
   "novelty-seeking, version 1
   0: Comfortable with familiar or repetitive activities
   2: Often need variety to stay engaged, and drop things once the newness wears off
   4: Boredom feels unbearable, and there's a constant pull towards something new",
+  "number-sense, version 1
+  0: Have a good feel for how big numbers and amounts are
+  2: Sometimes misjudge prices, times or distances
+  4: Numbers mean so little to you that money, clocks and timetables are a daily problem",
   "ordering-and-arranging, version 1
   0: Don't mind when things are moved around
   2: Prefer things in set places, and notice or put them back when they're moved
@@ -110,6 +194,18 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Rarely notice patterns unless they're pointed out
   2: Often spot connections, errors or trends others miss
   4: Patterns jump out everywhere, and are a main way you understand the world",
+  "people-pleasing, version 1
+  0: Say no when you need to
+  2: Often agree to things, and wish you hadn't
+  4: Put other people first so often that you lose track of what you want",
+  "perfectionism, version 1
+  0: Happy to stop when something is good enough
+  2: Often spend longer than you need to getting things right
+  4: Avoid starting, or can't finish, because it won't be good enough",
+  "recognising-faces, version 1
+  0: Recognise people easily, even out of context
+  2: Sometimes don't recognise people you know, such as after a haircut
+  4: Often don't recognise people you know well, unless something else tells you who they are",
   "rejection-sensitivity, version 1
   0: Criticism or rejection stings, but passes fairly quickly
   2: Often replay criticism, or avoid situations where rejection might happen
@@ -118,6 +214,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Rarely repeat words or lines, or plan what to say
   2: Often repeat words that feel good, quote things, or practise what you'll say
   4: Repeating happens without meaning to, or most of what you say is borrowed or prepared",
+  "seeming-not-to-listen, version 1
+  0: Can usually stay with what someone is saying to you
+  2: Often drift off and have to ask, or guess what you missed
+  4: Miss much of what people say, even when you care, and it causes problems",
   "sensory-processing, version 1
   0: Everyday sounds, lights, textures and smells rarely bother you or go unnoticed
   2: Some senses are noticeably stronger or weaker, and you avoid or prepare for certain places
@@ -130,6 +230,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can usually keep talking and moving when you're overwhelmed
   2: Sometimes go quiet or blank when overwhelmed, and need time to recover
   4: Often can't speak, move or respond when overwhelmed, sometimes for hours or days",
+  "sleep-differences, version 1
+  0: Usually fall asleep and wake up when you want to
+  2: Often take a long time to fall asleep, or wake up a lot
+  4: Poor or badly timed sleep affects most of your days",
   "social-anxiety, version 1
   0: Social situations rarely cause worry
   2: Often worry before or after social situations, and avoid some of them
@@ -150,6 +254,14 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Rarely make repetitive movements or sounds
   2: Often rock, tap, hum or fiddle, especially when stressed, excited or concentrating
   4: Stimming is a constant need, and stopping it is distressing or takes a lot of effort",
+  "synaesthesia, version 1
+  0: Your senses stay separate
+  2: Some things always set off another sense, such as a colour or taste
+  4: It happens with so many things that it shapes, or sometimes swamps, your day",
+  "tics, version 1
+  0: Don't have tics
+  2: Have tics that you or other people notice, mostly when you're stressed, tired or excited
+  4: Have tics that hurt, tire you out, or interrupt what you're doing most days",
   "time-blindness, version 1
   0: Usually know roughly how long things take and how much time has passed
   2: Often lose track of time when absorbed, or misjudge how long tasks take
@@ -178,6 +290,10 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can usually hold a few things in mind while doing something else
   2: Often lose track of instructions, or why you came into a room, unless it's written down
   4: Information regularly vanishes mid-task or mid-sentence, and everything needs writing down",
+  "trouble-making-decisions, version 1
+  0: Make most everyday choices quickly
+  2: Often get stuck on choices, or ask others to decide
+  4: Avoid decisions so often that you miss things that matter to you",
   "trouble-staying-focused, version 1
   0: Can usually keep your mind on something until it's done, even if it's dull
   2: Often drift off during long or dull things, and need breaks or something to fiddle with
@@ -190,5 +306,17 @@ exports[`no scale has changed since its version was last recorded 1`] = `
   0: Can usually stop and move on to something else when you need to
   2: Often need time, a warning or a push to change what you're doing
   4: Stopping or changing feels impossible or painful, even when you want or need to",
+  "trouble-with-handwriting, version 1
+  0: Write by hand comfortably, and people can read it
+  2: Your handwriting is slow, tiring or often hard to read
+  4: Avoid writing by hand, because it hurts or nobody can read it",
+  "trouble-with-spelling, version 1
+  0: Spell most words without thinking
+  2: Often need to check spellings, or miss your own mistakes
+  4: Your spelling is sometimes so far off that a spellchecker can't help",
+  "understanding-complex-language, version 1
+  0: Follow long sentences and instructions easily
+  2: Lose track when there are several instructions, or long sentences
+  4: Often miss what people mean unless they use short, clear sentences",
 ]
 `;
