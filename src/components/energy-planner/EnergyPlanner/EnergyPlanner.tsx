@@ -13,6 +13,7 @@ import { PageHeader, PageTitle } from "@/components/PageHeader";
 import { useActivityReminders } from "@/hooks/useActivityReminders";
 import { useDriveSyncPaused } from "@/hooks/useDriveSyncPaused";
 import { useLocalPreference } from "@/hooks/useLocalPreference";
+import { useNewDay } from "@/hooks/useNewDay";
 import { usePushReminderSync } from "@/hooks/usePushReminderSync";
 import { isToday } from "@/lib/date";
 import { useEnergyPlanner } from "@/lib/energy-planner/context";
@@ -31,6 +32,7 @@ export function EnergyPlanner() {
     dailyCapacity,
     capacityReadings,
     dayPlan,
+    goToToday,
     isLoading,
     oneOffActivities,
     repeatingActivities,
@@ -92,6 +94,17 @@ export function EnergyPlanner() {
     event.preventDefault();
     jotBoxRef.current.focus();
   };
+
+  useNewDay({
+    currentDate,
+    // The new day's energy check would open on top of a half-filled activity
+    busy: isActivityModalOpen,
+    onNewDay: () => {
+      // An energy check still open is the old day's; the new day opens its own
+      setIsCapacityModalOpen(false);
+      goToToday();
+    },
+  });
 
   const viewingToday = isToday(currentDate);
 
