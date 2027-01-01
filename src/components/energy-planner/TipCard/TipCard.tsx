@@ -170,7 +170,7 @@ const Card = styled.section`
   gap: 6px;
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 10px 12px 12px 20px;
 `;
 
@@ -185,14 +185,14 @@ const Title = styled.h3`
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 650;
   color: light-dark(var(--color-primary-800), var(--color-primary-100));
 `;
 
 const Message = styled.p`
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-muted);
 `;
@@ -209,10 +209,10 @@ const CtaLink = styled(Link)`
   align-items: center;
   min-height: 36px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-primary-600);
   color: white;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
 

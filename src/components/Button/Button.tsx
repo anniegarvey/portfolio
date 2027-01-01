@@ -136,7 +136,7 @@ const StyledButton = styled.button<{
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
@@ -178,7 +178,7 @@ const StyledButton = styled.button<{
       case "sm":
         return css`
           padding: 6px 12px;
-          font-size: 0.85rem;
+          font-size: var(--text-sm);
         `;
       case "icon":
         return css`
@@ -189,7 +189,7 @@ const StyledButton = styled.button<{
       default:
         return css`
           padding: 8px 16px;
-          font-size: 0.9rem;
+          font-size: var(--text-sm);
         `;
     }
   }}

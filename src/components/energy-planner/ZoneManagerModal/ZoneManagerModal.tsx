@@ -258,7 +258,7 @@ const ZoneList = styled.div`
 const Item = styled.div`
   background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--divider);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   /* We use handle for drag */
 `;
 
@@ -278,7 +278,7 @@ const ZoneName = styled.div`
 `;
 
 const ZoneDescriptionPreview = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--ink-quiet);
   overflow: hidden;

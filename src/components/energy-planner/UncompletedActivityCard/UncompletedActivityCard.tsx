@@ -105,7 +105,7 @@ export function UncompletedActivityCard({
 const Card = styled.article`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-800));
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   border: 2px solid var(--color-orange-400);
   display: flex;
   flex-direction: column;
@@ -138,7 +138,7 @@ const ActivityTitle = styled.span`
 `;
 
 const FromDate = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: light-dark(var(--color-orange-700), var(--color-orange-300));
 `;
 
@@ -155,7 +155,7 @@ const Actions = styled.div`
 `;
 
 const ActivityDescription = styled.p`
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     color: var(--ink-muted);
     margin-bottom: 0.5rem;
     display: -webkit-box;

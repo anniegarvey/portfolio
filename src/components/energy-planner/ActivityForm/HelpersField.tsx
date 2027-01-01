@@ -106,13 +106,13 @@ export function HelpersField({
 }
 
 const Label = styled.span`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 `;
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-muted);
 `;
 
@@ -152,7 +152,7 @@ const Content = styled(DropdownMenuPrimitive.Content)`
   overflow-y: auto;
   padding: 5px;
   background-color: light-dark(var(--surface), var(--color-grey-800));
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   box-shadow: var(--elevation-md);
   border: 1px solid var(--divider);
   z-index: 50;
@@ -164,8 +164,8 @@ const Item = styled(DropdownMenuPrimitive.CheckboxItem)`
   align-items: center;
   height: 32px;
   padding: 0 10px 0 32px;
-  border-radius: 4px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   color: var(--ink);
   user-select: none;
   outline: none;

@@ -60,7 +60,7 @@ const Root = styled.section`
   flex-direction: column;
   gap: 6px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
 `;
@@ -76,7 +76,7 @@ const Done = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--ink-muted);
 
@@ -91,7 +91,7 @@ const EditButton = styled.button`
   border: none;
   padding: 4px 6px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
   cursor: pointer;
 
@@ -102,13 +102,13 @@ const EditButton = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
 const Reminder = styled.p`
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-muted);
 `;

@@ -44,10 +44,10 @@ const Badge = styled.span`
   align-items: center;
   gap: 6px;
   padding: 2px 10px 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   background-color: var(--zone-bg);
   color: var(--zone-text);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
 `;

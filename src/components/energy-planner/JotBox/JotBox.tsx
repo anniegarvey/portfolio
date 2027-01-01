@@ -118,7 +118,7 @@ const Input = styled.input`
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text-md);
   outline: none;
 
   &::placeholder {
@@ -128,6 +128,6 @@ const Input = styled.input`
 
 const Status = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;

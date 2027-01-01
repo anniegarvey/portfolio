@@ -291,8 +291,8 @@ const Container = styled.div`
 const Provisional = styled.p`
   margin: -8px 0 0;
   padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   line-height: 1.45;
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
@@ -328,12 +328,12 @@ const Label = styled.label`
   gap: 6px;
   text-transform: capitalize;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   color: var(--ink);
 `;
 
 const Value = styled.span`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   text-align: right;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -354,20 +354,20 @@ const Input = styled.input<{ $energyColor: string }>`
 
 const Signals = styled.details`
   grid-column: 1 / span 2;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const SignalsSummary = styled.summary`
   cursor: pointer;
   width: fit-content;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
@@ -387,7 +387,7 @@ const Reasons = styled.div`
 `;
 
 const ReasonsTitle = styled.span`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
@@ -414,10 +414,10 @@ const Chip = styled.label`
   gap: 6px;
   padding: 6px 12px;
   min-height: 34px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   border: 1px solid var(--divider);
   background-color: light-dark(var(--surface), var(--color-grey-900));
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.25;
   color: var(--ink-muted);
   cursor: pointer;
@@ -452,7 +452,7 @@ const ChipInput = styled.input`
 `;
 
 const Critic = styled.details`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   border-top: 1px solid var(--divider);
   padding-top: 16px;
 `;

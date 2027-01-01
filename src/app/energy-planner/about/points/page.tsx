@@ -58,7 +58,7 @@ const Table = styled.table`
   width: 100%;
   margin-bottom: 1rem;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 
   th,
   td {

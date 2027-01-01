@@ -169,8 +169,8 @@ const Popover = styled.div`
   width: max-content;
   max-width: min(280px, 90vw);
   padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink);
   background: light-dark(var(--surface), var(--color-grey-800));

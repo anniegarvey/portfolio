@@ -272,7 +272,7 @@ const Track = styled.div`
   height: 14px;
   background-color: light-dark(var(--color-grey-200), var(--color-grey-800));
   border: 1px solid var(--edge);
-  border-radius: 7px;
+  border-radius: var(--radius-round);
   position: relative;
   overflow: hidden;
 `;
@@ -286,7 +286,7 @@ const Fill = styled.div<{ $color: string; $percent: number }>`
   transform: scaleX(${({ $percent }) => $percent / 100});
   transform-origin: left;
   background-color: ${({ $color }) => $color};
-  border-radius: 7px;
+  border-radius: var(--radius-round);
   transition: transform 0.3s ease;
   z-index: 2;
 
@@ -310,7 +310,7 @@ const CapacityFill = styled.div<{ $color: string; $percent: number }>`
     transparent 8px
   );
   opacity: 0.55;
-  border-radius: 7px;
+  border-radius: var(--radius-round);
   /* Animates width (the property that actually changes); the stripe
      geometry rules out a scaleX transform. */
   transition: width 0.3s ease;
@@ -324,7 +324,7 @@ const CapacityFill = styled.div<{ $color: string; $percent: number }>`
 const Text = styled.div<{ $isOver: boolean }>`
   min-width: 56px;
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   font-weight: ${({ $isOver }) => ($isOver ? "700" : "500")};
   color: ${({ $isOver }) =>
@@ -335,7 +335,7 @@ const Text = styled.div<{ $isOver: boolean }>`
 
 const Key = styled.div`
   margin-top: 6px;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -365,7 +365,7 @@ const Swatch = styled.span<{ $striped?: boolean }>`
   width: 18px;
   height: 10px;
   vertical-align: -1px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--edge);
   background: ${({ $striped }) =>
     $striped

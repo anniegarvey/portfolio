@@ -113,7 +113,7 @@ const AddActivityButton = styled(Button)`
 
 const ZoneContainer = styled.div`
   border: 2px dotted light-dark(var(--color-grey-300), var(--color-grey-500));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -122,7 +122,7 @@ const ZoneContainer = styled.div`
 
 const ZoneTitle = styled.h4`
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   color: var(--ink-muted);
   margin: 0;
 `;
@@ -134,7 +134,7 @@ const HeaderContent = styled.div`
 `;
 
 const ZoneDescription = styled.p`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--ink-quiet);
   margin: 0;
@@ -159,6 +159,6 @@ const EmptyZone = styled.div`
   text-align: center;
   color: var(--ink-quiet);
   font-style: italic;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   padding: 16px 0;
 `;
