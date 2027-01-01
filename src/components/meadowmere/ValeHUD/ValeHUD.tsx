@@ -202,7 +202,7 @@ const Row = styled.div`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -224,7 +224,7 @@ const GroupLabel = styled.h2`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Stat = styled.span`
@@ -233,12 +233,12 @@ const Stat = styled.span`
   gap: 0.3rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const Muted = styled.span`
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 /** Its own line under the chips, so it reads as a step rather than a chip. */
@@ -252,7 +252,7 @@ const Holding = styled.span`
   border-radius: 999px;
   font-size: 0.85rem;
   background: light-dark(var(--color-grey-100), var(--color-grey-800));
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const QuestsButton = styled.button`
@@ -265,9 +265,9 @@ const QuestsButton = styled.button`
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 
   /* Guarded, or the highlight sticks after a tap — there is no pointer to move
      away and clear it. */
@@ -283,7 +283,7 @@ const QuestsButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -305,9 +305,9 @@ const SeedChip = styled.button`
   border-radius: 999px;
   font-size: 0.9rem;
   cursor: pointer;
-  border: 2px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 2px solid var(--edge);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 
   &[aria-pressed="true"] {
     border-color: light-dark(var(--color-orange-600), var(--color-orange-400));
@@ -326,7 +326,7 @@ const SeedChip = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

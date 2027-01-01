@@ -16,6 +16,7 @@ import type {
   WellnessMetric,
   WellnessUnit,
 } from "@/lib/wellness/schema";
+import { TextArea } from "../../Field/Field";
 import { RecoveryPlan } from "./RecoveryPlan";
 
 interface WellnessCheckCardProps {
@@ -303,7 +304,7 @@ const CardTitle = styled.h3`
 const CardSubtitle = styled.p`
   margin: 2px 0 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Metrics = styled.div`
@@ -321,7 +322,7 @@ const MetricRow = styled.div`
 const MetricLabel = styled.span`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const SegmentedControl = styled.div`
@@ -343,7 +344,7 @@ const SegmentButton = styled.button`
   border-left: 1px solid
     light-dark(var(--color-primary-100), var(--color-primary-900));
   background: none;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 
@@ -359,7 +360,7 @@ const SegmentButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 
@@ -375,7 +376,7 @@ const ScaleEnds = styled.div`
   justify-content: space-between;
   max-width: 420px;
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const BurnoutSection = styled.section`
@@ -397,13 +398,13 @@ const SectionTitle = styled.h4`
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const SectionHint = styled.p`
   margin: 2px 0 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Tally = styled.span`
@@ -411,7 +412,7 @@ const Tally = styled.span`
   font-size: 0.8rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Categories = styled.div`
@@ -431,7 +432,7 @@ const CategoryTitle = styled.h5`
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Chips = styled.div`
@@ -452,12 +453,12 @@ const Chip = styled.label`
   padding: 6px 12px;
   min-height: 34px;
   border-radius: 999px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   background-color: light-dark(var(--surface), var(--color-grey-900));
   font-size: 0.82rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s;
 
@@ -476,7 +477,7 @@ const Chip = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -498,31 +499,16 @@ const NoteField = styled.div`
 const NoteLabel = styled.label`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const Optional = styled.span`
   font-weight: 400;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
-const NoteTextarea = styled.textarea`
+const NoteTextarea = styled(TextArea)`
   width: 100%;
-  padding: 10px 12px;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  border-radius: 8px;
-  border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
-  resize: vertical;
-  font-family: inherit;
-  box-sizing: border-box;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
-  }
 `;
 
 const Footer = styled.div`
@@ -546,7 +532,7 @@ const InviteButton = styled.button`
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }

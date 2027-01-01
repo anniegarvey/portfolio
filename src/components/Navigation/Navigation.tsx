@@ -62,7 +62,7 @@ const Header = styled.header`
   display: flex;
   padding: 0.2rem 1rem;
   background-color: light-dark(var(--color-grey-50), var(--color-grey-950));
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
   position: relative;
   align-items: center;
 
@@ -174,7 +174,7 @@ const NavLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 

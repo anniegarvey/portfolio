@@ -31,7 +31,7 @@ export default function SoundCheckPage() {
 // ─── Styles ─────────────────────────────────────────────────────────────────
 
 const Intro = styled.p`
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   max-width: 40rem;
   margin-inline: auto;
   margin-bottom: 1.5rem;

@@ -4,6 +4,7 @@ import { styled } from "next-yak";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/Button";
 import type { ZoneConfig } from "@/lib/energy-planner/schema";
+import { TextArea, TextInput } from "../../Field/Field";
 import { Modal } from "../../Modal";
 
 interface ZoneFormModalProps {
@@ -70,7 +71,7 @@ export function ZoneFormModal({
       <Form onSubmit={handleSubmit}>
         <FormGroup>
           <Label htmlFor={nameId}>Name</Label>
-          <Input
+          <TextInput
             autoComplete="off"
             autoFocus
             id={nameId}
@@ -121,39 +122,7 @@ const FormGroup = styled.div`
 const Label = styled.label`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
-`;
-
-const Input = styled.input`
-  padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 1rem;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 2px var(--color-primary-100);
-  }
-`;
-
-const TextArea = styled.textarea`
-  padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 1rem;
-  font-family: inherit;
-  resize: vertical;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 2px var(--color-primary-100);
-  }
+  color: var(--ink);
 `;
 
 const Actions = styled.div`

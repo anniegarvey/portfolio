@@ -223,7 +223,7 @@ const IconButton = styled.button`
   border-radius: 50%;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 `;
@@ -271,7 +271,7 @@ const Track = styled.div`
   flex: 1;
   height: 14px;
   background-color: light-dark(var(--color-grey-200), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   border-radius: 7px;
   position: relative;
   overflow: hidden;
@@ -330,13 +330,13 @@ const Text = styled.div<{ $isOver: boolean }>`
   color: ${({ $isOver }) =>
     $isOver
       ? "light-dark(var(--color-orange-800), var(--color-orange-400))"
-      : "light-dark(var(--color-grey-700), var(--color-grey-300))"};
+      : "var(--ink-muted)"};
 `;
 
 const Key = styled.div`
   margin-top: 6px;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const KeyLine = styled.div`
@@ -366,7 +366,7 @@ const Swatch = styled.span<{ $striped?: boolean }>`
   height: 10px;
   vertical-align: -1px;
   border-radius: 5px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   background: ${({ $striped }) =>
     $striped
       ? "repeating-linear-gradient(-45deg, light-dark(var(--color-grey-500), var(--color-grey-400)) 0 3px, transparent 3px 7px)"
@@ -385,7 +385,7 @@ const RecheckButton = styled.button`
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -412,7 +412,7 @@ const KeyDetails = styled.div`
   gap: 4px;
   margin-top: 8px;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   & p {
     margin: 0;

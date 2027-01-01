@@ -58,7 +58,7 @@ const Plan = styled.section`
   padding: 14px 16px;
   border-radius: 10px;
   background-color: light-dark(var(--surface), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+  border: 1px solid var(--divider);
   border-left: 4px solid var(--color-secondary-500);
 
   &[data-zone="amber"] {
@@ -74,7 +74,7 @@ const Advice = styled.p`
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const LevelBlock = styled.div`
@@ -87,7 +87,7 @@ const LevelTitle = styled.p`
   margin: 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const Ideas = styled.ul`
@@ -95,11 +95,11 @@ const Ideas = styled.ul`
   padding-left: 1.1rem;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const NoIdeas = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

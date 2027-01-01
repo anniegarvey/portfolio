@@ -165,7 +165,7 @@ const StyledButton = styled.button<{
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -221,8 +221,8 @@ const StyledButton = styled.button<{
       case "dashed":
         return css`
           background-color: transparent;
-          border: 1px dashed light-dark(var(--color-grey-300), var(--color-grey-600));
-          color: light-dark(var(--color-grey-600), var(--color-grey-400));
+          border: 1px dashed var(--edge);
+          color: var(--ink-quiet);
 
           &:hover:not(:disabled):not([aria-disabled="true"]) {
             border-color: var(--btn-border);

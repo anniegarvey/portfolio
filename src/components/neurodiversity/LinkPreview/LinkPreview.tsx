@@ -309,7 +309,7 @@ const DottedLink = styled.a`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -319,9 +319,9 @@ const Floating = styled.div`
   z-index: 20;
   width: min(440px, calc(100vw - 24px));
   overflow: hidden;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 12px;
   box-shadow: var(--elevation-md);
   font-size: 0.9rem;
@@ -333,12 +333,12 @@ const FloatingHeader = styled.div`
   justify-content: space-between;
   gap: 8px;
   padding: 8px 8px 8px 16px;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
 `;
 
 const FloatingTitle = styled.span`
   font-weight: 600;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const FloatingJump = styled.a`
@@ -390,9 +390,9 @@ const Sheet = styled(Dialog.Content)`
   max-width: 40rem;
   max-height: 75dvh;
   margin-inline: auto;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
   border-radius: 16px 16px 0 0;
   box-shadow: var(--elevation-lg);
   animation: ${slideUp} 240ms var(--ease-out);
@@ -412,14 +412,14 @@ const SheetHeader = styled.div`
   justify-content: space-between;
   gap: 8px;
   padding: 8px 8px 8px 20px;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
 `;
 
 const SheetTitle = styled(Dialog.Title)`
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.3;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const SheetBody = styled.div`
@@ -431,5 +431,5 @@ const SheetBody = styled.div`
 
 const SheetFooter = styled.div`
   padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
 `;

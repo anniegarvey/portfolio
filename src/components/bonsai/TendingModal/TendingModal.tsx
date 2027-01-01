@@ -106,7 +106,7 @@ const Content = styled(Dialog.Content)`
   max-height: calc(100vh - 4rem);
   overflow-y: auto;
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   display: flex;
@@ -142,19 +142,19 @@ const CloseButton = styled.button`
   min-height: 44px;
   background: none;
   border: none;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   border-radius: 6px;
   padding: 0.3rem;
   transition: color 150ms ease, background 150ms ease;
 
   &:hover {
-    color: light-dark(var(--color-grey-800), var(--color-grey-100));
+    color: var(--ink);
     background: light-dark(var(--color-grey-100), var(--color-grey-800));
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 

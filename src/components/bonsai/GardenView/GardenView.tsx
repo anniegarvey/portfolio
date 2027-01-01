@@ -595,7 +595,7 @@ const LockedToolBtn = styled.button`
   font-family: inherit;
   border: 1.5px solid light-dark(#e0d8d0, #3a3f4a);
   background: transparent;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 
@@ -693,7 +693,7 @@ const MiniTreeContainer = styled.div`
   will-change: filter;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -809,9 +809,9 @@ const PlacementHint = styled.p`
 const CancelButton = styled.button`
   pointer-events: all;
   background: light-dark(var(--surface), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
   cursor: pointer;
   font-size: 1rem;
   padding: 0.35rem 1rem;
@@ -821,7 +821,7 @@ const CancelButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

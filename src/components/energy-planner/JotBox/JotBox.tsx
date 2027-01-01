@@ -91,7 +91,7 @@ export function JotBox({
 const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 `;
 
 const Field = styled.label`
@@ -99,15 +99,14 @@ const Field = styled.label`
   align-items: center;
   gap: 10px;
   padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background-color: light-dark(var(--surface), var(--color-grey-900));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--field-border);
+  background: var(--field-background);
   color: light-dark(var(--color-primary-600), var(--color-primary-300));
 
   &:focus-within {
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 3px
-      color-mix(in oklch, var(--color-primary-500) 25%, transparent);
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 `;
 
@@ -117,18 +116,18 @@ const Input = styled.input`
   padding: 10px 0;
   border: none;
   background: transparent;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
   font: inherit;
   font-size: 1rem;
   outline: none;
 
   &::placeholder {
-    color: light-dark(var(--color-grey-500), var(--color-grey-400));
+    color: var(--ink-quiet);
   }
 `;
 
 const Status = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

@@ -674,7 +674,7 @@ const Canvas = styled.svg`
   display: block;
   width: 100%;
   height: 100%;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -693,7 +693,7 @@ const Canvas = styled.svg`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--color-primary-500);
+    outline: 3px solid var(--focus);
     outline-offset: -3px;
   }
 `;
@@ -702,7 +702,7 @@ const Sheet = styled.svg`
   display: block;
   width: 100%;
   max-height: 78vh;
-  color: var(--color-grey-900);
+  color: var(--color-grey-900); /* theme-static */
 `;
 
 const Circle = styled.circle`

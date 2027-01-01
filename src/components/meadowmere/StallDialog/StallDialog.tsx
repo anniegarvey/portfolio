@@ -113,7 +113,7 @@ const Item = styled.article`
   gap: 0.35rem;
   padding: 0.85rem;
   border-radius: 10px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const Name = styled.h3`
@@ -124,11 +124,11 @@ const Name = styled.h3`
 const Meta = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Blurb = styled.p`
   margin: 0;
   font-size: 0.875rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

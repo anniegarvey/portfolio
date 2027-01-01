@@ -349,7 +349,7 @@ const ColumnNames = styled.div`
   grid-template-columns: ${THREE_COLUMNS};
   gap: 40px;
   padding-bottom: 8px;
-  border-bottom: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
   font-weight: 600;
 `;
 
@@ -378,7 +378,7 @@ const Card = styled.button`
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--color-grey-500);
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   font: inherit;
   font-size: 0.95rem;
@@ -404,7 +404,7 @@ const Card = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -421,7 +421,7 @@ const SidePanel = styled.aside`
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   padding: 16px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 1px solid var(--edge);
   border-radius: 10px;
 `;
 
@@ -460,7 +460,7 @@ const PanelTop = styled.div`
 
 const Note = styled.p`
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Tags = styled.div`

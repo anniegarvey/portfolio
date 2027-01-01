@@ -156,7 +156,7 @@ const Actions = styled.div`
 
 const ActivityDescription = styled.p`
     font-size: 0.8rem;
-    color: light-dark(var(--color-grey-700), var(--color-grey-300));
+    color: var(--ink-muted);
     margin-bottom: 0.5rem;
     display: -webkit-box;
     -webkit-line-clamp: 3;

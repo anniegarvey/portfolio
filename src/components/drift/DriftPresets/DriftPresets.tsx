@@ -5,6 +5,7 @@ import { styled } from "next-yak";
 import { type FormEvent, useId, useState } from "react";
 import { Button } from "@/components/Button";
 import { MAX_PRESET_NAME, type Preset } from "@/lib/drift/presets";
+import { TextInput } from "../../Field/Field";
 
 type Props = {
   presets: Preset[];
@@ -108,7 +109,7 @@ const Form = styled.form`
 
 const NameLabel = styled.label`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const NameRow = styled.div`
@@ -116,29 +117,16 @@ const NameRow = styled.div`
   gap: 8px;
 `;
 
-const NameInput = styled.input`
+const NameInput = styled(TextInput)`
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: inherit;
-  background: light-dark(var(--surface), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
-  }
 `;
 
 const Status = styled.p`
   margin: 0;
   min-height: 1lh;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const List = styled.ul`

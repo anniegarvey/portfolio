@@ -27,6 +27,7 @@ import {
   TIPS_KEY,
 } from "@/lib/energy-planner/tips";
 import { usePointsToast } from "@/lib/points/toastPreference";
+import { NativeSelect } from "../../Field/Field";
 import { DriveBackup } from "../DriveBackup";
 import { EnergyTypeIcon } from "../EnergyTypeIcon";
 import { EnergyTypeManagerModal } from "../EnergyTypeManager";
@@ -127,7 +128,7 @@ export function PlannerSettings() {
               you feel.
             </Hint>
           </RowText>
-          <Select
+          <NativeSelect
             aria-describedby={sliderStartHintId}
             id={sliderStartId}
             onChange={(e) => setSliderStart(e.target.value)}
@@ -138,7 +139,7 @@ export function PlannerSettings() {
                 {spoons(n)}
               </option>
             ))}
-          </Select>
+          </NativeSelect>
         </Row>
         <Row>
           <RowText>
@@ -167,7 +168,7 @@ export function PlannerSettings() {
               Flowers and colours come from the energy the activity takes.
             </Hint>
           </RowText>
-          <Select
+          <NativeSelect
             aria-describedby={finishedLookHintId}
             id={finishedLookId}
             onChange={(e) => setFinishedLook(e.target.value)}
@@ -178,7 +179,7 @@ export function PlannerSettings() {
                 {FINISHED_LOOK_LABELS[look]}
               </option>
             ))}
-          </Select>
+          </NativeSelect>
         </Row>
         <Row>
           <RowText>
@@ -335,7 +336,7 @@ const Sections = styled.div`
 `;
 
 const Section = styled.section`
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 12px;
   overflow: visible;
 `;
@@ -344,7 +345,7 @@ const SectionTitle = styled.h2`
   margin: 0;
   padding: 10px 16px;
   font-size: 1rem;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border-radius: 12px 12px 0 0;
 `;
@@ -384,7 +385,7 @@ const FieldLabel = styled.label`
 const Hint = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const PausedNote = styled.p`
@@ -409,23 +410,13 @@ const Types = styled.span`
   flex-wrap: wrap;
   gap: 4px 12px;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Type = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
-`;
-
-const Select = styled.select`
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: transparent;
-  color: inherit;
-  font: inherit;
 `;
 
 const Switch = styled.input`

@@ -110,7 +110,7 @@ const SkillCard = styled.section`
   padding: 1rem;
   border-radius: 12px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const SkillHeader = styled.div`
@@ -134,7 +134,7 @@ const Tier = styled.span`
 const Description = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const XpTrack = styled.div`
@@ -158,7 +158,7 @@ const XpFill = styled.div`
 
 const Progress = styled.span`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Mastered = styled.span`

@@ -10,6 +10,7 @@ import {
 } from "@/lib/energy-planner/pushReminders";
 import { canNotify } from "@/lib/energy-planner/reminders";
 import { isInstalledApp } from "@/lib/energy-planner/utils";
+import { TextInput } from "../../Field/Field";
 
 interface ReminderTimeFieldProps {
   id: string;
@@ -117,19 +118,8 @@ const Label = styled.label`
   font-weight: 500;
 `;
 
-const TimeInput = styled.input`
+const TimeInput = styled(TextInput)`
   align-self: flex-start;
-  padding: 0.25rem 0.5rem;
-  height: 36px;
-  border: 1px solid var(--color-grey-500);
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
-  }
 `;
 
 const HintRow = styled.div`
@@ -150,5 +140,5 @@ const StepList = styled.ul`
 const Hint = styled.p`
   margin: 0;
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

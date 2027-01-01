@@ -78,7 +78,7 @@ const DateDisplay = styled.div`
 const CurrentDate = styled.span`
   font-size: 1rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
   line-height: 1.2;
 
   @media (${QUERIES.PHABLET_UP}) {

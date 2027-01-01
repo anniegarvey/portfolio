@@ -117,7 +117,7 @@ const Wrapper = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-points);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -177,7 +177,7 @@ const SwitchRow = styled.label`
   align-items: center;
   gap: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
   cursor: pointer;
 
   input {

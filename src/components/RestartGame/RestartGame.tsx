@@ -127,13 +127,13 @@ const Heading = styled.h2`
 const Body = styled.p`
   margin: 0;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const Muted = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Actions = styled.div`

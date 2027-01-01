@@ -370,7 +370,7 @@ const Heading = styled.h3`
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  color: var(--ink-muted);
 
   svg {
     color: light-dark(var(--color-primary-600), var(--color-primary-300));
@@ -398,7 +398,7 @@ const Pager = styled.nav`
 
 const PageStatus = styled.span`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const PageSizeTrigger = styled(SelectTrigger)`
@@ -417,13 +417,13 @@ const Age = styled.span`
   align-self: center;
   font-size: 0.75rem;
   white-space: nowrap;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Empty = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const ConfirmActions = styled.div`

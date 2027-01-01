@@ -761,11 +761,11 @@ const Stage = styled.div`
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
   }
-  border: 3px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 3px solid var(--edge);
   background: light-dark(#93c26d, #46653f);
 
   &:focus-visible {
-    outline: 3px solid var(--color-primary-400);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
 `;
@@ -782,7 +782,7 @@ const Edge = styled.div`
   display: flex;
   align-items: center;
   pointer-events: none;
-  color: light-dark(var(--color-grey-900), #fff);
+  color: var(--ink);
 `;
 
 const WestEdge = styled(Edge)`
@@ -880,7 +880,7 @@ const Detail = styled.span`
   display: block;
   font-weight: 400;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   @media ${QUERIES.PHABLET_UP} {
     font-size: 0.85rem;

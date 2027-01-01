@@ -416,7 +416,7 @@ const Card = styled.section`
   padding: 1rem;
   border-radius: 12px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const Portrait = styled.div`
@@ -435,7 +435,7 @@ const Name = styled.h3`
 const Rarity = styled.span`
   font-size: 0.85rem;
   font-weight: 400;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   text-transform: capitalize;
 `;
 
@@ -448,7 +448,7 @@ const Hint = styled.p`
   margin: 0;
   font-size: 0.85rem;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const TrustTrack = styled.div`
@@ -497,7 +497,7 @@ const TrustSweep = styled.span`
 
 const TrustLabel = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const riseIn = keyframes`
@@ -548,7 +548,7 @@ const GroupLabel = styled.span`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const ChoiceRow = styled.div`
@@ -562,7 +562,7 @@ const ChoiceRow = styled.div`
 const Done = styled.span`
   font-size: 0.85rem;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 
   &[data-fresh="true"] {
     animation: ${riseIn} 240ms var(--ease-out) both;
@@ -605,5 +605,5 @@ const DetailsHint = styled.span`
 
 const TriedText = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

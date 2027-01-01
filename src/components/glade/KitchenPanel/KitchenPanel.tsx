@@ -116,7 +116,7 @@ const Item = styled.div`
   padding: 0.75rem;
   border-radius: 10px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const ItemName = styled.span`
@@ -126,7 +126,7 @@ const ItemName = styled.span`
 
 const ItemMeta = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const ButtonRow = styled.div`

@@ -162,7 +162,7 @@ const Section = styled.div`
 const SectionTitle = styled.h3`
   font-size: 1.4rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   margin: 0;
 `;
 
@@ -187,7 +187,7 @@ const ItemRow = styled.li`
 
 const ItemLabel = styled.span`
   font-size: 1.3rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -195,13 +195,13 @@ const ItemLabel = styled.span`
 
 const QuantityBadge = styled.span`
   font-size: 1.1rem;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const EmptyState = styled.div`
   padding: 2rem;
   text-align: center;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   font-size: 1.3rem;
 `;
 
@@ -213,7 +213,7 @@ const BackgroundGrid = styled.div`
 
 const BackgroundCard = styled.div`
   border-radius: 8px;
-  border: 1.5px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1.5px solid var(--divider);
   overflow: hidden;
   transition: border-color 150ms ease;
 
@@ -246,7 +246,7 @@ const BackgroundCardBody = styled.div`
 const BackgroundName = styled.span`
   font-size: 1.2rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const EquipButton = styled.button`
@@ -271,14 +271,14 @@ const EquipButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
   &:disabled {
     opacity: 0.6;
     cursor: default;
-    border-color: light-dark(var(--color-grey-300), var(--color-grey-600));
-    color: light-dark(var(--color-grey-500), var(--color-grey-400));
+    border-color: var(--edge);
+    color: var(--ink-quiet);
   }
 `;

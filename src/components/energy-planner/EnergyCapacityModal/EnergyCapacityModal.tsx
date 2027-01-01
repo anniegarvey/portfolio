@@ -296,7 +296,7 @@ const Provisional = styled.p`
   line-height: 1.45;
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-100), var(--color-primary-900));
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   a {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));
@@ -329,7 +329,7 @@ const Label = styled.label`
   text-transform: capitalize;
   font-weight: 500;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const Value = styled.span`
@@ -337,12 +337,12 @@ const Value = styled.span`
   text-align: right;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Earlier = styled.span`
   font-weight: 400;
-  color: var(--color-grey-500);
+  color: var(--ink-quiet);
 `;
 
 const Input = styled.input<{ $energyColor: string }>`
@@ -355,7 +355,7 @@ const Input = styled.input<{ $energyColor: string }>`
 const Signals = styled.details`
   grid-column: 1 / span 2;
   font-size: 0.82rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const SignalsSummary = styled.summary`
@@ -365,7 +365,7 @@ const SignalsSummary = styled.summary`
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -389,12 +389,12 @@ const Reasons = styled.div`
 const ReasonsTitle = styled.span`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
 const Optional = styled.span`
   font-weight: 400;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Chips = styled.div`
@@ -415,11 +415,11 @@ const Chip = styled.label`
   padding: 6px 12px;
   min-height: 34px;
   border-radius: 999px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   background-color: light-dark(var(--surface), var(--color-grey-900));
   font-size: 0.82rem;
   line-height: 1.25;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s;
 
@@ -438,7 +438,7 @@ const Chip = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -453,14 +453,14 @@ const ChipInput = styled.input`
 
 const Critic = styled.details`
   font-size: 0.85rem;
-  border-top: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
   padding-top: 16px;
 `;
 
 const CriticBody = styled.div`
   margin-top: 8px;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   & p {
     margin: 0 0 6px;

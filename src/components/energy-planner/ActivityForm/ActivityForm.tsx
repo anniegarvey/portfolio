@@ -15,6 +15,7 @@ import { QUERIES } from "@/lib/constants";
 import type { Activity, RepeatUnit } from "@/lib/energy-planner/schema";
 import { POINTS_FOR } from "@/lib/points/awards";
 import { usePoints } from "@/lib/points/context";
+import { TextArea, TextInput } from "../../Field/Field";
 import { EnergyCostFields } from "../EnergyCostFields";
 import { HelpersField } from "./HelpersField";
 import { ReminderTimeField } from "./ReminderTimeField";
@@ -155,7 +156,7 @@ export function ActivityForm({
       <Field>
         <Label htmlFor={`${formId}-title`}>Activity Name</Label>
         <TitleWrapper>
-          <TextInput
+          <WideInput
             aria-activedescendant={
               suggestionsOpen && activeIndex >= 0
                 ? optionId(suggestions[activeIndex].id)
@@ -200,7 +201,7 @@ export function ActivityForm({
 
       <Field>
         <Label htmlFor={`${formId}-description`}>Description</Label>
-        <TextArea
+        <LongText
           autoComplete="off"
           id={`${formId}-description`}
           onChange={(e) => setDescription(e.target.value)}
@@ -213,7 +214,7 @@ export function ActivityForm({
 
       <Field>
         <Label htmlFor={`${formId}-firstStep`}>First tiny step</Label>
-        <TextInput
+        <WideInput
           aria-describedby={`${formId}-firstStep-hint`}
           autoComplete="off"
           id={`${formId}-firstStep`}
@@ -415,19 +416,8 @@ const RepeatNextDate = styled.div`
   }
 `;
 
-const FrequencyInput = styled.input`
-    padding: 0.25rem 0.5rem;
-    width: 60px;
-    height: 36px; /* Match Select height */
-    border: 1px solid var(--color-grey-500);
-    border-radius: 6px;
-    background: transparent;
-    color: inherit;
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-500);
-      outline-offset: 2px;
-    }
+const FrequencyInput = styled(TextInput)`
+  width: 5rem;
 `;
 
 const Form = styled.form`
@@ -451,7 +441,7 @@ const Label = styled.label`
 const Hint = styled.p`
   margin: 0;
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const TitleWrapper = styled.div`
@@ -468,7 +458,7 @@ const SuggestionsList = styled.ul`
   padding: 0.25rem 0;
   list-style: none;
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 1px solid var(--edge);
   border-radius: 0.25rem;
   box-shadow: var(--elevation-md);
   max-height: 200px;
@@ -489,35 +479,12 @@ const SuggestionItem = styled.li<{ $isActive: boolean }>`
   }
 `;
 
-const TextInput = styled.input`
-    padding: 0.5rem;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 0.25rem;
-    background: transparent;
-    color: inherit;
-    width: 100%;
-    box-sizing: border-box;
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-500);
-      outline-offset: 2px;
-    }
+const WideInput = styled(TextInput)`
+  width: 100%;
 `;
 
-const TextArea = styled.textarea`
-    padding: 0.5rem;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 0.25rem;
-    background: transparent;
-    color: inherit;
-    min-height: 80px;
-    resize: vertical;
-    font-family: inherit;
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-500);
-      outline-offset: 2px;
-    }
+const LongText = styled(TextArea)`
+  min-height: 80px;
 `;
 
 const StickyBottom = styled.div`

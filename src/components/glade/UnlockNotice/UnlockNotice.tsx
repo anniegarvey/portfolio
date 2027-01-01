@@ -18,5 +18,5 @@ export function UnlockNotice({ skillId }: { skillId: SkillId }) {
 const Notice = styled.span`
   font-size: 0.85rem;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

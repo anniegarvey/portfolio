@@ -187,7 +187,7 @@ const Panel = styled.section`
   padding: 20px;
   border-radius: 16px;
   background: light-dark(var(--surface), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+  border: 1px solid var(--divider);
 `;
 
 const PanelHeading = styled.h2`
@@ -236,7 +236,7 @@ const SwatchLabel = styled.label`
   border-radius: 10px;
   font-size: 0.85rem;
   cursor: pointer;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 
   &:has(${SwatchInput}:checked) {
     border-color: light-dark(var(--color-primary-600), var(--color-primary-400));
@@ -245,7 +245,7 @@ const SwatchLabel = styled.label`
   }
 
   &:has(${SwatchInput}:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -283,12 +283,12 @@ const Ends = styled.div`
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Note = styled.p`
   margin: -10px 0 0;
   font-size: 0.8rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

@@ -300,7 +300,7 @@ const Card = styled.article`
   padding: 1rem;
   border-radius: 12px;
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
 `;
 
 const Header = styled.div`
@@ -317,14 +317,14 @@ const Glyph = styled.span`
 const Role = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Blurb = styled.p`
   margin: 0;
   font-size: 0.85rem;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const TierRow = styled.div`
@@ -341,7 +341,7 @@ const TierName = styled.span`
 
 const TierMeta = styled.span`
   font-size: 0.78rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const FriendshipTrack = styled.div`
@@ -394,7 +394,7 @@ const FriendshipSweep = styled.span`
 const ToNextTier = styled.span`
   margin-top: -0.25rem;
   font-size: 0.78rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const HintsRow = styled.div`
@@ -422,7 +422,7 @@ const HintCount = styled.span`
 
 const HintLine = styled.span`
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const GiftRow = styled.div`
@@ -434,7 +434,7 @@ const GiftRow = styled.div`
 
 const GiftHint = styled.span`
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const riseIn = keyframes`

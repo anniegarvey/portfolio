@@ -39,7 +39,7 @@ const Row = styled.div`
   border-radius: 10px;
   font-size: 0.95rem;
   background: light-dark(var(--color-orange-100), var(--color-orange-950));
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const Message = styled.p`

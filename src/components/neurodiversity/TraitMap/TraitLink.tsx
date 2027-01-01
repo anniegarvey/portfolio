@@ -51,7 +51,7 @@ const List = styled.ul`
 const Item = styled.li`
   position: relative;
   padding: 14px 12px;
-  border-top: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
 
   &:hover {
     background: light-dark(var(--color-primary-100), var(--color-grey-800));
@@ -84,18 +84,18 @@ const NameRow = styled.div`
   }
 
   a:focus-visible::after {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 `;
 
 const Label = styled.span`
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Subtitle = styled.p`
   font-size: 1rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

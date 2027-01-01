@@ -80,7 +80,7 @@ export function ReasonTally({ reasons, types }: ReasonTallyProps) {
 const Note = styled.p`
   margin: -4px 0 10px;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Scroll = styled.div`
@@ -96,13 +96,13 @@ const Table = styled.table`
   td {
     padding: 6px 8px;
     text-align: left;
-    border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-800));
+    border-bottom: 1px solid var(--divider);
     white-space: nowrap;
   }
 
   thead th {
     font-weight: 600;
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
   }
 
   tbody th {

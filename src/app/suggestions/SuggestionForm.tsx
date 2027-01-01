@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { Button } from "@/components/Button";
 import { LIVE_APPS } from "@/components/Navigation/projects";
 import { GITHUB_REPO_URL } from "@/lib/constants";
+import { TextArea, TextInput } from "../../components/Field/Field";
 
 /** Each app's GitHub label matches its slug, e.g. "/glade/…" → "glade". */
 function labelsFor(from: string | undefined) {
@@ -43,7 +44,7 @@ export function SuggestionForm({ from }: { from?: string }) {
       <Form onSubmit={handleSubmit}>
         <Field>
           <Label htmlFor={titleId}>Title</Label>
-          <Input
+          <TextInput
             id={titleId}
             maxLength={100}
             onChange={(e) => setTitle(e.target.value)}
@@ -98,38 +99,7 @@ const Field = styled.div`
 const Label = styled.label`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
-`;
-
-const Input = styled.input`
-  padding: 0.5rem 0.7rem;
-  font-size: 1rem;
-  font-family: inherit;
-  border-radius: 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: light-dark(var(--surface), var(--color-grey-900));
-  color: inherit;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
-    outline-offset: 1px;
-  }
-`;
-
-const TextArea = styled.textarea`
-  padding: 0.5rem 0.7rem;
-  font-size: 1rem;
-  font-family: inherit;
-  border-radius: 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  background: light-dark(var(--surface), var(--color-grey-900));
-  color: inherit;
-  resize: vertical;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
-    outline-offset: 1px;
-  }
+  color: var(--ink-quiet);
 `;
 
 const BlockedNotice = styled.p`

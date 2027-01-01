@@ -4,6 +4,7 @@ import { styled } from "next-yak";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/Button";
 import type { WellnessMetric } from "@/lib/wellness/schema";
+import { TextInput } from "../../Field/Field";
 import { Modal } from "../../Modal";
 
 interface WellnessMetricFormModalProps {
@@ -136,24 +137,11 @@ const EndpointRow = styled.div`
 const Label = styled.label`
   font-size: 0.9rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-200));
+  color: var(--ink);
 `;
 
-const Input = styled.input`
-  padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 1rem;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+const Input = styled(TextInput)`
   width: 100%;
-  box-sizing: border-box;
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 2px var(--color-primary-100);
-  }
 `;
 
 const Actions = styled.div`

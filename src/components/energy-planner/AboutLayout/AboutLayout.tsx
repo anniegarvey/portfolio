@@ -69,13 +69,13 @@ const Prose = styled.div`
   max-width: 42rem;
   margin-inline: auto;
   margin-bottom: 3rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   h2 {
     margin-top: 2rem;
     margin-bottom: 0.5rem;
     font-size: 1.25rem;
-    color: light-dark(var(--color-grey-900), var(--color-grey-100));
+    color: var(--ink);
   }
 
   p,
@@ -97,7 +97,7 @@ const Prose = styled.div`
 const Card = styled(Link)`
   display: block;
   padding: 12px 16px;
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 12px;
   color: inherit;
   text-decoration: none;

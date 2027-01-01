@@ -16,6 +16,7 @@ import type {
   BurnoutCheckIn,
   WarningSignCategory,
 } from "@/lib/wellness/schema";
+import { TextInput } from "../../Field/Field";
 import { IdeaList } from "./IdeaList";
 
 type Step = "intro" | "daily" | "weekly" | "afterBurnout" | "signs";
@@ -337,14 +338,14 @@ const StepHeading = styled.h3`
   margin: 0 0 6px;
   font-size: 1.1rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
 `;
 
 const Prose = styled.p`
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Examples = styled.div`
@@ -357,7 +358,7 @@ const ExamplesLabel = styled.p`
   margin: 0;
   font-size: 0.8rem;
   font-weight: 500;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const ExampleChips = styled.div`
@@ -386,7 +387,7 @@ const ExampleChip = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -403,7 +404,7 @@ const CategoryHeading = styled.h4`
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: light-dark(var(--color-grey-600), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const ThresholdRow = styled.div`
@@ -411,7 +412,7 @@ const ThresholdRow = styled.div`
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  color: var(--ink-muted);
 `;
 
 const ZoneSwatch = styled.span<{ $zone: "amber" | "red" }>`
@@ -422,20 +423,9 @@ const ZoneSwatch = styled.span<{ $zone: "amber" | "red" }>`
     $zone === "amber" ? "var(--color-orange-400)" : "var(--color-rose-500)"};
 `;
 
-const NumberInput = styled.input`
-  width: 64px;
-  padding: 6px 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 0.9rem;
+const NumberInput = styled(TextInput)`
+  width: 5rem;
   text-align: center;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 1px;
-  }
 `;
 
 const Footer = styled.div`

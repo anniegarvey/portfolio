@@ -11,6 +11,7 @@ import {
   withEffect,
   withScore,
 } from "@/lib/neurodiversity/traitMap/myMap";
+import { NativeSelect } from "../../Field/Field";
 import { ScaleChanged } from "./ScaleChanged";
 
 interface ScorePickerProps {
@@ -62,7 +63,7 @@ export function ScorePicker({ trait, current, onAnswer }: ScorePickerProps) {
           <Option>{radio("not-sure")}Not sure</Option>
           <Option>{radio("skip")}Skip</Option>
           {current && current.answer !== "skip" && (
-            <select
+            <NativeSelect
               aria-label="How does it affect you? (optional)"
               onChange={({ target }) =>
                 onAnswer(withEffect(current, target.value as Effect | ""))
@@ -75,7 +76,7 @@ export function ScorePicker({ trait, current, onAnswer }: ScorePickerProps) {
                   {label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           )}
         </Options>
       </fieldset>
@@ -192,7 +193,7 @@ const Step = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
   }
 
   @media (forced-colors: active) {
@@ -210,18 +211,6 @@ const Options = styled.div`
   select {
     flex: 1;
     min-width: 0;
-    min-height: 44px;
-    padding: 4px 10px;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 8px;
-    font: inherit;
-    background: light-dark(var(--surface), var(--color-grey-900));
-    color: inherit;
-  }
-
-  select:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
   }
 `;
 
@@ -234,7 +223,7 @@ const Option = styled.label`
   min-width: 44px;
   min-height: 44px;
   padding: 4px 12px;
-  border: 1px solid var(--color-grey-500);
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   cursor: pointer;
 
@@ -256,7 +245,7 @@ const Option = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 

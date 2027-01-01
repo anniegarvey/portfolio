@@ -78,12 +78,12 @@ const NavLink = styled.a`
   align-items: center;
   min-height: 44px;
   padding: 6px 14px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 1px solid var(--edge);
   border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.3;
-  color: light-dark(var(--color-grey-700), var(--color-grey-200));
+  color: var(--ink-muted);
 
   &:hover,
   &[aria-current] {
@@ -96,7 +96,7 @@ const NavLink = styled.a`
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 

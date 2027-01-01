@@ -27,6 +27,7 @@ import { Button } from "@/components/Button";
 import { useWellnessCheck } from "@/lib/wellness/context";
 import type { WellnessConfig, WellnessMetric } from "@/lib/wellness/schema";
 import { WellnessUnitSchema } from "@/lib/wellness/schema";
+import { NativeSelect, TextInput } from "../../Field/Field";
 import { Modal } from "../../Modal";
 import { BurnoutSetupModal } from "../BurnoutSetupModal";
 import { ContentWithDragHandle } from "../SortableItem";
@@ -150,7 +151,7 @@ export function WellnessConfigModal({
               type="number"
               value={draft.frequency}
             />
-            <UnitSelect
+            <NativeSelect
               aria-label="Unit"
               id={unitId}
               onChange={(e) =>
@@ -166,7 +167,7 @@ export function WellnessConfigModal({
                   {u}
                 </option>
               ))}
-            </UnitSelect>
+            </NativeSelect>
           </CadenceRow>
         </Section>
 
@@ -390,7 +391,7 @@ const Section = styled.div`
 const SectionTitle = styled.h4`
   font-size: 0.875rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -404,41 +405,13 @@ const CadenceRow = styled.div`
 
 const CadenceLabel = styled.label`
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
   white-space: nowrap;
 `;
 
-const FrequencyInput = styled.input`
-  width: 64px;
-  padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 1rem;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+const FrequencyInput = styled(TextInput)`
+  width: 5rem;
   text-align: center;
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 2px var(--color-primary-100);
-  }
-`;
-
-const UnitSelect = styled.select`
-  padding: 8px 12px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
-  border-radius: 6px;
-  font-size: 1rem;
-  background-color: light-dark(var(--surface), var(--color-grey-900));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--color-primary-500);
-    box-shadow: 0 0 0 2px var(--color-primary-100);
-  }
 `;
 
 const MetricList = styled.div`
@@ -449,7 +422,7 @@ const MetricList = styled.div`
 
 const Item = styled.div`
   background-color: light-dark(var(--surface), var(--color-grey-800));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 6px;
 `;
 
@@ -469,7 +442,7 @@ const MetricInfo = styled.div`
 
 const MetricName = styled.span`
   font-weight: 500;
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 const MetricEndpoints = styled.div`
@@ -480,7 +453,7 @@ const MetricEndpoints = styled.div`
 
 const EndpointChip = styled.span`
   font-size: 0.75rem;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   background-color: light-dark(var(--color-grey-100), var(--color-grey-700));
   border-radius: 4px;
   padding: 2px 6px;
@@ -496,7 +469,7 @@ const ToggleRow = styled.label`
   align-items: center;
   gap: 10px;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
   cursor: pointer;
 
   input {
@@ -510,7 +483,7 @@ const Hint = styled.p`
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const FooterActions = styled.div`

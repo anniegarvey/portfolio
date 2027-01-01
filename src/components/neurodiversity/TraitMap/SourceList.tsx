@@ -69,5 +69,5 @@ const Body = styled(Prose)`
 const UsedBy = styled.span`
   display: block;
   font-size: 0.95rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;

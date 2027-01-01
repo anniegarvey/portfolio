@@ -14,6 +14,7 @@ import {
   type TraitFilters,
   type TraitGroup,
 } from "@/lib/neurodiversity/traitMap/explore";
+import { TextInput } from "../../Field/Field";
 import { DraftsToggle } from "./DraftsToggle";
 import { EvidenceTag } from "./Tags";
 import { TraitLink, TraitList } from "./TraitLink";
@@ -207,7 +208,7 @@ function SearchBox({
       <FieldLabel htmlFor={id}>Search by any name</FieldLabel>
       <SearchField>
         <Search aria-hidden="true" size={18} />
-        <input
+        <TextInput
           autoComplete="off"
           id={id}
           onChange={(event) => onChange(event.target.value)}
@@ -293,25 +294,13 @@ const SearchField = styled.div`
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: light-dark(var(--color-grey-600), var(--color-grey-400));
+    color: var(--ink-quiet);
     pointer-events: none;
   }
 
   input {
     width: 100%;
-    min-height: 44px;
-    padding: 8px 12px 8px 38px;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 8px;
-    font: inherit;
-    font-size: 1rem;
-    background: light-dark(var(--surface), var(--color-grey-800));
-    color: inherit;
-  }
-
-  input:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
+    padding-left: 38px;
   }
 `;
 
@@ -338,7 +327,7 @@ const Pill = styled.label`
   align-items: center;
   min-height: 44px;
   padding: 4px 14px;
-  border: 1px solid var(--color-grey-500);
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   font-size: 0.95rem;
   cursor: pointer;
@@ -362,7 +351,7 @@ const Pill = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -379,7 +368,7 @@ const Pill = styled.label`
 
 const Key = styled.details`
   font-size: 0.9rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   summary {
     padding-block: 8px;
@@ -387,7 +376,7 @@ const Key = styled.details`
   }
 
   summary:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     border-radius: 4px;
   }
 

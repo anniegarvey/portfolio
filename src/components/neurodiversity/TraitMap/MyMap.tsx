@@ -130,7 +130,7 @@ const Problem = styled.p`
   padding: 14px 18px;
   border-radius: 10px;
   background: light-dark(var(--color-rose-100), var(--color-rose-950));
-  color: light-dark(var(--color-grey-900), var(--color-grey-100));
+  color: var(--ink);
 `;
 
 /* Stays in view, wherever on the page the answer was */
@@ -155,6 +155,6 @@ const GroupHeader = styled.div`
 
   p {
     font-size: 0.95rem;
-    color: light-dark(var(--color-grey-700), var(--color-grey-300));
+    color: var(--ink-muted);
   }
 `;

@@ -153,9 +153,9 @@ const Panel = styled(Popover.Content)`
   border-radius: 12px;
   font-size: 0.95rem;
   line-height: 1.4;
-  color: light-dark(var(--color-grey-900), var(--color-grey-50));
+  color: var(--ink);
   background: light-dark(var(--color-grey-50), var(--color-grey-950));
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border: 1px solid var(--edge);
   box-shadow: var(--elevation-md);
 `;
 
@@ -193,7 +193,7 @@ const Option = styled.label`
   min-height: 44px;
   padding: 0.25rem 0.6rem;
   border-radius: 8px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
   cursor: pointer;
 
   & > input {
@@ -213,7 +213,7 @@ const Option = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;
@@ -225,7 +225,7 @@ const Swatch = styled.span`
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+  border: 1px solid var(--edge);
 `;
 
 const Dot = styled.span`
@@ -237,7 +237,7 @@ const Dot = styled.span`
 const Hint = styled.p`
   margin-top: 0.4rem;
   font-size: 0.85rem;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   & + button {
     margin-top: 0.6rem;
@@ -259,13 +259,13 @@ const Picker = styled.label`
     height: 44px;
     padding: 3px;
     border-radius: 8px;
-    border: 1px solid light-dark(var(--color-grey-300), var(--color-grey-600));
+    border: 1px solid var(--edge);
     background: none;
     cursor: pointer;
   }
 
   & > input:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 `;

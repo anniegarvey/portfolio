@@ -151,14 +151,14 @@ const Info = styled.div`
 const SpeciesNote = styled.p`
   margin: 0;
   font-weight: 600;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Meta = styled.p`
   margin: 0;
   font-size: 0.8rem;
   text-transform: capitalize;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Friendship = styled.div`
@@ -177,7 +177,7 @@ const FriendshipHeading = styled.p`
 
 const Boost = styled.span`
   font-weight: 400;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const FriendshipBar = styled.progress`
@@ -205,7 +205,7 @@ const FriendshipBar = styled.progress`
 const FriendshipNote = styled.p`
   margin: 0;
   font-size: 0.8rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const Benefit = styled.p`

@@ -13,6 +13,7 @@ import {
   withEffect,
   withScore,
 } from "@/lib/neurodiversity/traitMap/myMap";
+import { NativeSelect } from "../../Field/Field";
 import { ScaleChanged } from "./ScaleChanged";
 import { DraftTag } from "./Tags";
 
@@ -85,7 +86,7 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
           <label htmlFor={`${id}-effect`}>
             How does it affect you? (optional)
           </label>
-          <select
+          <NativeSelect
             id={`${id}-effect`}
             onChange={({ target }) =>
               onAnswer(withEffect(current, target.value as Effect | ""))
@@ -98,7 +99,7 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
                 {label}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </EffectField>
       )}
     </Trait>
@@ -109,7 +110,7 @@ export function ScoreTrait({ trait, current, onAnswer }: ScoreTraitProps) {
 
 const Trait = styled.div`
   padding-block: 24px;
-  border-top: 1px solid light-dark(var(--color-grey-300), var(--color-grey-700));
+  border-top: 1px solid var(--divider);
 
   fieldset {
     border: 0;
@@ -131,7 +132,7 @@ const Trait = styled.div`
 
 const About = styled.p`
   margin-bottom: 14px;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 
   a {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));
@@ -189,7 +190,7 @@ const Step = styled.label`
     flex-shrink: 0;
     width: 30px;
     height: 30px;
-    border: 1px solid var(--color-grey-500);
+    border: 1px solid var(--field-border);
     border-radius: 50%;
     line-height: 28px;
     text-align: center;
@@ -212,7 +213,7 @@ const Step = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     z-index: 1;
   }
@@ -236,7 +237,7 @@ const Step = styled.label`
 
 /* There's no room for these words in the narrow columns, or need for them */
 const Between = styled.span`
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 
   @media (${QUERIES.TABLET_UP}) {
     position: absolute;
@@ -261,7 +262,7 @@ const Pill = styled.label`
   align-items: center;
   min-height: 44px;
   padding: 4px 14px;
-  border: 1px solid var(--color-grey-500);
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   font-size: 0.95rem;
   cursor: pointer;
@@ -285,7 +286,7 @@ const Pill = styled.label`
   }
 
   &:has(input:focus-visible) {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -305,19 +306,6 @@ const EffectField = styled.div`
   font-size: 0.95rem;
 
   select {
-    min-height: 44px;
     max-width: 100%;
-    padding: 8px 12px;
-    border: 1px solid var(--color-grey-500);
-    border-radius: 8px;
-    font: inherit;
-    font-size: 1rem;
-    background: light-dark(var(--surface), var(--color-grey-800));
-    color: inherit;
-  }
-
-  select:focus-visible {
-    outline: 2px solid var(--color-primary-500);
-    outline-offset: 2px;
   }
 `;

@@ -417,7 +417,7 @@ const ShopRoot = styled(Tabs.Root)`
 const ShopTabsList = styled(Tabs.List)`
   display: flex;
   gap: 0.25rem;
-  border-bottom: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 1px solid var(--divider);
   flex-wrap: wrap;
 `;
 
@@ -427,7 +427,7 @@ const ShopTab = styled(Tabs.Trigger)`
   padding: 0.5rem 0.75rem;
   font-size: 1.3rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
@@ -439,11 +439,11 @@ const ShopTab = styled(Tabs.Trigger)`
   }
 
   &:hover:not([data-state="active"]) {
-    color: light-dark(var(--color-grey-700), var(--color-grey-200));
+    color: var(--ink-muted);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -461,7 +461,7 @@ const ShopGrid = styled.div`
 
 const Card = styled.div`
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border: 1px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border: 1px solid var(--divider);
   border-radius: 8px;
   padding: 0.875rem;
   display: flex;
@@ -484,7 +484,7 @@ const CardHeader = styled.div`
 const ItemName = styled.span`
   font-size: 1.3rem;
   font-weight: 600;
-  color: light-dark(var(--color-grey-800), var(--color-grey-100));
+  color: var(--ink);
   line-height: 1.3;
 `;
 
@@ -510,7 +510,7 @@ const CoinDot = styled.span`
 
 const ItemDescription = styled.p`
   font-size: 1.2rem;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
   margin: 0;
   line-height: 1.4;
   flex: 1;

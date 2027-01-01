@@ -156,7 +156,7 @@ const SectionTitle = styled.h2`
 const EmptyVisitors = styled.p`
   margin: 0;
   font-style: italic;
-  color: light-dark(var(--color-grey-600), var(--color-grey-400));
+  color: var(--ink-quiet);
 `;
 
 const VisitorGrid = styled.div`
@@ -173,7 +173,7 @@ const PageTabs = styled(Tabs.Root)`
 
 const PageTabsList = styled(Tabs.List)`
   display: flex;
-  border-bottom: 2px solid light-dark(var(--color-grey-200), var(--color-grey-700));
+  border-bottom: 2px solid var(--divider);
   overflow-x: auto;
   overflow-y: hidden;
 `;
@@ -191,7 +191,7 @@ const PageTab = styled(Tabs.Trigger)`
     padding: 0.6rem 1.25rem;
     font-size: 1.5rem;
   }
-  color: light-dark(var(--color-grey-500), var(--color-grey-400));
+  color: var(--ink-quiet);
   cursor: pointer;
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
@@ -203,11 +203,11 @@ const PageTab = styled(Tabs.Trigger)`
   }
 
   &:hover:not([data-state="active"]) {
-    color: light-dark(var(--color-grey-700), var(--color-grey-200));
+    color: var(--ink-muted);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 4px;
   }

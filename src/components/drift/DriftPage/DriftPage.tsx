@@ -99,7 +99,7 @@ export function DriftPage() {
 const Intro = styled.p`
   margin: 0;
   text-align: center;
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;
 
 const Layout = styled.div`

@@ -259,5 +259,5 @@ const Thickening = styled.path`
 `;
 
 const Rest = styled.div`
-  color: light-dark(var(--color-grey-700), var(--color-grey-300));
+  color: var(--ink-muted);
 `;

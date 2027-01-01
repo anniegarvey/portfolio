@@ -542,7 +542,7 @@ const Hotspot = styled.button`
   }
 
   &:focus-visible {
-    outline: 3px solid var(--color-primary-400);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 `;
