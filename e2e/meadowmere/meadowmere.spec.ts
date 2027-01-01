@@ -388,6 +388,26 @@ test.describe("Meadowmere", () => {
     ).toBeVisible();
   });
 
+  test("starts the new day when a page left open overnight is returned to", async ({
+    page,
+  }) => {
+    await goToMeadowmereWithSeed(page, { foragesToday: 3 });
+    await expect(page.getByText("0 forage trips left")).toBeVisible();
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    await page.clock.setFixedTime(tomorrow);
+    // What the browser sends when a tab or the installed app is reopened.
+    await page.evaluate(() =>
+      document.dispatchEvent(new Event("visibilitychange")),
+    );
+
+    await expect(page.getByText("3 forage trips left")).toBeVisible();
+    await expect(
+      page.getByText("Your forage trips have refilled."),
+    ).toBeVisible();
+  });
+
   test("resetting Meadowmere wipes progress back to a fresh start", async ({
     page,
   }) => {

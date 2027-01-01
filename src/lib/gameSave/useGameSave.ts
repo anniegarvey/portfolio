@@ -19,9 +19,10 @@ export type GameSave<State, Report> = {
 };
 
 /**
- * Holds a game's state: loads the save and runs the daily advance on mount,
- * then persists every change. Define `game` outside the component, so it stays
- * the same object between renders.
+ * Holds a game's state: loads the save and runs the daily advance on mount and
+ * whenever the player comes back on a new day, and persists every change.
+ * Define `game` outside the component, so it stays the same object between
+ * renders.
  */
 export function useGameSave<State, Report>(game: GameSave<State, Report>) {
   const [state, setStateRaw] = useState<State>(game.emptyState);
@@ -48,13 +49,14 @@ export function useGameSave<State, Report>(game: GameSave<State, Report>) {
   // Load the save and run the daily advance on mount (client-only).
   // Ref-guarded so dev strict-mode's second effect run can't advance again
   // (an advance may roll RNG) or overwrite the report.
-  const advancedOnMount = useRef(false);
+  const checkedOn = useRef<string | null>(null);
   useEffect(() => {
-    if (advancedOnMount.current) return;
-    advancedOnMount.current = true;
+    if (checkedOn.current !== null) return;
+    const today = getTodayDateString();
+    checkedOn.current = today;
     const result = game.advanceDay(
       game.load() ?? game.createInitialState(),
-      getTodayDateString(),
+      today,
     );
     // `result` is a snapshot of the save as it was before this point, and
     // under load a write can beat it here — `setState` persists inside its
@@ -65,6 +67,32 @@ export function useGameSave<State, Report>(game: GameSave<State, Report>) {
     if (stateWritten.current) return;
     setState(() => result.state);
     if (result.report !== null) setDailyReport(result.report);
+  }, [game, setState]);
+
+  // A phone can keep the page open in the background for days, so a new day
+  // also starts when the player comes back to it. Not on the stroke of
+  // midnight, which would change things under someone still playing.
+  useEffect(() => {
+    const onReturn = () => {
+      const today = getTodayDateString();
+      if (document.visibilityState === "hidden" || checkedOn.current === today)
+        return;
+      checkedOn.current = today;
+      // From the save rather than the state here, as another tab may have
+      // started the day already and played on.
+      const result = game.advanceDay(
+        game.load() ?? game.createInitialState(),
+        today,
+      );
+      setState(() => result.state);
+      setDailyReport(result.report);
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("focus", onReturn);
+    };
   }, [game, setState]);
 
   return { state, setState, dailyReport, clearDailyReport };

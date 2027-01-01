@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { StrictMode, useLayoutEffect, useRef } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getTodayDateString } from "@/lib/date";
 import { type GameSave, useGameSave } from "./useGameSave";
 
@@ -96,5 +96,97 @@ describe("useGameSave", () => {
     expect(result.current.state).toEqual({ eggs: 99 });
     expect(result.current.dailyReport).toBeNull();
     expect(game.save).toHaveBeenLastCalledWith({ eggs: 99 });
+  });
+});
+
+describe("useGameSave left open into another day", () => {
+  afterEach(() => vi.useRealTimers());
+
+  /** A game kept in memory the way localStorage would, advancing once a day. */
+  function makeSavedGame() {
+    let saved: Farm | null = { eggs: 5 };
+    let advancedOn = "";
+    return makeGame({
+      load: vi.fn(() => saved),
+      save: vi.fn((next: Farm) => {
+        saved = next;
+      }),
+      advanceDay: vi.fn((state: Farm, today: string) => {
+        if (advancedOn === today) return { state, report: null };
+        advancedOn = today;
+        return { state: { eggs: state.eggs + 10 }, report: `laid ${today}` };
+      }),
+    });
+  }
+
+  function openOn(date: string, game: GameSave<Farm, string>) {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(`${date}T22:00:00`));
+    return renderHook(() => useGameSave(game));
+  }
+
+  const comeBack = (
+    when: string,
+    event: "visibilitychange" | "focus" = "visibilitychange",
+  ) =>
+    act(() => {
+      vi.setSystemTime(new Date(when));
+      const target = event === "focus" ? window : document;
+      target.dispatchEvent(new Event(event));
+    });
+
+  it.each([
+    "visibilitychange",
+    "focus",
+  ] as const)("starts the new day when the player comes back (%s)", (event) => {
+    const game = makeSavedGame();
+    const { result } = openOn("2026-06-10", game);
+    act(() => result.current.clearDailyReport());
+
+    comeBack("2026-06-11T08:00:00", event);
+
+    expect(result.current.state).toEqual({ eggs: 25 });
+    expect(result.current.dailyReport).toBe("laid 2026-06-11");
+    expect(game.save).toHaveBeenLastCalledWith({ eggs: 25 });
+  });
+
+  it("changes nothing when the player comes back the same day", () => {
+    const game = makeSavedGame();
+    const { result } = openOn("2026-06-10", game);
+    vi.mocked(game.load).mockClear();
+
+    comeBack("2026-06-10T23:59:00");
+
+    expect(game.load).not.toHaveBeenCalled();
+    expect(result.current.state).toEqual({ eggs: 15 });
+    expect(result.current.dailyReport).toBe("laid 2026-06-10");
+  });
+
+  it("waits while the page is still hidden", () => {
+    const game = makeSavedGame();
+    const { result } = openOn("2026-06-10", game);
+    const hidden = vi
+      .spyOn(document, "visibilityState", "get")
+      .mockReturnValue("hidden");
+
+    comeBack("2026-06-11T08:00:00");
+    expect(result.current.state).toEqual({ eggs: 15 });
+
+    hidden.mockRestore();
+    comeBack("2026-06-11T08:01:00");
+    expect(result.current.state).toEqual({ eggs: 25 });
+  });
+
+  it("picks up a day already started in another tab", () => {
+    const game = makeSavedGame();
+    const { result } = openOn("2026-06-10", game);
+    // The other tab advanced the day and played on.
+    game.advanceDay({ eggs: 0 }, "2026-06-11");
+    game.save({ eggs: 40 });
+
+    comeBack("2026-06-11T08:00:00");
+
+    expect(result.current.state).toEqual({ eggs: 40 });
+    expect(result.current.dailyReport).toBeNull();
   });
 });
