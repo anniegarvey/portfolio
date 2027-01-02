@@ -210,7 +210,7 @@ function useScreens(): Screen[] {
 }
 
 const Body = styled.div`
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   color: var(--ink-muted);
 
   p {
@@ -232,8 +232,8 @@ const Chips = styled.div`
 const Chip = styled.div`
   padding: 8px 12px;
   border: 1px solid var(--divider);
-  border-radius: 10px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
 `;
 
 const ChipName = styled.span`
@@ -247,8 +247,8 @@ const ChipName = styled.span`
 const Aside = styled.p`
   padding: 8px 12px;
   border: 1px dashed light-dark(var(--color-primary-200), var(--color-primary-700));
-  border-radius: 10px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
 `;
 
 const Steps = styled.ol`
@@ -268,7 +268,7 @@ const Dots = styled.div`
 const Dot = styled.span`
   width: 8px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: light-dark(var(--color-primary-200), var(--color-primary-800));
 
   &[data-current="true"] {
@@ -289,7 +289,7 @@ const Footer = styled.div`
   align-items: center;
   gap: 12px;
   margin-top: 12px;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 
   a {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));

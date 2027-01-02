@@ -220,9 +220,9 @@ const WellnessLink = styled(Link)`
   /* Matches the small Button beside it */
   min-height: 44px;
   padding: 6px 12px;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--edge);
   color: var(--ink-muted);
   white-space: nowrap;

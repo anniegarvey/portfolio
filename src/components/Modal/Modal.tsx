@@ -125,7 +125,7 @@ const Overlay = styled(Dialog.Overlay)`
 const Content = styled(Dialog.Content)`
   overscroll-behavior: contain;
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   width: 90vw; /* Changed from 100% to 90vw for better mobile default, max-width still applies */
   max-width: 500px;
   max-height: 90vh;
@@ -164,7 +164,7 @@ const Header = styled.div`
 `;
 
 const Title = styled.h2`
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   margin: 0;
   line-height: 1.2;
@@ -179,7 +179,7 @@ const CloseButton = styled.button`
   padding: 0.5rem;
   min-width: 44px;
   min-height: 44px;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-md);
   margin-right: -0.25rem;
   display: flex;
   align-items: center;

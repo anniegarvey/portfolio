@@ -79,7 +79,7 @@ export function ReasonTally({ reasons, types }: ReasonTallyProps) {
 
 const Note = styled.p`
   margin: -4px 0 10px;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -90,7 +90,7 @@ const Scroll = styled.div`
 const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 
   th,
   td {
@@ -129,7 +129,7 @@ const Shift = styled.span`
 const Bar = styled.span`
   display: inline-block;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 `;
 
 const TypeHead = styled.span`

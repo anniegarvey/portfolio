@@ -220,7 +220,8 @@ const Paint = styled.span`
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  border-radius: 5px;
+  /* The card's corners, less its 1px border */
+  border-radius: calc(var(--radius-lg) - 1px);
   pointer-events: none;
 `;
 

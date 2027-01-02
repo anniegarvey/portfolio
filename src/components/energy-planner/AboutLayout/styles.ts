@@ -12,7 +12,7 @@ export const Note = styled.div`
   margin-block: 0.5rem 1rem;
   padding: 12px 16px;
   border-left: 3px solid var(--color-primary-600);
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   background: light-dark(var(--color-primary-50), var(--tint-callout));
 
   p:last-child {
@@ -27,7 +27,7 @@ export const CtaLink = styled(Link)`
   min-height: 44px;
   margin-top: 1rem;
   padding: 0 18px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--color-primary-600);
   color: white;
   font-weight: 600;

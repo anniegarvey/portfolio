@@ -70,7 +70,7 @@ export function HardToStartSettings({
 
 const Explainer = styled.p`
   margin: 0 0 8px;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -79,7 +79,7 @@ const Fields = styled.div`
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 `;
 
 const NumberInput = styled(TextInput)`

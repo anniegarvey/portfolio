@@ -433,7 +433,7 @@ const DateSelectorRow = styled.div`
 
 const Container = styled.section`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-950));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -445,7 +445,7 @@ const Container = styled.section`
   @media (${QUERIES.PHABLET_UP}) {
     margin-inline: 0;
     padding-inline: 24px;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--divider);
   }
 `;
@@ -460,6 +460,10 @@ const Header = styled.div`
   @media (${QUERIES.TABLET_UP}) {
     flex-direction: row;
   }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
 `;
 
 const WellnessUndoBanner = styled.div`
@@ -469,9 +473,9 @@ const WellnessUndoBanner = styled.div`
   gap: 12px;
   background-color: light-dark(var(--color-grey-100), var(--tint-raised));
   border: 1px solid var(--edge);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 10px 16px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -486,9 +490,9 @@ const Warning = styled.div`
   background-color: light-dark(var(--color-orange-50), oklch(25% 0.05 50));
   color: light-dark(var(--color-orange-900), var(--color-orange-50));
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   border: 1px solid var(--color-orange-300);
 `;
 
@@ -502,7 +506,7 @@ const TipIntro = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-points);
 `;
@@ -515,7 +519,7 @@ const TipCards = styled.div`
 
 const TipFoot = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 
   a {
@@ -531,7 +535,7 @@ const TipCard = styled(Link)<{ $accent: TipAccent }>`
   flex-direction: column;
   gap: 5px;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   text-decoration: none;
   border: 1px solid
     ${({ $accent }) =>
@@ -568,20 +572,20 @@ const TipCard = styled(Link)<{ $accent: TipAccent }>`
 
 const TipCardTitle = styled.div`
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   display: flex;
   align-items: center;
   gap: 6px;
 `;
 
 const TipCardDesc = styled.div`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 `;
 
 const TipCardCta = styled.div`
   margin-top: 3px;
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;

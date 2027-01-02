@@ -397,7 +397,7 @@ const TypeItem = styled.div`
   gap: 0.75rem;
   padding: 0.75rem;
   background-color: light-dark(var(--surface), var(--color-grey-700));
-  border-radius: 0.25rem;
+  border-radius: var(--radius-md);
   border: 1px solid var(--divider);
 `;
 
@@ -420,7 +420,7 @@ const Label = styled.label`
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -448,7 +448,7 @@ const ColorInput = styled(TextInput)`
 
 const ColorValue = styled.span`
   font-family: monospace;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -466,7 +466,7 @@ const TypeIcon = styled.span<{ $color: string }>`
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   background-color: ${({ $color }) => `${$color}30`};
   border: 1px solid ${({ $color }) => `${$color}80`};
   color: var(--ink);
@@ -481,7 +481,7 @@ const IconFieldset = styled.fieldset`
 const Legend = styled.legend`
   margin-bottom: 0.5rem;
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -498,7 +498,7 @@ const IconOption = styled.label<{ $color: string }>`
   align-items: center;
   justify-content: center;
   height: 44px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--edge);
   color: var(--ink-muted);
   cursor: pointer;
@@ -525,7 +525,7 @@ const IconOption = styled.label<{ $color: string }>`
 
 const Hint = styled.p`
   margin: -0.25rem 0 0.5rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

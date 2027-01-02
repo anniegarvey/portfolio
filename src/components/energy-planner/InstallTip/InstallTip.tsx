@@ -118,7 +118,7 @@ const Card = styled.section`
   gap: 8px;
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 16px 20px;
 `;
 
@@ -127,14 +127,14 @@ const Title = styled.h3`
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 650;
   color: light-dark(var(--color-primary-800), var(--color-primary-100));
 `;
 
 const Message = styled.p`
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-muted);
 `;

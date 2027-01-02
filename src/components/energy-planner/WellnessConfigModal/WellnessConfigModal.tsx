@@ -389,7 +389,7 @@ const Section = styled.div`
 `;
 
 const SectionTitle = styled.h4`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-muted);
   margin: 0;
@@ -404,7 +404,7 @@ const CadenceRow = styled.div`
 `;
 
 const CadenceLabel = styled.label`
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   color: var(--ink-muted);
   white-space: nowrap;
 `;
@@ -423,7 +423,7 @@ const MetricList = styled.div`
 const Item = styled.div`
   background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--divider);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 `;
 
 const MetricContent = styled.div`
@@ -452,10 +452,10 @@ const MetricEndpoints = styled.div`
 `;
 
 const EndpointChip = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
   background-color: light-dark(var(--color-grey-100), var(--color-grey-700));
-  border-radius: 4px;
+  border-radius: var(--radius-round);
   padding: 2px 6px;
 `;
 
@@ -468,7 +468,7 @@ const ToggleRow = styled.label`
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   color: var(--ink);
   cursor: pointer;
 
@@ -481,7 +481,7 @@ const ToggleRow = styled.label`
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-quiet);
 `;

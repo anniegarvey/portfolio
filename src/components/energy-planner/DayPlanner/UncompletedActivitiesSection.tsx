@@ -38,7 +38,7 @@ export function UncompletedActivitiesSection({
 const Section = styled.section`
   background-color: light-dark(var(--color-orange-50), oklch(25% 0.05 50));
   border: 1px solid var(--color-orange-300);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   margin-bottom: 24px;
 `;
@@ -46,12 +46,12 @@ const Section = styled.section`
 const Heading = styled.h3`
   color: light-dark(var(--color-orange-900), var(--color-orange-100));
   margin-bottom: 12px;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;
 
 const Hint = styled.p`
   color: light-dark(var(--color-orange-900), var(--color-orange-100));
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   margin: -6px 0 12px;
 `;
 
