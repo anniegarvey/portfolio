@@ -17,7 +17,7 @@ import { DraftTag } from "./Tags";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
 
-const MY_MAP = "/neurodiversity/trait-map/my-map";
+const TRAIT_MAP = "/neurodiversity/trait-map";
 
 /** A visitor's scores as lines, with the highest first in each domain. */
 export function Lines({ groups }: { groups: ScorableGroup[] }) {
@@ -37,7 +37,7 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
       <Page>
         <p>
           Your saved map can’t be read, so there’s nothing to show here.{" "}
-          <Link href={MY_MAP}>Go to My map</Link>
+          <Link href={`${TRAIT_MAP}/my-map#your-map`}>Export or delete it</Link>
         </p>
       </Page>
     );
@@ -54,11 +54,8 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
           isn’t better or worse. The highest scores come first.
         </p>
         <p>
-          <Link href={MY_MAP}>Change your answers</Link> or{" "}
-          <Link href={`${MY_MAP}/constellation`}>
-            see them as a constellation
-          </Link>
-          .
+          <Link href={`${TRAIT_MAP}/my-map`}>Change your answers</Link> or{" "}
+          <Link href={TRAIT_MAP}>see them as a constellation</Link>.
         </p>
         {scored.length > 0 && <PrintButton />}
       </Intro>

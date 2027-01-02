@@ -16,7 +16,7 @@ test.describe("Trait map", () => {
         localStorage.setItem("trait-map-drafts", "show");
       }, theme);
 
-      await page.goto(PATH);
+      await page.goto(`${PATH}/all`);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect(page.getByRole("link", { name: "Stimming" })).toBeVisible();
       const list = await makeAxeBuilder().include("main").analyze();
@@ -47,8 +47,8 @@ test.describe("Trait map", () => {
       const myMap = await makeAxeBuilder().include("main").analyze();
       expect(myMap.violations).toEqual([]);
 
-      await page.getByRole("link", { name: "See your constellation" }).click();
-      const key = page.getByText("What the stars mean");
+      await page.getByRole("link", { name: "in the constellation" }).click();
+      const key = page.getByText("About this map");
       await key.click();
       const keyOpen = await makeAxeBuilder().include("main").analyze();
       expect(keyOpen.violations).toEqual([]);
@@ -73,7 +73,7 @@ test.describe("Trait map", () => {
   test("finds a trait by another name, opens it, and comes back to the search", async ({
     page,
   }) => {
-    await page.goto(PATH);
+    await page.goto(`${PATH}/all`);
     await page.getByRole("searchbox").fill("lining things up");
     await page.getByRole("link", { name: "Ordering and Arranging" }).click();
     await expect(
@@ -86,7 +86,7 @@ test.describe("Trait map", () => {
   });
 
   test("filters with the keyboard", async ({ page }) => {
-    await page.goto(PATH);
+    await page.goto(`${PATH}/all`);
     await page.getByRole("searchbox").focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("ArrowRight");
@@ -98,8 +98,7 @@ test.describe("Trait map", () => {
   });
 
   test("compares ADHD and autism with the keyboard", async ({ page }) => {
-    await page.goto(PATH);
-    await page.getByRole("link", { name: "Compare ADHD and autism" }).click();
+    await page.goto(`${PATH}/compare`);
     const card = page.getByRole("button", { name: "Stimming" });
     await expect(
       page.getByRole("list", { name: "Both" }).filter({ has: card }),
@@ -140,7 +139,7 @@ test.describe("Trait map", () => {
     page,
   }) => {
     await page.goto(PATH);
-    await page.getByRole("link", { name: "My map" }).click();
+    await page.getByRole("link", { name: "Score as a list" }).click();
     const stimming = page.getByRole("group", { name: "Stimming" });
     await stimming.getByRole("radio", { name: /^0/ }).focus();
     await page.keyboard.press("ArrowRight");
@@ -181,7 +180,7 @@ test.describe("Trait map", () => {
 
   test("moves and zooms the constellation with a mouse", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`${PATH}/my-map/constellation`);
+    await page.goto(PATH);
     const gap = async () =>
       (await starAt(page, "pattern-recognition")).x -
       (await starAt(page, "hyperfocus")).x;
@@ -211,7 +210,7 @@ test.describe("Trait map", () => {
 
   test("scores a trail of traits from the constellation", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`${PATH}/my-map/constellation`);
+    await page.goto(PATH);
     const star = await starAt(page, "stimming");
     await page.mouse.click(star.x, star.y);
     await page.getByRole("radio", { name: /^4/ }).check();
@@ -222,7 +221,7 @@ test.describe("Trait map", () => {
     await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
     await page.getByRole("radio", { name: /^3/ }).check();
 
-    await page.getByRole("link", { name: "My map" }).click();
+    await page.getByRole("link", { name: "Score as a list" }).click();
     for (const [name, score] of [
       ["Stimming", /^4/],
       ["Hyperactivity", /^3/],
@@ -236,7 +235,7 @@ test.describe("Trait map", () => {
   test("shows that traits can be chosen, in fullscreen too", async ({
     page,
   }) => {
-    await page.goto(`${PATH}/my-map/constellation`);
+    await page.goto(PATH);
     const sky = page.getByRole("application");
     const star = await starAt(page, "stimming");
     await page.mouse.move(star.x, star.y);
@@ -262,7 +261,7 @@ test.describe("Trait map", () => {
     makeAxeBuilder,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`${PATH}/my-map/constellation`);
+    await page.goto(PATH);
     await starAt(page, "stimming");
     await page
       .getByRole("combobox", { name: "Find a trait" })
@@ -298,8 +297,8 @@ test.describe("Trait map", () => {
         JSON.stringify({ format: 1, answers: { stimming } }),
       );
     });
-    for (const view of ["constellation", "lines"]) {
-      await page.goto(`${PATH}/my-map/${view}`);
+    for (const path of [PATH, `${PATH}/my-map/lines`]) {
+      await page.goto(path);
       await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
       await page.emulateMedia({ media: "print" });
       const heading = page.getByRole("heading", { level: 1 });
@@ -327,7 +326,7 @@ test.describe("Trait map", () => {
       PATH,
       `${PATH}/compare`,
       `${PATH}/my-map`,
-      `${PATH}/my-map/constellation`,
+      `${PATH}/all`,
       `${PATH}/my-map/lines`,
       `${PATH}/stimming`,
     ]) {
@@ -350,7 +349,7 @@ test.describe("Trait map", () => {
     test.use({ viewport: { width: 390, height: 760 }, hasTouch: true });
 
     test("pinches to zoom the constellation", async ({ page }) => {
-      await page.goto(`${PATH}/my-map/constellation`);
+      await page.goto(PATH);
       const gap = async () =>
         (await starAt(page, "monotropism")).x -
         (await starAt(page, "impulsivity")).x;

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Maximize, Minimize, Minus, Plus, X } from "lucide-react";
+import { Maximize, Minimize, Minus, Plus, X } from "lucide-react";
 import NextLink from "next/link";
 import { styled } from "next-yak";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -29,6 +29,7 @@ import { useFullscreen } from "./useFullscreen";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
 import { useSkyView } from "./useSkyView";
+import { ViewLinks } from "./ViewLinks";
 
 const MY_MAP = "/neurodiversity/trait-map/my-map";
 
@@ -85,13 +86,11 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
       </Paper>
       {!isFull && (
         <Bar data-no-print>
-          <BackLink href={MY_MAP}>
-            <ArrowLeft aria-hidden="true" size={18} />
-            My map
-          </BackLink>
-          <h1>My constellation</h1>
-          <BackLink href={`${MY_MAP}/lines`}>See as lines</BackLink>
+          <h1>Trait map</h1>
+          <ViewLinks current="constellation" />
           <PrintIconButton />
+          <BarLink href={MY_MAP}>Score as a list</BarLink>
+          <BarLink href={`${MY_MAP}/lines`}>See as lines</BarLink>
           <Find
             aria-label="Find a trait"
             onChange={(event) => goTo(event.target.value, false)}
@@ -211,12 +210,24 @@ function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
   if (!isLost && answered > 0) return null;
   return (
     <Card>
-      <p>
-        {isLost
-          ? "Your saved map can’t be read, so there’s nothing to show here."
-          : "Each circle is a trait you haven’t scored yet. Choose one to score it and it’ll light up, or score them as a list."}{" "}
-        <NextLink href={MY_MAP}>Go to My map</NextLink>
-      </p>
+      {isLost ? (
+        <p>
+          Your saved map can’t be read, so there’s nothing to show here.{" "}
+          <NextLink href={`${MY_MAP}#your-map`}>Export or delete it</NextLink>
+        </p>
+      ) : (
+        <>
+          <p>
+            Choose a group’s name to zoom in. Each dotted circle is a trait.
+            Choose one to read about it, or score how much it applies to you and
+            it’ll light up.
+          </p>
+          <p>
+            It’s for reflection, and can’t diagnose anything. Your scores are
+            saved only in this browser.
+          </p>
+        </>
+      )}
     </Card>
   );
 }
@@ -313,7 +324,7 @@ function Details({
 function Key({ draftCount }: { draftCount: number }) {
   return (
     <KeyBox>
-      <summary>What the stars mean</summary>
+      <summary>About this map</summary>
       <p>
         A bigger star applies to you more. A dot is a score of 0, and a dotted
         circle has no score.
@@ -325,8 +336,14 @@ function Key({ draftCount }: { draftCount: number }) {
         circle’s name to zoom to it. Where a star sits says nothing about you:
         each trait is always in the same place, so maps are easy to compare.
       </p>
-      <p>Drafts have names in italics.</p>
+      {draftCount > 0 && <p>Drafts have names in italics.</p>}
       <DraftsToggle count={draftCount} />
+      <p>
+        It’s for reflection, and can’t diagnose anything. Your scores are saved
+        only in this browser, and never sent anywhere. You can{" "}
+        <NextLink href={`${MY_MAP}#your-map`}>export or delete them</NextLink>,
+        or read more about <NextLink href="/privacy">privacy</NextLink>.
+      </p>
     </KeyBox>
   );
 }
@@ -400,13 +417,41 @@ const Bar = styled.div`
   border-bottom: 1px solid var(--divider);
 
   h1 {
-    flex: 1 1 auto;
     font-size: 1.25rem;
     line-height: 1.2;
   }
+
+  nav {
+    flex: 1 1 auto;
+    padding-top: 0;
+  }
+
+  /* The title gives way to the links, for everyone but screen readers */
+  @media (max-width: 899px) {
+    h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* Two rows: the views and Print, then everything else */
+  @media (max-width: 600px) {
+    nav {
+      flex: 1 0 calc(100% - 56px);
+      column-gap: 12px;
+    }
+
+    a,
+    select {
+      font-size: 0.95rem;
+    }
+  }
 `;
 
-const BackLink = styled(NextLink)`
+const BarLink = styled(NextLink)`
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -431,7 +476,8 @@ const Find = styled(NativeSelect)`
 
   /* Shares its row with the link, to leave more room for the sky */
   @media (max-width: 600px) {
-    flex: 1 1 150px;
+    flex: 1 1 110px;
+    min-width: 110px;
   }
 `;
 
@@ -491,6 +537,12 @@ const KeyBox = styled.details`
   p,
   ul {
     margin-bottom: 12px;
+  }
+
+  a {
+    color: light-dark(var(--color-primary-700), var(--color-primary-300));
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   ul {
@@ -577,6 +629,14 @@ const Card = styled.div`
   --card: light-dark(var(--surface), var(--color-grey-800));
   background: var(--card);
   pointer-events: auto;
+
+  > p {
+    font-size: 0.95rem;
+  }
+
+  > p + p {
+    margin-top: var(--space-2);
+  }
 
   a {
     color: light-dark(var(--color-primary-700), var(--color-primary-300));

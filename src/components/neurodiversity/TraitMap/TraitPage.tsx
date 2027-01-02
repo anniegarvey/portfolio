@@ -21,7 +21,7 @@ export function TraitPage({ trait, map }: { trait: Trait; map: TraitMap }) {
     <main>
       <ProjectHeader>
         <MaxWidthWrapper padding="24px">
-          <BackLink href="/neurodiversity/trait-map">
+          <BackLink href="/neurodiversity/trait-map/all">
             <ArrowLeft aria-hidden="true" size={18} />
             All traits
           </BackLink>

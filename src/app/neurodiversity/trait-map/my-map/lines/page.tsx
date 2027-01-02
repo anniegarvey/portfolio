@@ -29,8 +29,8 @@ export default function LinesPage() {
               <ProjectSubtitle>Trait Map</ProjectSubtitle>
               <ProjectTitle>My Lines</ProjectTitle>
               <ProjectTagline>
-                Your answers from My map, side by side. They’re for reflection,
-                and can’t diagnose anything.
+                Your answers, side by side. They’re for reflection, and can’t
+                diagnose anything.
               </ProjectTagline>
             </HeaderText>
           </MaxWidthWrapper>
@@ -38,7 +38,7 @@ export default function LinesPage() {
       </div>
       <MaxWidthWrapper padding="24px">
         <div data-no-print>
-          <ViewLinks current="my-map" />
+          <ViewLinks />
         </div>
         <Lines groups={scorableTraits(loadTraitMap())} />
       </MaxWidthWrapper>

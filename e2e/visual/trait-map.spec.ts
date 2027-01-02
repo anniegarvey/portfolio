@@ -69,9 +69,9 @@ const CROWDED = [
   "pattern-recognition",
 ];
 
-async function openConstellation(page: Page) {
-  await saveAnswers(page);
-  await page.goto(`${PATH}/my-map/constellation`);
+async function openConstellation(page: Page, isScored = true) {
+  if (isScored) await saveAnswers(page);
+  await page.goto(PATH);
   await expect(
     page.getByRole("application").locator('[data-star="hyperfocus"]'),
   ).toBeVisible();
@@ -90,7 +90,7 @@ for (const theme of ["light", "dark"] as const) {
 
     // Narrowed to a few traits, so editing the others doesn't change it
     test("filtered list", async ({ page }) => {
-      await page.goto(`${PATH}?query=interests`);
+      await page.goto(`${PATH}/all?query=interests`);
       await expect(
         page.getByRole("link", { name: "Special Interests" }),
       ).toBeVisible();
@@ -168,6 +168,20 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("first visit", async ({ page }) => {
+      await openConstellation(page, false);
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-first-visit-${theme}.png`,
+      );
+    });
+
+    test("about the map", async ({ page }) => {
+      await openConstellation(page);
+      const about = page.locator("main details");
+      await about.getByText("About this map").click();
+      await expect(about).toHaveScreenshot(`trait-map-about-${theme}.png`);
+    });
+
     test("constellation", async ({ page }) => {
       await openConstellation(page);
       await expect(page.locator("main")).toHaveScreenshot(
@@ -234,7 +248,7 @@ for (const theme of ["light", "dark"] as const) {
       test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
       test("filtered list", async ({ page }) => {
-        await page.goto(`${PATH}?query=interests`);
+        await page.goto(`${PATH}/all?query=interests`);
         await expect(
           page.getByRole("link", { name: "Special Interests" }),
         ).toBeVisible();
@@ -255,6 +269,13 @@ for (const theme of ["light", "dark"] as const) {
       test("lines", async ({ page }) => {
         await expect(await openLines(page)).toHaveScreenshot(
           `trait-map-phone-lines-${theme}.png`,
+        );
+      });
+
+      test("first visit", async ({ page }) => {
+        await openConstellation(page, false);
+        await expect(page.locator("main")).toHaveScreenshot(
+          `trait-map-phone-first-visit-${theme}.png`,
         );
       });
 
@@ -285,7 +306,7 @@ test.describe("trait map on paper", () => {
       await page.evaluate(() => localStorage.setItem("theme", "dark"));
       // Enough close together that some names need a number
       await saveAnswers(page, view === "constellation" ? CROWDED : []);
-      await page.goto(`${PATH}/my-map/${view}`);
+      await page.goto(view === "lines" ? `${PATH}/my-map/lines` : PATH);
       await page.emulateMedia({ media: "print" });
       await expect(page.getByText("Hyperfocus").first()).toBeVisible();
       // Its count changes with every new trait

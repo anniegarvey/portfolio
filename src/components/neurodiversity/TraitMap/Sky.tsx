@@ -33,6 +33,8 @@ import { EffectMark } from "./EffectMark";
 const LINK_FROM = 3;
 /** Zoomed out further than this, only the biggest stars are named. */
 const FAR = 0.4;
+/** Zoomed out further than this, the names of groups go on two lines. */
+const CLOSE = 0.22;
 /** How near to a star a click or a tap has to be, in pixels. */
 const REACH = 26;
 /** Nearer than this, it's the star that's meant and not a name beside it. */
@@ -144,16 +146,28 @@ export function PaperSky({
 function groupName(group: ConstellationGroup, view: View, size: Size) {
   const at = toScreen(view, size, group.centre);
   const radius = groupRadius(group) * view.zoom;
-  const half = group.name.length * 4.4;
+  // On a phone, neighbouring circles are closer than their names are long
+  const lines = view.zoom < CLOSE ? splitName(group.name) : [group.name];
+  const half = Math.max(...lines.map((line) => line.length)) * 4.4;
+  const above = (lines.length - 1) * LINE_HEIGHT;
   const near = at.x > -40 && at.x < size.width + 40;
   const x = near
     ? Math.max(half + 4, Math.min(size.width - half - 4, at.x))
     : at.x;
-  const y = Math.max(at.y - radius + 4, Math.min(20, at.y + radius - 20));
+  const y = Math.max(
+    at.y - radius + 4 - above,
+    Math.min(20, at.y + radius - 20 - above),
+  );
   return {
+    lines,
     x,
     y,
-    box: { left: x - half, right: x + half, top: y - 15, bottom: y + 6 },
+    box: {
+      left: x - half,
+      right: x + half,
+      top: y - 15,
+      bottom: y + above + 6,
+    },
   };
 }
 
@@ -270,9 +284,13 @@ function Drawing({
           ))}
         </Name>
       ))}
-      {groupNames.map(({ group, x, y }) => (
+      {groupNames.map(({ group, lines, x, y }) => (
         <GroupName data-group={group.id} key={group.id} x={x} y={y}>
-          {group.name}
+          {lines.map((line, i) => (
+            <tspan dy={i * LINE_HEIGHT} key={line} x={x}>
+              {line}
+            </tspan>
+          ))}
         </GroupName>
       ))}
     </>
