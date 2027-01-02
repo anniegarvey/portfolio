@@ -47,8 +47,10 @@ strategies:
     sources: [gowen-2023, scott-roberts-2018]
   - text: Seeing an occupational therapist, who can help you find ways to do everyday things
     sources: [nhs-dyspraxia-adults]
+  - text: Talking to a doctor, who can check for other causes and may refer you to a specialist. Notes on how it affects you can help
+    sources: [nhs-dyspraxia-adults]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Needing more time or practice than most people to learn a new movement, or to do several movements together. Once learned, it may still take more thought than it does for others.

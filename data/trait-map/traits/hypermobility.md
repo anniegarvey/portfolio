@@ -56,8 +56,10 @@ strategies:
     sources: [nhs-hypermobility]
   - text: Seeing a physiotherapist
     sources: [nhs-hypermobility]
+  - text: Talking to a doctor, who can check for other causes and refer you to a specialist
+    sources: [nhs-hypermobility]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
-Having joints that move further than most people's. It isn't a neurodivergent trait itself, but it's more common in neurodivergent people. Many people have no problems from it. If your joints often hurt or slip out of place, talk to a doctor.
+Having joints that move further than most people's. It isn't a neurodivergent trait itself, but it's more common in neurodivergent people. Many people have no problems from it.

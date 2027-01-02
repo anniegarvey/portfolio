@@ -70,8 +70,10 @@ strategies:
     sources: [bendo-2024, nihr-listening]
   - text: Resting somewhere quiet afterwards
     sources: [sturrock-2022]
+  - text: Talking to a doctor, who may refer you to a hearing specialist
+    sources: [nhs-apd]
 status: reviewed
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 to_check:
   - No study found of ADHD adults' everyday listening
 ---

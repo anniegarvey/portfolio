@@ -69,8 +69,10 @@ strategies:
     sources: [nhs-dyspraxia-adults, mumsnet-clumsy]
   - text: Laughing it off, if that makes it easier
     sources: [nas-forum-clumsy]
+  - text: Talking to a doctor, who can check for other causes and may refer you to a specialist. Notes on how it affects you can help
+    sources: [nhs-dyspraxia-adults]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Moving less smoothly or accurately than you mean to, so you often bump into things, trip, drop things or spill them. It isn't about being careless, and trying harder doesn't always help.

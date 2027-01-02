@@ -52,8 +52,10 @@ strategies:
     sources: [nas-forum-faces]
   - text: Asking friends to send a photo when their look changes
     sources: [nas-forum-faces]
+  - text: Talking to a doctor, who may refer you to a specialist
+    sources: [nhs-face-blindness]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
-Finding it hard to tell people apart, or know who they are, by their face. It isn't about eyesight or caring. If it starts suddenly, get medical help.
+Finding it hard to tell people apart, or know who they are, by their face. It isn't about eyesight or caring.

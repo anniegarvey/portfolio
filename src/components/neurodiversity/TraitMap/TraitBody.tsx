@@ -112,6 +112,9 @@ export function TraitBody({
 
       {trait.strategies.length > 0 && (
         <Section isInPanel={isInPanel} title="Strategies that can help">
+          <p>
+            Collected from the sources linked below. They aren’t health advice.
+          </p>
           <EffectList effects={trait.strategies} refs={refs} />
           <Small>
             Prescription medication isn’t covered here, and nor is anything that

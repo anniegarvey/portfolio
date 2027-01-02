@@ -65,4 +65,4 @@ status: reviewed
 last_reviewed: 2027-01-01
 ---
 
-Not being able to speak for a while, when at other times you can. It isn't a choice. Some people feel frozen. It's different from being non-speaking, which is how someone communicates in every situation. If you suddenly can't speak and don't know why, get medical help straight away.
+Not being able to speak for a while, when at other times you can. It isn't a choice. Some people feel frozen. It's different from being non-speaking, which is how someone communicates in every situation.

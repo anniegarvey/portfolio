@@ -170,6 +170,12 @@ describe("what it shows", () => {
     expect(screen.getAllByText(/can’t diagnose anything/)).not.toHaveLength(0);
   });
 
+  it("still says when to see a doctor once the first prompt has gone", () => {
+    setup();
+    expect(screen.queryByText(/it’ll light up/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Talk to a doctor if/)).toBeInTheDocument();
+  });
+
   it("links to the other views, and to scoring as a list", () => {
     setup();
     const views = within(

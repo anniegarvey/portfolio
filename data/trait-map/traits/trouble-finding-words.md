@@ -58,4 +58,4 @@ status: reviewed
 last_reviewed: 2027-01-01
 ---
 
-Losing words you know well, while you're talking or writing. Everyone does this sometimes. If it's new for you, or getting worse, talk to a doctor.
+Losing words you know well, while you're talking or writing. Everyone does this sometimes.

@@ -61,8 +61,10 @@ strategies:
     sources: [understood-burnout]
   - shared: therapy
     sources: [understood-burnout]
+  - text: Talking to a mental health professional, who can help you tell burnout from depression. If you feel hopeless, any doctor can help too
+    sources: [understood-burnout]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Being worn out in body and mind for a long time, often after months or years of demands that don't fit you. It can look like depression, and you can have both. If you're struggling to cope, or thinking about ending your life, please talk to a doctor or a crisis line.

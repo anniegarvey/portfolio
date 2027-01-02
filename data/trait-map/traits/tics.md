@@ -61,8 +61,10 @@ strategies:
     sources: [grant-2017, brandt-2023]
   - text: Therapy made for tics, such as habit reversal
     sources: [nhs-tics, msd-tics]
+  - text: Talking to a doctor, who can often tell whether they're tics from how you describe them
+    sources: [nhs-tics]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Sudden, repeated movements or sounds. Many people feel an urge building up first, and relief afterwards. Tics can often be held back for a short time, but not for good. Only a small share of people with Tourette's swear without meaning to.

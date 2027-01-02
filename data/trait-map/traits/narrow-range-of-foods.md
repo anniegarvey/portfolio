@@ -53,8 +53,10 @@ strategies:
     sources: [surrey-same-food]
   - text: Seeing a dietitian, ideally one who understands autism
     sources: [lockett-2023]
+  - text: Talking to a doctor, who can test your blood for missing nutrients
+    sources: [lockett-2023]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Eating a small number of foods, because of how others taste, feel or smell, or because the same food feels safe. If you're losing weight, feeling unwell, or eating less and less, talk to your GP. Eating very few foods can be an eating disorder called ARFID, and there's help for it.
