@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { loadTraitMap } from "./load";
 import {
+  decodeMyMap,
   EMPTY_MAP,
+  encodeMyMap,
   exportMyMap,
   type MyMap,
   parseMyMap,
@@ -53,6 +55,53 @@ describe("a map file", () => {
   ])("isn't read when it's %s", (_reason, text) => {
     expect(parseMyMap(text)).toBeNull();
   });
+});
+
+describe("a share link", () => {
+  it("holds the whole map in a few letters", () => {
+    const text = encodeMyMap(MAP);
+    expect(text).toBe("1.stimming.0h.masking.n2.eye-contact-differences.s");
+    expect(decodeMyMap(text)).toEqual(MAP);
+  });
+
+  it("keeps every score and effect", () => {
+    for (const answer of [0, 1, 2, 3, 4, "not-sure"] as const) {
+      for (const effect of [
+        "helps",
+        "hard",
+        "both",
+        "depends",
+        "neither",
+      ] as const) {
+        const map: MyMap = {
+          format: 1,
+          answers: { stimming: { answer, effect, scaleVersion: 12 } },
+        };
+        expect(decodeMyMap(encodeMyMap(map))).toEqual(map);
+      }
+    }
+  });
+
+  it("can be empty, and leaves out what no trait could be called", () => {
+    const odd = { "a.b": { answer: 1, scaleVersion: 1 } } as const;
+    expect(encodeMyMap({ format: 1, answers: odd })).toBe("1");
+    expect(decodeMyMap("1")).toEqual(EMPTY_MAP);
+  });
+
+  it("knows traits by their old names too", () => {
+    expect(decodeMyMap("1.eye-contact.2")?.answers).toHaveProperty(
+      "eye-contact-differences",
+    );
+  });
+
+  it.each([
+    "",
+    "2.stimming.3",
+    "1.stimming",
+    "1.stimming.5",
+    "1.stimming.30",
+    "hello",
+  ])("refuses %j", (text) => expect(decodeMyMap(text)).toBeNull());
 });
 
 describe("scorableTraits", () => {

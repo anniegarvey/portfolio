@@ -1,11 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import { styled } from "next-yak";
+import { useSharedMap } from "./useSharedMap";
 
 const VIEWS = [
   {
     id: "constellation",
     href: "/neurodiversity/trait-map",
     name: "Constellation",
+  },
+  {
+    id: "list",
+    href: "/neurodiversity/trait-map/my-map",
+    name: "Score as a list",
+  },
+  {
+    id: "lines",
+    href: "/neurodiversity/trait-map/my-map/lines",
+    name: "See as lines",
   },
   { id: "all", href: "/neurodiversity/trait-map/all", name: "All traits" },
   {
@@ -22,12 +35,16 @@ export function ViewLinks({
   /** Left out on pages that aren't one of these views. */
   current?: (typeof VIEWS)[number]["id"];
 }) {
+  const { sharedHash } = useSharedMap();
   return (
     <Nav aria-label="Trait map views">
       {VIEWS.map(({ id, href, name }) => (
         <Link
           aria-current={id === current ? "page" : undefined}
-          href={href}
+          // These two can show a map that someone shared
+          href={
+            id === "constellation" || id === "lines" ? href + sharedHash : href
+          }
           key={id}
         >
           {name}
@@ -44,6 +61,11 @@ const Nav = styled.nav`
   flex-wrap: wrap;
   gap: 4px 24px;
   padding-top: 20px;
+
+  @media (max-width: 600px) {
+    column-gap: var(--space-3);
+    font-size: 0.95rem;
+  }
 
   a {
     display: inline-flex;

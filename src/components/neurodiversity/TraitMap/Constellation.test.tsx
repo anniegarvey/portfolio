@@ -1,5 +1,6 @@
 import {
   act,
+  cleanup,
   createEvent,
   fireEvent,
   render,
@@ -170,35 +171,55 @@ describe("what it shows", () => {
     expect(screen.getAllByText(/can’t diagnose anything/)).not.toHaveLength(0);
   });
 
-  it("still says when to see a doctor once the first prompt has gone", () => {
+  it("shrinks the help to a button, and remembers that", async () => {
+    const user = setup({});
+    await user.click(
+      screen.getByRole("button", { name: "Shrink to a button" }),
+    );
+    expect(screen.queryByText(/it’ll light up/)).toBeNull();
+    const help = screen.getByRole("button", { name: "How this map works" });
+    expect(help).toHaveFocus();
+    cleanup();
+
+    render(<Constellation groups={GROUPS} />);
+    expect(screen.queryByText(/it’ll light up/)).toBeNull();
+    await user.click(
+      screen.getByRole("button", { name: "How this map works" }),
+    );
+    expect(screen.getByText(/it’ll light up/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Shrink to a button" }),
+    ).toHaveFocus();
+  });
+
+  it("starts with the help as a button once something is scored", () => {
     setup();
-    expect(screen.queryByText(/it’ll light up/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/it’ll light up/)).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "How this map works" }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Talk to a doctor if/)).toBeInTheDocument();
   });
 
-  it("links to the other views, and to scoring as a list", () => {
+  it("links to the other views", () => {
     setup();
     const views = within(
       screen.getByRole("navigation", { name: "Trait map views" }),
     ).getAllByRole("link");
     expect(views.map(({ textContent }) => textContent)).toEqual([
       "Constellation",
+      "Score as a list",
+      "See as lines",
       "All traits",
       "Sources",
     ]);
     expect(views[0]).toHaveAttribute("aria-current", "page");
-    expect(
-      screen.getByRole("link", { name: "Score as a list" }),
-    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map");
   });
 
   it("says when the saved map can't be read", () => {
     localStorage.setItem(MY_MAP_KEY, "{ not json");
     render(<Constellation groups={GROUPS} />);
     expect(screen.getByText(/can’t be read/)).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Export or delete it" }),
-    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map#your-map");
   });
 
   it("fits a new size until the view is changed", () => {
@@ -326,14 +347,6 @@ describe("on paper", () => {
     expect(
       screen.queryByRole("list", { name: "Numbered stars", hidden: true }),
     ).toBeNull();
-  });
-
-  it("prints", async () => {
-    const print = vi.fn();
-    vi.stubGlobal("print", print);
-    const user = setup();
-    await user.click(screen.getByRole("button", { name: "Print" }));
-    expect(print).toHaveBeenCalledOnce();
   });
 });
 
@@ -758,5 +771,98 @@ describe("moving and zooming", () => {
     act(() => vi.advanceTimersByTime(400));
     expect(gap()).toBeCloseTo(before);
     vi.useRealTimers();
+  });
+});
+
+describe("a shared map", () => {
+  const open = (address = "/#map=1.tapping.3h") => {
+    window.history.replaceState(null, "", address);
+    return setup({ humming: { answer: 4, scaleVersion: 1 } });
+  };
+  const saved = () =>
+    parseMyMap(localStorage.getItem(MY_MAP_KEY) ?? "")?.answers;
+  const find = (name: string) =>
+    userEvent.selectOptions(screen.getByRole("combobox"), name);
+
+  it("shows their answers, which can't be changed", async () => {
+    open();
+    expect(screen.getByText(/shared as a link/)).toBeInTheDocument();
+    await find("Tapping");
+    expect(screen.getByText("Their answer:").parentElement).toHaveTextContent(
+      "Their answer: 3 out of 4. Mostly helps.",
+    );
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(window.location.search).toBe("?trait=tapping");
+    expect(window.location.hash).toBe("#map=1.tapping.3h");
+  });
+
+  it("stays when a source's number changes the address", () => {
+    open();
+    act(() => {
+      window.history.replaceState(null, "", "/#source-one");
+      window.dispatchEvent(new Event("hashchange"));
+    });
+    expect(screen.getByText(/shared as a link/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See as lines" })).toHaveAttribute(
+      "href",
+      "/neurodiversity/trait-map/my-map/lines#map=1.tapping.3h",
+    );
+    expect(
+      screen.getByRole("link", { name: "Score as a list" }),
+    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map");
+  });
+
+  it("goes back to the visitor's own map", async () => {
+    const user = open();
+    await user.click(screen.getByRole("button", { name: "Go to my own map" }));
+    expect(screen.queryByText(/shared as a link/)).toBeNull();
+    expect(window.location.hash).toBe("");
+    await find("Humming");
+    expect(screen.getByRole("radio", { name: /^4/ })).toBeChecked();
+  });
+
+  it("asks before it replaces the visitor's own", async () => {
+    const user = open();
+    const save = () =>
+      user.click(screen.getByRole("button", { name: "Save as my map" }));
+    await save();
+    await user.click(
+      screen.getByRole("button", { name: "Keep the current one" }),
+    );
+    expect(saved()).toHaveProperty("humming");
+    await save();
+    await user.click(screen.getByRole("button", { name: "Replace my map" }));
+    expect(saved()).toEqual({
+      tapping: { answer: 3, scaleVersion: 1, effect: "helps" },
+    });
+    expect(screen.queryByText(/shared as a link/)).toBeNull();
+  });
+
+  it("saves straight away when there's nothing to replace", async () => {
+    window.history.replaceState(null, "", "/#map=1.tapping.3");
+    render(<Constellation groups={GROUPS} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Save as my map" }),
+    );
+    expect(saved()).toHaveProperty("tapping");
+  });
+
+  it("stays open when it can't be saved", async () => {
+    window.history.replaceState(null, "", "/#map=1.tapping.3");
+    render(<Constellation groups={GROUPS} />);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Save as my map" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("couldn’t be saved");
+    expect(screen.getByText(/shared as a link/)).toBeInTheDocument();
+  });
+
+  it("says when the link is broken", () => {
+    open("/#map=1.tapping");
+    expect(screen.getByText(/link’s map can’t be read/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Save as my map" })).toBeNull();
   });
 });

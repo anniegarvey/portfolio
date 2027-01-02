@@ -347,6 +347,9 @@ The group a trait is listed under, such as Sensory or Attention.
 Two separate lists on every trait of ways it can be useful or difficult, each with an optional "when". Either can be empty on purpose. No trait is labelled a strength or a struggle: that's for each person to say.
 _Avoid_: "strength" as a property of a trait.
 
+**My map** / **Shared map**
+My map is the visitor's own answers, kept only in their browser. A shared map is a copy of someone's answers held in a **share link**, after the `#`, so the site never receives or stores it. Opening one never changes the visitor's own map until they choose to save it. See `docs/my-trait-map-file.md`.
+
 **Strategies**
 What people do to make a trait's hard parts easier, such as having routines. Kept apart from how the trait itself can help. Include anything with a source that people can do without a diagnosis or prescription, such as exercise or caffeine. It doesn't have to help everyone: if it makes things worse for some people, say so in its caveat. A strategy that several traits use is **shared**: written once with its caveat, while each trait cites its own sources for it. Therapy and coaching count too, with a note that they need a professional but often not a diagnosis. Leave out prescription medication, and drugs or activities that may be illegal.
 

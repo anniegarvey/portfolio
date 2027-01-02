@@ -22,7 +22,7 @@ async function openMyMap(page: Page) {
   await page.goto(`${PATH}/my-map`);
   await page.addStyleTag({
     content: `
-      main section:not([aria-labelledby="group-sensory"], [aria-labelledby="your-map"]),
+      main section:not([aria-labelledby="group-sensory"]),
       section[aria-labelledby="group-sensory"] > div:has(fieldset):not(:has(
         a[href$="/stimming"], a[href$="/eye-contact-differences"], a[href$="/touch-sensitivity"]
       )) { display: none; }
@@ -212,6 +212,34 @@ for (const theme of ["light", "dark"] as const) {
       );
     });
 
+    test("saving and sharing", async ({ page }) => {
+      await openConstellation(page);
+      await page.getByRole("button", { name: "Save or share" }).click();
+      await expect(page.getByRole("menu")).toHaveScreenshot(
+        `trait-map-menu-${theme}.png`,
+      );
+      await page.getByRole("menuitem", { name: "Share as a link" }).click();
+      // The address depends on the port
+      await page.getByLabel("Your link").evaluate((input: HTMLInputElement) => {
+        input.value = "https://example.com/neurodiversity/trait-map#map=1";
+      });
+      await expect(page.getByRole("dialog")).toHaveScreenshot(
+        `trait-map-share-${theme}.png`,
+      );
+    });
+
+    test("a shared map", async ({ page }) => {
+      await page.goto(`${PATH}#map=1.hyperfocus.4b.monotropism.4h`);
+      await expect(page.getByText(/shared as a link/)).toBeVisible();
+      await page
+        .getByRole("combobox", { name: "Find a trait" })
+        .selectOption("Hyperfocus");
+      await expect(page.getByText("Their answer:")).toBeVisible();
+      await expect(page.locator("main")).toHaveScreenshot(
+        `trait-map-shared-${theme}.png`,
+      );
+    });
+
     test("constellation in fullscreen", async ({ page }) => {
       await openConstellation(page);
       await page.getByRole("button", { name: "Fullscreen" }).click();
@@ -276,6 +304,14 @@ for (const theme of ["light", "dark"] as const) {
         await openConstellation(page, false);
         await expect(page.locator("main")).toHaveScreenshot(
           `trait-map-phone-first-visit-${theme}.png`,
+        );
+      });
+
+      test("help shrunk to a button", async ({ page }) => {
+        await openConstellation(page, false);
+        await page.getByRole("button", { name: "Shrink to a button" }).click();
+        await expect(page.locator("main")).toHaveScreenshot(
+          `trait-map-phone-help-shrunk-${theme}.png`,
         );
       });
 

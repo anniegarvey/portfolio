@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import {
   MY_MAP_KEY,
   type ScorableTrait,
@@ -54,8 +54,10 @@ const lines = (domain: string) =>
       within(row).getByRole("img").getAttribute("aria-label"),
     ]);
 
-beforeEach(() => localStorage.clear());
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("Lines", () => {
   it("puts the highest scores first in each domain", () => {
@@ -97,14 +99,6 @@ describe("Lines", () => {
     expect(screen.getByText("1 trait isn’t answered yet.")).toBeVisible();
   });
 
-  it("prints", async () => {
-    const print = vi.fn();
-    vi.stubGlobal("print", print);
-    const user = setup({ humming: { answer: 1 } });
-    await user.click(screen.getByRole("button", { name: "Print" }));
-    expect(print).toHaveBeenCalledOnce();
-  });
-
   it("hides drafts until asked", async () => {
     const user = setup({ counting: { answer: 4 }, patterns: { answer: 1 } });
     expect(lines("Thinking")).toHaveLength(1);
@@ -115,22 +109,24 @@ describe("Lines", () => {
     ]);
   });
 
-  it("points to the list when nothing is scored", () => {
+  it("says so when nothing is scored", () => {
     setup({});
     expect(screen.queryByRole("img")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Print" })).toBeNull();
+    expect(screen.getByText(/Nothing has a score yet/)).toBeVisible();
     expect(screen.getByText("4 traits aren’t answered yet.")).toBeVisible();
-    expect(
-      screen.getByRole("link", { name: "Change your answers" }),
-    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map");
+  });
+
+  it("draws a shared map instead of the visitor's own", () => {
+    window.history.replaceState(null, "", "/#map=1.tapping.3h");
+    setup({ humming: { answer: 4 } });
+    expect(lines("Sensory")).toEqual([
+      ["Tapping", "3 out of 4. Mostly helps."],
+    ]);
   });
 
   it("says when the saved map can't be read", () => {
     localStorage.setItem(MY_MAP_KEY, "{ not json");
     render(<Lines groups={GROUPS} />);
     expect(screen.getByText(/can’t be read/)).toBeVisible();
-    expect(
-      screen.getByRole("link", { name: "Export or delete it" }),
-    ).toBeVisible();
   });
 });

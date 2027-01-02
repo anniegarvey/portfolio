@@ -6,4 +6,5 @@ export { MyMap } from "./MyMap";
 export { SourceList } from "./SourceList";
 export { TraitBrowser } from "./TraitBrowser";
 export { TraitPage } from "./TraitPage";
+export { ViewBar } from "./ViewBar";
 export { ViewLinks } from "./ViewLinks";

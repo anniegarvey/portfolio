@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { TraitMap } from "./load";
 import type { Trait } from "./schema";
 
-/** Where a visitor's map is kept in their browser. It's never sent anywhere. */
+/** Where a visitor's map is kept in their browser. It's never sent to us. */
 export const MY_MAP_KEY = "trait-map-my-map";
 
 export const SCORES = [0, 1, 2, 3, 4] as const;
@@ -75,6 +75,11 @@ export type MyMap = z.infer<typeof MyMapSchema>;
 
 export const EMPTY_MAP: MyMap = { format: 1, answers: {} };
 
+export function countAnswers(map: MyMap): string {
+  const count = Object.keys(map.answers).length;
+  return count === 1 ? "1 answer" : `${count} answers`;
+}
+
 /** Traits renamed before launch, so that maps scored by then keep their answers. */
 const RENAMED: Record<string, string> = {
   "body-signals": "body-signal-differences",
@@ -86,19 +91,73 @@ const RENAMED: Record<string, string> = {
   "social-communication": "social-communication-differences",
 };
 
+/** Checks a map from anywhere. Null means it isn't one we can read. */
+function readMap(value: unknown): MyMap | null {
+  const map = MyMapSchema.safeParse(value).data;
+  if (!map) return null;
+  const answers = Object.entries(map.answers).map(([id, answer]) => [
+    RENAMED[id] ?? id,
+    answer,
+  ]);
+  return { ...map, answers: Object.fromEntries(answers) };
+}
+
 /** Reads a saved or exported map. Null means it isn't one we can read. */
 export function parseMyMap(text: string): MyMap | null {
   try {
-    const map = MyMapSchema.safeParse(JSON.parse(text)).data;
-    if (!map) return null;
-    const answers = Object.entries(map.answers).map(([id, answer]) => [
-      RENAMED[id] ?? id,
-      answer,
-    ]);
-    return { ...map, answers: Object.fromEntries(answers) };
+    return readMap(JSON.parse(text));
   } catch {
     return null;
   }
+}
+
+/** One letter each in a share link, which has to keep working once it's sent. */
+const ANSWER_CODES = { "not-sure": "n", skip: "s" };
+const EFFECT_CODES: Record<Effect, string> = {
+  helps: "h",
+  hard: "g",
+  both: "b",
+  depends: "d",
+  neither: "x",
+};
+
+const keyFor = (codes: Record<string, string>, code: string) =>
+  Object.keys(codes).find((key) => codes[key] === code);
+
+/** A map as it goes in a share link, such as "1.stimming.3h.misophonia.0". */
+export function encodeMyMap(map: MyMap): string {
+  const parts = Object.entries(map.answers)
+    // Every trait's id is like this, so nothing else could be shown
+    .filter(([id]) => /^[a-z\d-]+$/.test(id))
+    .map(([id, { answer, effect, scaleVersion }]) => {
+      const score = typeof answer === "number" ? answer : ANSWER_CODES[answer];
+      const version = scaleVersion === 1 ? "" : scaleVersion;
+      return `${id}.${score}${effect ? EFFECT_CODES[effect] : ""}${version}`;
+    });
+  return [map.format, ...parts].join(".");
+}
+
+/** Reads a map from a share link. Null means it isn't one we can read. */
+export function decodeMyMap(text: string): MyMap | null {
+  const [format, ...parts] = text.split(".");
+  const answers: [string, unknown][] = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    const code = /^([0-4ns])([hgbdx]?)(\d*)$/.exec(parts[i + 1] ?? "");
+    if (!code) return null;
+    const [, answer, effect, version] = code;
+    answers.push([
+      parts[i],
+      {
+        answer: keyFor(ANSWER_CODES, answer) ?? Number(answer),
+        effect: keyFor(EFFECT_CODES, effect),
+        scaleVersion: Number(version || 1),
+      },
+    ]);
+  }
+  return readMap({
+    format: Number(format),
+    answers: Object.fromEntries(answers),
+  });
 }
 
 /** The contents of an exported file. */

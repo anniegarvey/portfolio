@@ -12,16 +12,14 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey, EffectMark } from "./EffectMark";
-import { PaperHeading, PrintButton } from "./Paper";
+import { PaperHeading } from "./Paper";
 import { DraftTag } from "./Tags";
-import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
-
-const TRAIT_MAP = "/neurodiversity/trait-map";
+import { useShownMap } from "./useShownMap";
 
 /** A visitor's scores as lines, with the highest first in each domain. */
 export function Lines({ groups }: { groups: ScorableGroup[] }) {
-  const { map } = useMyMap();
+  const map = useShownMap();
   const { shown, draftCount } = useShownGroups(groups);
   const answers = map?.answers ?? {};
 
@@ -36,8 +34,8 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
     return (
       <Page>
         <p>
-          Your saved map can’t be read, so there’s nothing to show here.{" "}
-          <Link href={`${TRAIT_MAP}/my-map#your-map`}>Export or delete it</Link>
+          This map can’t be read, so there’s nothing to show here. If it’s your
+          own, you can export or delete it from Save or share, above.
         </p>
       </Page>
     );
@@ -50,14 +48,15 @@ export function Lines({ groups }: { groups: ScorableGroup[] }) {
       </PaperHeading>
       <Intro data-no-print>
         <p>
-          A longer, thicker line means that a trait applies to you more. It
-          isn’t better or worse. The highest scores come first.
+          A longer, thicker line means that a trait applies more. It isn’t
+          better or worse. The highest scores come first.
         </p>
-        <p>
-          <Link href={`${TRAIT_MAP}/my-map`}>Change your answers</Link> or{" "}
-          <Link href={TRAIT_MAP}>see them as a constellation</Link>.
-        </p>
-        {scored.length > 0 && <PrintButton />}
+        {scored.length === 0 && (
+          <p>
+            Nothing has a score yet. You can add scores in the constellation or
+            as a list.
+          </p>
+        )}
       </Intro>
       <div data-no-print>
         <DraftsToggle count={draftCount} />

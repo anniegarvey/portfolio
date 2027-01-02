@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
-import { Lines, ViewLinks } from "@/components/neurodiversity/TraitMap";
+import { Lines, ViewBar } from "@/components/neurodiversity/TraitMap";
 import {
   HeaderText,
   ProjectHeader,
@@ -27,19 +27,17 @@ export default function LinesPage() {
           <MaxWidthWrapper padding="24px">
             <HeaderText>
               <ProjectSubtitle>Trait Map</ProjectSubtitle>
-              <ProjectTitle>My Lines</ProjectTitle>
+              <ProjectTitle>See as Lines</ProjectTitle>
               <ProjectTagline>
-                Your answers, side by side. They’re for reflection, and can’t
-                diagnose anything.
+                Scores side by side, with the highest first. They’re for
+                reflection, and can’t diagnose anything.
               </ProjectTagline>
             </HeaderText>
           </MaxWidthWrapper>
         </ProjectHeader>
       </div>
       <MaxWidthWrapper padding="24px">
-        <div data-no-print>
-          <ViewLinks />
-        </div>
+        <ViewBar current="lines" />
         <Lines groups={scorableTraits(loadTraitMap())} />
       </MaxWidthWrapper>
     </main>

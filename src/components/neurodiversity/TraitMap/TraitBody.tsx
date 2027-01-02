@@ -30,11 +30,14 @@ const SCALE_STEPS = [
 export function TraitBody({
   details: { trait, cited, neurotypeNames },
   related = [],
+  scoring,
   isInPanel = false,
 }: {
   details: TraitDetails;
   /** Left out where they're listed another way. */
   related?: RelatedTrait[];
+  /** The questions to answer, where they aren't asked another way. */
+  scoring?: ReactNode;
   /** Narrow, and under a level 2 heading. */
   isInPanel?: boolean;
 }) {
@@ -108,6 +111,13 @@ export function TraitBody({
             <EffectList effects={trait.can_be_hard} refs={refs} />
           </Section>
         </Effects>
+      )}
+
+      {scoring && (
+        // biome-ignore lint/correctness/useUniqueElementIds: the top of the page links to it
+        <Section id="score" isInPanel={isInPanel} title="Score it for yourself">
+          {scoring}
+        </Section>
       )}
 
       {trait.strategies.length > 0 && (
@@ -250,17 +260,19 @@ function Refs({ ids, cited }: { ids: string[]; cited: Source[] }) {
 }
 
 function Section({
+  id,
   title,
   isInPanel,
   children,
 }: {
+  id?: string;
   title: string;
   isInPanel: boolean;
   children: ReactNode;
 }) {
   const Heading = isInPanel ? "h3" : "h2";
   return (
-    <section>
+    <section id={id}>
       <Heading>{title}</Heading>
       {children}
     </section>
@@ -303,6 +315,11 @@ const Body = styled(Prose)`
     ul,
     ol {
       font-size: inherit;
+    }
+
+    /* Room for the tick after a visited link, which would scroll sideways */
+    ol {
+      padding-right: 1.25em;
     }
   }
 `;
