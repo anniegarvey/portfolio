@@ -12,7 +12,14 @@ const SEED = {
 
 async function openPanel(page: Page, name: string) {
   await goToBonsaiWithSeed(page, SEED);
-  await page.getByRole("tab", { name, exact: true }).click();
+  // Shown once the save has loaded; a click before that can be lost
+  await expect(
+    page.getByRole("tabpanel").getByRole("button", { name: /Pine 1/ }),
+  ).toBeVisible();
+  const tab = page.getByRole("tab", { name, exact: true });
+  await tab.click();
+  // Left focused, the tab sometimes draws its keyboard focus outline
+  await tab.blur();
   return page
     .getByRole("tablist", { name: "Bonsai sections" })
     .locator("xpath=..");
@@ -44,8 +51,9 @@ for (const theme of ["light", "dark"] as const) {
         .getByRole("tabpanel")
         .getByRole("button", { name: /Pine 1/ })
         .click();
-      await expect(page.getByRole("dialog")).toBeVisible();
-      await expect(page).toHaveScreenshot(`bonsai-tree-${theme}.png`);
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.getByRole("img")).toBeVisible();
+      await expect(dialog).toHaveScreenshot(`bonsai-tree-${theme}.png`);
     });
   });
 }
