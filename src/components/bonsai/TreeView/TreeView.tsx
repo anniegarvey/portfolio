@@ -693,7 +693,7 @@ export function TreeView({
       <WaterStatus data-watered={isWateredToday || undefined}>
         <Droplets aria-hidden="true" size={13} />
         {isWateredToday
-          ? "Watered today — tree will grow tomorrow"
+          ? "Watered. It will grow on the next day you use the Energy Planner"
           : "Not watered today"}
       </WaterStatus>
 
@@ -946,6 +946,11 @@ const WaterStatus = styled.div`
   gap: 0.3rem;
   font-size: 0.8rem;
   color: var(--ink-quiet);
+
+  /* Keeps the drop its full size when the line wraps on a phone */
+  & > svg {
+    flex-shrink: 0;
+  }
 
   &[data-watered] {
     color: light-dark(#4a7a3a, #6ab860);
