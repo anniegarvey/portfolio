@@ -4,6 +4,9 @@ name: Highly Creative Thinking
 subtitle: Coming up with unusual ideas, or making links that others miss
 kind: trait
 names:
+  - term: thinking outside the box, or out of the box thinking
+    used_by: community
+    sources: [nas-forum-lateral, nas-forum-positives]
   - term: divergent thinking
     used_by: research
     sources: [stolte-2022, boot-2017]
@@ -36,7 +39,7 @@ can_help:
 can_be_hard: []
 strategies: []
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Finding new ideas, uses or connections easily. It isn't only about art. It can show up in cooking, work, jokes or solving everyday problems.
