@@ -524,6 +524,7 @@ function TreeToolBar({
     <ToolBar>
       {hasWateringCan ? (
         <ToolBtn
+          aria-pressed={activeTool === "watering-can"}
           data-active={activeTool === "watering-can" || undefined}
           onClick={() => onSetTool("watering-can")}
           title="Watering Can"
@@ -548,6 +549,7 @@ function TreeToolBar({
       )}
       {hasPruningShears ? (
         <ToolBtn
+          aria-pressed={activeTool === "pruning-shears"}
           data-active={activeTool === "pruning-shears" || undefined}
           onClick={() => onSetTool("pruning-shears")}
           title="Pruning Shears"
