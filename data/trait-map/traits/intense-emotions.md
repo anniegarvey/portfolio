@@ -62,8 +62,10 @@ strategies:
     sources: [adda-emotions, cleveland-emotions-2025]
   - shared: therapy
     sources: [adda-emotions, cleveland-emotions-2025]
+  - text: Talking to a doctor, if it's causing constant stress or arguments, or other strategies aren't helping
+    sources: [cleveland-emotions-2025]
 status: reviewed
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-02
 to_check:
   - "The ADDA page suggests dialectical behaviour therapy (DBT) in particular"
 ---

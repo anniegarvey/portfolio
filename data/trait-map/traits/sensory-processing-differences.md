@@ -1,5 +1,5 @@
 ---
-id: sensory-processing
+id: sensory-processing-differences
 name: Sensory Processing Differences
 subtitle: Senses that feel stronger or weaker than most people's
 kind: trait

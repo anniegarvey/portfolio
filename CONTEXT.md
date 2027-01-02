@@ -329,10 +329,13 @@ A public map of neurodivergent traits, for the Neurodiversity section. Its refer
 ### Terms
 
 **Trait**
-One experience, such as Hyperactivity, named so that a higher score means "this applies to me more". Its `id` is permanent. Two other kinds of entry share its format: an **overview**, which points to other traits and isn't scored, and a **related experience**, such as Masking, which traits feed into.
+One experience, such as Hyperactivity, named so that a higher score means "this applies to me more". Its name and `id` both say what stands out about the person, and never just name a skill or sense that everyone has: "Trouble Finding Words", not "Finding Words", and "Strong Pattern Recognition", not "Pattern Recognition". Its `id` is permanent once the map launches. Two other kinds of entry share its format: an **overview**, which points to other traits and isn't scored, and a **related experience**, such as Masking, which traits feed into.
 
 **Neurotype**
 A label that traits are linked with, such as ADHD or autism. A neurotype missing from a trait means "not looked at yet", never "not linked". Anything specific to one neurotype goes in that link's note, not the trait's description, unless the trait can't be described without it.
+
+**Health note**
+One note in the map's own description (`HealthNote`), saying that the map isn't health advice, only collects strategies recommended elsewhere, and when to get medical help: something new, getting worse, affecting your health or starting suddenly. Don't repeat it in a trait. Only add a warning to a trait when it names something the general one would miss, such as gasping in your sleep.
 
 **Evidence level**
 How official one trait's link with one neurotype is: _diagnostic_ (part of the DSM-5-TR or ICD-11 criteria), _research_ or _reported_ (mostly lived experience).

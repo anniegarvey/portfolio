@@ -62,8 +62,10 @@ strategies:
     sources: [nhs-social-anxiety, understood-social-anxiety-2024, spain-2020]
   - shared: therapy
     sources: [nhs-social-anxiety, spain-2020]
+  - text: Talking to a doctor, who can refer you to a mental health specialist
+    sources: [nhs-social-anxiety]
 status: reviewed
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-02
 ---
 
 Fear of social situations and of being judged.

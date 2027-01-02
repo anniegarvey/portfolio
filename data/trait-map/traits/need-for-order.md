@@ -1,6 +1,6 @@
 ---
-id: ordering-and-arranging
-name: Ordering and Arranging
+id: need-for-order
+name: Need for Order
 subtitle: Needing things to stay in their particular places
 kind: trait
 names:

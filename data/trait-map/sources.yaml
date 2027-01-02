@@ -1,5 +1,10 @@
 # date_checked is when someone confirmed the source exists and read what it
 # supports. Until then it's only a lead, and a reviewed trait can't cite it.
+- id: adda-details
+  citation: "ADDA: the devil is in the details, by an adult with ADHD"
+  url: https://add.org/the-devil-is-in-the-details/
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: adda-emotions
   citation: "ADDA: ADHD and emotional dysregulation"
   url: https://add.org/emotional-dysregulation-adhd/
@@ -40,6 +45,11 @@
   url: https://add.org/adhd-paralysis/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: adda-perfectionism
+  citation: "ADDA: ADHD and perfectionism"
+  url: https://add.org/adhd-and-perfectionism/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: adda-procrastination
   citation: "ADDA: ADHD and procrastination"
   url: https://add.org/adhd-procrastination/
@@ -75,6 +85,11 @@
   url: https://adhdint.substack.com/p/adhd-wont-steal-your-day-today
   type: lived-experience
   date_checked: 2026-12-31
+- id: adhd-weasel-sleep
+  citation: "ADHD Weasel: ADHD sleep patterns"
+  url: https://www.adhdweasel.com/p/adhd-sleep-patterns
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: alderson-2013
   citation: "Alderson et al. 2013: working memory in adults with ADHD, a meta-analysis"
   url: https://pubmed.ncbi.nlm.nih.gov/23688211/
@@ -85,11 +100,26 @@
   url: https://neurodivergentnotes.substack.com/p/on-being-inflexible
   type: lived-experience
   date_checked: 2026-12-28
+- id: andrew-aphantasia-2024
+  citation: "Rachel Andrew 2024: on having no visual memory"
+  url: https://rachelandrew.co.uk/archives/2024/04/21/on-having-no-visual-memory
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: ansah-2020
   citation: "Tonie Ansah 2020: self-stimulating behaviours and ADHD (HealthyPlace)"
   url: https://www.healthyplace.com/blogs/livingwithadultadhd/2020/7/what-to-know-about-self-stimulating-behaviors-and-adhd
   type: lived-experience
   date_checked: 2026-12-28
+- id: apa-sld
+  citation: "American Psychiatric Association: what is specific learning disorder?"
+  url: https://www.psychiatry.org/patients-families/specific-learning-disorder/what-is-specific-learning-disorder
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: aphantasia-adhd-2025
+  citation: "Aphantasia Network 2025: what research says about aphantasia and ADHD"
+  url: https://aphantasia.com/article/science/aphantasia-and-adhd
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: arefaine-2023
   citation: "Eden Arefaine 2023: monotropism (Embrace Autism)"
   url: https://embrace-autism.com/monotropism/
@@ -105,11 +135,21 @@
   url: https://www.autismforums.com/threads/how-do-you-relate-to-patterns.51516/page-2
   type: lived-experience
   date_checked: 2026-12-28
+- id: autism-nz-decisions
+  citation: "Autism New Zealand 2025: decision paralysis"
+  url: https://autismnz.org.nz/wp-content/uploads/2025/06/Decision-paralysis.pdf
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: autism-org-demand
   citation: "National Autistic Society: demand avoidance"
   url: https://www.autism.org.uk/advice-and-guidance/behaviour/demand-avoidance
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: autism-together-proprioception
+  citation: "Autism Together: proprioception and autism"
+  url: https://www.autismtogether.co.uk/proprioception-and-autism-2/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: autism-understood-interests
   citation: "Autism Understood: special interests"
   url: https://autismunderstood.co.uk/social-stuff/special-interests/
@@ -165,11 +205,46 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2677592
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: baron-cohen-2013
+  citation: "University of Cambridge 2013: synaesthesia is more common in autism (on Baron-Cohen et al.)"
+  url: https://www.cam.ac.uk/research/news/synaesthesia-is-more-common-in-autism
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: bayoumi-2025
+  citation: "Bayoumi et al. 2025: eating difficulties in adults with autism or ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12089672/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: bda-challenges
+  citation: "British Dyslexia Association: adult dyslexic challenges no one talks about"
+  url: https://www.bdadyslexia.org.uk/news/common-adult-dyslexic-challenges-no-one-talks-about-from-someone-who-lives-them-too
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: bda-dyscalculia
+  citation: "British Dyslexia Association: dyscalculia factsheet"
+  url: https://cdn.bdadyslexia.org.uk/uploads/documents/Downloadable-Resources/Dyscalculia_factsheet_Digital.pdf
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: bda-dyslexia-signs
+  citation: "British Dyslexia Association: signs of dyslexia in adults"
+  url: https://www.bdadyslexia.org.uk/advice/adults/am-i-dyslexic/signs-of-dyslexia
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: bda-mcneice-2026
+  citation: "Jane McNeice 2026: my dyscalculia story"
+  url: https://www.bdadyslexia.org.uk/stories/my-dyscalculia-story-jane-mcneice
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: beaton-2022
   citation: "Beaton, Sirois and Milne 2022: experiences of criticism in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8856522/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: bellamy-2021
+  citation: "Bellamy et al. 2021: everyday decisions by autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7614480/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: bemmouna-2023
   citation: "Bemmouna, Lagzouli and Weiner 2023: emotion dysregulation in autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726572/
@@ -220,11 +295,21 @@
   url: https://medium.com/artfullyautistic/having-special-interests-spins-is-essential-for-autistic-nd-self-preservation-c97171098166
   type: lived-experience
   date_checked: 2026-12-30
+- id: bogdashina-synaesthesia
+  citation: "Olga Bogdashina: synaesthesia in autism (National Autistic Society)"
+  url: https://www.autism.org.uk/advice-and-guidance/professional-practice/synaesthesia
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: bondu-2015
   citation: "Bondü and Esser 2015: justice and rejection sensitivity in ADHD symptoms, ages 10 to 19"
   url: https://link.springer.com/article/10.1007/s00787-014-0560-9
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: boot-2017
+  citation: "Boot et al. 2017: creativity in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7543022/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: booth-happe-2016
   citation: "Booth and Happé 2016: evidence of reduced global processing in autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5861162
@@ -238,6 +323,21 @@
   url: https://eprints.gla.ac.uk/392850/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: bps-tourette-2015
+  citation: "British Psychological Society 2015: what life is like with Tourette syndrome"
+  url: https://www.bps.org.uk/research-digest/what-its-be-adult-tourettes
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: brandt-2023
+  citation: "Brandt et al. 2023: urges and relief in adults with tics"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10272904/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: broadbent-forgetfulness
+  citation: "Elizabeth Broadbent: our kingdom of forgetfulness (ADDitude)"
+  url: https://www.additudemag.com/adhd-forgetfulness/
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: brod-2012
   citation: "Brod et al. 2012: living with ADHD as an adult in seven countries"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3489580
@@ -258,6 +358,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8314008
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: bupa-dysgraphia
+  citation: "Bupa: dysgraphia"
+  url: https://www.bupa.co.uk/health-information/neurodiversity/dysgraphia
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: callaway-2023
   citation: "Brandon Callaway 2023: ADHD and hyperfixation (Medium)"
   url: https://medium.com/adulting-with-adhd/adhd-and-hyperfixation-the-art-of-obsession-86c42e8e0c58
@@ -282,6 +387,11 @@
   url: https://www.cdc.gov/autism/signs-symptoms/index.html
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: cdc-tourette
+  citation: "CDC: diagnosing Tourette syndrome"
+  url: https://www.cdc.gov/tourette-syndrome/diagnosis
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: chadd-2021
   citation: "Alison Pritchard 2021: the attention \"deficit\" myth (CHADD)"
   url: https://chadd.org/attention-article/the-attention-deficit-myth/
@@ -327,6 +437,11 @@
   url: https://chadd.org/attention-article/physiological-and-emotional-awareness-in-individuals-with-adhd/
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: cleveland-dld
+  citation: "Cleveland Clinic: developmental language disorder"
+  url: https://my.clevelandclinic.org/health/diseases/developmental-language-disorder-dld
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: cleveland-emotions-2025
   citation: "Cleveland Clinic 2025: ADHD and emotional dysregulation"
   url: https://health.clevelandclinic.org/adhd-and-emotional-dysregulation
@@ -352,6 +467,11 @@
   url: https://health.clevelandclinic.org/time-blindness
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: cntw-sleep-handbook
+  citation: "Cumbria, Northumberland, Tyne and Wear NHS: The Sleep Handbook"
+  url: https://www.cntw.nhs.uk/wp-content/uploads/2020/04/The-Sleep-Handbook.pdf
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: coleman-fountain-2020
   citation: "Coleman-Fountain et al. 2020: what stops autistic young adults seeking help with their mental health"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7176358
@@ -367,6 +487,11 @@
   url: https://themighty.com/2015/09/3-things-that-help-me-as-an-adult-who-experiences-shutdowns
   type: lived-experience
   date_checked: 2026-12-31
+- id: cootey-2010
+  citation: "Douglas Cootey 2010: ADHD is forgetfulness with style (HealthyPlace)"
+  url: https://www.healthyplace.com/blogs/adultadhd/2010/02/adhd-is-forgetfulness-with-style
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: cope-2022
   citation: "Cope and Remington 2022: the strengths and abilities of autistic people in the workplace"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8992926
@@ -387,6 +512,21 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7376620
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: csecs-2022
+  citation: "Csecs et al. 2022: joint hypermobility in autistic people and people with ADHD or Tourette syndrome"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8847158/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: dcd-criteria
+  citation: "Paediatrics & Child Health 2021: diagnostic criteria for developmental coordination disorder"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8448494/table/T1/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: domi-friend
+  citation: "Domi: am I a bad friend? (Substack)"
+  url: https://domitheemuse.substack.com/p/am-i-a-bad-friend
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: doyle-2020
   citation: Doyle 2020, neurodiversity at work (British Medical Bulletin)
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7732033
@@ -397,6 +537,11 @@
   url: https://journals.sagepub.com/doi/pdf/10.1177/27546330241237883
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: eapen-2019
+  citation: "Eapen et al. 2019: autistic features in Tourette syndrome"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6666375/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: edel-2010
   citation: "Edel et al. 2010: alexithymia, emotion processing and social anxiety in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3351908
@@ -442,6 +587,11 @@
   url: https://themighty.com/2018/06/autism-sensitivity-to-touch
   type: lived-experience
   date_checked: 2026-12-28
+- id: faustmann-2025
+  citation: "Faustmann and Altgassen 2025: how autistic adults remember to do things in daily life"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12279003/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: ferdinandi-2024
   citation: "Chris Ferdinandi 2024: I don't make eye contact"
   url: https://gomakethings.com/i-dont-make-eye-contact/
@@ -470,6 +620,11 @@
   url: https://neurofriendlytherapy.substack.com/p/how-bottom-up-processing-comes-up
   type: lived-experience
   date_checked: 2026-12-31
+- id: franzen-2021
+  citation: "Franzen et al. 2021: reading speed and eye movements in adults with dyslexia"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979812/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: frost-2024
   citation: "Frost, Nagano and Zane 2024: how autistic and non-autistic adults understand hints"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11897084/
@@ -480,6 +635,16 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11323665/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: frye-2021
+  citation: "Devon Frye 2021: dysgraphia in adults (ADDitude)"
+  url: https://www.additudemag.com/dysgraphia-in-adults-recognizing-symptoms-later-in-life/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: fuermaier-2013
+  citation: "Fuermaier et al. 2013: remembering to do things in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3590133/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: fuermaier-2022
   citation: "Fuermaier et al. 2022: vigilance and sustained attention tests in adults with ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9102294
@@ -525,6 +690,16 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: gowen-2023
+  citation: "Gowen et al. 2023: movement difficulties, described by autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10237488/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: grant-2017
+  citation: "Jason Grant 2017: how it feels to tic out"
+  url: https://tourette.org/how-it-feels-to-tic-out/
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: greenberg-2023
   citation: "Sarah Greenberg 2023: ADHD and time blindness (Understood)"
   url: https://www.understood.org/en/articles/adhd-time-blindness
@@ -550,6 +725,11 @@
   url: https://www.simplypsychology.org/autism-and-needing-clarity.html
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: guy-evans-friends-2025
+  citation: "Olivia Guy-Evans 2025: ADHD and friendships (Simply Psychology)"
+  url: https://www.simplypsychology.org/adhd-and-friendships.html
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: guy-evans-hobbies-2026
   citation: "Olivia Guy-Evans 2026: ADHD and jumping through hobbies (Simply Psychology)"
   url: https://www.simplypsychology.org/adhd-hobby-jumping.html
@@ -580,6 +760,11 @@
   url: https://www.simplypsychology.org/adhd-paralysis.html
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: guy-evans-pleasing-2025
+  citation: "Olivia Guy-Evans 2025: autism and people-pleasing (Simply Psychology)"
+  url: https://www.simplypsychology.org/autism-people-pleasing.html
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: guy-evans-social-2025
   citation: "Olivia Guy-Evans 2025: ADHD and social skills (Simply Psychology)"
   url: https://www.simplypsychology.org/adhd-social-skills.html
@@ -615,6 +800,11 @@
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: hammer-2022
+  citation: "Cynthia Hammer 2022: maintaining friendships with ADHD (CHADD)"
+  url: https://chadd.org/attention-article/maintaining-friendships/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: hanson-empathy-2026
   citation: "Chris Hanson 2026: signs of hyper-empathy in autistic and ADHD adults (Life Skills Advocate)"
   url: https://lifeskillsadvocate.com/blog/hyperempathy/
@@ -678,6 +868,11 @@
   url: https://healthunlocked.com/adult-adhd/posts/145702714/advice
   type: lived-experience
   date_checked: 2026-12-31
+- id: healthunlocked-one-job
+  citation: "HealthUnlocked: adults with ADHD on small mistakes"
+  url: https://healthunlocked.com/adult-adhd/posts/147962425/you-had-one-job
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: healthunlocked-shifting
   citation: "HealthUnlocked adult ADHD forum: frequently shifting hyperfocus"
   url: https://healthunlocked.com/adult-adhd/posts/144353642/frequently-shifting-hyper-focus
@@ -693,6 +888,11 @@
   url: https://healthunlocked.com/adult-adhd/posts/150049307/slowing-things-down
   type: lived-experience
   date_checked: 2026-12-30
+- id: healthunlocked-words
+  citation: "HealthUnlocked: adults with ADHD on forgetting words"
+  url: https://healthunlocked.com/adult-adhd/posts/149723488/forgetting-words
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: hebert-2021
   citation: "Noa Hebert 2021: forgetting to eat with ADHD (The Mighty)"
   url: https://themighty.com/2021/04/forgetting-to-eat-adhd-symptom
@@ -708,6 +908,11 @@
   url: https://neuroclastic.com/a-dozen-ways-you-might-be-misunderstanding-the-autistic-person-in-your-life/
   type: lived-experience
   date_checked: 2026-12-31
+- id: helgesen-2026
+  citation: "Helgesen and Nordahl-Hansen 2026: selective mutism and autism in Norwegian children"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12789166/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: hellfeld-2024
   citation: "Laura Hellfeld 2024: getting to know more about PDAers (PDA North America)"
   url: https://pdanorthamerica.org/wp-content/uploads/2024/12/Getting-to-Know-More-About-PDAers-by-L-Hellfeld-Dec-2024.pdf
@@ -733,6 +938,11 @@
   url: https://ueaeprints.uea.ac.uk/id/eprint/68116/1/Anxiety_and_Depression_in_Adults_with_Autism_Spectrum_Disorder_A_Systematic_Review_and_Meta_analysis.pdf
   type: peer-reviewed
   date_checked: 2026-12-31
+- id: huffpost-synaesthesia
+  citation: "HuffPost UK: what it's like to have synaesthesia"
+  url: https://www.huffingtonpost.co.uk/entry/la-vie-en-rose-what-its-like-to-have-synaesthesia_uk_5be17868e4b00f4b7f459396
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: hull-2017
   citation: Hull et al. 2017, social camouflaging in autistic adults
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5509825/
@@ -748,6 +958,11 @@
   url: https://pubmed.ncbi.nlm.nih.gov/30267329/
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: illinois-writing
+  citation: "University of Illinois Writers Workshop: neurodiversity and writing"
+  url: https://writersworkshop.illinois.edu/resources-2/writer-resources/writing-processes/neurodiversity-and-writing/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: irace-2025
   citation: "Carmen Irace 2025: AuDHD and the need for novelty vs. fear of change"
   url: https://carmenauthenticallyadhd.substack.com/p/audhd-and-the-need-for-novelty-vs
@@ -868,11 +1083,21 @@
   url: https://ddd.uab.cat/pub/artpub/2019/223450/223450.pdf
   type: clinical-guidance
   date_checked: 2026-12-26
+- id: kowalski-mistakes
+  citation: "Lud Kowalski: why ADHD brains make careless mistakes (Substack)"
+  url: https://adhdwisdomtools.substack.com/p/oops-loops-why-adhd-brains-make-careless
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: krahn-2012
   citation: "Krahn and Fenton 2012: a critique of the extreme male brain theory of autism"
   url: https://pubmed.ncbi.nlm.nih.gov/23180205/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: kyle-2024
+  citation: "Kyle et al. 2024: sleep restriction therapy for insomnia, a trial in GP surgeries"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11367301/
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: kyriacou-2021
   citation: "Kyriacou, Forrester-Jones and Triantafyllopoulou 2021: clothes, sensory experiences and autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10066095
@@ -888,6 +1113,11 @@
   url: https://themighty.com/2021/09/adhd-forget-friends-love-me-object-permanence
   type: lived-experience
   date_checked: 2026-12-31
+- id: landsiedel-2017
+  citation: "Landsiedel et al. 2017: remembering to do things in autism, a meta-analysis"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5352792/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: le-cunff-2024
   citation: "Le Cunff 2024: ADHD as an evolutionary mismatch of high trait curiosity"
   url: https://link.springer.com/article/10.1007/s40806-024-00400-8
@@ -943,6 +1173,16 @@
   url: https://leicspart.nhs.uk/autism-space/health-and-lifestyle/meltdowns-and-shutdowns
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: leicspart-mutism
+  citation: "Leicestershire Partnership NHS Trust: autism and situational mutism"
+  url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-situational-mutism/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: leicspart-nonverbal
+  citation: "Leicestershire Partnership NHS Trust: autism and non-verbal communication"
+  url: https://www.leicspart.nhs.uk/?p=54244
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: leicspart-senses
   citation: "Leicestershire Partnership NHS Trust: autism and sensory processing"
   url: https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/sensory-processing/
@@ -953,6 +1193,11 @@
   url: https://www.leicspart.nhs.uk/autism-space/relationships/autism-and-communication-impact-support-and-what-helps/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: lewis-2023
+  citation: "Lewis and Smith-Spark 2023: women with dyslexia describe daily life"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10604285/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: lewis-stevens-2023
   citation: "Lewis and Stevens 2023: the lived experience of meltdowns for autistic adults"
   url: https://pubmed.ncbi.nlm.nih.gov/36632658/
@@ -968,6 +1213,16 @@
   url: https://www.understood.org/en/podcasts/adhd-channel/changing-careers-often-adhd-coach
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: lino-2022
+  citation: "Lino and Chieffo 2022: dyspraxia and other neurodevelopmental conditions, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9317644/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: lockett-2023
+  citation: "Eleesha Lockett 2023: how to eat if you are autistic (Healthline)"
+  url: https://www.healthline.com/health/autism/how-to-eat-if-youre-autistic
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: long-2024
   citation: "Long et al. 2024: autistic adults describe having OCD as well"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11497754/
@@ -1013,6 +1268,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10726197
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: maguire-2023
+  citation: "Caroline Maguire 2023: are you a people pleaser? (CHADD)"
+  url: https://chadd.org/attention-article/are-you-a-people-pleaser/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: maras-2020
   citation: "Maras et al. 2020: adapted job interview questions for autistic candidates"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108109
@@ -1056,6 +1316,21 @@
   url: https://themighty.com/2018/04/autism-shutdown-meltdown-freeze-loop
   type: lived-experience
   date_checked: 2026-12-31
+- id: mclean-2021
+  citation: "McLean et al. 2021: sleep in autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8442542/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: mendelsohn-dictation
+  citation: "Caida Mendelsohn: I write with my voice (Understood)"
+  url: https://www.understood.org/articles/i-write-with-my-voice-how-dictation-helps-me-handle-college-writing
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: mendelsohn-surprising
+  citation: "Caida Mendelsohn: surprising ways dyslexia affects me (Understood)"
+  url: https://www.understood.org/en/articles/6-surprising-ways-dyslexia-affects-me-as-a-young-adult
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: merck-adhd
   citation: "MSD Manual (Merck Manual in the US and Canada): ADHD, listing the DSM-5-TR symptoms"
   url: https://www.msdmanuals.com/professional/pediatrics/learning-and-developmental-disorders/attention-deficit-hyperactivity-disorder-adhd
@@ -1066,11 +1341,26 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9962130/
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: mighty-hypermobility
+  citation: "The Mighty 2018: growing up with hypermobility"
+  url: https://themighty.com/2018/02/growing-up-with-hypermobility
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: milton-2012
   citation: Milton 2012, the double empathy problem
   url: https://kar.kent.ac.uk/62639
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: milton-2021
+  citation: "Milton et al. 2021: people with no mental images, and very vivid ones"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8186241/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: minio-paluello-2020
+  citation: "Minio-Paluello et al. 2020: face blindness in autistic adults"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7576748/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: mnt-object
   citation: "Medical News Today: object permanence and ADHD"
   url: https://www.medicalnewstoday.com/articles/object-permanence-adhd
@@ -1099,16 +1389,46 @@
   url: https://www.msdmanuals.com/en-gb/professional/pediatrics/learning-and-developmental-disorders/autism-spectrum-disorder
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: msd-tics
+  citation: "MSD Manual: tic disorders and Tourette syndrome"
+  url: https://www.msdmanuals.com/professional/pediatrics/neurologic-disorders-in-children/tic-disorders-and-tourette-syndrome-in-children-and-adolescents
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: mumsnet-2022
   citation: "Neurodiverse Mumsnetters 2022: does anyone else live like this?"
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4466141-Does-anyone-else-live-like-this
   type: lived-experience
   date_checked: 2026-12-28
+- id: mumsnet-adhd-everyday
+  citation: "Mumsnet: everyday life with adult ADHD"
+  url: https://www.mumsnet.com/talk/feeling_depressed/5395069-every-day-life-with-adult-adhd
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: mumsnet-adhd-women
+  citation: "Mumsnet: signs of ADHD that women did not recognise at first"
+  url: https://www.mumsnet.com/talk/am_i_being_unreasonable/5470714-what-are-some-symptoms-as-an-adult-woman-that-you-didnt-realise-were-adhd-symptoms?page=4
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: mumsnet-auditory
   citation: "Mumsnet: does anyone else have auditory processing problems?"
   url: https://www.mumsnet.com/talk/am_i_being_unreasonable/4998773-does-anyone-else-suffer-with-auditory-processing-problems
   type: lived-experience
   date_checked: 2026-12-31
+- id: mumsnet-clumsy
+  citation: "Mumsnet: very clumsy adults"
+  url: https://www.mumsnet.com/talk/_chat/5250499-how-to-be-less-clumsy
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: mumsnet-directions
+  citation: "Mumsnet: extreme lack of sense of direction"
+  url: https://www.mumsnet.com/talk/_chat/4998508-extreme-lack-of-sense-of-direction-dyspraxia
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: mumsnet-dyscalculia
+  citation: "Mumsnet: how dyscalculia affects you"
+  url: https://www.mumsnet.com/talk/_chat/5356666-if-anyone-has-dyscalculia-can-you-tell-me-how-it-affects-you
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: mumsnet-eyes-2024
   citation: "Neurodiverse Mumsnetters 2024: can ADHD explain a struggle with eye contact?"
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4997588-can-adhd-explain-struggle-with-eye-contact
@@ -1119,11 +1439,26 @@
   url: https://www.mumsnet.com/talk/_chat/3673690-Why-can-I-never-finish-anything
   type: lived-experience
   date_checked: 2026-12-30
+- id: mumsnet-inattentive
+  citation: "Mumsnet: what inattentive ADHD is like"
+  url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4718786-if-you-have-inattentive-adhd
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: mumsnet-life-admin
+  citation: "Mumsnet: why do I struggle with life admin?"
+  url: https://www.mumsnet.com/talk/am_i_being_unreasonable/5138269-to-ask-why-i-struggle-with-life-admin?page=3
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: mumsnet-losing-2026
   citation: "Mumsnet 2026: constantly losing keys, purse and essentials with ADHD"
   url: https://www.mumsnet.com/talk/_chat/5505721-constantly-losing-keys-purse-and-essentials-with-adhd-how-do-you-cope
   type: lived-experience
   date_checked: 2026-12-30
+- id: mumsnet-mistakes
+  citation: "Mumsnet: what helps with making mistakes and attention to detail?"
+  url: https://www.mumsnet.com/talk/_chat/4496464-Has-anyone-found-anything-to-help-with-making-mistakes-attention-to-detail
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: mumsnet-object
   citation: "Mumsnet: neurodivergent people discuss object permanence"
   url: https://www.mumsnet.com/talk/neurodiverse_mumsnetters/4461100-object-permanence
@@ -1164,6 +1499,16 @@
   url: https://musingsofanaspie.com/2012/12/13/anatomy-of-a-meltdown/
   type: lived-experience
   date_checked: 2026-12-30
+- id: mysupport-zoning-out
+  citation: "My Support Forums: zoning out with ADHD"
+  url: https://mysupportforums.org/attention-deficit-disorder-add-adhd-/411862-zoning-out.html
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-adult-friends
+  citation: "National Autistic Society community: making friends as an adult"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/40114/making-friends-as-an-adult
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-after
   citation: "National Autistic Society forum: anxiety after socialising"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/4815/anxiety-after-socialising/26910
@@ -1204,6 +1549,11 @@
   url: https://community.autism.org.uk/f/health-and-wellbeing/10968/i-m-not-sure-if-it-s-because-of-asd/55298
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-forum-clumsy
+  citation: "National Autistic Society community: how clumsy are you?"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/39023/how-clumsy-are-you/382052
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-communication
   citation: "National Autistic Society community: why communication can be exhausting"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/37227/why-communication-can-be-exhausting
@@ -1214,16 +1564,46 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/25738/comprehension-and-concentration
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-conversation
+  citation: "National Autistic Society community: struggling to concentrate in a conversation"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/27178/does-anyone-else-struggle-to-concentrate-in-a-conversation/239160
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-decisions
+  citation: "National Autistic Society community: why are decisions hard?"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/29432/why-are-decisions-hard/259149
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-dyscalculia
+  citation: "National Autistic Society community: does anybody have dyscalculia?"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/39266/does-anybody-have-dyscalculia
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-faces
+  citation: "National Autistic Society community: face blindness"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/13682/faceblindness/86267
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-finishing
   citation: "National Autistic Society forum: not finishing things"
   url: https://community.autism.org.uk/f/miscellaneous-and-chat/37964/not-finishing-things
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-food
+  citation: "National Autistic Society community: autistic adults and food"
+  url: https://community.autism.org.uk/f/health-and-wellbeing/29126/autistic-adults-and-food
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-forget-eat
   citation: "National Autistic Society community: does anyone else forget to eat and drink?"
   url: https://community.autism.org.uk/f/health-and-wellbeing/41053/anyone-else-forget-to-eat-and-drink/402457
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-forum-friends
+  citation: "National Autistic Society community: struggling to make and keep friends"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/40557/autism-and-really-struggling-to-make-and-keep-friends
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-guarding
   citation: "National Autistic Society community: burnout, body signals and tension"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/47954/autistic-burnout-interoception-and-the-lesson-of-prometheus
@@ -1264,6 +1644,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/40663/autism-and-interoception/398343
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-forum-lateral
+  citation: "National Autistic Society community: lateral thinking"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/13581/lateral-thinking
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-let-go
   citation: "National Autistic Society community: 'let it go', how?"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/41612/let-it-go-how
@@ -1289,6 +1674,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/36552/consistently-misplacing-my-belongings
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-monotone
+  citation: "National Autistic Society community: monotone voice, monotone face"
+  url: https://community.autism.org.uk/f/miscellaneous-and-chat/38403/monotone-monoface
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-monotropism
   citation: "National Autistic Society community: the pros and cons of monotropism"
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/43387/the-pros-and-cons-of-monotropism
@@ -1309,6 +1699,21 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/39954/the-trials-of-living-with-a-nt-partner
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-forum-perfection
+  citation: "National Autistic Society community: the need for perfection"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/46343/the-need-for-perfection
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-perfectionism
+  citation: "National Autistic Society community: autism and perfectionism"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/40578/autism-and-maladaptive-perfectionism
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-positives
+  citation: "National Autistic Society community: positive sides of autism"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/31802/positive-sides-of-autism---your-thoughts/293093
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-projects
   citation: "National Autistic Society forum: unfinished projects"
   url: https://community.autism.org.uk/f/miscellaneous-and-chat/34065/unfinished-projects
@@ -1324,6 +1729,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/42971/feeling-others-emotions-in-the-room
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-forum-say-no
+  citation: "National Autistic Society community: do you find it hard to say no?"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/37282/do-you-find-it-hard-to-say-no-to-people/362580
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-scripting
   citation: "National Autistic Society forum: scripting and rehearsing conversations"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/28704/scripting-and-rehearsing-conversations
@@ -1339,11 +1749,21 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/26286/quite-an-intense-shutdown/231450
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-sleep
+  citation: "National Autistic Society community: trouble sleeping"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/34309/trouble-sleeping-part-of-autism/329475
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-small-talk
   citation: "National Autistic Society community: I find small talk hard"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/33126/i-find-small-talk-hard/310085
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-smile
+  citation: "National Autistic Society community: always being told to smile"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/46169/anyone-else-always-been-told-to-smile/452310
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-sorting
   citation: "National Autistic Society community: is sorting and arranging things soothing?"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20697/sorting-and-arranging-things-is-soothing/160961
@@ -1389,11 +1809,26 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20529/time/158367
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-tone
+  citation: "National Autistic Society community: tone of voice"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/45796/tone-of-voice
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: nas-forum-trouble-speaking
+  citation: "National Autistic Society community: trouble speaking"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/46311/trouble-speaking
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: nas-forum-working-memory
   citation: "National Autistic Society community: poor working memory"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20627/poor-working-memory/160423
   type: lived-experience
   date_checked: 2026-12-31
+- id: nas-friends
+  citation: "National Autistic Society: making friends, a guide for autistic adults"
+  url: https://www.autism.org.uk/advice-and-guidance/family-life-and-relationships/making-friends/autistic-adults
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: nas-harper
   citation: "National Autistic Society: Harper's story of public transport"
   url: https://autism.org.uk/what-we-do/who-we-are/research/empowering-autistic-travel/case-studies/harper
@@ -1419,11 +1854,21 @@
   url: https://www.autism.org.uk/advice-and-guidance/about-autism/preference-for-order-predictability-or-routine
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: nas-sleep
+  citation: "National Autistic Society: sleep, a guide for autistic adults"
+  url: https://www.autism.org.uk/advice-and-guidance/physical-health/sleep/autistic-adults
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: neff-interests-2025
   citation: "Megan Anna Neff 2025: special interest or hyperfixation (Neurodivergent Insights)"
   url: https://neurodivergentinsights.com/hyperfixated-interests/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: neff-proprioception
+  citation: "Megan Anna Neff: proprioception (Neurodivergent Insights)"
+  url: https://neurodivergentinsights.com/glossary/proprioception/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: neuroclastic-2019
   citation: "NeuroClastic 2019: 15 life hacks for PDA"
   url: https://neuroclastic.com/15-life-hacks-for-pda-pathological-demand-avoidance/
@@ -1467,6 +1912,36 @@
   url: https://www.nhs.uk/conditions/auditory-processing-disorder/
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: nhs-dyslexia-adults
+  citation: "NHS: dyslexia in adults"
+  url: https://www.nhs.uk/conditions/dyslexia-in-adults/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: nhs-dyspraxia-adults
+  citation: "NHS: dyspraxia in adults"
+  url: https://www.nhs.uk/conditions/developmental-coordination-disorder-dyspraxia-in-adults/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: nhs-face-blindness
+  citation: "NHS: face blindness"
+  url: https://www.nhs.uk/conditions/face-blindness/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: nhs-highland-sleepio
+  citation: "NHS Highland: Sleepio"
+  url: https://www.highlandmentalwellbeing.scot.nhs.uk/sleepio/
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: nhs-hypermobility
+  citation: "NHS: joint hypermobility syndrome"
+  url: https://www.nhs.uk/conditions/joint-hypermobility-syndrome/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: nhs-selective-mutism
+  citation: "NHS: selective mutism"
+  url: https://www.nhs.uk/mental-health/conditions/selective-mutism/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: nhs-social-anxiety
   citation: "NHS: social anxiety"
   url: https://www.nhs.uk/mental-health/conditions/social-anxiety/
@@ -1482,6 +1957,21 @@
   url: https://www.nhs.uk/symptoms/teeth-grinding
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: nhs-thames-valley-sleep
+  citation: "NHS Thames Valley: sleep, and who can use Sleepio"
+  url: https://thamesvalley.icb.nhs.uk/your-health/sleep
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: nhs-tics
+  citation: "NHS: tics"
+  url: https://www.nhs.uk/conditions/tics/
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: nice-sleepio
+  citation: "NICE: Sleepio to treat insomnia, information for the public"
+  url: https://www.nice.org.uk/guidance/htg624/informationforpublic
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: nihr-listening
   citation: "NIHR Evidence: autistic people's listening difficulties"
   url: https://evidence.nihr.ac.uk/alert/better-understanding-of-autistic-peoples-listening-difficulties-could-improve-their-wellbeing/
@@ -1535,6 +2025,11 @@
   url: https://www.psypost.org/why-people-with-adhd-may-get-bored-more-easily-according-to-new-research/
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: oroian-2025
+  citation: "Oroian et al. 2025: decision paralysis in adults with ADHD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12438291/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: oxford-coaching
   citation: "Oxford Health NHS Foundation Trust: coaching for ADHD"
   url: https://www.oxfordhealth.nhs.uk/mindset/adjustments/coaching
@@ -1570,6 +2065,11 @@
   url: https://www.buzzsprout.com/2604423/episodes/19526694-episode-17-why-can-i-do-the-hard-things-but-not-the-easy-ones
   type: lived-experience
   date_checked: 2026-12-31
+- id: peterson-2021
+  citation: "Peterson et al. 2021: how the types of specific learning disorder relate"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8277890/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: phung-2021
   citation: "Phung et al. 2021: burnout, inertia, meltdown and shutdown, described by autistic young people"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8595127
@@ -1590,6 +2090,16 @@
   url: https://psychologytoday.com/sg/blog/living-neurodivergence/202406/autistic-meltdowns-help-me-live-a-better-life
   type: lived-experience
   date_checked: 2026-12-30
+- id: purcell-2018
+  citation: "Purcell and Scott-Roberts 2018: how adults with dyspraxia navigate daily life (The Conversation)"
+  url: https://theconversation.com/how-adults-with-dyspraxia-navigate-daily-life-105515
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: radford-2025
+  citation: "Radford et al. 2025: autistic adults on nonverbal communication"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12250432/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: rapaport-2023
   citation: 'Rapaport et al. 2023: "I live in extremes" (inertia)'
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11067417/
@@ -1605,6 +2115,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7313636
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: reframing-aphantasia
+  citation: "Reframing Autism: understanding aphantasia and autism"
+  url: https://reframingautism.org.au/?p=3291
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: remington-2012
   citation: "Remington, Swettenham and Lavie 2012: perceptual load and visual detection in autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3357114
@@ -1630,6 +2145,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5676830
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: roggli-dysgraphia
+  citation: "Linda Roggli: my life with dysgraphia (ADDitude)"
+  url: https://www.additudemag.com/what-does-that-say-my-life-with-dysgraphia/
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: rowney-smith-2026
   citation: "Rowney-Smith et al. 2026: the lived experience of rejection sensitivity in ADHD"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12822938
@@ -1650,11 +2170,21 @@
   url: https://www.yourtango.com/self/how-ask-help-adhd
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: saline-perfectionism
+  citation: "Sharon Saline: perfectionism and ADHD (ADDitude)"
+  url: https://www.additudemag.com/perfectionism-adhd-not-good-enough-anxiety/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: sarris-2014
   citation: "Marina Sarris 2014: personal space and autism (Kennedy Krieger Institute)"
   url: https://www.kennedykrieger.org/stories/interactive-autism-network-ian/personal-space-autism
   type: clinical-guidance
   date_checked: 2026-12-29
+- id: saunders-2026
+  citation: "Sally Saunders 2026: why my ADHD means I am brilliant in a crisis (Psychologies)"
+  url: https://www.psychologies.co.uk/?p=241048
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: saxena-2026
   citation: "Silvi Saxena 2026: hyper-independence and trauma (Choosing Therapy)"
   url: https://www.choosingtherapy.com/hyper-independence-trauma/
@@ -1675,6 +2205,11 @@
   url: https://forum.scope.org.uk/discussion/92053/sense-of-justice
   type: lived-experience
   date_checked: 2026-12-30
+- id: scott-roberts-2018
+  citation: "Scott-Roberts and Purcell 2018: how adults with dyspraxia experience moving around"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5818573/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: scriptautistic-routine
   citation: "ScriptAutistic: answers about routines"
   url: https://www.tumblr.com/scriptautistic/tagged/routine
@@ -1708,6 +2243,11 @@
   url: https://embrace-autism.com/taking-things-literally/
   type: lived-experience
   date_checked: 2026-12-31
+- id: simply-dyscalculia-2026
+  citation: "Simply Psychology 2026: dyscalculia in adults"
+  url: https://www.simplypsychology.com/articles/dyscalculia-adults-guide
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: simply-psychology-hobbies
   citation: "Simply Psychology: ADHD and jumping through hobbies"
   url: https://www.simplypsychology.org/adhd-hobby-jumping.html
@@ -1718,6 +2258,16 @@
   url: https://www.simplypsychology.com/articles/adhd-working-memory-strategies
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: singletrack-dyslexia
+  citation: "Singletrack forum: having mild dyslexia"
+  url: https://singletrackworld.com/forum/topic/anyone-here-have-mild-dyslexia-how-do-you-find-it/
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: sld-criteria
+  citation: "StatPearls: learning disability, with the diagnostic criteria"
+  url: https://www.ncbi.nlm.nih.gov/books/NBK554371/
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: smith-2019
   citation: "Brittany Smith 2019: avoiding internet rabbit holes (Devise and Conquer)"
   url: https://conquer.consulting/blog/no-unprotected-googling
@@ -1728,6 +2278,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9821724/
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: sosnowy-2019
+  citation: "Sosnowy et al. 2019: how young autistic adults look for friendship"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8992803
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: spain-2020
   citation: "Spain et al. 2020: autistic adults' experiences of social anxiety"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7482774
@@ -1763,6 +2318,16 @@
   url: https://stimpunks.org/glossary/spiky-profile/
   type: lived-experience
   date_checked: 2026-12-31
+- id: stofleth-2022
+  citation: "Stofleth and Parks 2022: stigma and Tourette syndrome"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9592868/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: stolte-2022
+  citation: "Stolte et al. 2022: creativity and traits of ADHD and autism"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9283685/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: store-2024
   citation: "Støre et al. 2024: social anxiety disorder and ADHD, a review"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11168018/
@@ -1783,11 +2348,31 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9620672
   type: peer-reviewed
   date_checked: 2026-12-31
+- id: surman-2021
+  citation: "Surman and Walsh 2021: sleep in adults with ADHD, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8534229/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: surrey-same-food
+  citation: "Surrey County Council, Autistic Voices: I eat the same thing every single day"
+  url: https://www.surreycc.gov.uk/community/autism/blog/eat-the-same-thing-every-single-day
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: swanson-calm
+  citation: "April Swanson: calm in a trauma bay, but not on a Tuesday (ADDitude)"
+  url: https://www.additudemag.com/calm-under-pressure-adhd/
+  type: lived-experience
+  date_checked: 2027-01-01
 - id: swedo-2022
   citation: "Swedo et al. 2022: consensus definition of misophonia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8969743
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: taylor-2025
+  citation: "Taylor et al. 2025: creativity in autistic adults"
+  url: https://orca.cardiff.ac.uk/176711/1/2025-66159-001.pdf
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: thaddeus-2023
   citation: "Thaddeus 2023: I want touch, don't touch me (Artfully Autistic)"
   url: https://medium.com/artfullyautistic/i-want-touch-dont-touch-me-c5dfb83ae1f5
@@ -1823,6 +2408,11 @@
   url: https://chadd.org/what-can-you-do-about-boredom-at-a-time-like-this/
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: understood-burnout
+  citation: "Understood: ADHD burnout"
+  url: https://www.understood.org/en/articles/adhd-burnout
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: understood-caffeine-2026
   citation: "Kelli Dunham 2026: ADHD and caffeine (Understood)"
   url: https://www.understood.org/en/articles/adhd-caffeine
@@ -1838,16 +2428,41 @@
   url: https://www.understood.org/en/podcasts/adhd-channel/adhd-women-symptoms-asking-for-help
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: understood-left-right
+  citation: "Understood: left-right confusion"
+  url: https://www.understood.org/en/articles/left-right-confusion
+  type: clinical-guidance
+  date_checked: 2027-01-01
+- id: understood-listener-2025
+  citation: "Understood 2025: what makes a good listener with ADHD? (podcast)"
+  url: https://www.understood.org/en/podcasts/sorry-i-missed-this/what-makes-a-good-listener-with-adhd
+  type: lived-experience
+  date_checked: 2027-01-01
+- id: understood-pleasing
+  citation: "Understood: ADHD and people-pleasing (podcast)"
+  url: https://www.understood.org/en/podcasts/adhd-channel/adhd-in-women-symptoms-people-pleasing
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: understood-seeking
   citation: "Understood: sensory seeking and sensory avoiding"
   url: https://www.understood.org/articles/sensory-seeking-and-sensory-avoiding-what-you-need-to-know
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: understood-sleep
+  citation: "Understood: ADHD and sleep problems"
+  url: https://www.understood.org/en/articles/adhd-sleep-problems
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: understood-social-anxiety-2024
   citation: "Understood 2024: ADHD and social anxiety"
   url: https://www.understood.org/en/podcasts/adhd-channel/adhd-in-women-social-anxiety
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: understood-word-finding
+  citation: "Understood: what is word retrieval?"
+  url: https://www.understood.org/articles/what-is-word-retrieval-or-word-finding
+  type: clinical-guidance
+  date_checked: 2027-01-01
 - id: van-asselt-2025
   citation: "van Asselt et al. 2025: \"feeling constantly kicked down\", rejection sensitivity in autistic adults (Simply Psychology's summary of the study)"
   url: https://www.simplypsychology.org/how-autistic-people-describe-the-pain-behind-rejection.html
@@ -1858,11 +2473,26 @@
   url: https://dare.uva.nl/id/44392fac-7675-4bb9-b3d3-44d584c46168
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: vigna-2022
+  citation: "Vigna et al. 2022: numbers in the daily lives of adults with dyscalculia"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8946289/
+  type: peer-reviewed
+  date_checked: 2027-01-01
+- id: wagner-2024
+  citation: "Wagner et al. 2024: the experience of effort in ADHD, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11184226/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: wain-2026
   citation: "Wain et al. 2026: transitioning in and out of autistic flow"
   url: https://kar.kent.ac.uk/112495/19/Couns%20and%20Psychother%20Res%20-%202026%20-%20Wain%20-%20Transitioning%20in%20and%20out%20of%20Autistic%20Flow%20%20A%20Qualitative%20Study%20Presenting%20a.pdf
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: walker-2015
+  citation: "Walker and Tobbell 2015: adults on living with selective mutism (British Psychological Society summary)"
+  url: https://www.bps.org.uk/research-digest/experiences-adults-selective-mutism-their-own-words
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: watkins-2024
   citation: "Christina Watkins 2024: an ADHD coach's guide to hobbies (Noomii)"
   url: https://noomii.com/articles/14749-unlocking-the-joy-of-hobbies-an-adhd-coachs-guide-to-sustainable-pursuits
@@ -1908,6 +2538,11 @@
   url: https://player.captivate.fm/episode/0bb0ef27-229b-4f8c-8f08-7809083c15f3
   type: lived-experience
   date_checked: 2026-12-31
+- id: wu-2025
+  citation: "Wu and Wang 2025: autistic adults' experiences of friendship, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12034726/
+  type: peer-reviewed
+  date_checked: 2027-01-01
 - id: yang-2025
   citation: "Yang et al. 2025: physical activity and inhibitory control in adults with ADHD, a meta-analysis"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11907377

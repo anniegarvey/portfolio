@@ -1,6 +1,6 @@
 ---
-id: emotional-empathy
-name: Emotional Empathy
+id: strong-emotional-empathy
+name: Strong Emotional Empathy
 subtitle: Strongly feeling what other people feel
 kind: trait
 names:
