@@ -4,6 +4,10 @@ name: Sleep Differences
 subtitle: Trouble falling asleep, staying asleep, or sleeping at the usual times
 kind: trait
 names:
+  - term: insomnia
+    used_by: clinical
+    sources: [understood-sleep]
+    note: Only covers trouble falling asleep or staying asleep, not sleeping at different times
   - term: delayed sleep phase
     used_by: research
     sources: [surman-2021]
@@ -62,10 +66,14 @@ strategies:
     sources: [nas-sleep]
   - shared: exercise
     sources: [understood-sleep]
-  - text: CBT for insomnia, which is a therapy made for sleep problems
-    sources: [surman-2021]
+  - text: CBT for insomnia, which is a therapy made for sleep problems, with a professional or through an online programme
+    sources: [surman-2021, nice-sleepio]
+  - text: Sleepio, an online programme that uses CBT for insomnia. It's free on the NHS in Scotland and some parts of England. Talk to a doctor first if you're pregnant or have another illness
+    sources: [nice-sleepio, nhs-highland-sleepio, nhs-thames-valley-sleep]
+  - text: Sleep restriction, a part of CBT for insomnia that also works by itself. You spend less time in bed at first, then add more as you sleep better. You'll probably feel worse for the first few weeks, so it's best done with support, and never below 5 hours. Talk to a doctor first if you drive for work, or have had seizures, sleep apnoea or a mental illness
+    sources: [kyle-2024, cntw-sleep-handbook, surman-2021]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Sleeping at different times from most people, or finding it hard to fall asleep or stay asleep. If it's affecting your health, or you stop breathing or gasp in your sleep, talk to a doctor.

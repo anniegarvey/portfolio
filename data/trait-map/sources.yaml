@@ -467,6 +467,11 @@
   url: https://health.clevelandclinic.org/time-blindness
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: cntw-sleep-handbook
+  citation: "Cumbria, Northumberland, Tyne and Wear NHS: The Sleep Handbook"
+  url: https://www.cntw.nhs.uk/wp-content/uploads/2020/04/The-Sleep-Handbook.pdf
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: coleman-fountain-2020
   citation: "Coleman-Fountain et al. 2020: what stops autistic young adults seeking help with their mental health"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7176358
@@ -1088,6 +1093,11 @@
   url: https://pubmed.ncbi.nlm.nih.gov/23180205/
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: kyle-2024
+  citation: "Kyle et al. 2024: sleep restriction therapy for insomnia, a trial in GP surgeries"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11367301/
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: kyriacou-2021
   citation: "Kyriacou, Forrester-Jones and Triantafyllopoulou 2021: clothes, sensory experiences and autism"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10066095
@@ -1917,6 +1927,11 @@
   url: https://www.nhs.uk/conditions/face-blindness/
   type: clinical-guidance
   date_checked: 2027-01-01
+- id: nhs-highland-sleepio
+  citation: "NHS Highland: Sleepio"
+  url: https://www.highlandmentalwellbeing.scot.nhs.uk/sleepio/
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: nhs-hypermobility
   citation: "NHS: joint hypermobility syndrome"
   url: https://www.nhs.uk/conditions/joint-hypermobility-syndrome/
@@ -1942,11 +1957,21 @@
   url: https://www.nhs.uk/symptoms/teeth-grinding
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: nhs-thames-valley-sleep
+  citation: "NHS Thames Valley: sleep, and who can use Sleepio"
+  url: https://thamesvalley.icb.nhs.uk/your-health/sleep
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: nhs-tics
   citation: "NHS: tics"
   url: https://www.nhs.uk/conditions/tics/
   type: clinical-guidance
   date_checked: 2027-01-01
+- id: nice-sleepio
+  citation: "NICE: Sleepio to treat insomnia, information for the public"
+  url: https://www.nice.org.uk/guidance/htg624/informationforpublic
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: nihr-listening
   citation: "NIHR Evidence: autistic people's listening difficulties"
   url: https://evidence.nihr.ac.uk/alert/better-understanding-of-autistic-peoples-listening-difficulties-could-improve-their-wellbeing/
