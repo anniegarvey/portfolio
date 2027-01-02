@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <PageTitle>Privacy</PageTitle>
       </PageHeader>
       <Content>
-        <Updated>Last updated 30 December 2026</Updated>
+        <Updated>Last updated 2 January 2027</Updated>
         <p>
           The Energy Planner, the games and the trait map on this site keep your
           data in your own browser. There are no accounts and no tracking
@@ -38,8 +38,13 @@ export default function PrivacyPage() {
           Your answers on the trait map stay in your browser too, and are never
           sent to this site&apos;s server or counted. They&apos;re left out of
           the planner&apos;s backups, including Google Drive. The trait
-          map&apos;s My map page has its own buttons to export, import and
-          delete them.
+          map&apos;s Save or share menu can export, import and delete them.
+        </p>
+        <p>
+          If you choose to share your trait map as a link, your answers are in
+          the link itself, in a part that browsers don&apos;t send to this site.
+          Anyone who has the link can read them, including whichever app you
+          send it with.
         </p>
 
         <h2>Google Drive backup (optional)</h2>

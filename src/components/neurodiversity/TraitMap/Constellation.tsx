@@ -21,22 +21,27 @@ import { NativeSelect } from "../../Field/Field";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
 import { HealthNote } from "./HealthNote";
+import { MapHelp } from "./MapHelp";
+import { MapMenu } from "./MapMenu";
 import { PanelDetails } from "./PanelDetails";
-import { PaperHeading, PrintIconButton } from "./Paper";
+import { PaperHeading } from "./Paper";
 import { ScorePicker } from "./ScorePicker";
+import { SharedBar } from "./SharedBar";
 import { PaperSky, Sky } from "./Sky";
 import { DraftTag } from "./Tags";
 import { useFullscreen } from "./useFullscreen";
 import { useMyMap } from "./useMyMap";
+import { useSharedMap } from "./useSharedMap";
 import { useShownGroups } from "./useShowDrafts";
+import { useShownMap } from "./useShownMap";
 import { useSkyView } from "./useSkyView";
 import { ViewLinks } from "./ViewLinks";
 
-const MY_MAP = "/neurodiversity/trait-map/my-map";
-
 /** A visitor's answers as stars, each trait always in the same place. */
 export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
-  const { map, failed, answer } = useMyMap();
+  const { failed, answer } = useMyMap();
+  const { isShared, sharedHash } = useSharedMap();
+  const map = useShownMap();
   const [selectedId, setSelectedId] = useState("");
   // Only move focus to the panel when the button that opened it has gone
   const [focusPanel, setFocusPanel] = useState(false);
@@ -56,7 +61,11 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
   const select = (id: string) => {
     setSelectedId(id);
     const { pathname } = window.location;
-    window.history.replaceState(null, "", id ? `?trait=${id}` : pathname);
+    window.history.replaceState(
+      null,
+      "",
+      (id ? `?trait=${id}` : pathname) + sharedHash,
+    );
   };
 
   const goTo = (id: string, focus: boolean) => {
@@ -89,9 +98,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
         <Bar data-no-print>
           <h1>Trait map</h1>
           <ViewLinks current="constellation" />
-          <PrintIconButton />
-          <BarLink href={MY_MAP}>Score as a list</BarLink>
-          <BarLink href={`${MY_MAP}/lines`}>See as lines</BarLink>
+          <MapMenu />
           <Find
             aria-label="Find a trait"
             onChange={(event) => goTo(event.target.value, false)}
@@ -110,6 +117,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
           </Find>
         </Bar>
       )}
+      <SharedBar />
       <Area data-no-print>
         <Sky
           answers={answers}
@@ -182,6 +190,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
               answer={answers[selected.id]}
               failed={failed}
               focusFirst={focusPanel}
+              isShared={isShared}
               key={selected.id}
               onAnswer={(next) => answer(selected.id, next)}
               onClose={() => {
@@ -197,39 +206,21 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
               trait={selected}
             />
           ) : (
-            !isFull && (
-              <Prompt answered={Object.keys(answers).length} isLost={!map} />
-            )
+            !(isFull || isShared) &&
+            (map ? (
+              <MapHelp hasAnswers={Object.keys(answers).length > 0} />
+            ) : (
+              <Card data-help>
+                <p>
+                  Your saved map can’t be read, so there’s nothing to show here.
+                  You can export or delete it from Save or share, above.
+                </p>
+              </Card>
+            ))
           )}
         </Panel>
       </Area>
     </Page>
-  );
-}
-
-function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
-  if (!isLost && answered > 0) return null;
-  return (
-    <Card data-prompt>
-      {isLost ? (
-        <p>
-          Your saved map can’t be read, so there’s nothing to show here.{" "}
-          <NextLink href={`${MY_MAP}#your-map`}>Export or delete it</NextLink>
-        </p>
-      ) : (
-        <>
-          <p>
-            Choose a group’s name to zoom in. Each dotted circle is a trait.
-            Choose one to read about it, or score how much it applies to you and
-            it’ll light up.
-          </p>
-          <p>
-            It’s for reflection, and can’t diagnose anything. Your scores are
-            saved only in this browser.
-          </p>
-        </>
-      )}
-    </Card>
   );
 }
 
@@ -238,6 +229,7 @@ function Details({
   answer,
   related,
   failed,
+  isShared,
   focusFirst,
   onAnswer,
   onClose,
@@ -247,6 +239,8 @@ function Details({
   answer: TraitAnswer | undefined;
   related: { id: string; name: string; relation: string }[];
   failed: boolean;
+  /** Someone else's answers, which are only to look at. */
+  isShared: boolean;
   focusFirst: boolean;
   onAnswer: (answer: TraitAnswer) => void;
   onClose: () => void;
@@ -255,6 +249,7 @@ function Details({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const questionsRef = useRef<HTMLDivElement>(null);
   const [isReading, setIsReading] = useState(false);
+  const back = isShared ? "Back to their answer" : "Back to scoring";
 
   useEffect(() => {
     if (focusFirst) headingRef.current?.focus({ preventScroll: true });
@@ -287,7 +282,7 @@ function Details({
             }}
             type="button"
           >
-            {isReading ? "Back to scoring" : "Read more"}
+            {isReading ? back : "Read more"}
           </TextButton>
           {isReading && (
             <NextLink href={`/neurodiversity/trait-map/${trait.id}`}>
@@ -301,9 +296,13 @@ function Details({
             for this site, or be out of space.
           </Unsaved>
         )}
-        {isReading ? (
-          <PanelDetails id={trait.id} />
-        ) : (
+        {isReading && <PanelDetails id={trait.id} />}
+        {!isReading && isShared && (
+          <p>
+            <strong>Their answer:</strong> {describeAnswer(answer)}
+          </p>
+        )}
+        {!(isReading || isShared) && (
           <ScorePicker current={answer} onAnswer={onAnswer} trait={trait} />
         )}
       </Questions>
@@ -343,10 +342,9 @@ function Key({ draftCount }: { draftCount: number }) {
       {draftCount > 0 && <p>Drafts have names in italics.</p>}
       <DraftsToggle count={draftCount} />
       <p>
-        Your scores are saved only in this browser, and never sent anywhere. You
-        can{" "}
-        <NextLink href={`${MY_MAP}#your-map`}>export or delete them</NextLink>,
-        or read more about <NextLink href="/privacy">privacy</NextLink>.
+        Your scores are saved only in this browser, unless you share them. Save
+        or share, above, can also export or delete them. Read more about{" "}
+        <NextLink href="/privacy">privacy</NextLink>.
       </p>
     </KeyBox>
   );
@@ -431,7 +429,7 @@ const Bar = styled.div`
   }
 
   /* The title gives way to the links, for everyone but screen readers */
-  @media (max-width: 899px) {
+  @media (max-width: 1099px) {
     h1 {
       position: absolute;
       width: 1px;
@@ -441,36 +439,17 @@ const Bar = styled.div`
     }
   }
 
-  /* Two rows: the views and Print, then everything else */
-  @media (max-width: 600px) {
+  /* The rest of the bar follows on from the last view, to save a row */
+  @media (max-width: 1099px) {
     nav {
-      flex: 1 0 calc(100% - 56px);
-      column-gap: 12px;
+      display: contents;
     }
+  }
 
-    a,
+  @media (max-width: 600px) {
     select {
       font-size: 0.95rem;
     }
-  }
-`;
-
-const BarLink = styled(NextLink)`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: light-dark(var(--color-primary-700), var(--color-primary-300));
-
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
   }
 `;
 
@@ -478,10 +457,9 @@ const Find = styled(NativeSelect)`
   flex: 0 1 240px;
   min-width: 150px;
 
-  /* Shares its row with the link, to leave more room for the sky */
-  @media (max-width: 600px) {
-    flex: 1 1 110px;
-    min-width: 110px;
+  @media (max-width: 1099px) {
+    flex: 1 1 130px;
+    min-width: 130px;
   }
 `;
 
@@ -592,10 +570,10 @@ const Panel = styled.div`
     width: 380px;
     max-height: calc(100% - 24px);
 
-    /* The corner where it covers the groups least */
-    &:has([data-prompt]) {
-      right: auto;
-      left: 12px;
+    /* There are no zoom buttons this far down */
+    &:has([data-help]) {
+      right: 12px;
+      width: 350px;
     }
   }
 

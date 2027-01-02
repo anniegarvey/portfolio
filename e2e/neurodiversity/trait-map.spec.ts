@@ -57,7 +57,7 @@ test.describe("Trait map", () => {
       const myMap = await makeAxeBuilder().include("main").analyze();
       expect(myMap.violations).toEqual([]);
 
-      await page.getByRole("link", { name: "in the constellation" }).click();
+      await page.getByRole("link", { name: "Constellation" }).click();
       const key = page.getByText("About this map");
       await key.click();
       const keyOpen = await makeAxeBuilder().include("main").analyze();
@@ -166,16 +166,64 @@ test.describe("Trait map", () => {
     await expectAnswers();
 
     const download = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Export" }).click();
+    const choose = async (name: string) => {
+      await page.getByRole("button", { name: "Save or share" }).click();
+      await page.getByRole("menuitem", { name }).click();
+    };
+    await choose("Export as a file");
     const file = await (await download).path();
 
-    await page.getByRole("button", { name: "Delete" }).click();
+    await choose("Delete my map");
     await page.getByRole("button", { name: "Delete my map" }).click();
     await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
 
     await page.getByLabel("Trait map file").setInputFiles(file);
     await expect(page.getByText("Imported 1 answer.")).toBeVisible();
     await expectAnswers();
+  });
+
+  test("shares a map as a link, without changing the reader's own", async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${PATH}/stimming`);
+    await page.getByRole("link", { name: "Score this trait" }).click();
+    await page.getByRole("radio", { name: /^3/ }).check();
+    await page
+      .getByRole("link", { name: "See it in the constellation" })
+      .click();
+    await expect(page.getByRole("radio", { name: /^3/ })).toBeChecked();
+
+    await page.getByRole("button", { name: "Save or share" }).click();
+    await page.getByRole("menuitem", { name: "Share as a link" }).click();
+    const link = await page.getByLabel("Your link").inputValue();
+    const dialog = await makeAxeBuilder().include('[role="dialog"]').analyze();
+    expect(dialog.violations).toEqual([]);
+    await page.getByRole("button", { name: "Close modal" }).click();
+    await expect(
+      page.getByRole("button", { name: "Save or share" }),
+    ).toBeFocused();
+
+    // Someone with a map of their own opens it
+    await page.getByRole("radio", { name: /^1/ }).check();
+    const sent: string[] = [];
+    page.on("request", (request) => sent.push(request.url()));
+    await page.goto("about:blank");
+    await page.goto(link);
+    await expect(page.getByText(/shared as a link/)).toBeVisible();
+    expect(sent.filter((url) => url.includes("map="))).toEqual([]);
+    await page
+      .getByRole("combobox", { name: "Find a trait" })
+      .selectOption("Stimming");
+    await expect(page.getByText("Their answer: 3 out of 4.")).toBeVisible();
+    const shared = await makeAxeBuilder().include("main").analyze();
+    expect(shared.violations).toEqual([]);
+
+    await page.getByRole("link", { name: "See as lines" }).click();
+    await expect(page.getByRole("img", { name: /^3 out of 4/ })).toBeVisible();
+    await page.getByRole("button", { name: "Go to my own map" }).click();
+    await expect(page.getByRole("img", { name: /^1 out of 4/ })).toBeVisible();
   });
 
   /** Where a trait's star is on the page. */
@@ -213,7 +261,8 @@ test.describe("Trait map", () => {
     await page.mouse.up();
     const dragged = await starAt(page, "strong-pattern-recognition");
     expect(dragged.x).toBeCloseTo(zoomed.x + 60, 0);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+    // Dragging doesn't choose the star
+    await expect(page).not.toHaveURL(/trait=/);
 
     await page.mouse.click(dragged.x, dragged.y);
     await expect(
@@ -316,7 +365,9 @@ test.describe("Trait map", () => {
     });
     for (const path of [PATH, `${PATH}/my-map/lines`]) {
       await page.goto(path);
-      await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Save or share" }),
+      ).toBeVisible();
       await page.emulateMedia({ media: "print" });
       const heading = page.getByRole("heading", { level: 1 });
       await expect(heading).toHaveText("My trait map");
@@ -398,12 +449,31 @@ test.describe("Trait map", () => {
     });
   });
 
+  test("reads about a trait on a phone without sideways scrolling", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 740 });
+    await page.goto(`${PATH}?trait=distractibility`);
+    await page.getByRole("button", { name: /^Read more/ }).click();
+    const sources = page.getByRole("heading", { level: 3, name: "Sources" });
+    await expect(sources).toBeVisible();
+    const sideways = await page
+      .locator('[data-in-panel="true"]')
+      .evaluate(({ parentElement }) =>
+        parentElement
+          ? parentElement.scrollWidth - parentElement.clientWidth
+          : null,
+      );
+    expect(sideways).toBe(0);
+  });
+
   test("fits a phone without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     for (const path of [
       PATH,
       `${PATH}/compare`,
       `${PATH}/my-map`,
+      `${PATH}/my-map/lines`,
       `${PATH}/difficulty-recognising-feelings`,
     ]) {
       await page.goto(path);

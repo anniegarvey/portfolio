@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TraitMap } from "@/lib/neurodiversity/traitMap/load";
+import { MY_MAP_KEY, parseMyMap } from "@/lib/neurodiversity/traitMap/myMap";
 import type { Trait } from "@/lib/neurodiversity/traitMap/schema";
 import { TraitPage } from "./TraitPage";
 
@@ -90,6 +91,7 @@ const headings = () =>
 
 describe("TraitPage", () => {
   beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
 
   it("labels a draft, and leaves out sections with nothing in them", () => {
     show(DRAFT);
@@ -110,6 +112,7 @@ describe("TraitPage", () => {
       "More examples",
       "How it can help",
       "How it can be hard",
+      "Score it for yourself",
       "Strategies that can help",
       "Related traits",
       "Sources",
@@ -122,9 +125,7 @@ describe("TraitPage", () => {
     expect(page).toHaveTextContent("SomewhatOftenFor example: At the bus stop");
     expect(page).toHaveTextContent("When it's quiet");
     expect(page).toHaveTextContent("Nothing listed so far.");
-    expect(page).toHaveTextContent("They aren’t health advice.");
     expect(page).toHaveTextContent("Not in a library");
-    expect(page).toHaveTextContent("Prescription medication isn’t covered");
   });
 
   it("numbers the sources it cites, and links each claim to its source", () => {
@@ -154,6 +155,35 @@ describe("TraitPage", () => {
     window.history.replaceState(null, "", "/");
     fireEvent.click(ref, { ctrlKey: true });
     expect(window.history.state).toBeNull();
+  });
+
+  it("scores the trait, in the same map as the constellation", async () => {
+    show(REVIEWED);
+    expect(
+      screen.getByRole("link", { name: "Score this trait" }),
+    ).toHaveAttribute("href", "#score");
+    await userEvent.click(screen.getByRole("radio", { name: /^2/ }));
+    const saved = parseMyMap(localStorage.getItem(MY_MAP_KEY) ?? "");
+    expect(saved?.answers.humming).toMatchObject({ answer: 2 });
+    expect(
+      screen.getByRole("link", { name: "See it in the constellation" }),
+    ).toHaveAttribute("href", "/neurodiversity/trait-map?trait=humming");
+  });
+
+  it("says when a score can't be saved", async () => {
+    show(REVIEWED);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    await userEvent.click(screen.getByRole("radio", { name: /^2/ }));
+    expect(screen.getByRole("alert")).toHaveTextContent("couldn’t be saved");
+  });
+
+  it("doesn't score over a map it can't read", () => {
+    localStorage.setItem(MY_MAP_KEY, "{ not json");
+    show(REVIEWED);
+    expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.getByText(/saved map can’t be read/)).toBeInTheDocument();
   });
 
   it("hides related drafts until they're asked for", async () => {

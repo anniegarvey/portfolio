@@ -8,14 +8,13 @@ import type {
   TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { DraftsToggle } from "./DraftsToggle";
-import { MyMapFile } from "./MyMapFile";
 import { ScoreTrait } from "./ScoreTrait";
 import { useMyMap } from "./useMyMap";
 import { useShownGroups } from "./useShowDrafts";
 
 /** Where a visitor scores the traits for themselves. */
 export function MyMap({ groups }: { groups: ScorableGroup[] }) {
-  const { map, saved, failed, save, answer, remove } = useMyMap();
+  const { map, failed, answer } = useMyMap();
   const { shown, draftCount } = useShownGroups(groups);
 
   return (
@@ -33,19 +32,9 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
           measure, and they’re never added up or matched to a neurotype.
         </p>
         <p>
-          Your answers are saved only in this browser as you go, and never sent
-          anywhere. You can <a href="#your-map">export or delete them</a> at the
-          end of the page, or read more about{" "}
-          <Link href="/privacy">privacy</Link>.
-        </p>
-        <p>
-          You can also score traits{" "}
-          <Link href="/neurodiversity/trait-map">in the constellation</Link>,
-          which draws your answers as stars. Or{" "}
-          <Link href="/neurodiversity/trait-map/my-map/lines">
-            see them as lines
-          </Link>
-          .
+          Your answers are saved only in this browser as you go. Save or share,
+          above, has ways to keep a copy or delete them, or you can read more
+          about <Link href="/privacy">privacy</Link>.
         </p>
       </Intro>
 
@@ -64,11 +53,10 @@ export function MyMap({ groups }: { groups: ScorableGroup[] }) {
       ) : (
         <Problem role="alert">
           Your saved map can’t be read, so nothing here will change it. Export
-          it if you want to keep a copy, then delete it to start again.
+          it if you want to keep a copy, then delete it to start again. Both are
+          in Save or share, above.
         </Problem>
       )}
-
-      <MyMapFile map={map} onDelete={remove} onImport={save} saved={saved} />
     </Page>
   );
 }

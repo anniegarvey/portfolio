@@ -1,35 +1,4 @@
-"use client";
-
-import { Printer } from "lucide-react";
 import { styled } from "next-yak";
-import { Button } from "@/components/Button";
-
-export function PrintButton() {
-  return (
-    <Button
-      intent="secondary"
-      leftIcon={<Printer aria-hidden="true" size={18} />}
-      onClick={() => window.print()}
-      variant="outline"
-    >
-      Print
-    </Button>
-  );
-}
-
-/** Just an icon, for where there's little room. */
-export function PrintIconButton() {
-  return (
-    <Button
-      aria-label="Print"
-      intent="secondary"
-      onClick={() => window.print()}
-      size="icon"
-    >
-      <Printer aria-hidden="true" size={20} />
-    </Button>
-  );
-}
 
 /** The top of a printed map, as the page's own heading stays on the screen. */
 export function PaperHeading({ children }: { children: string }) {

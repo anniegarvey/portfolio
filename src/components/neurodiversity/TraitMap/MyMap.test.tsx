@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -39,13 +39,6 @@ const question = (name: string) => screen.getByRole("group", { name });
 function setup() {
   render(<MyMap groups={GROUPS} />);
   return userEvent.setup();
-}
-
-/** jsdom files have no text() */
-function mapFile(map: object | string) {
-  const text = typeof map === "string" ? map : JSON.stringify(map);
-  const file = new File([text], "map.json", { type: "application/json" });
-  return Object.assign(file, { text: async () => text });
 }
 
 beforeEach(() => localStorage.clear());
@@ -133,97 +126,10 @@ describe("scoring", () => {
   });
 });
 
-describe("the map's file", () => {
-  it("has nothing to export or delete at first", () => {
-    setup();
-    expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
-  });
-
-  it("exports the saved map", async () => {
-    store({ humming: { answer: 1, scaleVersion: 2 } });
-    const createObjectURL = vi.fn((_file: Blob) => "blob:map");
-    vi.stubGlobal(
-      "URL",
-      Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }),
-    );
-    vi.spyOn(HTMLAnchorElement.prototype, "click").mockReturnValue();
-    const user = setup();
-    await user.click(screen.getByRole("button", { name: "Export" }));
-    expect(screen.getByText("Exported your map.")).toBeVisible();
-    expect(createObjectURL).toHaveBeenCalledOnce();
-  });
-
-  it("imports straight away when there's no map yet", async () => {
-    const user = setup();
-    const humming = { answer: 2, scaleVersion: 2 };
-    await user.upload(
-      screen.getByLabelText("Trait map file"),
-      mapFile({ format: 1, answers: { humming } }),
-    );
-    expect(await screen.findByText("Imported 1 answer.")).toBeVisible();
-    expect(answers()).toEqual({ humming });
-  });
-
-  it("asks before replacing a map", async () => {
-    const humming = { answer: 1, scaleVersion: 2 } as const;
-    store({ humming });
-    const user = setup();
-    const file = mapFile({ format: 1, answers: {} });
-    const input = screen.getByLabelText("Trait map file");
-
-    await user.upload(input, file);
-    await user.click(
-      await screen.findByRole("button", { name: "Keep the current one" }),
-    );
-    expect(answers()).toEqual({ humming });
-
-    await user.upload(input, file);
-    await user.click(
-      await screen.findByRole("button", { name: "Replace my map" }),
-    );
-    expect(answers()).toEqual({});
-    expect(screen.getByText("Imported 0 answers.")).toBeVisible();
-  });
-
-  it("refuses a file that isn't a map", async () => {
-    store({ humming: { answer: 1, scaleVersion: 2 } });
-    const user = setup();
-    await user.upload(
-      screen.getByLabelText("Trait map file"),
-      mapFile("not a map"),
-    );
-    expect(await screen.findByText(/isn’t a trait map/)).toBeVisible();
-    expect(answers()).toHaveProperty("humming");
-  });
-
-  it("deletes everything once confirmed", async () => {
-    store({ humming: { answer: 1, scaleVersion: 2 } });
-    const user = setup();
-    await user.click(screen.getByRole("button", { name: "Delete" }));
-    await user.click(screen.getByRole("button", { name: "Keep it" }));
-    expect(answers()).toHaveProperty("humming");
-
-    await user.click(screen.getByRole("button", { name: "Delete" }));
-    await user.click(screen.getByRole("button", { name: "Delete my map" }));
-    expect(localStorage.getItem(MY_MAP_KEY)).toBeNull();
-    expect(screen.getByText("Deleted your map.")).toBeVisible();
-    await waitFor(() =>
-      expect(
-        screen.getByRole("heading", { name: /delete your map$/ }),
-      ).toHaveFocus(),
-    );
-  });
-
-  it("leaves a map it can't read alone, until it's deleted", async () => {
-    localStorage.setItem(MY_MAP_KEY, "{ not json");
-    const user = setup();
-    expect(screen.getByRole("alert")).toHaveTextContent("can’t be read");
-    expect(screen.queryByRole("radio")).toBeNull();
-    expect(screen.getByRole("button", { name: "Export" })).toBeEnabled();
-
-    await user.click(screen.getByRole("button", { name: "Delete" }));
-    await user.click(screen.getByRole("button", { name: "Delete my map" }));
-    expect(question("Humming")).toBeInTheDocument();
-  });
+it("leaves a map it can't read alone", () => {
+  localStorage.setItem(MY_MAP_KEY, "{ not json");
+  setup();
+  expect(screen.getByRole("alert")).toHaveTextContent("can’t be read");
+  expect(screen.queryByRole("radio")).toBeNull();
+  expect(localStorage.getItem(MY_MAP_KEY)).toBe("{ not json");
 });

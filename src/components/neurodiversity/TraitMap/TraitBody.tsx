@@ -30,11 +30,14 @@ const SCALE_STEPS = [
 export function TraitBody({
   details: { trait, cited, neurotypeNames },
   related = [],
+  scoring,
   isInPanel = false,
 }: {
   details: TraitDetails;
   /** Left out where they're listed another way. */
   related?: RelatedTrait[];
+  /** The questions to answer, where they aren't asked another way. */
+  scoring?: ReactNode;
   /** Narrow, and under a level 2 heading. */
   isInPanel?: boolean;
 }) {
@@ -110,16 +113,16 @@ export function TraitBody({
         </Effects>
       )}
 
+      {scoring && (
+        // biome-ignore lint/correctness/useUniqueElementIds: the top of the page links to it
+        <Section id="score" isInPanel={isInPanel} title="Score it for yourself">
+          {scoring}
+        </Section>
+      )}
+
       {trait.strategies.length > 0 && (
         <Section isInPanel={isInPanel} title="Strategies that can help">
-          <p>
-            Collected from the sources linked below. They aren’t health advice.
-          </p>
           <EffectList effects={trait.strategies} refs={refs} />
-          <Small>
-            Prescription medication isn’t covered here, and nor is anything that
-            may be illegal.
-          </Small>
         </Section>
       )}
 
@@ -199,24 +202,18 @@ function Neurotypes({
   refs: RenderRefs;
 }) {
   return (
-    <>
-      <ul>
-        {trait.neurotypes.map(({ id, evidence, criteria, note, sources }) => (
-          <li key={id}>
-            <strong>{names[id]}</strong> <EvidenceTag evidence={evidence} />
-            <br />
-            {EVIDENCE_LEVELS[evidence].hint}
-            {criteria.length > 0 && ` (${criteria.join(", ")})`}
-            {refs(sources)}
-            {note && <Small>{note}</Small>}
-          </li>
-        ))}
-      </ul>
-      <Small>
-        If a neurotype isn’t listed, it hasn’t been looked at yet. It doesn’t
-        mean there’s no link.
-      </Small>
-    </>
+    <ul>
+      {trait.neurotypes.map(({ id, evidence, criteria, note, sources }) => (
+        <li key={id}>
+          <strong>{names[id]}</strong> <EvidenceTag evidence={evidence} />
+          <br />
+          {EVIDENCE_LEVELS[evidence].hint}
+          {criteria.length > 0 && ` (${criteria.join(", ")})`}
+          {refs(sources)}
+          {note && <Small>{note}</Small>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -250,17 +247,19 @@ function Refs({ ids, cited }: { ids: string[]; cited: Source[] }) {
 }
 
 function Section({
+  id,
   title,
   isInPanel,
   children,
 }: {
+  id?: string;
   title: string;
   isInPanel: boolean;
   children: ReactNode;
 }) {
   const Heading = isInPanel ? "h3" : "h2";
   return (
-    <section>
+    <section id={id}>
       <Heading>{title}</Heading>
       {children}
     </section>
@@ -303,6 +302,11 @@ const Body = styled(Prose)`
     ul,
     ol {
       font-size: inherit;
+    }
+
+    /* Room for the tick after a visited link, which would scroll sideways */
+    ol {
+      padding-right: 1.25em;
     }
   }
 `;

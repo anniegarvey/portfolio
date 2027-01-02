@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
-import { MyMap, ViewLinks } from "@/components/neurodiversity/TraitMap";
+import { MyMap, ViewBar } from "@/components/neurodiversity/TraitMap";
 import {
   HeaderText,
   ProjectHeader,
@@ -35,7 +35,7 @@ export default function MyMapPage() {
         </MaxWidthWrapper>
       </ProjectHeader>
       <MaxWidthWrapper padding="24px">
-        <ViewLinks />
+        <ViewBar current="list" />
         <MyMap groups={scorableTraits(loadTraitMap())} />
       </MaxWidthWrapper>
     </main>
