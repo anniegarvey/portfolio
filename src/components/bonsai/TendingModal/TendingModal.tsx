@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { X } from "lucide-react";
 import { keyframes, styled } from "next-yak";
+import { useLayoutEffect, useRef } from "react";
 import { AdvanceDayButton } from "@/components/bonsai/AdvanceDayButton";
 import { TreeView } from "@/components/bonsai/TreeView";
 import type { TreeFrame } from "@/lib/bonsai/backdrop";
@@ -26,14 +27,37 @@ export function TendingModal({
   onNavigateToShop,
 }: TendingModalProps) {
   const { demoMode } = useBonsai();
+
+  // What opened the view, to give the focus back on closing (see Modal).
+  // Leaving for the shop is the exception: the shop card takes it instead.
+  const isOpen = tree !== null;
+  const openerRef = useRef<Element | null>(null);
+  const leavingForShopRef = useRef(false);
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    openerRef.current = document.activeElement;
+    leavingForShopRef.current = false;
+  }, [isOpen]);
+
+  const handleCloseAutoFocus = (event: Event) => {
+    event.preventDefault();
+    if (leavingForShopRef.current) return;
+    if (openerRef.current instanceof HTMLElement) openerRef.current.focus();
+  };
+
+  const handleNavigateToShop = (itemId: string) => {
+    leavingForShopRef.current = true;
+    onNavigateToShop(itemId);
+  };
+
   return (
-    <Dialog.Root
-      onOpenChange={(open) => !open && onClose()}
-      open={tree !== null}
-    >
+    <Dialog.Root onOpenChange={(open) => !open && onClose()} open={isOpen}>
       <Dialog.Portal>
         <Overlay />
-        <Content aria-describedby={undefined}>
+        <Content
+          aria-describedby={undefined}
+          onCloseAutoFocus={handleCloseAutoFocus}
+        >
           <VisuallyHidden.Root asChild>
             <Dialog.Title>
               {tree
@@ -54,7 +78,7 @@ export function TendingModal({
             {tree && (
               <TreeView
                 gardenFrame={gardenFrame}
-                onNavigateToShop={onNavigateToShop}
+                onNavigateToShop={handleNavigateToShop}
                 tree={tree}
               />
             )}

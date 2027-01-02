@@ -524,6 +524,7 @@ function TreeToolBar({
     <ToolBar>
       {hasWateringCan ? (
         <ToolBtn
+          aria-pressed={activeTool === "watering-can"}
           data-active={activeTool === "watering-can" || undefined}
           onClick={() => onSetTool("watering-can")}
           title="Watering Can"
@@ -548,6 +549,7 @@ function TreeToolBar({
       )}
       {hasPruningShears ? (
         <ToolBtn
+          aria-pressed={activeTool === "pruning-shears"}
           data-active={activeTool === "pruning-shears" || undefined}
           onClick={() => onSetTool("pruning-shears")}
           title="Pruning Shears"
@@ -691,7 +693,7 @@ export function TreeView({
       <WaterStatus data-watered={isWateredToday || undefined}>
         <Droplets aria-hidden="true" size={13} />
         {isWateredToday
-          ? "Watered today — tree will grow tomorrow"
+          ? "Watered. It will grow on the next day you use the Energy Planner"
           : "Not watered today"}
       </WaterStatus>
 
@@ -944,6 +946,11 @@ const WaterStatus = styled.div`
   gap: 0.3rem;
   font-size: var(--text-sm);
   color: var(--ink-quiet);
+
+  /* Keeps the drop its full size when the line wraps on a phone */
+  & > svg {
+    flex-shrink: 0;
+  }
 
   &[data-watered] {
     color: light-dark(#4a7a3a, #6ab860);

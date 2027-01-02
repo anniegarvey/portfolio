@@ -4,10 +4,12 @@ import { Coins, Droplets, Leaf, Lock, MousePointer2, Wind } from "lucide-react";
 import { keyframes, styled } from "next-yak";
 import type React from "react";
 import {
+  type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -23,8 +25,13 @@ import { SkeletonBox } from "@/components/Skeleton";
 import { BACKGROUND_CONFIGS } from "@/lib/bonsai/backgroundConfigs";
 import { SHOP_CATALOG } from "@/lib/bonsai/catalog";
 import { useBonsai } from "@/lib/bonsai/context";
+import { findOpenSpot } from "@/lib/bonsai/gardenSpots";
 import type { GrowthEvent } from "@/lib/bonsai/growthEvents";
-import type { BonsaiTree, GardenPosition } from "@/lib/bonsai/schema";
+import type {
+  BonsaiTree,
+  GardenPosition,
+  SpeciesId,
+} from "@/lib/bonsai/schema";
 import { DEFAULT_BACKGROUND_ID } from "@/lib/bonsai/schema";
 import {
   playHoseSound,
@@ -42,6 +49,15 @@ import { clamp, seededVal } from "@/lib/bonsai/treeGenerator.math";
 const CLAMP_MIN = 8;
 const CLAMP_MAX = 92;
 
+/** How far one arrow key press moves a tree, in % of the garden. */
+const KEY_STEP = 2;
+const ARROW_KEYS: Record<string, GardenPosition> = {
+  ArrowLeft: { x: -KEY_STEP, y: 0 },
+  ArrowRight: { x: KEY_STEP, y: 0 },
+  ArrowUp: { x: 0, y: -KEY_STEP },
+  ArrowDown: { x: 0, y: KEY_STEP },
+};
+
 // ─── Mini Tree ────────────────────────────────────────────────────────────────
 
 type GardenTool = "tend" | "move" | "water" | "hose";
@@ -49,6 +65,13 @@ type GardenTool = "tend" | "move" | "water" | "hose";
 const TOOL_PRICES = Object.fromEntries(
   SHOP_CATALOG.filter((i) => i.category === "tool").map((i) => [i.id, i.cost]),
 );
+
+const TOOL_HINTS: Record<GardenTool, string> = {
+  tend: "Click to tend.",
+  move: "Drag or use the arrow keys to move.",
+  water: "Click to water.",
+  hose: "Click to water every tree.",
+};
 
 interface MiniTreeProps {
   tree: BonsaiTree;
@@ -60,6 +83,7 @@ interface MiniTreeProps {
   onOpen: (tree: BonsaiTree) => void;
   onPositionChange: (treeId: string, pos: GardenPosition) => void;
   onWater: (tree: BonsaiTree) => void;
+  onWaterAll: () => void;
 }
 
 function MiniTree({
@@ -72,13 +96,21 @@ function MiniTree({
   onOpen,
   onPositionChange,
   onWater,
+  onWaterAll,
 }: MiniTreeProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const dragState = useRef<{
     startX: number;
     startY: number;
     moved: boolean;
   } | null>(null);
   const sprinklesRef = useRef<WaterSprinklesHandle>(null);
+
+  // Planting removes the button that was pressed, so the new tree takes the
+  // focus rather than leaving keyboard users at the top of the page.
+  useEffect(() => {
+    if (arriving) containerRef.current?.focus();
+  }, [arriving]);
 
   const pos = tree.gardenPosition ?? { x: 50, y: 50 };
   const config = SPECIES_CONFIG[tree.speciesId];
@@ -172,30 +204,38 @@ function MiniTree({
     [tree, onOpen, gardenTool],
   );
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (isPlacing) return;
+    const step = gardenTool === "move" ? ARROW_KEYS[e.key] : undefined;
+    if (step) {
+      e.preventDefault();
+      onPositionChange(tree.id, {
+        x: clamp(pos.x + step.x, CLAMP_MIN, CLAMP_MAX),
+        y: clamp(pos.y + step.y, CLAMP_MIN, CLAMP_MAX),
+      });
+      e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+      return;
+    }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    if (gardenTool === "tend") onOpen(tree);
+    else if (gardenTool === "water") onWater(tree);
+    else if (gardenTool === "hose") onWaterAll();
+  };
+
   const displayName = tree.name ?? config.label;
-  const label =
-    gardenTool === "water"
-      ? `${displayName}, day ${tree.activeDaysCount}. Click to water.`
-      : gardenTool === "move"
-        ? `${displayName}, day ${tree.activeDaysCount}. Drag to move.`
-        : `${displayName}, day ${tree.activeDaysCount}. Click to tend.`;
+  const label = `${displayName}, day ${tree.activeDaysCount}. ${TOOL_HINTS[gardenTool]}`;
 
   return (
     <MiniTreeContainer
       aria-label={label}
-      onKeyDown={(e) => {
-        if ((e.key === "Enter" || e.key === " ") && !isPlacing) {
-          e.preventDefault();
-          if (gardenTool === "tend") onOpen(tree);
-          else if (gardenTool === "water") onWater(tree);
-          // hose: keyboard on individual tree does nothing
-        }
-      }}
+      onKeyDown={handleKeyDown}
       onPointerCancel={() => sprinklesRef.current?.stop()}
       onPointerDown={handlePointerDown}
       onPointerLeave={() => sprinklesRef.current?.stop()}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      ref={containerRef}
       role="button"
       style={{
         left: `${pos.x}%`,
@@ -366,9 +406,42 @@ export function GardenView({
   const hasWateringCan = ownedTools.includes("watering-can");
   const hasGardenHose = ownedTools.includes("garden-hose");
 
+  const isPlacing = placingSpeciesId !== null;
+
+  // "Place in garden" sits below the garden, so starting to place moves the
+  // focus up to where the choice is made, and cancelling gives it back.
+  const pickSpotRef = useRef<HTMLButtonElement>(null);
+  const placeOpenerRef = useRef<Element | null>(null);
+  useLayoutEffect(() => {
+    if (!isPlacing) return;
+    placeOpenerRef.current = document.activeElement;
+    pickSpotRef.current?.focus();
+  }, [isPlacing]);
+
+  const handleCancelPlanting = () => {
+    cancelPlanting();
+    if (placeOpenerRef.current instanceof HTMLElement)
+      placeOpenerRef.current.focus();
+  };
+
+  const plantAt = useCallback(
+    (speciesId: SpeciesId, position: GardenPosition) => {
+      confirmPlantAt(speciesId, position);
+      playPlantSound(speciesId);
+    },
+    [confirmPlantAt],
+  );
+
+  const waterAll = useCallback(() => {
+    for (const tree of state.trees) waterTree(tree.id);
+    playHoseSound(state.trees.map((tree) => tree.speciesId));
+  }, [state.trees, waterTree]);
+
   const handleGardenClick = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
       if (placingSpeciesId) {
+        // Releasing on Cancel or "Pick a spot for me" isn't choosing that spot
+        if (e.target instanceof Element && e.target.closest("button")) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const x = clamp(
           ((e.clientX - rect.left) / rect.width) * 100,
@@ -380,16 +453,12 @@ export function GardenView({
           CLAMP_MIN,
           CLAMP_MAX,
         );
-        confirmPlantAt(placingSpeciesId, { x, y });
-        playPlantSound(placingSpeciesId);
+        plantAt(placingSpeciesId, { x, y });
         return;
       }
-      if (gardenTool === "hose") {
-        for (const tree of state.trees) waterTree(tree.id);
-        playHoseSound(state.trees.map((tree) => tree.speciesId));
-      }
+      if (gardenTool === "hose") waterAll();
     },
-    [placingSpeciesId, confirmPlantAt, gardenTool, state.trees, waterTree],
+    [placingSpeciesId, plantAt, gardenTool, waterAll],
   );
 
   const handleWater = useCallback(
@@ -410,12 +479,11 @@ export function GardenView({
 
   if (isLoading) return <GardenViewSkeleton demoMode={demoMode} />;
 
-  const isPlacing = placingSpeciesId !== null;
-
   return (
     <GardenWrapper>
       <GardenToolbar>
         <ToolBtn
+          aria-pressed={gardenTool === "tend"}
           data-active={gardenTool === "tend" || undefined}
           onClick={() => setGardenTool("tend")}
           title="Tend trees"
@@ -425,6 +493,7 @@ export function GardenView({
           Tend
         </ToolBtn>
         <ToolBtn
+          aria-pressed={gardenTool === "move"}
           data-active={gardenTool === "move" || undefined}
           onClick={() => setGardenTool("move")}
           title="Move trees"
@@ -435,6 +504,7 @@ export function GardenView({
         </ToolBtn>
         {hasWateringCan ? (
           <ToolBtn
+            aria-pressed={gardenTool === "water"}
             data-active={gardenTool === "water" || undefined}
             onClick={() => setGardenTool("water")}
             title="Water trees"
@@ -459,6 +529,7 @@ export function GardenView({
         )}
         {hasGardenHose ? (
           <ToolBtn
+            aria-pressed={gardenTool === "hose"}
             data-active={gardenTool === "hose" || undefined}
             onClick={() => setGardenTool("hose")}
             title="Garden Hose — water all trees"
@@ -516,19 +587,35 @@ export function GardenView({
               onOpen={onOpenTree}
               onPositionChange={updateTreePosition}
               onWater={handleWater}
+              onWaterAll={waterAll}
               tree={tree}
             />
           ))}
 
           {isPlacing && placingSpeciesId && (
-            <PlacementOverlay>
+            <PlacementOverlay
+              onKeyDown={(e) => {
+                if (e.key === "Escape") handleCancelPlanting();
+              }}
+            >
               <PlacementHint>
                 {SPECIES_CONFIG[placingSpeciesId].emoji} Click anywhere to place
                 your {SPECIES_CONFIG[placingSpeciesId].label}
               </PlacementHint>
-              <CancelButton onClick={cancelPlanting} type="button">
-                Cancel
-              </CancelButton>
+              <PlacementActions>
+                <PlacementButton
+                  onClick={() =>
+                    plantAt(placingSpeciesId, findOpenSpot(state.trees))
+                  }
+                  ref={pickSpotRef}
+                  type="button"
+                >
+                  Pick a spot for me
+                </PlacementButton>
+                <PlacementButton onClick={handleCancelPlanting} type="button">
+                  Cancel
+                </PlacementButton>
+              </PlacementActions>
             </PlacementOverlay>
           )}
         </Garden>
@@ -806,8 +893,14 @@ const PlacementHint = styled.p`
   margin: 0;
 `;
 
-const CancelButton = styled.button`
+const PlacementActions = styled.div`
+  display: flex;
+  gap: var(--space-2);
+`;
+
+const PlacementButton = styled.button`
   pointer-events: all;
+  min-height: 44px;
   background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--edge);
   border-radius: var(--radius-md);

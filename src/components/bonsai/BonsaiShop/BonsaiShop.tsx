@@ -280,14 +280,26 @@ function BackgroundCardActions({
   );
 }
 
-function ShopCard({ item, focused }: { item: ShopItem; focused?: boolean }) {
+interface ShopFocusRequest {
+  itemId: string;
+}
+
+function ShopCard({
+  item,
+  focusRequest,
+}: {
+  item: ShopItem;
+  /** Set when a locked tool or an empty slot led here, to this item. */
+  focusRequest?: ShopFocusRequest;
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (focused && cardRef.current) {
+    if (focusRequest && cardRef.current) {
+      cardRef.current.focus({ preventScroll: true });
       cardRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-  }, [focused]);
+  }, [focusRequest]);
   const { buyItem, state } = useBonsai();
   const { points } = usePoints();
   const [feedback, setFeedback] = useState<"insufficient" | null>(null);
@@ -315,7 +327,13 @@ function ShopCard({ item, focused }: { item: ShopItem; focused?: boolean }) {
   };
 
   return (
-    <Card data-focused={focused || undefined} ref={cardRef}>
+    <Card
+      aria-label={item.label}
+      data-focused={focusRequest ? true : undefined}
+      ref={cardRef}
+      role="group"
+      tabIndex={-1}
+    >
       <CardHeader>
         <ItemName>{item.label}</ItemName>
         <Cost>
@@ -360,19 +378,19 @@ function ShopCard({ item, focused }: { item: ShopItem; focused?: boolean }) {
   );
 }
 
-export function BonsaiShop({ focusItemId }: { focusItemId?: string }) {
+export function BonsaiShop({
+  focusRequest,
+}: {
+  focusRequest?: ShopFocusRequest;
+}) {
   const items = SHOP_CATALOG;
-  const focusedCategory =
-    focusItemId != null
-      ? (items.find((i) => i.id === focusItemId)?.category ?? "species")
-      : null;
   const [activeCategory, setActiveCategory] = useState<ShopCategory>("species");
 
   useEffect(() => {
-    if (focusedCategory != null) {
-      setActiveCategory(focusedCategory);
-    }
-  }, [focusedCategory]);
+    if (!focusRequest) return;
+    const item = SHOP_CATALOG.find((i) => i.id === focusRequest.itemId);
+    setActiveCategory(item?.category ?? "species");
+  }, [focusRequest]);
 
   return (
     <Tabs
@@ -394,7 +412,9 @@ export function BonsaiShop({ focusItemId }: { focusItemId?: string }) {
               .filter((item) => item.category === value)
               .map((item) => (
                 <ShopCard
-                  focused={focusItemId === item.id}
+                  focusRequest={
+                    focusRequest?.itemId === item.id ? focusRequest : undefined
+                  }
                   item={item}
                   key={item.id}
                 />
@@ -422,6 +442,11 @@ const Card = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
 
   &[data-focused] {
     border-color: var(--color-points);

@@ -35,7 +35,8 @@ export function BonsaiPage() {
   const [tendingFrame, setTendingFrame] = useState<TreeFrame | null>(null);
   const gardenRef = useRef<HTMLDivElement | null>(null);
   const [activeTab, setActiveTab] = useState("collection");
-  const [focusShopItemId, setFocusShopItemId] = useState<string | undefined>();
+  // A new object each time, so asking for the same item again still goes to it.
+  const [shopRequest, setShopRequest] = useState<{ itemId: string }>();
 
   const handleOpenTree = (tree: BonsaiTree) => {
     const garden = gardenRef.current;
@@ -49,7 +50,12 @@ export function BonsaiPage() {
   const handleNavigateToShop = (itemId: string) => {
     setTendingTreeId(null);
     setActiveTab("shop");
-    setFocusShopItemId(itemId);
+    setShopRequest({ itemId });
+  };
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    setShopRequest(undefined);
   };
 
   useEffect(() => {
@@ -100,7 +106,7 @@ export function BonsaiPage() {
           onOpenTree={handleOpenTree}
         />
 
-        <Tabs onValueChange={setActiveTab} value={activeTab}>
+        <Tabs onValueChange={handleTabChange} value={activeTab}>
           <PageTabList aria-label="Bonsai sections">
             <Tab value="collection">Collection</Tab>
             <Tab value="shop">Shop</Tab>
@@ -114,7 +120,7 @@ export function BonsaiPage() {
             />
           </TabPanel>
           <TabPanel value="shop">
-            <BonsaiShop focusItemId={focusShopItemId} />
+            <BonsaiShop focusRequest={shopRequest} />
           </TabPanel>
           <TabPanel value="inventory">
             <InventoryPanel />

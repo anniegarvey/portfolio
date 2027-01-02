@@ -126,7 +126,11 @@ describe("TreeView — water status", () => {
         tree={{ ...pine, lastWateredDay: pine.activeDaysCount }}
       />,
     );
-    expect(screen.getByText(/Watered today/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Watered. It will grow on the next day you use the Energy Planner",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("shows watering hint when watering-can active and tree not watered", () => {
