@@ -68,13 +68,15 @@ describe("compareNeurotypes", () => {
     expect(a.related.map(({ id }) => id)).toEqual(["b"]);
   });
 
-  it("covers every linked trait in the real data", () => {
+  it("covers every trait linked to either one in the real data", () => {
     const map = loadTraitMap();
     const shown = compareNeurotypes(map, ["adhd", "autism"]).flatMap(
       ({ traits }) => traits,
     );
     expect(shown).toHaveLength(
-      map.traits.filter(({ neurotypes }) => neurotypes.length > 0).length,
+      map.traits.filter(({ neurotypes }) =>
+        neurotypes.some(({ id }) => id === "adhd" || id === "autism"),
+      ).length,
     );
   });
 });

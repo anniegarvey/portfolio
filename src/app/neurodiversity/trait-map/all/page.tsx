@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
-import { TraitBrowser, ViewLinks } from "@/components/neurodiversity/TraitMap";
+import {
+  HealthNote,
+  TraitBrowser,
+  ViewLinks,
+} from "@/components/neurodiversity/TraitMap";
 import {
   HeaderText,
   ProjectHeader,
@@ -30,7 +34,8 @@ export default function AllTraitsPage() {
             <ProjectTitle>All Traits</ProjectTitle>
             <ProjectTagline>
               Experiences that many neurodivergent people share, and how they
-              overlap. It’s for reflection, and can’t diagnose anything.
+              overlap. It’s for reflection, and can’t diagnose anything.{" "}
+              <HealthNote />
             </ProjectTagline>
           </HeaderText>
         </MaxWidthWrapper>

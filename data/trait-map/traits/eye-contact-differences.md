@@ -1,5 +1,5 @@
 ---
-id: eye-contact
+id: eye-contact-differences
 name: Eye Contact Differences
 subtitle: Eye contact that feels uncomfortable, intense or distracting
 kind: trait

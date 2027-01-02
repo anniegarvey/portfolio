@@ -2,3 +2,15 @@
   name: ADHD
 - id: autism
   name: Autism
+- id: dyspraxia
+  name: Dyspraxia (DCD)
+- id: tourettes
+  name: Tourette's and tics
+- id: dyslexia
+  name: Dyslexia
+- id: dysgraphia
+  name: Dysgraphia
+- id: dyscalculia
+  name: Dyscalculia
+- id: dld
+  name: Developmental language disorder (DLD)

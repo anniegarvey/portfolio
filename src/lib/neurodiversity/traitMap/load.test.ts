@@ -37,6 +37,15 @@ describe("the real trait map data", () => {
     expect(() => loadTraitMap()).not.toThrow();
   });
 
+  // No rule can spot a skill, so this makes whoever adds or renames a trait look
+  it("every name and id has been checked to be a trait, not a skill", () => {
+    const names = loadTraitMap().traits.map(({ id, name }) => `${id}: ${name}`);
+    expect(
+      names,
+      'A trait\'s name or id is new. Both must say what stands out about the person, not name a skill that everyone has: "Trouble Finding Words", not "Finding Words". See Trait in CONTEXT.md. Once they do, record it with `pnpm vitest run src/lib/neurodiversity/traitMap/load.test.ts -u`.',
+    ).toMatchSnapshot();
+  });
+
   it("never includes the hidden notes to check", () => {
     expect(JSON.stringify(loadTraitMap())).not.toContain("to_check");
   });

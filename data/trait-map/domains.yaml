@@ -15,3 +15,9 @@
 - id: thinking
   name: Thinking
   seat: 1
+- id: movement-and-body
+  name: Movement and body
+  seat: 3
+- id: language-and-number
+  name: Language and number
+  seat: 2

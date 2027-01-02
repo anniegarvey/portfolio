@@ -58,8 +58,10 @@ strategies:
     sources: [ginapp-2023]
   - shared: therapy
     sources: [adda-rejection-2026]
+  - text: Talking to a doctor, ideally one who knows about ADHD
+    sources: [cleveland-rsd-2022]
 status: reviewed
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-02
 to_check:
   - van-asselt-2025 was read through a summary, because the paper itself didn't open. Read the paper if it becomes available
   - bondu-2015 covers ages 10 to 19, and its link didn't open

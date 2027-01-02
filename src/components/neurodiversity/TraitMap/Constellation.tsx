@@ -20,6 +20,7 @@ import {
 import { NativeSelect } from "../../Field/Field";
 import { DraftsToggle } from "./DraftsToggle";
 import { EffectKey } from "./EffectMark";
+import { HealthNote } from "./HealthNote";
 import { PanelDetails } from "./PanelDetails";
 import { PaperHeading, PrintIconButton } from "./Paper";
 import { ScorePicker } from "./ScorePicker";
@@ -209,7 +210,7 @@ export function Constellation({ groups }: { groups: ConstellationGroup[] }) {
 function Prompt({ answered, isLost }: { answered: number; isLost: boolean }) {
   if (!isLost && answered > 0) return null;
   return (
-    <Card>
+    <Card data-prompt>
       {isLost ? (
         <p>
           Your saved map can’t be read, so there’s nothing to show here.{" "}
@@ -326,6 +327,9 @@ function Key({ draftCount }: { draftCount: number }) {
     <KeyBox>
       <summary>About this map</summary>
       <p>
+        It’s for reflection, and can’t diagnose anything. <HealthNote />
+      </p>
+      <p>
         A bigger star applies to you more. A dot is a score of 0, and a dotted
         circle has no score.
       </p>
@@ -339,8 +343,8 @@ function Key({ draftCount }: { draftCount: number }) {
       {draftCount > 0 && <p>Drafts have names in italics.</p>}
       <DraftsToggle count={draftCount} />
       <p>
-        It’s for reflection, and can’t diagnose anything. Your scores are saved
-        only in this browser, and never sent anywhere. You can{" "}
+        Your scores are saved only in this browser, and never sent anywhere. You
+        can{" "}
         <NextLink href={`${MY_MAP}#your-map`}>export or delete them</NextLink>,
         or read more about <NextLink href="/privacy">privacy</NextLink>.
       </p>
@@ -587,6 +591,12 @@ const Panel = styled.div`
     left: auto;
     width: 380px;
     max-height: calc(100% - 24px);
+
+    /* The corner where it covers the groups least */
+    &:has([data-prompt]) {
+      right: auto;
+      left: 12px;
+    }
   }
 
   /* Reading matters more than the star does, but not than the buttons */

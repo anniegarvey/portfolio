@@ -1,5 +1,6 @@
 export { CompareView } from "./CompareView";
 export { Constellation } from "./Constellation";
+export { HealthNote } from "./HealthNote";
 export { Lines } from "./Lines";
 export { MyMap } from "./MyMap";
 export { SourceList } from "./SourceList";

@@ -1,12 +1,13 @@
 ---
-id: planning-and-managing-tasks
-name: Planning and Managing Tasks
-subtitle: The mental skills behind getting things done
+id: trouble-planning-and-managing-tasks
+name: Trouble Planning and Managing Tasks
+subtitle: Finding it hard to plan, start, organise, remember or switch
 kind: overview
 names:
   - term: executive function
     used_by: research
     sources: [townes-2023, johnston-2019, leicspart-executive]
+    note: The name for the skills themselves, which everyone uses
   - term: executive dysfunction
     used_by: clinical
     sources: [leicspart-executive, townes-2023]
@@ -40,4 +41,4 @@ status: reviewed
 last_reviewed: 2026-12-30
 ---
 
-The brain's management skills: planning, starting, organising, remembering, switching and regulating. They're often harder to use under stress or in burnout.
+Finding it hard to use the brain's management skills: planning, starting, organising, remembering, switching and regulating. They're often harder to use under stress or in burnout.

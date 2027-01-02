@@ -75,10 +75,27 @@ export type MyMap = z.infer<typeof MyMapSchema>;
 
 export const EMPTY_MAP: MyMap = { format: 1, answers: {} };
 
+/** Traits renamed before launch, so that maps scored by then keep their answers. */
+const RENAMED: Record<string, string> = {
+  "body-signals": "body-signal-differences",
+  "emotional-empathy": "strong-emotional-empathy",
+  "eye-contact": "eye-contact-differences",
+  "ordering-and-arranging": "need-for-order",
+  "pattern-recognition": "strong-pattern-recognition",
+  "sensory-processing": "sensory-processing-differences",
+  "social-communication": "social-communication-differences",
+};
+
 /** Reads a saved or exported map. Null means it isn't one we can read. */
 export function parseMyMap(text: string): MyMap | null {
   try {
-    return MyMapSchema.safeParse(JSON.parse(text)).data ?? null;
+    const map = MyMapSchema.safeParse(JSON.parse(text)).data;
+    if (!map) return null;
+    const answers = Object.entries(map.answers).map(([id, answer]) => [
+      RENAMED[id] ?? id,
+      answer,
+    ]);
+    return { ...map, answers: Object.fromEntries(answers) };
   } catch {
     return null;
   }

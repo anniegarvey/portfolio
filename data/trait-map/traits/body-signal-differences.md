@@ -1,5 +1,5 @@
 ---
-id: body-signals
+id: body-signal-differences
 name: Body Signal Differences
 subtitle: Noticing hunger, thirst, pain or tiredness late, unclearly or very strongly
 kind: trait
