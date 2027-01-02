@@ -744,7 +744,7 @@ const Frame = styled.div`
 `;
 
 const Stage = styled.div`
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -857,8 +857,8 @@ const Prompt = styled.p`
   max-width: calc(100% - 1rem);
   margin: 0 0 0.5rem;
   padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
   background: light-dark(rgb(255 255 255 / 0.92), rgb(23 23 23 / 0.92));
@@ -866,7 +866,7 @@ const Prompt = styled.p`
   box-shadow: 0 1px 6px rgb(0 0 0 / 0.25);
 
   @media ${QUERIES.PHABLET_UP} {
-    font-size: 0.95rem;
+    font-size: var(--text-md);
   }
 `;
 
@@ -879,11 +879,11 @@ const Prompt = styled.p`
 const Detail = styled.span`
   display: block;
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 
   @media ${QUERIES.PHABLET_UP} {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
 `;
 

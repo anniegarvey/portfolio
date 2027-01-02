@@ -613,7 +613,7 @@ const ResidentButton = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -687,9 +687,9 @@ const FriendNote = styled.span`
   bottom: 100%;
   left: 50%;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   white-space: nowrap;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: light-dark(#a3245a, #ffd1e3);
   background: light-dark(#fff0f6, #4a2a3a);

@@ -136,7 +136,7 @@ const Portrait = styled.div`
   display: grid;
   place-items: center;
   padding: 0.25rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: light-dark(#eaf3e2, var(--color-grey-900));
 `;
 
@@ -156,7 +156,7 @@ const SpeciesNote = styled.p`
 
 const Meta = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   text-transform: capitalize;
   color: var(--ink-quiet);
 `;
@@ -170,7 +170,7 @@ const Friendship = styled.div`
 
 const FriendshipHeading = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(#a3245a, #ffb3d0);
 `;
@@ -185,7 +185,7 @@ const FriendshipBar = styled.progress`
   height: 0.5rem;
   appearance: none;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   overflow: hidden;
   background: light-dark(#f6dbe6, #3b2731);
 
@@ -194,17 +194,17 @@ const FriendshipBar = styled.progress`
   }
   &::-webkit-progress-value {
     background: light-dark(#e8558a, #ff8fb8);
-    border-radius: 999px;
+    border-radius: var(--radius-round);
   }
   &::-moz-progress-bar {
     background: light-dark(#e8558a, #ff8fb8);
-    border-radius: 999px;
+    border-radius: var(--radius-round);
   }
 `;
 
 const FriendshipNote = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -213,5 +213,5 @@ const Benefit = styled.p`
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 `;

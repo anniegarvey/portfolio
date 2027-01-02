@@ -99,7 +99,7 @@ const Section = styled.section`
 
 const SectionTitle = styled.h3`
   margin: 0;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
 `;
 
 const Grid = styled.div`
@@ -114,18 +114,18 @@ const Item = styled.div`
   align-items: flex-start;
   gap: 0.4rem;
   padding: 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid var(--divider);
 `;
 
 const ItemName = styled.span`
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;
 
 const ItemMeta = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

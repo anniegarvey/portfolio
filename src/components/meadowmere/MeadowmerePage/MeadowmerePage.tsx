@@ -193,8 +193,8 @@ const HelpTrigger = styled.button`
   flex-shrink: 0;
   min-height: 44px;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-family: inherit;
   cursor: pointer;
   border: 1px solid var(--edge);
@@ -229,7 +229,7 @@ const ModalActions = styled.div`
 
 const SitesHeading = styled.h3`
   margin: 0 0 0.5rem;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;
 
 const SiteList = styled.ul`
@@ -248,11 +248,11 @@ const Site = styled.li`
 `;
 
 const SiteName = styled.span`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 `;
 
 const SiteMaterials = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;

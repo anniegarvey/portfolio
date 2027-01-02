@@ -55,13 +55,13 @@ const NameButton = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
 const Hint = styled.span`
   flex-basis: 100%;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-quiet);
 `;

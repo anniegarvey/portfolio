@@ -1,6 +1,5 @@
 "use client";
 
-import * as Tabs from "@radix-ui/react-tabs";
 import dynamic from "next/dynamic";
 import { styled } from "next-yak";
 import { useEffect, useRef, useState } from "react";
@@ -8,12 +7,12 @@ import { GardenView } from "@/components/bonsai/GardenView";
 import { TreeCollection } from "@/components/bonsai/TreeCollection";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/Tabs";
 import { measureTreeFrame, type TreeFrame } from "@/lib/bonsai/backdrop";
 import { useBonsai } from "@/lib/bonsai/context";
 import { describeGrowth } from "@/lib/bonsai/growthEvents";
 import type { BonsaiTree } from "@/lib/bonsai/schema";
 import { SPECIES_CONFIG } from "@/lib/bonsai/speciesConfig";
-import { QUERIES } from "@/lib/constants";
 
 // Split out of the route's first load: the shop and inventory only render when
 // their tab is picked, and the tending modal only when a tree is opened.
@@ -101,26 +100,26 @@ export function BonsaiPage() {
           onOpenTree={handleOpenTree}
         />
 
-        <PageTabs onValueChange={setActiveTab} value={activeTab}>
-          <PageTabsList aria-label="Bonsai sections">
-            <PageTab value="collection">Collection</PageTab>
-            <PageTab value="shop">Shop</PageTab>
-            <PageTab value="inventory">Inventory</PageTab>
-          </PageTabsList>
+        <Tabs onValueChange={setActiveTab} value={activeTab}>
+          <TabList aria-label="Bonsai sections">
+            <Tab value="collection">Collection</Tab>
+            <Tab value="shop">Shop</Tab>
+            <Tab value="inventory">Inventory</Tab>
+          </TabList>
 
-          <Tabs.Content value="collection">
+          <TabPanel value="collection">
             <TreeCollection
               onNavigateToShop={handleNavigateToShop}
               onOpenTree={handleOpenTree}
             />
-          </Tabs.Content>
-          <Tabs.Content value="shop">
+          </TabPanel>
+          <TabPanel value="shop">
             <BonsaiShop focusItemId={focusShopItemId} />
-          </Tabs.Content>
-          <Tabs.Content value="inventory">
+          </TabPanel>
+          <TabPanel value="inventory">
             <InventoryPanel />
-          </Tabs.Content>
-        </PageTabs>
+          </TabPanel>
+        </Tabs>
       </Layout>
 
       <TendingModal
@@ -152,56 +151,4 @@ const Layout = styled.div`
   flex-direction: column;
   gap: 2rem;
   padding-bottom: 3rem;
-`;
-
-const PageTabs = styled(Tabs.Root)`
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-`;
-
-const PageTabsList = styled(Tabs.List)`
-  display: flex;
-  border-bottom: 2px solid var(--divider);
-  overflow-x: auto;
-  overflow-y: hidden;
-`;
-
-const PageTab = styled(Tabs.Trigger)`
-  background: none;
-  border: none;
-  padding: 0.6rem 0.85rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-
-  @media ${QUERIES.PHABLET_UP} {
-    padding: 0.6rem 1.25rem;
-    font-size: 1.5rem;
-  }
-  color: var(--ink-quiet);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  transition: color 150ms ease, border-color 150ms ease;
-
-  &[data-state="active"] {
-    color: light-dark(var(--color-primary-600), var(--color-primary-400));
-    border-bottom-color: light-dark(var(--color-primary-600), var(--color-primary-400));
-  }
-
-  &:hover:not([data-state="active"]) {
-    color: var(--ink-muted);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 `;

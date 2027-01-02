@@ -727,7 +727,7 @@ const TreeViewWrapper = styled.div`
 `;
 
 const TreeLabel = styled.h2`
-  font-size: 1.4rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-400));
   margin: 0;
@@ -760,7 +760,7 @@ const ViewBtn = styled.button`
   min-width: 44px;
   min-height: 44px;
   padding: 0.3rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1.5px solid light-dark(#c8c0b4, #4a5060);
   background: transparent;
   color: light-dark(#6a6058, #a09888);
@@ -791,8 +791,8 @@ const ToolBtn = styled.button`
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-family: inherit;
   border: 1.5px solid light-dark(#c8c0b4, #4a5060);
   background: transparent;
@@ -821,8 +821,8 @@ const AccessoryBtn = styled.button`
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.7rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-family: inherit;
   border: 1.5px solid light-dark(#c8c0b4, #4a5060);
   background: transparent;
@@ -852,8 +852,8 @@ const LockedToolBtn = styled.button`
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-family: inherit;
   border: 1.5px solid light-dark(#e0d8d0, #3a3f4a);
   background: transparent;
@@ -884,7 +884,7 @@ const SVGContainer = styled.div`
   position: relative;
   overflow: hidden;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1rem;
   border: 1px solid transparent;
 `;
@@ -942,7 +942,7 @@ const WaterStatus = styled.div`
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 
   &[data-watered] {
@@ -951,7 +951,7 @@ const WaterStatus = styled.div`
 `;
 
 const Hint = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   color: var(--ink-quiet);
   margin: 0;
   font-style: italic;
@@ -969,7 +969,7 @@ const DropdownContent = styled(DropdownMenu.Content)`
   min-width: 180px;
   background: light-dark(#f8f5f0, #252830);
   border: 1px solid light-dark(#d4c9b8, #3a3f4a);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0.35rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   animation: ${slideDownAndFade} 120ms ease-out;
@@ -980,7 +980,7 @@ const DropdownContent = styled(DropdownMenu.Content)`
 `;
 
 const DropdownLabel = styled(DropdownMenu.Label)`
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: light-dark(#7a6a58, #8a8898);
   text-transform: uppercase;
@@ -994,8 +994,8 @@ const DropdownItem = styled(DropdownMenu.Item)`
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.4rem 0.6rem;
-  border-radius: 5px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   font-family: inherit;
   color: light-dark(#5a5048, #9a9888);
   cursor: pointer;
@@ -1034,14 +1034,14 @@ const DropdownSeparator = styled(DropdownMenu.Separator)`
 `;
 
 const EquippedTag = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: light-dark(#5a8a4a, #7ab860);
   font-weight: 600;
   flex-shrink: 0;
 `;
 
 const UnavailableTag = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
   flex-shrink: 0;
 `;
@@ -1053,7 +1053,7 @@ const FertiliserBtnInner = styled.div`
 `;
 
 const FertiliserEffect = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -1070,9 +1070,9 @@ const FertiliserTag = styled.div`
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   padding: 0.3rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: light-dark(#f8f5f0, #252830);
   border: 1px solid light-dark(#e0d8d0, #3a3f4a);
   color: light-dark(#6a6058, #9a9888);

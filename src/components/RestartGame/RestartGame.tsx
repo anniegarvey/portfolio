@@ -111,7 +111,7 @@ const Panel = styled.section`
   align-items: flex-start;
   gap: 0.6rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid color-mix(in oklch, var(--color-points) 40%, transparent);
   background: color-mix(in oklch, var(--color-points) 6%, transparent);
 `;
@@ -121,18 +121,18 @@ const Heading = styled.h2`
   align-items: center;
   gap: 0.4rem;
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
 `;
 
 const Body = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink);
 `;
 
 const Muted = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

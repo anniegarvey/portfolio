@@ -107,7 +107,7 @@ const Content = styled(Dialog.Content)`
   overflow-y: auto;
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border: 1px solid var(--divider);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
@@ -144,7 +144,7 @@ const CloseButton = styled.button`
   border: none;
   color: var(--ink-quiet);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding: 0.3rem;
   transition: color 150ms ease, background 150ms ease;
 

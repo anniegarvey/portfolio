@@ -278,7 +278,7 @@ const Asks = styled.section`
 
 const AsksTitle = styled.h3`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -291,18 +291,18 @@ const Ask = styled.article`
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.85rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--divider);
 `;
 
 const AskTitle = styled.h4`
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
 `;
 
 const AskText = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -320,7 +320,7 @@ const Line = styled.li<{ $met: boolean }>`
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: ${({ $met }) =>
     $met
       ? "light-dark(var(--color-secondary-700), var(--color-secondary-400))"
@@ -329,12 +329,12 @@ const Line = styled.li<{ $met: boolean }>`
 
 const Reward = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Asked = styled.details`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 
   & > summary {
@@ -357,7 +357,7 @@ const DoneBadge = styled.p`
   align-items: center;
   gap: 0.3rem;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-secondary-700), var(--color-secondary-400));
 
@@ -374,6 +374,6 @@ const DoneBadge = styled.p`
 
 const Muted = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;

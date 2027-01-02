@@ -46,12 +46,12 @@ const Item = styled.div`
   align-items: flex-start;
   gap: 0.4rem;
   padding: 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid var(--divider);
 `;
 
 const ItemName = styled.span`
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;

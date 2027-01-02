@@ -163,7 +163,7 @@ const Section = styled.div`
 `;
 
 const SectionTitle = styled.h3`
-  font-size: 1.4rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--ink-muted);
   margin: 0;
@@ -180,7 +180,7 @@ const TreeCard = styled.button`
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   border: 2px solid var(--divider);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   width: 100%;
@@ -205,7 +205,7 @@ const TreeCard = styled.button`
 `;
 
 const TreeEmoji = styled.span`
-  font-size: 2rem;
+  font-size: 2rem; /* theme-static: an emoji as a picture */
   flex-shrink: 0;
 `;
 
@@ -215,27 +215,27 @@ const TreeInfo = styled.div`
 `;
 
 const TreeName = styled.p`
-  font-size: 1.3rem;
+  font-size: var(--text-body);
   font-weight: 600;
   color: var(--ink);
   margin: 0;
 `;
 
 const TreeStage = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   color: var(--ink-quiet);
   margin: 0;
 `;
 
 const WateredBadge = styled.span`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   font-weight: 600;
   color: light-dark(#4a7a3a, #6ab860);
   flex-shrink: 0;
 `;
 
 const DryBadge = styled.span`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   color: var(--ink-quiet);
   flex-shrink: 0;
 `;
@@ -251,21 +251,21 @@ const SeedRow = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: light-dark(var(--color-grey-100), var(--color-grey-800));
 `;
 
 const SeedLabel = styled.span`
-  font-size: 1.3rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
 `;
 
 const NoPotWarning = styled.p`
-  font-size: 1.2rem;
+  font-size: var(--text-body);
   color: var(--ink-quiet);
   margin: 0;
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: light-dark(var(--color-grey-100), var(--color-grey-800));
 `;
 
@@ -286,7 +286,7 @@ const NoPotShopLink = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
@@ -294,24 +294,24 @@ const EmptyState = styled.div`
   padding: 2rem;
   text-align: center;
   color: var(--ink-quiet);
-  font-size: 1.3rem;
+  font-size: var(--text-body);
 `;
 
-// Fixed heights mirror the rendered SectionTitle (36px) and TreeCard (76px) so
+// Fixed heights mirror the rendered SectionTitle (32px) and TreeCard (72px) so
 // the panel keeps its height when the real collection replaces the skeleton.
 const SkeletonTitleRow = styled.div`
   display: flex;
   align-items: center;
-  height: 36px;
+  height: 32px;
 `;
 
 const SkeletonCard = styled.div`
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 76px;
+  min-height: 72px;
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   border: 2px solid var(--divider);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
 `;

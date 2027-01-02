@@ -108,7 +108,7 @@ const SkillCard = styled.section`
   align-items: flex-start;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid var(--divider);
 `;
@@ -122,32 +122,32 @@ const SkillHeader = styled.div`
 
 const SkillName = styled.h3`
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--text-body);
 `;
 
 const Tier = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-400));
 `;
 
 const Description = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const XpTrack = styled.div`
   width: 100%;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: light-dark(var(--color-grey-200), var(--color-grey-700));
   overflow: hidden;
 `;
 
 const XpFill = styled.div`
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: light-dark(var(--color-secondary-500), var(--color-secondary-400));
   transition: width 420ms var(--ease-out);
 
@@ -157,12 +157,12 @@ const XpFill = styled.div`
 `;
 
 const Progress = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Mastered = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: light-dark(var(--color-secondary-700), var(--color-secondary-400));
 `;

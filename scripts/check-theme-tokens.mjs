@@ -69,13 +69,13 @@ const FIELD = /styled\.(?:input|select|textarea)\b[^`]*`([^`]*)`/g;
 const OWN_BORDER = /\bborder\s*:\s*[\d.]+px/;
 /** Areas already moved to the shared corner and text steps. */
 const STEPPED =
-  /src\/(?:app\/energy-planner|components\/(?:energy-planner|Button|Field|Modal|PageHeader|Select|Skeleton|Toggletip))\//;
+  /src\/(?:app\/energy-planner|components\/(?:bonsai|energy-planner|glade|meadowmere|Button|Field|Modal|PageHeader|RestartGame|Select|Skeleton|Tabs|Toggletip))\//;
 const STEPS = [
   [
-    /\bborder-radius\s*:(?!.*(?:var\(--radius-|\$\{)|\s*(?:0|50%);)/,
+    /\bborder-radius\s*:(?!.*(?:var\(--radius-|\$\{)|(?:\s*(?:0|50%))+;)/,
     "--radius-*",
   ],
-  [/\bfont-size\s*:(?!\s*(?:var\(--text-|inherit))/, "--text-*"],
+  [/\bfont-size\s*:(?!\s*(?:var\(--text-|inherit|0;))/, "--text-*"],
 ];
 const ONE_OFF_PAGES = /happy-(?:birthday|33rd)/;
 const ALLOW_MARKER = "theme-static";
