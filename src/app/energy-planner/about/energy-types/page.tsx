@@ -63,8 +63,8 @@ const Types = styled.div`
 const Type = styled.div`
   padding: 10px 12px;
   border: 1px solid var(--divider);
-  border-radius: 12px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
 `;
 
 const TypeName = styled.span`

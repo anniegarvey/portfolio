@@ -54,7 +54,7 @@ const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-400));
   text-decoration: none;
   margin-top: 24px;
@@ -74,7 +74,7 @@ const Prose = styled.div`
   h2 {
     margin-top: 2rem;
     margin-bottom: 0.5rem;
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     color: var(--ink);
   }
 
@@ -98,10 +98,10 @@ const Card = styled(Link)`
   display: block;
   padding: 12px 16px;
   border: 1px solid var(--divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   color: inherit;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   transition: border-color 0.2s;
 
   &:hover {
@@ -112,7 +112,7 @@ const Card = styled(Link)`
 const CardTitle = styled.span`
   display: block;
   margin-bottom: 2px;
-  font-size: 1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 `;

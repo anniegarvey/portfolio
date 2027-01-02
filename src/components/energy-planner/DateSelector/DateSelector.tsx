@@ -76,21 +76,21 @@ const DateDisplay = styled.div`
 `;
 
 const CurrentDate = styled.span`
-  font-size: 1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
   line-height: 1.2;
 
   @media (${QUERIES.PHABLET_UP}) {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
   }
 `;
 
 const TodayIndicator = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: light-dark(var(--color-teal-800), var(--color-teal-200));
   font-weight: 500;
   background-color: light-dark(var(--color-teal-100), var(--color-teal-900));
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
 `;

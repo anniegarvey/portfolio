@@ -114,7 +114,7 @@ function DeviceSteps() {
 }
 
 const Label = styled.label`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 `;
 
@@ -139,6 +139,6 @@ const StepList = styled.ul`
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-muted);
 `;

@@ -312,7 +312,7 @@ const Progress = styled.div`
 const ProgressDot = styled.span<{ $done: boolean }>`
   flex: 1;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   background-color: ${({ $done }) =>
     $done
       ? "var(--color-primary-500)"
@@ -327,7 +327,7 @@ const StepBody = styled.div`
 
 const Eyebrow = styled.p`
   margin: 0 0 2px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -336,14 +336,14 @@ const Eyebrow = styled.p`
 
 const StepHeading = styled.h3`
   margin: 0 0 6px;
-  font-size: 1.1rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 `;
 
 const Prose = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-muted);
 `;
@@ -356,7 +356,7 @@ const Examples = styled.div`
 
 const ExamplesLabel = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--ink-quiet);
 `;
@@ -373,11 +373,11 @@ const ExampleChip = styled.button`
   gap: 4px;
   padding: 6px 10px;
   min-height: 32px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   border: 1px dashed light-dark(var(--color-primary-300), var(--color-primary-700));
   background: none;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-200));
   cursor: pointer;
 
@@ -400,7 +400,7 @@ const CategoryBlock = styled.section`
 
 const CategoryHeading = styled.h4`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -411,7 +411,7 @@ const ThresholdRow = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 

@@ -118,7 +118,7 @@ const EntriesList = styled.ul`
 
 const MonthHeading = styled.h3`
   margin: 12px 0 10px;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -136,7 +136,7 @@ const EntryCard = styled.article`
   padding: 14px 16px 16px 20px;
   background-color: light-dark(var(--surface), var(--tint-card));
   border: 1px solid var(--divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 `;
 
 const EntryHead = styled.div`
@@ -148,7 +148,7 @@ const EntryHead = styled.div`
 `;
 
 const EntryDate = styled.span`
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 `;
@@ -171,7 +171,7 @@ const Rating = styled.div`
 `;
 
 const RatingLabel = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -192,7 +192,7 @@ const MeterDot = styled.span`
 `;
 
 const RatingValue = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
@@ -200,12 +200,12 @@ const RatingValue = styled.span`
 
 const Muted = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Signs = styled.details`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -217,7 +217,7 @@ const SignsSummary = styled.summary`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
@@ -229,7 +229,7 @@ const SignGroups = styled.dl`
 
 const SignGroup = styled.div`
   dt {
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -247,8 +247,8 @@ const EntryNote = styled.p`
   padding: 8px 12px;
   border-left: 3px solid light-dark(var(--color-primary-200), var(--color-primary-700));
   background-color: light-dark(var(--color-grey-50), var(--tint-raised));
-  border-radius: 0 6px 6px 0;
-  font-size: 0.85rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: var(--text-sm);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

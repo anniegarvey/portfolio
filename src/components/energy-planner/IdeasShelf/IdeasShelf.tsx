@@ -368,7 +368,7 @@ const Heading = styled.h3`
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink-muted);
 
@@ -397,7 +397,7 @@ const Pager = styled.nav`
 `;
 
 const PageStatus = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -415,14 +415,14 @@ const Age = styled.span`
   align-items: center;
   gap: 4px;
   align-self: center;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   white-space: nowrap;
   color: var(--ink-quiet);
 `;
 
 const Empty = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

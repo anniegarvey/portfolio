@@ -495,7 +495,7 @@ const Card = styled.article<{
   isolation: isolate;
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--divider);
   display: flex;
   align-items: center;
@@ -571,7 +571,7 @@ const ActivityTitle = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
@@ -580,7 +580,7 @@ const FirstStep = styled.p`
   align-items: flex-start;
   gap: 6px;
   margin: 0 0 0.5rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.4;
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
@@ -599,7 +599,7 @@ const StartHint = styled.button`
   margin-bottom: 0.5rem;
   cursor: pointer;
   text-align: left;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-600), var(--color-primary-400));
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -607,12 +607,12 @@ const StartHint = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
 const ActivityDescription = styled.button`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   background: none;
   border: none;
   cursor: pointer;
@@ -633,7 +633,7 @@ const ActivityDescription = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;
 
@@ -657,7 +657,7 @@ const Helpers = styled.p`
   align-items: center;
   gap: 4px;
   margin: 6px 0 0;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   color: var(--ink-muted);
 
   svg {
@@ -667,7 +667,7 @@ const Helpers = styled.p`
 
 const Helper = styled.span`
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   border: 1px dashed light-dark(var(--color-grey-400), var(--color-grey-600));
 `;
 
@@ -675,10 +675,10 @@ const Badge = styled.span<{ $color: string }>`
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   background-color: ${({ $color }) => `${$color}30`};
   color: var(--ink);
   border: 1px solid ${({ $color }) => `${$color}50`};
@@ -687,10 +687,10 @@ const Badge = styled.span<{ $color: string }>`
 const NoCostBadge = styled.span`
   display: inline-flex;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   border: 1px dashed light-dark(var(--color-orange-700), var(--color-orange-300));
   color: light-dark(var(--color-orange-800), var(--color-orange-200));
 `;
@@ -717,7 +717,7 @@ const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
 const DropdownMenuContent = styled(DropdownMenuPrimitive.Content)`
   min-width: 180px;
   background-color: light-dark(var(--surface), var(--color-grey-800));
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding: 5px;
   box-shadow: var(--elevation-md);
   border: 1px solid var(--divider);
@@ -725,10 +725,10 @@ const DropdownMenuContent = styled(DropdownMenuPrimitive.Content)`
 `;
 
 const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1;
   color: var(--ink);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   height: 32px;
@@ -745,7 +745,7 @@ const DropdownMenuItem = styled(DropdownMenuPrimitive.Item)`
 `;
 
 const DropdownMenuLabel = styled(DropdownMenuPrimitive.Label)`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
   padding: 4px 10px;
 `;

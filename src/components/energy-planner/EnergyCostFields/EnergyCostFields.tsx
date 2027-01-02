@@ -66,7 +66,7 @@ const Grid = styled.div`
 `;
 
 const SectionTitle = styled.div`
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: bold;
     margin-top: 0.5rem;
     color: var(--ink-muted);
@@ -74,7 +74,7 @@ const SectionTitle = styled.div`
 
 const Hint = styled.p`
     margin: -0.25rem 0 0;
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     line-height: 1.45;
     color: var(--ink-quiet);
 `;
@@ -96,6 +96,6 @@ const Label = styled.label`
     align-items: center;
     gap: 6px;
     text-transform: capitalize;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 500;
 `;

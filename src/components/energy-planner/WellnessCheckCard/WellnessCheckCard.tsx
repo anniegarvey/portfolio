@@ -273,7 +273,7 @@ function getSegmentLabel(
 const Card = styled.section`
   background-color: light-dark(var(--color-primary-50), var(--tint-card));
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -295,7 +295,7 @@ const HeaderActions = styled.div`
 `;
 
 const CardTitle = styled.h3`
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   font-weight: 650;
   color: light-dark(var(--color-primary-800), var(--color-primary-100));
   margin: 0;
@@ -303,7 +303,7 @@ const CardTitle = styled.h3`
 
 const CardSubtitle = styled.p`
   margin: 2px 0 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -320,7 +320,7 @@ const MetricRow = styled.div`
 `;
 
 const MetricLabel = styled.span`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
@@ -330,7 +330,7 @@ const SegmentedControl = styled.div`
   grid-template-columns: repeat(5, 1fr);
   max-width: 420px;
   border: 1px solid light-dark(var(--color-primary-200), var(--color-primary-800));
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background-color: light-dark(var(--surface), var(--color-grey-900));
 `;
@@ -338,7 +338,7 @@ const SegmentedControl = styled.div`
 const SegmentButton = styled.button`
   min-height: 44px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-weight: 600;
   border: none;
   border-left: 1px solid
@@ -375,7 +375,7 @@ const ScaleEnds = styled.div`
   display: flex;
   justify-content: space-between;
   max-width: 420px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -396,20 +396,20 @@ const SectionHeader = styled.div`
 
 const SectionTitle = styled.h4`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
 
 const SectionHint = styled.p`
   margin: 2px 0 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Tally = styled.span`
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
@@ -428,7 +428,7 @@ const Category = styled.div`
 
 const CategoryTitle = styled.h5`
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -452,10 +452,10 @@ const Chip = styled.label`
   gap: 6px;
   padding: 6px 12px;
   min-height: 34px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   border: 1px solid var(--divider);
   background-color: light-dark(var(--surface), var(--color-grey-900));
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.25;
   overflow-wrap: anywhere;
   color: var(--ink-muted);
@@ -497,7 +497,7 @@ const NoteField = styled.div`
 `;
 
 const NoteLabel = styled.label`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
@@ -525,7 +525,7 @@ const InviteButton = styled.button`
   border: none;
   padding: 4px 0;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -534,6 +534,6 @@ const InviteButton = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 `;

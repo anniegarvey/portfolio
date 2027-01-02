@@ -337,17 +337,17 @@ const Sections = styled.div`
 
 const Section = styled.section`
   border: 1px solid var(--divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: visible;
 `;
 
 const SectionTitle = styled.h2`
   margin: 0;
   padding: 10px 16px;
-  font-size: 1rem;
+  font-size: var(--text-lg);
   border-bottom: 1px solid var(--divider);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 `;
 
 const Row = styled.div`
@@ -374,17 +374,17 @@ const RowText = styled.div`
 
 const RowLabel = styled.span`
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;
 
 const FieldLabel = styled.label`
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 `;
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -393,7 +393,7 @@ const PausedNote = styled.p`
   align-items: baseline;
   gap: 6px;
   margin: 4px 0 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 `;
 
@@ -409,7 +409,7 @@ const Types = styled.span`
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 

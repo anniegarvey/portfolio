@@ -36,7 +36,7 @@ const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-700), var(--color-primary-400));
   text-decoration: none;
   margin-top: 24px;

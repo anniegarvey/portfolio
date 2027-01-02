@@ -372,7 +372,7 @@ const CheckboxLabel = styled.label`
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
 `;
@@ -434,13 +434,13 @@ const Field = styled.div`
 
 const Label = styled.label`
     text-transform: capitalize;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 500;
 `;
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-muted);
 `;
 
@@ -459,7 +459,7 @@ const SuggestionsList = styled.ul`
   list-style: none;
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border: 1px solid var(--edge);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-md);
   box-shadow: var(--elevation-md);
   max-height: 200px;
   overflow-y: auto;
@@ -468,7 +468,7 @@ const SuggestionsList = styled.ul`
 const SuggestionItem = styled.li<{ $isActive: boolean }>`
   padding: 0.4rem 0.5rem;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   background: ${({ $isActive }) =>
     $isActive
       ? "light-dark(var(--color-grey-100), var(--color-grey-800))"
@@ -500,6 +500,6 @@ const CarryOverField = styled.div`
 `;
 
 const RepeatLabel = styled.span`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 `;

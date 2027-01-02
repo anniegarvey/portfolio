@@ -296,7 +296,7 @@ const Key = styled.div`
   flex-wrap: wrap;
   gap: 6px 16px;
   margin-bottom: 8px;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -309,7 +309,7 @@ const KeyItem = styled.span`
 const Detail = styled.p`
   margin: 6px 0 0;
   min-height: 1.4em;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 

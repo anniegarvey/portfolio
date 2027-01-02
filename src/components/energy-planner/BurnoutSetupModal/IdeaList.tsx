@@ -104,10 +104,10 @@ const Item = styled.li`
   align-items: center;
   gap: 8px;
   padding: 4px 4px 4px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background-color: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--divider);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink);
 `;
 
@@ -124,7 +124,7 @@ const RemoveButton = styled.button`
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--ink-quiet);
   cursor: pointer;
@@ -142,7 +142,7 @@ const RemoveButton = styled.button`
 
 const Empty = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

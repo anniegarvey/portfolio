@@ -109,7 +109,7 @@ const StyledTrigger = styled(SelectPrimitive.Trigger)`
 const StyledContent = styled(SelectPrimitive.Content)`
   overflow: hidden;
   background-color: light-dark(var(--surface), var(--color-grey-800));
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   box-shadow: var(--elevation-md);
   border: 1px solid var(--divider);
   z-index: 50; // Ensure it stays on top
@@ -117,16 +117,16 @@ const StyledContent = styled(SelectPrimitive.Content)`
 
 const StyledLabel = styled(SelectPrimitive.Label)`
   padding: 0 25px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 25px;
   color: var(--ink-quiet);
 `;
 
 const StyledItem = styled(SelectPrimitive.Item)`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1;
   color: var(--ink);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   height: 32px;

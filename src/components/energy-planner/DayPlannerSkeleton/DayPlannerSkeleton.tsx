@@ -86,7 +86,7 @@ export function DayPlannerSkeleton() {
 
 const Container = styled.section`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-950));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -98,7 +98,7 @@ const Container = styled.section`
   @media (${QUERIES.PHABLET_UP}) {
     margin-inline: 0;
     padding-inline: 24px;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--divider);
   }
 `;
@@ -155,7 +155,7 @@ const ZonesStack = styled.div`
 
 const ZoneContainer = styled.div`
   border: 2px dotted light-dark(var(--color-grey-300), var(--color-grey-500));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
@@ -180,7 +180,7 @@ const CardList = styled.div`
 const SkeletonCard = styled.div`
   background-color: light-dark(var(--color-grey-50), var(--color-grey-900));
   padding: 12px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--divider);
   display: flex;
   align-items: center;

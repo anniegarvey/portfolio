@@ -56,7 +56,7 @@ const Plan = styled.section`
   align-items: flex-start;
   gap: 8px;
   padding: 14px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background-color: light-dark(var(--surface), var(--color-grey-900));
   border: 1px solid var(--divider);
   border-left: 4px solid var(--color-secondary-500);
@@ -72,7 +72,7 @@ const Plan = styled.section`
 
 const Advice = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-muted);
 `;
@@ -85,7 +85,7 @@ const LevelBlock = styled.div`
 
 const LevelTitle = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
@@ -93,13 +93,13 @@ const LevelTitle = styled.p`
 const Ideas = styled.ul`
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-muted);
 `;
 
 const NoIdeas = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;

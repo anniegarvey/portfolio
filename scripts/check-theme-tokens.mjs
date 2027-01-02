@@ -31,6 +31,9 @@
 // - An input, select or textarea with a border of its own, instead of the
 //   shared ones in components/Field.
 //
+// - In the areas listed in STEPPED, a corner or text size that isn't one of the
+//   --radius-* and --text-* steps.
+//
 // Usage:
 //   node scripts/check-theme-tokens.mjs                # scan all of src/
 //   node scripts/check-theme-tokens.mjs a.tsx b.tsx    # scan given files
@@ -64,6 +67,16 @@ const NAMED = [
 ];
 const FIELD = /styled\.(?:input|select|textarea)\b[^`]*`([^`]*)`/g;
 const OWN_BORDER = /\bborder\s*:\s*[\d.]+px/;
+/** Areas already moved to the shared corner and text steps. */
+const STEPPED =
+  /src\/(?:app\/energy-planner|components\/(?:energy-planner|Button|Field|Modal|PageHeader|Select|Skeleton|Toggletip))\//;
+const STEPS = [
+  [
+    /\bborder-radius\s*:(?!.*(?:var\(--radius-|\$\{)|\s*(?:0|50%);)/,
+    "--radius-*",
+  ],
+  [/\bfont-size\s*:(?!\s*(?:var\(--text-|inherit))/, "--text-*"],
+];
 const ONE_OFF_PAGES = /happy-(?:birthday|33rd)/;
 const ALLOW_MARKER = "theme-static";
 
@@ -102,7 +115,8 @@ for (const file of files) {
       });
     }
   }
-  const named = ONE_OFF_PAGES.test(file) ? [] : NAMED;
+  const named = ONE_OFF_PAGES.test(file) ? [] : [...NAMED];
+  if (STEPPED.test(file)) named.push(...STEPS);
   text.split("\n").forEach((line, i) => {
     if (line.includes(ALLOW_MARKER)) return;
     const flag = (problem) =>
