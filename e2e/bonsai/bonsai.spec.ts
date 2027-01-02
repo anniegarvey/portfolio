@@ -356,6 +356,90 @@ test.describe("Bonsai Garden", () => {
     ).toBeVisible();
   });
 
+  test("cancelling placement keeps the seed", async ({ page }) => {
+    await goToBonsaiWithSeed(page, { ownedSpeciesIds: ["maple"] });
+    const place = page.getByRole("button", { name: /place in garden/i });
+    await place.click();
+    await page.getByRole("button", { name: /cancel/i }).click();
+
+    await expect(page.locator("[data-placing]")).toBeHidden();
+    await expect(place).toBeVisible();
+    await expect(place).toBeFocused();
+    await expect(page.getByRole("button", { name: /maple 1/i })).toHaveCount(0);
+  });
+
+  test("a seed can be placed, or put back, with the keyboard alone", async ({
+    page,
+  }) => {
+    await goToBonsaiWithSeed(page, { ownedSpeciesIds: ["maple"] });
+    const place = page.getByRole("button", { name: /place in garden/i });
+    const pickSpot = page.getByRole("button", { name: /pick a spot for me/i });
+
+    await place.focus();
+    await page.keyboard.press("Enter");
+    await expect(pickSpot).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(place).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(pickSpot).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("button", { name: /maple 1.*click to tend/i }),
+    ).toBeFocused();
+  });
+
+  test("arrow keys move a tree with the Move tool", async ({ page }) => {
+    await goToBonsaiWithSeed(page);
+    const move = page.getByRole("button", { name: "Move", exact: true });
+    await move.click();
+    await expect(move).toHaveAttribute("aria-pressed", "true");
+
+    const tree = page.getByRole("button", { name: /pine 1.*arrow keys/i });
+    await tree.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowUp");
+    expect(await tree.evaluate((el) => [el.style.left, el.style.top])).toEqual([
+      "52%",
+      "48%",
+    ]);
+  });
+
+  test("the hose waters every tree from the keyboard", async ({ page }) => {
+    await goToBonsaiWithSeed(page, { ownedToolIds: ["garden-hose"] });
+    await page.getByRole("button", { name: "Hose", exact: true }).click();
+    await page.getByRole("button", { name: /water every tree/i }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("💧 Watered")).toBeVisible();
+  });
+
+  test("closing the tend view returns to the tree it was opened from", async ({
+    page,
+  }) => {
+    await goToBonsaiWithSeed(page);
+    const tree = page.getByRole("button", { name: /pine.*click to tend/i });
+    await tree.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tree).toBeFocused();
+  });
+
+  test("a locked tool leads to its shop card, every time", async ({ page }) => {
+    await goToBonsaiWithSeed(page);
+    const tree = page.getByRole("button", { name: /pine.*click to tend/i });
+    const card = page.getByRole("group", { name: "Watering Can" });
+    for (const _visit of [1, 2]) {
+      await tree.focus();
+      await page.keyboard.press("Enter");
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: /watering can/i })
+        .press("Enter");
+      await expect(card).toBeFocused();
+    }
+  });
+
   test("clicking a tree card in the collection opens the tending modal", async ({
     page,
   }) => {
