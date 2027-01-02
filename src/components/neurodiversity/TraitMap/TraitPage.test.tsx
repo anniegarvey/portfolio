@@ -125,9 +125,7 @@ describe("TraitPage", () => {
     expect(page).toHaveTextContent("SomewhatOftenFor example: At the bus stop");
     expect(page).toHaveTextContent("When it's quiet");
     expect(page).toHaveTextContent("Nothing listed so far.");
-    expect(page).toHaveTextContent("They aren’t health advice.");
     expect(page).toHaveTextContent("Not in a library");
-    expect(page).toHaveTextContent("Prescription medication isn’t covered");
   });
 
   it("numbers the sources it cites, and links each claim to its source", () => {

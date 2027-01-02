@@ -122,14 +122,7 @@ export function TraitBody({
 
       {trait.strategies.length > 0 && (
         <Section isInPanel={isInPanel} title="Strategies that can help">
-          <p>
-            Collected from the sources linked below. They aren’t health advice.
-          </p>
           <EffectList effects={trait.strategies} refs={refs} />
-          <Small>
-            Prescription medication isn’t covered here, and nor is anything that
-            may be illegal.
-          </Small>
         </Section>
       )}
 
@@ -209,24 +202,18 @@ function Neurotypes({
   refs: RenderRefs;
 }) {
   return (
-    <>
-      <ul>
-        {trait.neurotypes.map(({ id, evidence, criteria, note, sources }) => (
-          <li key={id}>
-            <strong>{names[id]}</strong> <EvidenceTag evidence={evidence} />
-            <br />
-            {EVIDENCE_LEVELS[evidence].hint}
-            {criteria.length > 0 && ` (${criteria.join(", ")})`}
-            {refs(sources)}
-            {note && <Small>{note}</Small>}
-          </li>
-        ))}
-      </ul>
-      <Small>
-        If a neurotype isn’t listed, it hasn’t been looked at yet. It doesn’t
-        mean there’s no link.
-      </Small>
-    </>
+    <ul>
+      {trait.neurotypes.map(({ id, evidence, criteria, note, sources }) => (
+        <li key={id}>
+          <strong>{names[id]}</strong> <EvidenceTag evidence={evidence} />
+          <br />
+          {EVIDENCE_LEVELS[evidence].hint}
+          {criteria.length > 0 && ` (${criteria.join(", ")})`}
+          {refs(sources)}
+          {note && <Small>{note}</Small>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
