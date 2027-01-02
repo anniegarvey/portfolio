@@ -52,7 +52,7 @@ See `CONTEXT.md` for canonical terms (Activity, Planned instance, Projected inst
 
 - Text `--ink`, `--ink-muted`, `--ink-quiet`; lines `--divider`, `--edge`; focus outlines `--focus`
 - Corners `--radius-*`, text sizes `--text-*`, gaps and padding `--space-*`
-- Form fields come from `src/components/Field`, dropdowns from `src/components/Select`
+- Form fields come from `src/components/Field`, dropdowns from `src/components/Select`, tabs from `src/components/Tabs`
 
 ### Testing
 

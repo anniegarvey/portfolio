@@ -112,23 +112,23 @@ const Item = styled.article`
   align-items: flex-start;
   gap: 0.35rem;
   padding: 0.85rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--divider);
 `;
 
 const Name = styled.h3`
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
 `;
 
 const Meta = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Blurb = styled.p`
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;

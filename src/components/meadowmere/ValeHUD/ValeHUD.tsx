@@ -204,7 +204,7 @@ const Row = styled.div`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
   }
 `;
 
@@ -220,7 +220,7 @@ const GroupLabel = styled.h2`
   align-items: center;
   gap: 0.3rem;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -231,13 +231,13 @@ const Stat = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 `;
 
 const Muted = styled.span`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -249,8 +249,8 @@ const Holding = styled.span`
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   background: light-dark(var(--color-grey-100), var(--color-grey-800));
   color: var(--ink);
 `;
@@ -261,8 +261,8 @@ const QuestsButton = styled.button`
   gap: 0.35rem;
   min-height: 44px;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--edge);
@@ -290,8 +290,8 @@ const QuestsButton = styled.button`
 
 const ReadyPip = styled.span`
   padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-xs);
   background: light-dark(var(--color-orange-600), var(--color-orange-400));
   color: light-dark(#fff, var(--color-grey-900));
 `;
@@ -302,8 +302,8 @@ const SeedChip = styled.button`
   gap: 0.35rem;
   min-height: 44px;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   cursor: pointer;
   border: 2px solid var(--edge);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));

@@ -102,7 +102,7 @@ const Panel = styled.section`
   align-items: flex-start;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid
     light-dark(var(--color-primary-300), var(--color-primary-700));
@@ -115,7 +115,7 @@ const Panel = styled.section`
 
 const Heading = styled.h2`
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 `;
 
 const EventList = styled.ul`

@@ -1,10 +1,10 @@
 "use client";
 
-import * as Tabs from "@radix-ui/react-tabs";
 import { styled } from "next-yak";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { GardenBackground } from "@/components/bonsai/GardenBackground";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/Tabs";
 import { BACKGROUND_CONFIGS } from "@/lib/bonsai/backgroundConfigs";
 import type { ShopCategory, ShopItem } from "@/lib/bonsai/catalog";
 import { SHOP_CATALOG } from "@/lib/bonsai/catalog";
@@ -215,7 +215,7 @@ const BackgroundPreviewBox = styled.div`
   overflow: hidden;
   width: 100%;
   height: 56px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1.5px solid transparent;
 `;
 
@@ -393,20 +393,20 @@ export function BonsaiShop({
   }, [focusRequest]);
 
   return (
-    <ShopRoot
+    <Tabs
       onValueChange={(v) => setActiveCategory(v as ShopCategory)}
       value={activeCategory}
     >
-      <ShopTabsList aria-label="Shop categories">
+      <TabList aria-label="Shop categories">
         {CATEGORIES.map(({ value, label }) => (
-          <ShopTab key={value} value={value}>
+          <Tab key={value} value={value}>
             {label}
-          </ShopTab>
+          </Tab>
         ))}
-      </ShopTabsList>
+      </TabList>
 
       {CATEGORIES.map(({ value }) => (
-        <Tabs.Content key={value} value={value}>
+        <TabPanel key={value} value={value}>
           <ShopGrid>
             {items
               .filter((item) => item.category === value)
@@ -420,58 +420,13 @@ export function BonsaiShop({
                 />
               ))}
           </ShopGrid>
-        </Tabs.Content>
+        </TabPanel>
       ))}
-    </ShopRoot>
+    </Tabs>
   );
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
-
-const ShopRoot = styled(Tabs.Root)`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const ShopTabsList = styled(Tabs.List)`
-  display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--divider);
-  flex-wrap: wrap;
-`;
-
-const ShopTab = styled(Tabs.Trigger)`
-  background: none;
-  border: none;
-  padding: 0.5rem 0.75rem;
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--ink-quiet);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 150ms ease, border-color 150ms ease;
-
-  &[data-state="active"] {
-    color: light-dark(var(--color-primary-600), var(--color-primary-400));
-    border-bottom-color: light-dark(var(--color-primary-600), var(--color-primary-400));
-  }
-
-  &:hover:not([data-state="active"]) {
-    color: var(--ink-muted);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
 
 const ShopGrid = styled.div`
   display: grid;
@@ -482,7 +437,7 @@ const ShopGrid = styled.div`
 const Card = styled.div`
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border: 1px solid var(--divider);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 0.875rem;
   display: flex;
   flex-direction: column;
@@ -507,7 +462,7 @@ const CardHeader = styled.div`
 `;
 
 const ItemName = styled.span`
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--ink);
   line-height: 1.3;
@@ -517,7 +472,7 @@ const Cost = styled.span`
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 1.3rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--color-points);
   white-space: nowrap;
@@ -534,7 +489,7 @@ const CoinDot = styled.span`
 `;
 
 const ItemDescription = styled.p`
-  font-size: 1.2rem;
+  font-size: var(--text-body);
   color: var(--ink-quiet);
   margin: 0;
   line-height: 1.4;
@@ -550,13 +505,13 @@ const CardFooter = styled.div`
 `;
 
 const OwnedBadge = styled.span`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   color: light-dark(var(--color-primary-600), var(--color-primary-400));
   font-weight: 600;
 `;
 
 const FeedbackMsg = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   color: light-dark(var(--color-rose-700), var(--color-rose-300));
   margin: 0;
   text-align: right;

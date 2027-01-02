@@ -70,7 +70,7 @@ const Form = styled.form`
 `;
 
 const Label = styled.label`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-quiet);
 `;

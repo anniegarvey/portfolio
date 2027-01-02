@@ -34,6 +34,7 @@
     "src/components/RestartGame/**": ["e2e/glade", "e2e/meadowmere"],
     "src/components/Field/**": "e2e",
     "src/components/Select/**": ["e2e/energy-planner", "e2e/meadowmere"],
+    "src/components/Tabs/**": ["e2e/bonsai", "e2e/glade"],
     "src/components/Toggletip/**": [
       "e2e/energy-planner",
       "e2e/glade",

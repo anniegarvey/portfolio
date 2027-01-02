@@ -485,8 +485,8 @@ const HaulNote = styled.span`
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
@@ -521,7 +521,7 @@ const Hotspot = styled.button`
   padding: 0;
   background: none;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 0;
   color: transparent;

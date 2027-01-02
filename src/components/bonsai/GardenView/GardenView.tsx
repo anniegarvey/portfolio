@@ -646,8 +646,8 @@ const ToolBtn = styled.button`
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-family: inherit;
   border: 1.5px solid light-dark(#c8c0b4, #4a5060);
   background: transparent;
@@ -677,8 +677,8 @@ const LockedToolBtn = styled.button`
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-family: inherit;
   border: 1.5px solid light-dark(#e0d8d0, #3a3f4a);
   background: transparent;
@@ -763,7 +763,7 @@ const MiniTreeContainer = styled.div`
   gap: 2px;
   cursor: grab;
   touch-action: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 4px;
   transition: filter 150ms ease;
   /* Mobile browsers flash a highlight over the whole tap target on press;
@@ -852,12 +852,12 @@ const MiniSVGWrapper = styled.div`
 `;
 
 const TreeNameTag = styled.span`
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: light-dark(#2a4a1a, #a0c880);
   background: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.5));
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   /* Capped to the art's own width (MiniSVGWrapper, 90px) rather than left to
      grow with the name: MiniTreeContainer no longer sizes itself to its
      widest child (see the tap-target width above), so an uncapped long name
@@ -884,12 +884,12 @@ const PlacementOverlay = styled.div`
 `;
 
 const PlacementHint = styled.p`
-  font-size: 1.2rem;
+  font-size: var(--text-body);
   font-weight: 600;
   color: light-dark(#2a4a1a, #a0c880);
   background: light-dark(rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.7));
   padding: 0.5rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin: 0;
 `;
 
@@ -903,10 +903,10 @@ const PlacementButton = styled.button`
   min-height: 44px;
   background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--edge);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   color: var(--ink-muted);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--text-md);
   padding: 0.35rem 1rem;
 
   &:hover {
@@ -930,9 +930,9 @@ const EmptyGarden = styled.div`
   color: light-dark(#3a6a2a, #7ab860);
   text-align: center;
   padding: 2rem;
-  font-size: 1.2rem;
+  font-size: var(--text-body);
 `;
 
 const EmptyEmoji = styled.span`
-  font-size: 3rem;
+  font-size: 3rem; /* theme-static: an emoji as a picture */
 `;

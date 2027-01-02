@@ -79,7 +79,7 @@ const Card = styled.div`
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid
     light-dark(var(--color-primary-300), var(--color-primary-700));
@@ -95,7 +95,7 @@ const PortraitWrapper = styled.div`
   display: grid;
   place-items: center;
   padding: 0.25rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: light-dark(#eaf3e2, var(--color-grey-900));
 `;
 
@@ -116,7 +116,7 @@ const Glow = styled.div`
   position: absolute;
   inset: -10px;
   z-index: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: radial-gradient(
     ellipse at center,
     light-dark(
@@ -184,10 +184,10 @@ const badgeArrive = keyframes`
 const SuccessBadge = styled.span`
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.75rem;
+  font-size: var(--text-round);
   font-weight: 700;
   padding: 0.1rem 0.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-round);
   background: light-dark(var(--color-primary-100), var(--color-primary-900));
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
   /* Filling backwards, so it holds its space in the layout while it waits. */
@@ -200,18 +200,18 @@ const SuccessBadge = styled.span`
 
 const Name = styled.h3`
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-body);
 `;
 
 const RoleNote = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const NamedNote = styled.p`
   margin: 0.25rem 0 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 `;

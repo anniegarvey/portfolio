@@ -88,7 +88,7 @@ const showFrame = keyframes`
 const Wrapper = styled.div`
   color-scheme: light;
   background: oklch(97% 0.005 120);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -140,7 +140,7 @@ const CaptionTrack = styled.div`
 
 const Caption = styled.span<{ $index: number }>`
   position: absolute;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

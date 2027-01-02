@@ -31,9 +31,9 @@ const Btn = styled.button`
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.4rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   border: 1.5px solid transparent;

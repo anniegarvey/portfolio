@@ -1,6 +1,5 @@
 "use client";
 
-import * as Tabs from "@radix-ui/react-tabs";
 import { Coins } from "lucide-react";
 import { keyframes, styled } from "next-yak";
 import { type ReactNode, useId } from "react";
@@ -18,7 +17,7 @@ import { TamedCard } from "@/components/glade/TamedCard";
 import { VisitorCard } from "@/components/glade/VisitorCard";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
-import { QUERIES } from "@/lib/constants";
+import { PageTabList, Tab, TabPanel, Tabs } from "@/components/Tabs";
 import { getTodayDateString } from "@/lib/date";
 import { useGlade } from "@/lib/glade/context";
 import { canInviteVisitor, inviteCost } from "@/lib/glade/extrasModule";
@@ -76,27 +75,27 @@ export function GladePage() {
           <InviteButton />
         </section>
 
-        <PageTabs defaultValue="skills">
-          <PageTabsList aria-label="Glade sections">
-            <PageTab value="skills">Skills</PageTab>
-            <PageTab value="kitchen">Kitchen</PageTab>
-            <PageTab value="pantry">Pantry</PageTab>
-            <PageTab value="collection">Collection</PageTab>
-          </PageTabsList>
+        <Tabs defaultValue="skills">
+          <PageTabList aria-label="Glade sections">
+            <Tab value="skills">Skills</Tab>
+            <Tab value="kitchen">Kitchen</Tab>
+            <Tab value="pantry">Pantry</Tab>
+            <Tab value="collection">Collection</Tab>
+          </PageTabList>
 
-          <TabPanel value="skills">
+          <FadingPanel value="skills">
             <SkillsPanel />
-          </TabPanel>
-          <TabPanel value="kitchen">
+          </FadingPanel>
+          <FadingPanel value="kitchen">
             <KitchenPanel />
-          </TabPanel>
-          <TabPanel value="pantry">
+          </FadingPanel>
+          <FadingPanel value="pantry">
             <PantryPanel />
-          </TabPanel>
-          <TabPanel value="collection">
+          </FadingPanel>
+          <FadingPanel value="collection">
             <CollectionPanel />
-          </TabPanel>
-        </PageTabs>
+          </FadingPanel>
+        </Tabs>
 
         <RestartGlade />
         <ResetGlade />
@@ -150,7 +149,7 @@ const Layout = styled.div`
 
 const SectionTitle = styled.h2`
   margin: 0 0 0.75rem;
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
 `;
 
 const EmptyVisitors = styled.p`
@@ -165,58 +164,6 @@ const VisitorGrid = styled.div`
   gap: 1rem;
 `;
 
-const PageTabs = styled(Tabs.Root)`
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-`;
-
-const PageTabsList = styled(Tabs.List)`
-  display: flex;
-  border-bottom: 2px solid var(--divider);
-  overflow-x: auto;
-  overflow-y: hidden;
-`;
-
-const PageTab = styled(Tabs.Trigger)`
-  background: none;
-  border: none;
-  padding: 0.6rem 0.85rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-
-  @media ${QUERIES.PHABLET_UP} {
-    padding: 0.6rem 1.25rem;
-    font-size: 1.5rem;
-  }
-  color: var(--ink-quiet);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
-
-  &[data-state="active"] {
-    color: light-dark(var(--color-primary-600), var(--color-primary-400));
-    border-bottom-color: light-dark(var(--color-primary-600), var(--color-primary-400));
-  }
-
-  &:hover:not([data-state="active"]) {
-    color: var(--ink-muted);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
-
 const panelIn = keyframes`
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -225,7 +172,7 @@ const panelIn = keyframes`
 /* Radix mounts only the active panel, so this plays on every switch: enough
    to tie the new content to the tab you pressed, short enough not to be
    something you wait through. */
-const TabPanel = styled(Tabs.Content)`
+const FadingPanel = styled(TabPanel)`
   animation: ${panelIn} 180ms var(--ease-out) both;
 
   @media (prefers-reduced-motion: reduce) {

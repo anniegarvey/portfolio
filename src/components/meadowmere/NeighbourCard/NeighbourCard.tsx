@@ -298,7 +298,7 @@ const Card = styled.article`
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid var(--divider);
 `;
@@ -310,19 +310,19 @@ const Header = styled.div`
 `;
 
 const Glyph = styled.span`
-  font-size: 2rem;
+  font-size: 2rem; /* theme-static: an emoji as a picture */
   line-height: 1;
 `;
 
 const Role = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
 const Blurb = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-quiet);
 `;
@@ -336,11 +336,11 @@ const TierRow = styled.div`
 
 const TierName = styled.span`
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 `;
 
 const TierMeta = styled.span`
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -348,14 +348,14 @@ const FriendshipTrack = styled.div`
   position: relative;
   width: 100%;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   overflow: hidden;
   background: light-dark(var(--color-grey-200), var(--color-grey-700));
 `;
 
 const FriendshipFill = styled.div`
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   background: light-dark(var(--color-orange-500), var(--color-orange-400));
   transition: width 420ms var(--ease-out);
 
@@ -393,7 +393,7 @@ const FriendshipSweep = styled.span`
    other row would read as a line about something else. */
 const ToNextTier = styled.span`
   margin-top: -0.25rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -409,19 +409,19 @@ const HintsList = styled.div`
 `;
 
 const HintNudge = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-style: italic;
 `;
 
 const HintCount = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 `;
 
 const HintLine = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -433,7 +433,7 @@ const GiftRow = styled.div`
 `;
 
 const GiftHint = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
@@ -445,7 +445,7 @@ const riseIn = keyframes`
 const Reaction = styled.p`
   margin: 0;
   min-height: 1.2rem;
-  font-size: 0.83rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-secondary-700), var(--color-secondary-300));
 

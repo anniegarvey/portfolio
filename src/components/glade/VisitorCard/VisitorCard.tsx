@@ -414,7 +414,7 @@ const Card = styled.section`
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-50), var(--color-grey-800));
   border: 1px solid var(--divider);
 `;
@@ -423,17 +423,17 @@ const Portrait = styled.div`
   display: grid;
   place-items: center;
   padding: 0.25rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: light-dark(#eaf3e2, var(--color-grey-900));
 `;
 
 const Name = styled.h3`
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-body);
 `;
 
 const Rarity = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--ink-quiet);
   text-transform: capitalize;
@@ -441,12 +441,12 @@ const Rarity = styled.span`
 
 const Blurb = styled.p`
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 `;
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-quiet);
 `;
@@ -454,14 +454,14 @@ const Hint = styled.p`
 const TrustTrack = styled.div`
   position: relative;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: light-dark(var(--color-grey-200), var(--color-grey-700));
   overflow: hidden;
 `;
 
 const TrustFill = styled.div`
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: light-dark(var(--color-primary-500), var(--color-primary-400));
   transition: width 420ms var(--ease-out);
 
@@ -496,7 +496,7 @@ const TrustSweep = styled.span`
 `;
 
 const TrustLabel = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -520,7 +520,7 @@ const FeedbackAnnouncement = styled.span`
 
 const Feedback = styled.p`
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-400));
   animation: ${riseIn} 220ms var(--ease-out) both;
@@ -544,7 +544,7 @@ const ActionGroup = styled.div`
 `;
 
 const GroupLabel = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -560,7 +560,7 @@ const ChoiceRow = styled.div`
 /* Only what the last action just closed off animates. On a page load where
    the day's actions are already spent, all three are simply there. */
 const Done = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-quiet);
 
@@ -593,17 +593,17 @@ const DetailsSection = styled.div`
 `;
 
 const DetailsLabel = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 `;
 
 const DetailsHint = styled.span`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 `;
 
 const TriedText = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;

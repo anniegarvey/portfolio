@@ -97,9 +97,9 @@ const Floater = styled.span`
   max-width: 130%;
   text-align: center;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   color: light-dark(#1f4a12, #a8dc84);
   background: light-dark(rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.6));
   animation: ${floatUp} 1800ms var(--ease-out) both;
@@ -109,7 +109,7 @@ const Floater = styled.span`
   }
 
   [data-variant="full"] & {
-    font-size: 1rem;
+    font-size: var(--text-md);
     padding: 2px 12px;
     white-space: nowrap;
   }
