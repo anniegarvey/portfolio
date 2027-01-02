@@ -20,6 +20,10 @@
   text: Deadlines, such as small ones along the way or one agreed with someone else
   caveat: They can be stressful, and some people find they make it harder to start. Ones you set yourself may not work as well
   sources: [buckle-2021, mackay-procrastination]
+- id: erp
+  text: Exposure and response prevention (ERP), a kind of CBT made for OCD
+  caveat: It means facing worries without doing the compulsion, a little at a time. It usually needs a professional, but in some places you can refer yourself
+  sources: [rcpsych-ocd, nhs-ocd]
 - id: exercise
   text: Exercise
 - id: fidgeting

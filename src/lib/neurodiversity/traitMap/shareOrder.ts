@@ -81,4 +81,9 @@ export const SHARE_ORDER = [
   "trouble-with-number-sense",
   "trouble-with-spelling",
   "unclear-sense-of-body-position",
+  "compulsions",
+  "intrusive-thoughts",
+  "mental-rituals",
+  "need-for-certainty",
+  "social-exhaustion",
 ];

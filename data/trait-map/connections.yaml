@@ -16,6 +16,11 @@
 - { traits: [clumsiness, hypermobility], kind: overlaps }
 - { traits: [clumsiness, slow-to-learn-movements], kind: overlaps }
 - { traits: [clumsiness, unclear-sense-of-body-position], kind: overlaps, sources: [scott-roberts-2018] }
+- { traits: [compulsions, mental-rituals], kind: overlaps }
+- { traits: [compulsions, need-for-order], kind: overlaps }
+- { traits: [compulsions, perfectionism], kind: overlaps }
+- { traits: [compulsions, stimming], kind: contrasts }
+- { traits: [compulsions, tics], kind: overlaps }
 - { traits: [demand-avoidance, meltdowns], kind: overlaps }
 - { traits: [demand-avoidance, trouble-getting-started], kind: overlaps }
 - { traits: [details-first-thinking, hyperfocus], kind: overlaps }
@@ -75,6 +80,8 @@
 - { traits: [intense-emotions, rejection-sensitivity], kind: overlaps }
 - { traits: [intense-emotions, sensory-processing-differences], kind: overlaps }
 - { traits: [intense-emotions, shutdowns], kind: overlaps }
+- { traits: [intrusive-thoughts, compulsions], kind: feeds-into, sources: [msd-ocd, nhs-ocd] }
+- { traits: [intrusive-thoughts, mental-rituals], kind: feeds-into, sources: [msd-ocd, childmind-mental-compulsions] }
 - { traits: [justice-sensitivity, intense-emotions], kind: overlaps }
 - { traits: [justice-sensitivity, rejection-sensitivity], kind: overlaps }
 - { traits: [left-right-confusion, trouble-with-number-sense], kind: overlaps }
@@ -91,8 +98,10 @@
 - { traits: [masking, rejection-sensitivity], kind: overlaps }
 - { traits: [masking, repeating-words], kind: overlaps }
 - { traits: [masking, social-communication-differences], kind: overlaps }
+- { traits: [masking, social-exhaustion], kind: feeds-into, sources: [nas-forum-social-hangover, embrace-social-exhaustion] }
 - { traits: [masking, stimming], kind: overlaps }
 - { traits: [meltdowns, shutdowns], kind: overlaps }
+- { traits: [mental-rituals, social-anxiety], kind: overlaps }
 - { traits: [misophonia, sensory-processing-differences], kind: overlaps }
 - { traits: [missing-details, details-first-thinking], kind: contrasts }
 - { traits: [missing-details, distractibility], kind: overlaps }
@@ -110,6 +119,11 @@
 - { traits: [narrow-range-of-foods, body-signal-differences], kind: overlaps }
 - { traits: [narrow-range-of-foods, need-for-predictability], kind: overlaps }
 - { traits: [narrow-range-of-foods, sensory-processing-differences], kind: overlaps }
+- { traits: [need-for-certainty, compulsions], kind: feeds-into, sources: [ocd-action, halldorsson-2017] }
+- { traits: [need-for-certainty, mental-rituals], kind: overlaps }
+- { traits: [need-for-certainty, need-for-predictability], kind: overlaps }
+- { traits: [need-for-certainty, rejection-sensitivity], kind: overlaps }
+- { traits: [need-for-certainty, trouble-making-decisions], kind: overlaps }
 - { traits: [need-for-order, intense-emotions], kind: overlaps }
 - { traits: [need-for-order, need-for-predictability], kind: overlaps }
 - { traits: [need-for-order, out-of-sight], kind: overlaps }
@@ -148,6 +162,7 @@
 - { traits: [seeming-not-to-listen, trouble-staying-focused], kind: overlaps }
 - { traits: [sensory-processing-differences, meltdowns], kind: feeds-into, sources: [phung-2021, leicspart-meltdowns] }
 - { traits: [sensory-processing-differences, shutdowns], kind: feeds-into, sources: [phung-2021, leicspart-meltdowns] }
+- { traits: [sensory-processing-differences, social-exhaustion], kind: feeds-into, sources: [neville-2024, embrace-social-exhaustion, nas-forum-social-hangover] }
 - { traits: [sensory-processing-differences, stimming], kind: overlaps }
 - { traits: [sensory-seeking, hyperactivity], kind: overlaps }
 - { traits: [sensory-seeking, sensory-processing-differences], kind: overlaps }
@@ -161,6 +176,10 @@
 - { traits: [social-anxiety, trouble-following-speech], kind: overlaps }
 - { traits: [social-communication-differences, difficulty-recognising-feelings], kind: overlaps }
 - { traits: [social-communication-differences, trouble-following-speech], kind: overlaps }
+- { traits: [social-exhaustion, burnout], kind: feeds-into, sources: [embrace-social-exhaustion] }
+- { traits: [social-exhaustion, friendship-differences], kind: overlaps }
+- { traits: [social-exhaustion, social-anxiety], kind: overlaps }
+- { traits: [social-exhaustion, social-communication-differences], kind: overlaps }
 - { traits: [special-interests, trouble-getting-started], kind: overlaps }
 - { traits: [spiky-profile, hyperfocus], kind: overlaps }
 - { traits: [spiky-profile, masking], kind: overlaps }

@@ -25,6 +25,10 @@ neurotypes:
       - DSM-5-TR autism B2
     sources: [cdc-autism, msd-autism, cdc-autism-signs]
     note: In one study, autistic people who also have OCD said that OCD was driven by anxious thoughts, while their autistic habits felt automatic and part of who they are
+  - id: ocd
+    evidence: research
+    sources: [msd-ocd, nhs-ocd, long-2024]
+    note: A need for symmetry is a common theme in OCD. Arranging things is then a compulsion, often to ease a worry
 scale:
   version: 1
   low: Don't mind when things are moved around
