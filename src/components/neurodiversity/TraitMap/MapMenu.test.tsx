@@ -9,6 +9,11 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { MapMenu } from "./MapMenu";
 
+// Made-up traits, in place of the real ones
+vi.mock("@/lib/neurodiversity/traitMap/shareOrder", () => ({
+  SHARE_ORDER: ["tapping", "humming"],
+}));
+
 const HUMMING: TraitAnswer = { answer: 1, scaleVersion: 2 };
 
 const store = (answers: Record<string, TraitAnswer>) =>
@@ -198,7 +203,7 @@ describe("MapMenu", () => {
 
   it("can't change the visitor's own map from someone else's", async () => {
     store({});
-    window.history.replaceState(null, "", "/#map=1.humming.3h");
+    window.history.replaceState(null, "", "/#map=1AL");
     const { user } = setup();
     await user.click(trigger());
     expect(

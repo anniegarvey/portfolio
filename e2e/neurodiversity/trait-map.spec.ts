@@ -212,7 +212,7 @@ test.describe("Trait map", () => {
     await page.goto("about:blank");
     await page.goto(link);
     await expect(page.getByText(/shared as a link/)).toBeVisible();
-    expect(sent.filter((url) => url.includes("1.stimming"))).toEqual([]);
+    expect(sent.filter((url) => url.includes("map="))).toEqual([]);
     await page
       .getByRole("combobox", { name: "Find a trait" })
       .selectOption("Stimming");

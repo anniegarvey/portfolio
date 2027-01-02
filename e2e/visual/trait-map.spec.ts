@@ -229,7 +229,8 @@ for (const theme of ["light", "dark"] as const) {
     });
 
     test("a shared map", async ({ page }) => {
-      await page.goto(`${PATH}#map=1.hyperfocus.4b.monotropism.4h`);
+      // Hyperfocus and Monotropism both 4 out of 4
+      await page.goto(`${PATH}#map=1AAAAAAAAAAAAAAAAAAaAAAAAAAAAAAAM`);
       await expect(page.getByText(/shared as a link/)).toBeVisible();
       await page
         .getByRole("combobox", { name: "Find a trait" })

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { TraitMap } from "./load";
 import type { Trait } from "./schema";
+import { SHARE_ORDER } from "./shareOrder";
 
 /** Where a visitor's map is kept in their browser. It's never sent to us. */
 export const MY_MAP_KEY = "trait-map-my-map";
@@ -111,46 +112,52 @@ export function parseMyMap(text: string): MyMap | null {
   }
 }
 
-/** One letter each in a share link, which has to keep working once it's sent. */
-const ANSWER_CODES = { "not-sure": "n", skip: "s" };
-const EFFECT_CODES: Record<Effect, string> = {
-  helps: "h",
-  hard: "g",
-  both: "b",
-  depends: "d",
-  neither: "x",
-};
+// A share link has one letter for each trait, for both its answers. Links have
+// to keep working once they're sent, so only ever add to the end of these.
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const UNANSWERED = LETTERS[0];
+const LINK_ANSWERS = [0, 1, 2, 3, 4, "not-sure", "skip"] as const;
+const LINK_EFFECTS = [
+  undefined,
+  "helps",
+  "hard",
+  "both",
+  "depends",
+  "neither",
+] as const;
 
-const keyFor = (codes: Record<string, string>, code: string) =>
-  Object.keys(codes).find((key) => codes[key] === code);
-
-/** A map as it goes in a share link, such as "1.stimming.3h.misophonia.0". */
+/** A map as it goes in a share link: short, however many traits there are. */
 export function encodeMyMap(map: MyMap): string {
-  const parts = Object.entries(map.answers)
-    // Every trait's id is like this, so nothing else could be shown
-    .filter(([id]) => /^[a-z\d-]+$/.test(id))
-    .map(([id, { answer, effect, scaleVersion }]) => {
-      const score = typeof answer === "number" ? answer : ANSWER_CODES[answer];
-      const version = scaleVersion === 1 ? "" : scaleVersion;
-      return `${id}.${score}${effect ? EFFECT_CODES[effect] : ""}${version}`;
-    });
-  return [map.format, ...parts].join(".");
+  const letters = SHARE_ORDER.map((id) => {
+    const given = map.answers[id];
+    if (!given) return UNANSWERED;
+    const { answer, effect, scaleVersion } = given;
+    const code =
+      LINK_EFFECTS.indexOf(effect) * LINK_ANSWERS.length +
+      LINK_ANSWERS.indexOf(answer);
+    return LETTERS[code + 1] + (scaleVersion === 1 ? "" : scaleVersion);
+  });
+  return map.format + letters.join("").replace(/A+$/, "");
 }
 
 /** Reads a map from a share link. Null means it isn't one we can read. */
 export function decodeMyMap(text: string): MyMap | null {
-  const [format, ...parts] = text.split(".");
+  const [, format, letters] = /^(\d+)((?:[A-Za-z]\d*)*)$/.exec(text) ?? [];
+  if (!format) return null;
   const answers: [string, unknown][] = [];
-  for (let i = 0; i < parts.length; i += 2) {
-    const code = /^([0-4ns])([hgbdx]?)(\d*)$/.exec(parts[i + 1] ?? "");
-    if (!code) return null;
-    const [, answer, effect, version] = code;
+  for (const [i, [, letter, version]] of [
+    ...letters.matchAll(/([A-Za-z])(\d*)/g),
+  ].entries()) {
+    if (letter === UNANSWERED || !SHARE_ORDER[i]) continue;
+    const code = LETTERS.indexOf(letter) - 1;
+    if (code >= LINK_EFFECTS.length * LINK_ANSWERS.length) return null;
+    const effect = LINK_EFFECTS[Math.floor(code / LINK_ANSWERS.length)];
     answers.push([
-      parts[i],
+      SHARE_ORDER[i],
       {
-        answer: keyFor(ANSWER_CODES, answer) ?? Number(answer),
-        effect: keyFor(EFFECT_CODES, effect),
+        answer: LINK_ANSWERS[code % LINK_ANSWERS.length],
         scaleVersion: Number(version || 1),
+        ...(effect && { effect }),
       },
     ]);
   }
