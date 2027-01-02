@@ -36,7 +36,7 @@ export default function ComparePage() {
         </Wide>
       </ProjectHeader>
       <Wide>
-        <ViewLinks current="compare" />
+        <ViewLinks />
         <CompareView groups={groups} names={["ADHD", "Autism"]} />
       </Wide>
     </main>

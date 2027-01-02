@@ -85,6 +85,11 @@ const starAt = (id: string) => {
   if (!at) throw new Error(`No star for ${id}`);
   return at;
 };
+const groupName = (id: string) => {
+  const name = sky().querySelector(`[data-group="${id}"]`);
+  if (!name) throw new Error(`No name for ${id}`);
+  return name;
+};
 const gap = () => starAt("tapping").x - starAt("humming").x;
 const links = () => [...sky().querySelectorAll("line")];
 
@@ -137,24 +142,57 @@ describe("what it shows", () => {
   it("hides drafts until asked", async () => {
     const user = setup();
     expect(star("counting")).toBeNull();
-    await user.click(screen.getByText("What the stars mean"));
+    await user.click(screen.getByText("About this map"));
     await user.click(screen.getByRole("button", { name: "Show drafts" }));
     expect(star("counting")).not.toBeNull();
   });
 
-  it("points to My map when there's nothing scored", () => {
+  it("splits the names of groups over two lines when there's no room", () => {
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(80);
+    localStorage.clear();
+    const [sensory, thinking] = GROUPS;
+    render(
+      <Constellation
+        groups={[{ ...sensory, name: "Senses and sensations" }, thinking]}
+      />,
+    );
+    const lines = (id: string) =>
+      [...groupName(id).querySelectorAll("tspan")].map(
+        ({ textContent }) => textContent,
+      );
+    expect(lines("sensory")).toEqual(["Senses and", "sensations"]);
+    expect(lines("thinking")).toEqual(["Thinking"]);
+  });
+
+  it("says what the map is for until something is scored", () => {
     setup({});
     expect(screen.getByText(/it’ll light up/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Go to My map" })).toHaveAttribute(
-      "href",
-      "/neurodiversity/trait-map/my-map",
-    );
+    expect(screen.getAllByText(/can’t diagnose anything/)).not.toHaveLength(0);
+  });
+
+  it("links to the other views, and to scoring as a list", () => {
+    setup();
+    const views = within(
+      screen.getByRole("navigation", { name: "Trait map views" }),
+    ).getAllByRole("link");
+    expect(views.map(({ textContent }) => textContent)).toEqual([
+      "Constellation",
+      "All traits",
+      "Sources",
+    ]);
+    expect(views[0]).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("link", { name: "Score as a list" }),
+    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map");
   });
 
   it("says when the saved map can't be read", () => {
     localStorage.setItem(MY_MAP_KEY, "{ not json");
     render(<Constellation groups={GROUPS} />);
     expect(screen.getByText(/can’t be read/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Export or delete it" }),
+    ).toHaveAttribute("href", "/neurodiversity/trait-map/my-map#your-map");
   });
 
   it("fits a new size until the view is changed", () => {
@@ -475,7 +513,7 @@ describe("under a mouse", () => {
     pointer("pointerMove", 5, 690);
     expect(over()).toBeNull();
 
-    const name = within(sky()).getByText("Sensory");
+    const name = groupName("sensory");
     pointer(
       "pointerMove",
       Number(name.getAttribute("x")),
@@ -510,7 +548,7 @@ describe("fullscreen", () => {
     const user = setup({});
     await user.click(screen.getByRole("button", { name: "Fullscreen" }));
     expect(screen.queryByRole("combobox")).toBeNull();
-    expect(screen.queryByText("What the stars mean")).toBeNull();
+    expect(screen.queryByText("About this map")).toBeNull();
     expect(screen.queryByText(/it’ll light up/)).toBeNull();
     expect(leave()).toHaveFocus();
     expect(screen.getByRole("button", { name: "Zoom in" })).toBeVisible();
@@ -690,7 +728,7 @@ describe("moving and zooming", () => {
   it("zooms to a circle when its name is clicked", () => {
     setup();
     const before = gap();
-    const name = within(sky()).getByText("Sensory");
+    const name = groupName("sensory");
     click({
       x: Number(name.getAttribute("x")),
       y: Number(name.getAttribute("y")) - 4,
