@@ -7,7 +7,7 @@ import { GardenView } from "@/components/bonsai/GardenView";
 import { TreeCollection } from "@/components/bonsai/TreeCollection";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
-import { Tab, TabList, TabPanel, Tabs } from "@/components/Tabs";
+import { PageTabList, Tab, TabPanel, Tabs } from "@/components/Tabs";
 import { measureTreeFrame, type TreeFrame } from "@/lib/bonsai/backdrop";
 import { useBonsai } from "@/lib/bonsai/context";
 import { describeGrowth } from "@/lib/bonsai/growthEvents";
@@ -101,11 +101,11 @@ export function BonsaiPage() {
         />
 
         <Tabs onValueChange={setActiveTab} value={activeTab}>
-          <TabList aria-label="Bonsai sections">
+          <PageTabList aria-label="Bonsai sections">
             <Tab value="collection">Collection</Tab>
             <Tab value="shop">Shop</Tab>
             <Tab value="inventory">Inventory</Tab>
-          </TabList>
+          </PageTabList>
 
           <TabPanel value="collection">
             <TreeCollection

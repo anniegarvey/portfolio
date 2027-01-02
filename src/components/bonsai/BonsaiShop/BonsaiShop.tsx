@@ -379,7 +379,7 @@ export function BonsaiShop({ focusItemId }: { focusItemId?: string }) {
       onValueChange={(v) => setActiveCategory(v as ShopCategory)}
       value={activeCategory}
     >
-      <TabList $size="sm" aria-label="Shop categories">
+      <TabList aria-label="Shop categories">
         {CATEGORIES.map(({ value, label }) => (
           <Tab key={value} value={value}>
             {label}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as RadixTabs from "@radix-ui/react-tabs";
-import { css, styled } from "next-yak";
+import { styled } from "next-yak";
 import { QUERIES } from "@/lib/constants";
 
 export const TabPanel = RadixTabs.Content;
@@ -12,27 +12,24 @@ export const Tabs = styled(RadixTabs.Root)`
   gap: var(--space-4);
 `;
 
-/** `sm` is for tabs inside another tab's panel. */
-export const TabList = styled(RadixTabs.List)<{ $size?: "sm" | "lg" }>`
+export const TabList = styled(RadixTabs.List)`
   display: flex;
+  flex-wrap: wrap;
   /* Drawn inside, so scrolling doesn't clip the active tab's line over it */
   box-shadow: inset 0 -2px var(--divider);
   font-size: var(--text-lg);
+`;
 
-  ${({ $size = "lg" }) =>
-    $size === "sm"
-      ? css`
-          flex-wrap: wrap;
-        `
-      : css`
-          overflow-x: auto;
-          overflow-y: hidden;
+/** The larger tabs that switch a page's main sections. */
+export const PageTabList = styled(TabList)`
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
 
-          @media ${QUERIES.PHABLET_UP} {
-            --tab-padding: var(--space-4);
-            font-size: var(--text-xl);
-          }
-        `}
+  @media ${QUERIES.PHABLET_UP} {
+    --tab-padding: var(--space-4);
+    font-size: var(--text-xl);
+  }
 `;
 
 export const Tab = styled(RadixTabs.Trigger)`

@@ -17,7 +17,7 @@ import { TamedCard } from "@/components/glade/TamedCard";
 import { VisitorCard } from "@/components/glade/VisitorCard";
 import { MaxWidthWrapper } from "@/components/MaxWidthWrapper";
 import { PageHeader, PageTitle } from "@/components/PageHeader";
-import { Tab, TabList, TabPanel, Tabs } from "@/components/Tabs";
+import { PageTabList, Tab, TabPanel, Tabs } from "@/components/Tabs";
 import { getTodayDateString } from "@/lib/date";
 import { useGlade } from "@/lib/glade/context";
 import { canInviteVisitor, inviteCost } from "@/lib/glade/extrasModule";
@@ -76,12 +76,12 @@ export function GladePage() {
         </section>
 
         <Tabs defaultValue="skills">
-          <TabList aria-label="Glade sections">
+          <PageTabList aria-label="Glade sections">
             <Tab value="skills">Skills</Tab>
             <Tab value="kitchen">Kitchen</Tab>
             <Tab value="pantry">Pantry</Tab>
             <Tab value="collection">Collection</Tab>
-          </TabList>
+          </PageTabList>
 
           <FadingPanel value="skills">
             <SkillsPanel />
