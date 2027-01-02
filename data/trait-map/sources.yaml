@@ -195,6 +195,11 @@
   url: https://autisticamber.substack.com/p/lets-get-physical-part-2
   type: lived-experience
   date_checked: 2026-12-31
+- id: aymerich-2024
+  citation: "Aymerich et al. 2024: how often autism and OCD go together in children and teenagers, a meta-analysis"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11048346/
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: ball-cbc
   citation: "David P. Ball: how symphonies, soundwaves and sitcoms help some adults with ADHD (CBC News)"
   url: https://www.cbc.ca/1.6983258
@@ -422,6 +427,11 @@
   url: https://www.gold.ac.uk/news/stimming-and-social-acceptance/
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: childmind-mental-compulsions
+  citation: "Child Mind Institute: mental compulsions and Pure O OCD"
+  url: https://childmind.org/article/mental-compulsions-and-pure-o-ocd
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: choosing-therapy-meltdown
   citation: "Chelsea Twiss 2025: ADHD meltdowns (Choosing Therapy)"
   url: https://www.choosingtherapy.com/adhd-meltdown/
@@ -467,6 +477,11 @@
   url: https://health.clevelandclinic.org/time-blindness
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: cntw-ocd
+  citation: "CNTW NHS: self-help guide to obsessions and compulsions"
+  url: https://selfhelp.cntw.nhs.uk/self-help-guides/obsessions-and-compulsions/print/543
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: cntw-sleep-handbook
   citation: "Cumbria, Northumberland, Tyne and Wear NHS: The Sleep Handbook"
   url: https://www.cntw.nhs.uk/wp-content/uploads/2020/04/The-Sleep-Handbook.pdf
@@ -562,6 +577,11 @@
   url: https://embrace-autism.com/empathic-attunement-catching-others-emotions/
   type: lived-experience
   date_checked: 2026-12-31
+- id: embrace-social-exhaustion
+  citation: "Embrace Autism: social exhaustion in autistic adults"
+  url: https://embrace-autism.com/social-exhaustion-in-autistic-adults/
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: engelbrecht-2020
   citation: "Natalie Engelbrecht 2020: autism and movie talk (NeuroClastic)"
   url: https://neuroclastic.com/autism-and-movie-talk/
@@ -620,6 +640,11 @@
   url: https://neurofriendlytherapy.substack.com/p/how-bottom-up-processing-comes-up
   type: lived-experience
   date_checked: 2026-12-31
+- id: franklin-ocd-2019
+  citation: "Alice Franklin for the International OCD Foundation: what it feels like to live with OCD"
+  url: https://iocdf.org/blog/2019/04/22/what-it-feels-like-to-live-with-ocd
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: franzen-2021
   citation: "Franzen et al. 2021: reading speed and eye movements in adults with dyslexia"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7979812/
@@ -660,6 +685,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10947437
   type: peer-reviewed
   date_checked: 2026-12-29
+- id: gentes-2011
+  citation: "Gentes and Ruscio 2011: intolerance of uncertainty in anxiety, depression and OCD, a meta-analysis"
+  url: https://pubmed.ncbi.nlm.nih.gov/21664339/
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: giles-2022
   citation: "Rhiannon Giles 2022: I used to be ashamed of my messy house until I got diagnosed with ADHD"
   url: https://www.yahoo.com/lifestyle/used-ashamed-messy-house-until-143736693.html
@@ -680,6 +710,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10399076
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: gomakethings-break
+  citation: "Go Make Things: needing a break from people, with ADHD"
+  url: https://gomakethings.com/articles/i-need-a-break/
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: gonzalez-2024
   citation: "callmemanatee, shared by Eileen Gonzalez 2024: what literal interpretation is really like"
   url: https://www.goodreads.com/author_blog_posts/25011100-the-way-most-autism-literature-describes-ldquo-literal-interpretation-r
@@ -690,6 +725,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9014769
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: gottworth-2023
+  citation: "Andrew GottWorth for the International OCD Foundation: mental compulsions, and what to do about them"
+  url: https://iocdf.org/blog/2023/02/02/ruminating-on-ruminations-mental-compulsions-and-what-to-do-about-them/
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: gowen-2023
   citation: "Gowen et al. 2023: movement difficulties, described by autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10237488/
@@ -795,11 +835,21 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6490940
   type: peer-reviewed
   date_checked: 2026-12-31
+- id: haciomeroglu-2020
+  citation: "Haciomeroglu 2020: the role of reassurance seeking in OCD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7339499/
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: haire-2024
   citation: "Haire et al. 2024: methods of studying pathological demand avoidance in children and adolescents"
   url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1230011/full
   type: peer-reviewed
   date_checked: 2026-12-26
+- id: halldorsson-2017
+  citation: "Halldorsson and Salkovskis 2017: why people with OCD and health anxiety seek reassurance"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5504131
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: hammer-2022
   citation: "Cynthia Hammer 2022: maintaining friendships with ADHD (CHADD)"
   url: https://chadd.org/attention-article/maintaining-friendships/
@@ -963,6 +1013,11 @@
   url: https://writersworkshop.illinois.edu/resources-2/writer-resources/writing-processes/neurodiversity-and-writing/
   type: clinical-guidance
   date_checked: 2027-01-01
+- id: inflow-social-exhaustion
+  citation: "Inflow: social exhaustion and ADHD"
+  url: https://getinflow.io/post/social-exhaustion-and-adhd
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: irace-2025
   citation: "Carmen Irace 2025: AuDHD and the need for novelty vs. fear of change"
   url: https://carmenauthenticallyadhd.substack.com/p/audhd-and-the-need-for-novelty-vs
@@ -1038,6 +1093,11 @@
   url: https://pubmed.ncbi.nlm.nih.gov/22917740/
   type: peer-reviewed
   date_checked: 2026-12-31
+- id: katz-2022
+  citation: "Katz et al. 2022: OCD with tics, a review"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9363583
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: kcl-curiosity-2026
   citation: "King's College London 2026: the curious side of ADHD, a study of 521 adults"
   url: https://www.kcl.ac.uk/the-curious-side-of-adhd-how-hyperactive-impulsive-traits-may-fuel-the-urge-to-explore
@@ -1218,6 +1278,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9317644/
   type: peer-reviewed
   date_checked: 2027-01-01
+- id: livescience-thoughts-2014
+  citation: "Live Science 2014: most people have unwanted thoughts, on a study led by Radomsky"
+  url: https://www.livescience.com/44687-most-people-have-unwanted-thoughts.html
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: lockett-2023
   citation: "Eleesha Lockett 2023: how to eat if you are autistic (Healthline)"
   url: https://www.healthline.com/health/autism/how-to-eat-if-youre-autistic
@@ -1356,6 +1421,46 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8186241/
   type: peer-reviewed
   date_checked: 2027-01-01
+- id: mind-ocd
+  citation: "Mind: symptoms of OCD"
+  url: https://www.mind.org.uk/information-support/types-of-mental-health-problems/obsessive-compulsive-disorder-ocd/symptoms-of-ocd/
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: mind-ocd-and-me
+  citation: "Mind: OCD and me"
+  url: https://www.mind.org.uk/information-support/your-stories/ocd-and-me/
+  type: lived-experience
+  date_checked: 2027-01-02
+- id: mind-ocd-charlotte
+  citation: "Mind: my experience with OCD, by Charlotte"
+  url: https://www.mind.org.uk/information-support/your-stories/my-experience-with-ocd/
+  type: lived-experience
+  date_checked: 2027-01-02
+- id: mind-ocd-emma
+  citation: "Mind: my OCD story, by Emma"
+  url: https://www.mind.org.uk/information-support/your-stories/my-ocd-story/
+  type: lived-experience
+  date_checked: 2027-01-02
+- id: mind-ocd-family
+  citation: "Mind: helping someone with OCD"
+  url: https://www.mind.org.uk/information-support/types-of-mental-health-problems/obsessive-compulsive-disorder-ocd/for-friends-family/
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: mind-ocd-nearly
+  citation: "Mind: OCD nearly destroyed me, by Molly"
+  url: https://www.mind.org.uk/information-support/your-stories/ocd-nearly-destroyed-me/
+  type: lived-experience
+  date_checked: 2027-01-02
+- id: mind-ocd-safa
+  citation: "Mind: OCD, my monster and me, by Safa"
+  url: https://www.mind.org.uk/information-support/your-stories/ocd-my-monster-and-me/
+  type: lived-experience
+  date_checked: 2027-01-02
+- id: mind-ocd-self-care
+  citation: "Mind: self-care for OCD"
+  url: https://www.mind.org.uk/information-support/types-of-mental-health-problems/obsessive-compulsive-disorder-ocd/self-care-for-ocd/
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: minio-paluello-2020
   citation: "Minio-Paluello et al. 2020: face blindness in autistic adults"
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7576748/
@@ -1389,6 +1494,11 @@
   url: https://www.msdmanuals.com/en-gb/professional/pediatrics/learning-and-developmental-disorders/autism-spectrum-disorder
   type: clinical-guidance
   date_checked: 2026-12-28
+- id: msd-ocd
+  citation: "MSD Manual: obsessive-compulsive disorder"
+  url: https://www.msdmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/obsessive-compulsive-disorder-ocd
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: msd-tics
   citation: "MSD Manual: tic disorders and Tourette syndrome"
   url: https://www.msdmanuals.com/professional/pediatrics/neurologic-disorders-in-children/tic-disorders-and-tourette-syndrome-in-children-and-adolescents
@@ -1654,6 +1764,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/41612/let-it-go-how
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-like-people
+  citation: "National Autistic Society community: liking being around people, but finding it tiring"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/30586/like-being-around-people-but-find-it-hard-tiring
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-literal
   citation: "National Autistic Society forum: the thinking literally thread"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/29722/the-thinking-literally-thread
@@ -1669,6 +1784,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/21106/forever-losing-track-of-my-things
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-mentally-exhausted
+  citation: "National Autistic Society community: mentally exhausted from interacting with people"
+  url: https://community.autism.org.uk/f/mental-health-and-wellbeing/23049/mentally-exhausted-interacting-with-other-people
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-misplacing
   citation: "National Autistic Society forum: consistently misplacing my belongings"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/36552/consistently-misplacing-my-belongings
@@ -1764,6 +1884,11 @@
   url: https://community.autism.org.uk/f/mental-health-and-wellbeing/46169/anyone-else-always-been-told-to-smile/452310
   type: lived-experience
   date_checked: 2027-01-01
+- id: nas-forum-social-hangover
+  citation: "National Autistic Society community: socialising hangover"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/31192/socialising-hangover
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-sorting
   citation: "National Autistic Society community: is sorting and arranging things soothing?"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20697/sorting-and-arranging-things-is-soothing/160961
@@ -1809,6 +1934,11 @@
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/20529/time/158367
   type: lived-experience
   date_checked: 2026-12-30
+- id: nas-forum-tired-after
+  citation: "National Autistic Society community: describing tiredness after socialising"
+  url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/26222/explaining-or-describing-tiredness-after-socialising/230822
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: nas-forum-tone
   citation: "National Autistic Society community: tone of voice"
   url: https://community.autism.org.uk/f/adults-on-the-autistic-spectrum/45796/tone-of-voice
@@ -1937,6 +2067,11 @@
   url: https://www.nhs.uk/conditions/joint-hypermobility-syndrome/
   type: clinical-guidance
   date_checked: 2027-01-01
+- id: nhs-ocd
+  citation: "NHS: symptoms of OCD"
+  url: https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/symptoms/
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: nhs-selective-mutism
   citation: "NHS: selective mutism"
   url: https://www.nhs.uk/mental-health/conditions/selective-mutism/
@@ -2002,6 +2137,16 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12662942
   type: peer-reviewed
   date_checked: 2026-12-28
+- id: ocd-action
+  citation: "OCD Action: what is OCD?"
+  url: https://ocdaction.org.uk/what-is-ocd/
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: ocd-action-reassurance
+  citation: "OCD Action: reassurance"
+  url: https://ocdaction.org.uk/resources/reassurance/
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: olivier-2025
   citation: "Helen Olivier 2025: bottom-up processing, from a writer with autism and ADHD"
   url: https://helen-olivier.com/bottom-up-processing-explains-why-you-think-differently-and-how-to-work-with-your-brain-not-against-it/
@@ -2050,6 +2195,11 @@
   url: https://www.healthline.com/health/adhd/adhd-and-boredom
   type: clinical-guidance
   date_checked: 2026-12-30
+- id: pedley-2019
+  citation: "Pedley et al. 2019: how people with OCD understand it"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6426201
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: penot-2023
   citation: "Jessica Penot 2023: what it's like to live with alexithymia (Psychology Today)"
   url: https://www.psychologytoday.com/us/blog/the-forgotten-women/202308/what-its-like-to-live-with-alexithymia
@@ -2090,6 +2240,11 @@
   url: https://psychologytoday.com/sg/blog/living-neurodivergence/202406/autistic-meltdowns-help-me-live-a-better-life
   type: lived-experience
   date_checked: 2026-12-30
+- id: pt-mental-compulsions-2020
+  citation: "Psychology Today: what are mental compulsions in OCD?"
+  url: https://www.psychologytoday.com/ca/blog/because-we-are-bad/202009/what-are-mental-compulsions-in-ocd
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: purcell-2018
   citation: "Purcell and Scott-Roberts 2018: how adults with dyspraxia navigate daily life (The Conversation)"
   url: https://theconversation.com/how-adults-with-dyspraxia-navigate-daily-life-105515
@@ -2115,6 +2270,16 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7313636
   type: peer-reviewed
   date_checked: 2026-12-30
+- id: rcpsych-ocd
+  citation: "Royal College of Psychiatrists: OCD"
+  url: https://www.rcpsych.ac.uk/mental-health/problems-disorders/obsessive-compulsive-disorder
+  type: clinical-guidance
+  date_checked: 2027-01-02
+- id: rebel-social-hangover-2021
+  citation: "Neurodivergent Rebel: autism and social hangovers"
+  url: https://neurodivergentrebel.com/2021/01/13/autism-social-hangovers-my-autistic-experience-with-alcohol-social-anxiety/
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: reframing-aphantasia
   citation: "Reframing Autism: understanding aphantasia and autism"
   url: https://reframingautism.org.au/?p=3291
@@ -2125,6 +2290,11 @@
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3357114
   type: peer-reviewed
   date_checked: 2026-12-27
+- id: rethink-iona-2026
+  citation: "Rethink Mental Illness: the OCD you can't see, Iona's story"
+  url: https://rethink.org/news-and-stories/blogs/2026/04/the-ocd-you-can-t-see-iona-s-story/
+  type: lived-experience
+  date_checked: 2027-01-02
 - id: riley-2025
   citation: "Ren Riley 2025: echolalia, sounds worth repeating"
   url: https://buttondown.com/RenRiley/archive/echolalia-sounds-worth-repeating/
@@ -2243,6 +2413,11 @@
   url: https://embrace-autism.com/taking-things-literally/
   type: lived-experience
   date_checked: 2026-12-31
+- id: simply-adhd-introvert
+  citation: "Simply Psychology: being both an introvert and ADHD"
+  url: https://www.simplypsychology.org/adhd-introvert.html
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: simply-dyscalculia-2026
   citation: "Simply Psychology 2026: dyscalculia in adults"
   url: https://www.simplypsychology.com/articles/dyscalculia-adults-guide
@@ -2298,6 +2473,11 @@
   url: https://us.specialisterne.com/your-autistic-employees-need-to-be-allowed-to-ask-clarifying-questions/
   type: lived-experience
   date_checked: 2026-12-31
+- id: sravanti-2022
+  citation: "Sravanti et al. 2022: children and teenagers describe living with OCD"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9204989
+  type: peer-reviewed
+  date_checked: 2027-01-02
 - id: stavraki-2026
   citation: "Ioanna Stavraki 2026: ADHD masking (Simply Psychology)"
   url: https://www.simplypsychology.org/adhd-masking.html
@@ -2458,6 +2638,11 @@
   url: https://www.understood.org/en/podcasts/adhd-channel/adhd-in-women-social-anxiety
   type: clinical-guidance
   date_checked: 2026-12-31
+- id: understood-social-exhaustion
+  citation: "Understood: ADHD and social exhaustion"
+  url: https://www.understood.org/en/podcasts/adhd-channel/adhd-social-exhaustion
+  type: clinical-guidance
+  date_checked: 2027-01-02
 - id: understood-word-finding
   citation: "Understood: what is word retrieval?"
   url: https://www.understood.org/articles/what-is-word-retrieval-or-word-finding
