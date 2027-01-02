@@ -215,9 +215,9 @@ const TriggerButton = styled.button`
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   border: 0;
   cursor: pointer;
   background: linear-gradient(
@@ -271,7 +271,7 @@ const Mega = styled.div`
   width: min(720px, calc(100vw - 80px));
   background: light-dark(var(--color-grey-50), oklch(18% 0.008 286));
   border: 1px solid light-dark(var(--color-grey-200), oklch(40% calc(0.04 * var(--accent-strength)) var(--accent-hue) / 0.35));
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   display: grid;
   grid-template-columns: 1fr 1.4fr;
@@ -309,7 +309,7 @@ const Divider = styled.hr`
 `;
 
 const Eyebrow = styled.div`
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -319,14 +319,14 @@ const Eyebrow = styled.div`
 
 const Heading = styled.div`
   font-family: var(--font-tangerine);
-  font-size: 2.4rem;
+  font-size: var(--text-title);
   line-height: 1;
   color: var(--ink);
   margin-bottom: 6px;
 `;
 
 const Tagline = styled.p`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
   margin-bottom: 14px;
 `;
@@ -334,14 +334,14 @@ const Tagline = styled.p`
 const Name = styled.span`
   display: block;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--text-md);
   line-height: 1.2;
   color: var(--ink);
 `;
 
 const Blurb = styled.span`
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
   margin-top: 2px;
   line-height: 1.35;
@@ -351,7 +351,7 @@ const Swatch = styled.span`
   flex: 0 0 auto;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   position: relative;
   box-shadow:
     inset 0 0 0 1px oklch(100% 0 0 / 0.12),
@@ -361,7 +361,7 @@ const Swatch = styled.span`
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     background: linear-gradient(135deg, oklch(100% 0 0 / 0.18), transparent 50%);
   }
 `;
@@ -381,7 +381,7 @@ const LiveLink = styled(Link)`
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   position: relative;
   overflow: hidden;
   text-decoration: none;
@@ -424,7 +424,7 @@ const Cta = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: light-dark(var(--color-primary-600), var(--color-primary-400));
   font-weight: 600;
   opacity: 0;
@@ -449,7 +449,7 @@ const CaseCard = styled(Link)`
   display: flex;
   flex-direction: column;
   padding: 12px 14px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   position: relative;
   background: light-dark(var(--color-grey-100), oklch(22% 0.012 286 / 0.4));
   text-decoration: none;

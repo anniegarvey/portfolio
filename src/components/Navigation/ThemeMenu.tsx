@@ -150,8 +150,8 @@ const Panel = styled(Popover.Content)`
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  border-radius: 12px;
-  font-size: 0.95rem;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-md);
   line-height: 1.4;
   color: var(--ink);
   background: light-dark(var(--color-grey-50), var(--color-grey-950));
@@ -192,7 +192,7 @@ const Option = styled.label`
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.25rem 0.6rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--edge);
   cursor: pointer;
 
@@ -224,7 +224,7 @@ const Swatch = styled.span`
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--edge);
 `;
 
@@ -236,7 +236,7 @@ const Dot = styled.span`
 
 const Hint = styled.p`
   margin-top: 0.4rem;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 
   & + button {
@@ -258,7 +258,7 @@ const Picker = styled.label`
     width: 52px;
     height: 44px;
     padding: 3px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--edge);
     background: none;
     cursor: pointer;

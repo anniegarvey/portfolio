@@ -96,7 +96,7 @@ const Group = styled.section`
 `;
 
 const Heading = styled.h3`
-  font-size: 0.9rem;
+  font-size: var(--text-md);
   font-weight: 500;
   margin: 0;
 `;
@@ -108,7 +108,7 @@ const Form = styled.form`
 `;
 
 const NameLabel = styled.label`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 
@@ -125,7 +125,7 @@ const NameInput = styled(TextInput)`
 const Status = styled.p`
   margin: 0;
   min-height: 1lh;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-quiet);
 `;
 

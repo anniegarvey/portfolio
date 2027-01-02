@@ -89,13 +89,13 @@ const Toast = styled.div`
   align-items: flex-start;
   gap: 0.6rem;
   padding: 0.65rem 0.6rem 0.65rem 0.9rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   color: var(--ink);
   background: light-dark(var(--surface), var(--color-grey-800));
   border: 1px solid var(--divider);
   border-left: 4px solid var(--color-points);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
 
   > svg {
@@ -126,7 +126,7 @@ const Amount = styled.strong`
 
 const Hint = styled.p`
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
 `;
 
@@ -137,7 +137,7 @@ const Close = styled.button`
   width: 1.75rem;
   height: 1.75rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   cursor: pointer;

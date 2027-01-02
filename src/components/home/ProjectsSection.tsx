@@ -144,14 +144,14 @@ const ProjectOverlay = styled.div`
 `;
 
 const ProjectCardTitle = styled.h3`
-  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-size: clamp(var(--text-body), 3vw, var(--text-xl));
   font-weight: 700;
   margin-bottom: 8px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 `;
 
 const ProjectCardDescription = styled.p`
-  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  font-size: clamp(var(--text-sm), 1.5vw, var(--text-md));
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);
   max-width: 32ch;

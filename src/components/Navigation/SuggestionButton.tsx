@@ -23,7 +23,7 @@ export function SuggestionButton() {
 const StyledLink = styled(Link)`
   background: none;
   border: 1px solid var(--edge);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   color: var(--ink-muted);
   cursor: pointer;
   padding: 8px;

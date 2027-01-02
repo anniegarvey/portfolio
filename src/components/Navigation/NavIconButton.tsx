@@ -4,7 +4,7 @@ import { styled } from "next-yak";
 export const NavIconButton = styled.button`
   background: none;
   border: 1px solid var(--edge);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   color: var(--ink-muted);
   cursor: pointer;
   padding: 8px;
