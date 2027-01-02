@@ -150,11 +150,11 @@ export function WorkBoundaries() {
 const Glance = styled.section`
   margin-top: 40px;
   padding: 20px 24px 12px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--color-primary-900);
 
   h2 {
-    font-size: 1.3rem;
+    font-size: var(--text-lg);
   }
 
   ol {
@@ -166,7 +166,7 @@ const Glance = styled.section`
     counter-increment: glance;
     position: relative;
     padding: 10px 0 10px 2.2em;
-    font-size: 1rem;
+    font-size: var(--text-md);
     line-height: 1.5;
   }
 
@@ -178,7 +178,7 @@ const Glance = styled.section`
     content: counter(glance);
     position: absolute;
     left: 0;
-    font-size: 1.3rem;
+    font-size: var(--text-lg);
     font-weight: 700;
     line-height: 1.2;
     color: var(--color-orange-300);
@@ -203,5 +203,5 @@ const Columns = styled.div`
 `;
 
 const Hint = styled.p`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 `;

@@ -1,7 +1,7 @@
 import { keyframes, styled } from "next-yak";
 
 export const Note = styled.p`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-style: italic;
 `;
 
@@ -10,12 +10,12 @@ export const Script = styled.blockquote`
   margin-block: 8px 20px;
   padding: 14px 18px;
   border-left: 4px solid var(--color-primary-500);
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   background: light-dark(var(--color-primary-200), var(--color-primary-950));
   color: var(--ink);
 
   em {
-    font-size: 0.85em;
+    font-size: var(--text-md);
     font-style: normal;
     font-weight: 700;
     color: light-dark(var(--color-orange-800), var(--color-orange-300));
@@ -41,11 +41,11 @@ export const Prose = styled.div`
   }
 
   h2 {
-    font-size: 1.6rem;
+    font-size: var(--text-xl);
   }
 
   h3 {
-    font-size: 1.2rem;
+    font-size: var(--text-lg);
   }
 
   [data-doc-heading] {
@@ -95,7 +95,7 @@ export const Prose = styled.div`
   a:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
   }
 
   /* Lands clear of the top edge, and shows which part was linked to. */
@@ -104,7 +104,7 @@ export const Prose = styled.div`
   }
 
   [id]:target {
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     animation: ${flashTarget} 2.2s ease-out;
   }
 

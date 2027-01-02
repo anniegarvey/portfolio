@@ -79,8 +79,8 @@ const NavLink = styled.a`
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--edge);
-  border-radius: 10px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink-muted);
