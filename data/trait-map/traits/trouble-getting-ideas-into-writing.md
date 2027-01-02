@@ -1,6 +1,6 @@
 ---
-id: getting-ideas-into-writing
-name: Getting Ideas Into Writing
+id: trouble-getting-ideas-into-writing
+name: Trouble Getting Ideas Into Writing
 subtitle: Knowing what you want to say, but struggling to get it on the page
 kind: trait
 names:

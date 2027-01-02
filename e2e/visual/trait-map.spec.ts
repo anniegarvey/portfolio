@@ -24,7 +24,7 @@ async function openMyMap(page: Page) {
     content: `
       main section:not([aria-labelledby="group-sensory"], [aria-labelledby="your-map"]),
       section[aria-labelledby="group-sensory"] > div:has(fieldset):not(:has(
-        a[href$="/stimming"], a[href$="/eye-contact"], a[href$="/touch-sensitivity"]
+        a[href$="/stimming"], a[href$="/eye-contact-differences"], a[href$="/touch-sensitivity"]
       )) { display: none; }
       main div:has(> [role="status"] + button),
       #group-sensory + p { visibility: hidden; }
@@ -60,13 +60,13 @@ async function saveAnswers(page: Page, twos: string[] = []) {
 }
 
 const CROWDED = [
-  "eye-contact",
+  "eye-contact-differences",
   "misophonia",
   "need-for-personal-space",
   "sensory-seeking",
   "demand-avoidance",
   "need-for-predictability",
-  "pattern-recognition",
+  "strong-pattern-recognition",
 ];
 
 async function openConstellation(page: Page, isScored = true) {

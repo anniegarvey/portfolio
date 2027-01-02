@@ -1,5 +1,5 @@
 ---
-id: finding-words
+id: trouble-finding-words
 name: Trouble Finding Words
 subtitle: Knowing a word, but not being able to get to it when you need it
 kind: trait

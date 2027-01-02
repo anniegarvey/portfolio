@@ -85,9 +85,9 @@ test.describe("Trait map", () => {
   }) => {
     await page.goto(`${PATH}/all`);
     await page.getByRole("searchbox").fill("lining things up");
-    await page.getByRole("link", { name: "Ordering and Arranging" }).click();
+    await page.getByRole("link", { name: "Need for Order" }).click();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Ordering and Arranging" }),
+      page.getByRole("heading", { level: 1, name: "Need for Order" }),
     ).toBeVisible();
 
     await page.goBack();
@@ -192,16 +192,16 @@ test.describe("Trait map", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(PATH);
     const gap = async () =>
-      (await starAt(page, "pattern-recognition")).x -
+      (await starAt(page, "strong-pattern-recognition")).x -
       (await starAt(page, "hyperfocus")).x;
     const gapBefore = await gap();
-    const before = await starAt(page, "pattern-recognition");
+    const before = await starAt(page, "strong-pattern-recognition");
     // Wheel events drop fractions of a pixel, and zooming would magnify them
     await page.mouse.move(Math.round(before.x), Math.round(before.y));
     await page.mouse.wheel(0, -400);
     // The star under the pointer stays there, and the others spread out
     await expect.poll(gap).toBeGreaterThan(gapBefore * 1.2);
-    const zoomed = await starAt(page, "pattern-recognition");
+    const zoomed = await starAt(page, "strong-pattern-recognition");
     expect(zoomed.x).toBeCloseTo(before.x, 0);
 
     await page.mouse.down();
@@ -211,13 +211,16 @@ test.describe("Trait map", () => {
       { steps: 4 },
     );
     await page.mouse.up();
-    const dragged = await starAt(page, "pattern-recognition");
+    const dragged = await starAt(page, "strong-pattern-recognition");
     expect(dragged.x).toBeCloseTo(zoomed.x + 60, 0);
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
 
     await page.mouse.click(dragged.x, dragged.y);
     await expect(
-      page.getByRole("heading", { level: 2, name: "Pattern Recognition" }),
+      page.getByRole("heading", {
+        level: 2,
+        name: "Strong Pattern Recognition",
+      }),
     ).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });

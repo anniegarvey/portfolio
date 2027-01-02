@@ -1,6 +1,6 @@
 ---
-id: body-position
-name: Sensing Where Your Body Is
+id: unclear-sense-of-body-position
+name: Unclear Sense of Body Position
 subtitle: Misjudging where your body is, or how much force you're using
 kind: trait
 names:

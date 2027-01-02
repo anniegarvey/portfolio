@@ -1,5 +1,5 @@
 ---
-id: nonverbal-communication
+id: nonverbal-communication-differences
 name: Nonverbal Communication Differences
 subtitle: Faces, gestures or tone that are hard to read, yours or other people's
 kind: trait

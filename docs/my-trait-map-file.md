@@ -8,7 +8,7 @@ What the trait map's scoring list exports and imports, and what it keeps in the 
   "answers": {
     "stimming": { "answer": 3, "scaleVersion": 1, "effect": "helps" },
     "distractibility": { "answer": "not-sure", "scaleVersion": 1 },
-    "eye-contact": { "answer": "skip", "scaleVersion": 1 }
+    "eye-contact-differences": { "answer": "skip", "scaleVersion": 1 }
   },
   "exported": "2026-12-29"
 }

@@ -1,5 +1,5 @@
 ---
-id: number-sense
+id: trouble-with-number-sense
 name: Trouble With Number Sense
 subtitle: Numbers and amounts don't feel like they mean much
 kind: trait

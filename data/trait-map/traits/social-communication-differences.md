@@ -1,5 +1,5 @@
 ---
-id: social-communication
+id: social-communication-differences
 name: Social Communication Differences
 subtitle: Different ways of connecting, talking and reading signals
 kind: trait

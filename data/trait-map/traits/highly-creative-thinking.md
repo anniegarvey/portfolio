@@ -1,6 +1,6 @@
 ---
-id: creativity
-name: Creative Thinking
+id: highly-creative-thinking
+name: Highly Creative Thinking
 subtitle: Coming up with unusual ideas, or making links that others miss
 kind: trait
 names:

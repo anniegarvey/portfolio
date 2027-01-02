@@ -1,6 +1,6 @@
 ---
-id: pattern-recognition
-name: Pattern Recognition
+id: strong-pattern-recognition
+name: Strong Pattern Recognition
 subtitle: Spotting patterns and connections quickly
 kind: trait
 names:

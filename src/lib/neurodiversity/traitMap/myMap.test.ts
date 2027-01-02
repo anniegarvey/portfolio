@@ -13,7 +13,7 @@ const MAP: MyMap = {
   answers: {
     stimming: { answer: 0, scaleVersion: 1, effect: "helps" },
     masking: { answer: "not-sure", scaleVersion: 2 },
-    "eye-contact": { answer: "skip", scaleVersion: 1 },
+    "eye-contact-differences": { answer: "skip", scaleVersion: 1 },
   },
 };
 
@@ -25,6 +25,14 @@ describe("a map file", () => {
     const text = exportMyMap(MAP, "2026-12-29");
     expect(JSON.parse(text).exported).toBe("2026-12-29");
     expect(parseMyMap(text)).toEqual(MAP);
+  });
+
+  it("keeps answers to traits that were renamed before launch", () => {
+    const answer = { answer: 3, scaleVersion: 1 };
+    const old = { format: 1, answers: { "ordering-and-arranging": answer } };
+    expect(parseMyMap(JSON.stringify(old))?.answers).toEqual({
+      "need-for-order": answer,
+    });
   });
 
   it("can be empty", () => {

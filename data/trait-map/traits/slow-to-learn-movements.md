@@ -1,6 +1,6 @@
 ---
-id: learning-new-movements
-name: Learning New Movements
+id: slow-to-learn-movements
+name: Slow to Learn New Movements
 subtitle: Taking longer to learn things like cycling, dancing or driving
 kind: trait
 names: []

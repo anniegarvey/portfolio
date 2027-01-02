@@ -1,5 +1,5 @@
 ---
-id: understanding-complex-language
+id: trouble-with-complex-language
 name: Trouble With Complex Language
 subtitle: Long sentences or several instructions at once are hard to follow
 kind: trait

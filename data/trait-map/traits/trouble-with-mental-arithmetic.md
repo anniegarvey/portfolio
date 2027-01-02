@@ -1,5 +1,5 @@
 ---
-id: mental-arithmetic
+id: trouble-with-mental-arithmetic
 name: Trouble With Mental Arithmetic
 subtitle: Adding up in your head, or remembering times tables
 kind: trait

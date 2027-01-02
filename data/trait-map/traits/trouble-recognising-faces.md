@@ -1,5 +1,5 @@
 ---
-id: recognising-faces
+id: trouble-recognising-faces
 name: Trouble Recognising Faces
 subtitle: Not knowing who someone is from their face, even if you know them well
 kind: trait
