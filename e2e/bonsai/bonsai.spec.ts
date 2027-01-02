@@ -133,7 +133,7 @@ test.describe("Bonsai Garden", () => {
       .click();
 
     // Status should update to watered
-    await expect(page.getByText("Watered today")).toBeVisible();
+    await expect(page.getByText(/^Watered\. It will grow/)).toBeVisible();
     await expect(page.getByText("Not watered today")).not.toBeVisible();
   });
 
@@ -150,7 +150,7 @@ test.describe("Bonsai Garden", () => {
     await page.getByRole("button", { name: "Water the tree" }).focus();
     await page.keyboard.press("Enter");
 
-    await expect(page.getByText("Watered today")).toBeVisible();
+    await expect(page.getByText(/^Watered\. It will grow/)).toBeVisible();
   });
 
   test("garden water tool waters a tree without opening the modal", async ({
@@ -171,7 +171,7 @@ test.describe("Bonsai Garden", () => {
     await page.getByRole("button", { name: "Tend" }).click();
     await page.getByRole("button", { name: /pine.*click to tend/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(page.getByText("Watered today")).toBeVisible();
+    await expect(page.getByText(/^Watered\. It will grow/)).toBeVisible();
   });
 
   test("garden water tool waters on press, before the pointer is released", async ({
