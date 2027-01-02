@@ -18,7 +18,7 @@ export const HeaderText = styled.div`
 `;
 
 export const ProjectSubtitle = styled.p`
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -44,7 +44,7 @@ export const ProjectTitle = styled.h1`
 `;
 
 export const ProjectTagline = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-primary-200);
   animation: fadeSlideUp 0.5s var(--ease-out) 160ms both;

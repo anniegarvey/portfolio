@@ -246,7 +246,7 @@ const Canvas = styled.canvas`
   display: block;
   width: 100%;
   height: min(62svh, 520px);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--water-light), var(--water-dark));
   box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.06));
   /* The canvas is the brush: no scrolling or zooming while stirring. */

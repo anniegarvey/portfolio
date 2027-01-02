@@ -117,7 +117,7 @@ const HeroTitle = styled.h1`
 `;
 
 const HeroSubtitle = styled.p`
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--color-primary-300);
   letter-spacing: 0.15em;
@@ -130,7 +130,7 @@ const HeroSubtitle = styled.p`
 `;
 
 const HeroTagline = styled.p`
-  font-size: 1.1rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-primary-200);
   animation: fadeSlideUp 0.8s var(--ease-out) 600ms both;
@@ -156,8 +156,8 @@ const ContactLink = styled.a`
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  border-radius: 6px;
-  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--color-primary-950);
   background-color: var(--color-primary-200);

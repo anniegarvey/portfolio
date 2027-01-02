@@ -200,7 +200,7 @@ const HamburgerButton = styled.button`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
   }
 `;
 
@@ -254,7 +254,7 @@ const CloseButton = styled(Dialog.Close)`
   &:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
   }
 `;
 
@@ -273,11 +273,11 @@ const MobileNavItem = styled.li`
 
 const MobileNavLink = styled(Link)`
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   text-decoration: none;
   display: block;
   padding: 0.5rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 
   background: linear-gradient(
     to top,
@@ -333,9 +333,9 @@ const MobileToggle = styled.button`
   padding: 0.5rem 0 0.5rem 0.5rem;
   font-family: inherit;
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   color: var(--ink);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 
   & > svg {
     color: var(--ink-muted);
@@ -391,9 +391,9 @@ const MobileSubLink = styled(Link)`
   align-items: center;
   gap: 0.625rem;
   padding: 0.4rem 0.5rem;
-  font-size: 1.15rem;
+  font-size: var(--text-body);
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--ink);
   text-decoration: none;
 
@@ -413,7 +413,7 @@ const MobileSwatch = styled.span`
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   box-shadow:
     inset 0 0 0 1px oklch(100% 0 0 / 0.12),
     0 1px 2px oklch(0% 0 0 / 0.25);
@@ -432,5 +432,5 @@ const MobileThemeSection = styled.div`
 
 const MobileThemeLabel = styled.span`
   color: var(--ink-muted);
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
 `;
