@@ -25,9 +25,10 @@ Importing replaces the whole map. Answers for traits the site doesn't know are k
 
 ## Share links
 
-A share link is the constellation's address with the same answers after `#map=`, which browsers don't send to the site. For example, `#map=1.stimming.3h.distractibility.n`:
+A share link is the constellation's address with the same answers after `#map=`, which browsers don't send to the site. It has to stay short, because some apps cut off or refuse links over about 2,000 characters. A whole map is about 130 characters, and each new trait adds one.
 
-- The format comes first, then each trait's id and its answer, all split by dots.
-- The answer is `0` to `4`, `n` for not sure or `s` for skip. Then the effect, if there is one: `h` helps, `g` hard (gets in the way), `b` both, `d` depends or `x` neither. Then the scale's version, unless it's 1.
+- The format comes first, then one letter for each trait, in the order of `src/lib/neurodiversity/traitMap/shareOrder.ts`. Traits after the last one answered are left out.
+- `A` means not answered. The other letters cover each answer with each effect, in the order of `LINK_ANSWERS` and `LINK_EFFECTS` in `myMap.ts`: `B` to `H` are 0 to 4, not sure and skip with no effect, `I` to `O` are the same with "helps", and so on.
+- A number after a letter is the scale's version, unless it's 1.
 
-Links that people have sent have to keep working, so never change what a letter means. Opening one shows that map without changing the visitor's own, until they choose to save it.
+Links that people have sent have to keep working. So a new trait goes at the end of `shareOrder.ts`, nothing in it ever moves or goes, and a letter never changes its meaning. Opening a link shows that map without changing the visitor's own, until they choose to save it.

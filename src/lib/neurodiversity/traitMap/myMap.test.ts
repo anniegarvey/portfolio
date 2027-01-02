@@ -9,6 +9,7 @@ import {
   parseMyMap,
   scorableTraits,
 } from "./myMap";
+import { SHARE_ORDER } from "./shareOrder";
 
 const MAP: MyMap = {
   format: 1,
@@ -58,50 +59,65 @@ describe("a map file", () => {
 });
 
 describe("a share link", () => {
-  it("holds the whole map in a few letters", () => {
-    const text = encodeMyMap(MAP);
-    expect(text).toBe("1.stimming.0h.masking.n2.eye-contact-differences.s");
-    expect(decodeMyMap(text)).toEqual(MAP);
+  const letter = (id: string, text: string) =>
+    `1${"A".repeat(SHARE_ORDER.indexOf(id))}${text}`;
+
+  it("has a letter for each trait, up to the last one answered", () => {
+    const answers = { stimming: MAP.answers.stimming };
+    expect(encodeMyMap({ format: 1, answers })).toBe(letter("stimming", "I"));
+    expect(decodeMyMap(encodeMyMap(MAP))).toEqual(MAP);
   });
 
-  it("keeps every score and effect", () => {
-    for (const answer of [0, 1, 2, 3, 4, "not-sure"] as const) {
-      for (const effect of [
-        "helps",
-        "hard",
-        "both",
-        "depends",
-        "neither",
-      ] as const) {
-        const map: MyMap = {
-          format: 1,
-          answers: { stimming: { answer, effect, scaleVersion: 12 } },
-        };
-        expect(decodeMyMap(encodeMyMap(map))).toEqual(map);
-      }
-    }
+  // People's links rely on these letters, so they can't change
+  it.each([
+    ["B", { answer: 0 }],
+    ["F", { answer: 4 }],
+    ["G", { answer: "not-sure" }],
+    ["H", { answer: "skip" }],
+    ["I", { answer: 0, effect: "helps" }],
+    ["T", { answer: 4, effect: "hard" }],
+    ["a", { answer: 4, effect: "both" }],
+    ["h", { answer: 4, effect: "depends" }],
+    ["p", { answer: "not-sure", effect: "neither" }],
+  ] as const)("keeps %s meaning %j", (code, given) => {
+    const answers = { stimming: { ...given, scaleVersion: 1 } };
+    expect(encodeMyMap({ format: 1, answers })).toBe(letter("stimming", code));
+    expect(decodeMyMap(letter("stimming", code))?.answers).toEqual(answers);
+    expect(decodeMyMap(letter("stimming", `${code}12`))?.answers).toEqual({
+      stimming: { ...given, scaleVersion: 12 },
+    });
   });
 
-  it("can be empty, and leaves out what no trait could be called", () => {
-    const odd = { "a.b": { answer: 1, scaleVersion: 1 } } as const;
+  it("can be empty, and leaves out traits the site doesn't know", () => {
+    const odd = { unheard: { answer: 1, scaleVersion: 1 } } as const;
     expect(encodeMyMap({ format: 1, answers: odd })).toBe("1");
     expect(decodeMyMap("1")).toEqual(EMPTY_MAP);
-  });
-
-  it("knows traits by their old names too", () => {
-    expect(decodeMyMap("1.eye-contact.2")?.answers).toHaveProperty(
-      "eye-contact-differences",
+    expect(decodeMyMap(`1${"A".repeat(SHARE_ORDER.length)}B`)).toEqual(
+      EMPTY_MAP,
     );
   });
 
-  it.each([
-    "",
-    "2.stimming.3",
-    "1.stimming",
-    "1.stimming.5",
-    "1.stimming.30",
-    "hello",
-  ])("refuses %j", (text) => expect(decodeMyMap(text)).toBeNull());
+  it("stays short enough for any app when everything is answered", () => {
+    const answers = Object.fromEntries(
+      SHARE_ORDER.map((id) => [
+        id,
+        { answer: 4, effect: "both", scaleVersion: 2 } as const,
+      ]),
+    );
+    expect(encodeMyMap({ format: 1, answers }).length).toBeLessThan(1000);
+  });
+
+  it.each(["", "2B", "1.", "1z", "12", "hello"])("refuses %j", (text) =>
+    expect(decodeMyMap(text)).toBeNull());
+
+  it("has a place for every trait that can be scored, and only one", () => {
+    const ids = scorableTraits(loadTraitMap()).flatMap(({ traits }) =>
+      traits.map(({ id }) => id),
+    );
+    // A new trait goes at the end of shareOrder.ts
+    expect([...SHARE_ORDER].sort()).toEqual(ids.sort());
+    expect(new Set(SHARE_ORDER).size).toBe(SHARE_ORDER.length);
+  });
 });
 
 describe("scorableTraits", () => {

@@ -21,6 +21,11 @@ import {
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { Constellation } from "./Constellation";
 
+// Made-up traits, in place of the real ones
+vi.mock("@/lib/neurodiversity/traitMap/shareOrder", () => ({
+  SHARE_ORDER: ["tapping", "humming"],
+}));
+
 const trait = (
   name: string,
   x: number,
@@ -775,7 +780,7 @@ describe("moving and zooming", () => {
 });
 
 describe("a shared map", () => {
-  const open = (address = "/#map=1.tapping.3h") => {
+  const open = (address = "/#map=1L") => {
     window.history.replaceState(null, "", address);
     return setup({ humming: { answer: 4, scaleVersion: 1 } });
   };
@@ -793,7 +798,7 @@ describe("a shared map", () => {
     );
     expect(screen.queryByRole("radio")).toBeNull();
     expect(window.location.search).toBe("?trait=tapping");
-    expect(window.location.hash).toBe("#map=1.tapping.3h");
+    expect(window.location.hash).toBe("#map=1L");
   });
 
   it("stays when a source's number changes the address", () => {
@@ -805,7 +810,7 @@ describe("a shared map", () => {
     expect(screen.getByText(/shared as a link/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See as lines" })).toHaveAttribute(
       "href",
-      "/neurodiversity/trait-map/my-map/lines#map=1.tapping.3h",
+      "/neurodiversity/trait-map/my-map/lines#map=1L",
     );
     expect(
       screen.getByRole("link", { name: "Score as a list" }),
@@ -839,7 +844,7 @@ describe("a shared map", () => {
   });
 
   it("saves straight away when there's nothing to replace", async () => {
-    window.history.replaceState(null, "", "/#map=1.tapping.3");
+    window.history.replaceState(null, "", "/#map=1E");
     render(<Constellation groups={GROUPS} />);
     await userEvent.click(
       screen.getByRole("button", { name: "Save as my map" }),
@@ -848,7 +853,7 @@ describe("a shared map", () => {
   });
 
   it("stays open when it can't be saved", async () => {
-    window.history.replaceState(null, "", "/#map=1.tapping.3");
+    window.history.replaceState(null, "", "/#map=1E");
     render(<Constellation groups={GROUPS} />);
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("full", "QuotaExceededError");
@@ -861,7 +866,7 @@ describe("a shared map", () => {
   });
 
   it("says when the link is broken", () => {
-    open("/#map=1.tapping");
+    open("/#map=1.");
     expect(screen.getByText(/link’s map can’t be read/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Save as my map" })).toBeNull();
   });

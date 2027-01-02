@@ -1,12 +1,17 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MY_MAP_KEY,
   type ScorableTrait,
   type TraitAnswer,
 } from "@/lib/neurodiversity/traitMap/myMap";
 import { Lines } from "./Lines";
+
+// Made-up traits, in place of the real ones
+vi.mock("@/lib/neurodiversity/traitMap/shareOrder", () => ({
+  SHARE_ORDER: ["tapping", "humming"],
+}));
 
 const trait = (
   name: string,
@@ -117,7 +122,7 @@ describe("Lines", () => {
   });
 
   it("draws a shared map instead of the visitor's own", () => {
-    window.history.replaceState(null, "", "/#map=1.tapping.3h");
+    window.history.replaceState(null, "", "/#map=1L");
     setup({ humming: { answer: 4 } });
     expect(lines("Sensory")).toEqual([
       ["Tapping", "3 out of 4. Mostly helps."],
