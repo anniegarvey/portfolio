@@ -10,7 +10,7 @@ neurotypes:
   - id: dyspraxia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR DCD A
+      - DSM-5-TR developmental coordination disorder A
     sources: [dcd-criteria, nhs-dyspraxia-adults]
   - id: autism
     evidence: research

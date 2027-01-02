@@ -10,8 +10,9 @@ neurotypes:
   - id: dyscalculia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR SLD A5
-    sources: [sld-criteria, peterson-2021, bda-dyscalculia]
+      - DSM-5-TR specific learning disorder A5
+    sources: [sld-criteria, peterson-2021, bda-dyscalculia, apa-sld]
+    note: Dyscalculia is the common name. The formal diagnosis is specific learning disorder, with impairment in mathematics
 scale:
   version: 1
   low: Do everyday sums in your head
@@ -47,7 +48,7 @@ strategies:
   - text: Looking for patterns, such as the last digit in the nine times table going down by one each time
     sources: [nas-forum-dyscalculia]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Finding it hard to work out sums in your head, or to remember number facts such as times tables. Anxiety, and trouble holding things in mind, can make it harder.

@@ -10,8 +10,9 @@ neurotypes:
   - id: dyslexia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR SLD A3
-    sources: [sld-criteria, peterson-2021, nhs-dyslexia-adults]
+      - DSM-5-TR specific learning disorder A3
+    sources: [sld-criteria, peterson-2021, nhs-dyslexia-adults, apa-sld]
+    note: Dyslexia is the common name. The formal diagnosis is specific learning disorder
 scale:
   version: 1
   low: Spell most words without thinking
@@ -44,7 +45,7 @@ strategies:
   - text: Word games, such as Scrabble
     sources: [singletrack-dyslexia]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Finding it hard to remember how words are spelled, or to notice when one looks wrong. It often comes with effortful reading, but some people have only one of the two.

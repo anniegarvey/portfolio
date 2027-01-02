@@ -10,8 +10,9 @@ neurotypes:
   - id: dyscalculia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR SLD A5
-    sources: [sld-criteria, peterson-2021, vigna-2022]
+      - DSM-5-TR specific learning disorder A5
+    sources: [sld-criteria, peterson-2021, vigna-2022, apa-sld]
+    note: Dyscalculia is the common name. The formal diagnosis is specific learning disorder, with impairment in mathematics
 scale:
   version: 1
   low: Have a good feel for how big numbers and amounts are
@@ -51,7 +52,7 @@ strategies:
   - text: Handing number tasks to someone else, and taking on something you're good at
     sources: [bda-mcneice-2026, simply-dyscalculia-2026]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Not having an instant feel for how big a number is, or how two amounts compare. It's separate from other kinds of maths, and some people with it do well at patterns, shapes or algebra.

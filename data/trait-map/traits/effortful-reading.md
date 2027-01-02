@@ -10,8 +10,9 @@ neurotypes:
   - id: dyslexia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR SLD A1
-    sources: [sld-criteria, peterson-2021, nhs-dyslexia-adults]
+      - DSM-5-TR specific learning disorder A1
+    sources: [sld-criteria, peterson-2021, nhs-dyslexia-adults, apa-sld]
+    note: Dyslexia is the common name. The formal diagnosis is specific learning disorder, with impairment in reading
 scale:
   version: 1
   low: Read easily, and take things in the first time
@@ -47,7 +48,7 @@ strategies:
   - text: Asking your employer about support, such as Access to Work in the UK
     sources: [nhs-dyslexia-adults, singletrack-dyslexia]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Finding it slow or hard to turn written words into meaning. It says nothing about how well you think, or how well you understand the same words when you hear them.

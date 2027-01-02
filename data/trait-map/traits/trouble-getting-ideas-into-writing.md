@@ -13,9 +13,9 @@ neurotypes:
   - id: dysgraphia
     evidence: diagnostic
     criteria:
-      - DSM-5-TR SLD A4
-    sources: [sld-criteria, peterson-2021]
-    note: The criteria call it a specific learning disorder, and don't use the word dysgraphia
+      - DSM-5-TR specific learning disorder A4
+    sources: [sld-criteria, peterson-2021, apa-sld]
+    note: Dysgraphia is the common name. The formal diagnosis is specific learning disorder, with impairment in written expression
   - id: dyslexia
     evidence: research
     sources: [lewis-2023, bda-dyslexia-signs]
@@ -55,7 +55,7 @@ strategies:
   - shared: company
     sources: [illinois-writing]
 status: reviewed
-last_reviewed: 2027-01-01
+last_reviewed: 2027-01-02
 ---
 
 Finding it hard to turn thoughts into written sentences, or to put them in an order that works. Handwriting and spelling can add to it, but it can happen without either.
