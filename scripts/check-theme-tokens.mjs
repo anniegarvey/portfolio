@@ -68,7 +68,8 @@ const NAMED = [
 const FIELD = /styled\.(?:input|select|textarea)\b[^`]*`([^`]*)`/g;
 const OWN_BORDER = /\bborder\s*:\s*[\d.]+px/;
 /** Still to move to the shared corner and text steps. */
-const NOT_STEPPED = /src\/(?:app|components)\/neurodiversity\//;
+const NOT_STEPPED =
+  /src\/(?:app\/neurodiversity\/trait-map|components\/neurodiversity\/TraitMap)\//;
 const STEPS = [
   [
     /\bborder-radius\s*:(?!.*(?:var\(--radius-|\$\{)|(?:\s*(?:0|50%))+;)/,

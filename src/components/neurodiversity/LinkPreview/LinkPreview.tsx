@@ -302,7 +302,7 @@ const DottedLink = styled.a`
   color: var(--doc-link, light-dark(var(--color-primary-700), var(--color-primary-300)));
   text-decoration: underline dotted 2px;
   text-underline-offset: 0.2em;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
 
   &:hover {
     background: color-mix(in oklch, currentColor 12%, transparent);
@@ -322,9 +322,9 @@ const Floating = styled.div`
   color: var(--ink-muted);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border: 1px solid var(--divider);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--elevation-md);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 `;
 
 const FloatingHeader = styled.div`
@@ -347,8 +347,8 @@ const FloatingJump = styled.a`
   align-items: center;
   gap: 4px;
   padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   font-weight: 600;
   color: light-dark(var(--color-primary-700), var(--color-primary-300));
 
@@ -393,7 +393,7 @@ const Sheet = styled(Dialog.Content)`
   color: var(--ink-muted);
   background: light-dark(var(--color-grey-50), var(--color-grey-900));
   border-top: 1px solid var(--divider);
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   box-shadow: var(--elevation-lg);
   animation: ${slideUp} 240ms var(--ease-out);
 
@@ -416,7 +416,7 @@ const SheetHeader = styled.div`
 `;
 
 const SheetTitle = styled(Dialog.Title)`
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -426,7 +426,7 @@ const SheetBody = styled.div`
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px 20px;
-  font-size: 1rem;
+  font-size: var(--text-md);
 `;
 
 const SheetFooter = styled.div`

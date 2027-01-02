@@ -59,7 +59,7 @@ const CopyButton = styled.button`
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--ink-quiet);
   cursor: pointer;
@@ -82,7 +82,7 @@ const CopyButton = styled.button`
 `;
 
 const Status = styled.span`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--ink-quiet);
 `;
