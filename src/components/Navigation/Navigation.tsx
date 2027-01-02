@@ -145,9 +145,9 @@ const NavItem = styled.li``;
 
 const NavLink = styled(Link)`
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: var(--text-xl);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
 
   background: linear-gradient(

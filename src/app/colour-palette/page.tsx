@@ -135,7 +135,7 @@ const Swatch = styled.div`
   display: grid;
   place-items: center;
   font-weight: bold;
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 `;
 
 const AlertContainer = styled.div`
@@ -154,7 +154,7 @@ const BaseAlert = styled.div`
   border: 1px solid var(--button-colour);
   color: var(--text-colour);
   width: fit-content;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
 
@@ -170,7 +170,7 @@ const AlertButton = styled.button`
   padding: 8px 16px;
   margin-left: 16px;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   font-weight: bold;
 
   &:hover {

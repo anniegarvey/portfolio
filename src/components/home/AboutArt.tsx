@@ -68,7 +68,7 @@ const ArtFrame = styled.div`
   flex: 0 0 auto;
   width: min(320px, 100%);
   aspect-ratio: 1;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-100), var(--color-grey-900));
   border: 1px solid var(--divider);
   overflow: hidden;

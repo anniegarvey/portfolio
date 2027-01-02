@@ -137,7 +137,7 @@ const Content = styled.div`
   h2 {
     margin-top: 2rem;
     margin-bottom: 0.5rem;
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     color: var(--ink);
   }
 
@@ -151,5 +151,5 @@ const Content = styled.div`
 `;
 
 const Updated = styled.p`
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 `;

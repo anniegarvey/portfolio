@@ -41,7 +41,7 @@ const Groups = styled.div`
 `;
 
 const GroupHeading = styled.h2`
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   margin-bottom: 0.75rem;
 `;
 

@@ -197,7 +197,7 @@ const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   color: var(--project-accent, var(--color-primary-400));
   text-decoration: none;
   margin-bottom: 32px;
@@ -219,8 +219,8 @@ const LiveLink = styled.a`
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  border-radius: 6px;
-  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--color-grey-950);
   background-color: var(--project-accent, var(--color-primary-300));
@@ -280,7 +280,7 @@ const VisualArea = styled.div`
   position: relative;
   width: 100%;
   aspect-ratio: var(--imageRatio);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   margin-top: 0.5rem;
 `;
@@ -293,14 +293,14 @@ const TextColumn = styled.div`
 `;
 
 const SectionHeading = styled.h2`
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   font-weight: 700;
   color: light-dark(var(--color-primary-800), var(--color-primary-300));
   margin-bottom: 4px;
 `;
 
 const Prose = styled.div`
-  font-size: 1rem;
+  font-size: var(--text-md);
   line-height: 1.8;
   color: var(--ink);
 
@@ -327,7 +327,7 @@ const HighlightsList = styled.ul`
 const HighlightItem = styled.li`
   padding-left: 20px;
   position: relative;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   line-height: 1.5;
   color: var(--ink-muted);
 
@@ -344,7 +344,7 @@ const HighlightItem = styled.li`
 
 const TagsVisual = styled.div`
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(
     135deg,
     var(--project-header-bg, var(--color-primary-950)) 0%,
@@ -358,7 +358,7 @@ const TagsVisual = styled.div`
 `;
 
 const TagsVisualHeading = styled.p`
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -376,8 +376,8 @@ const TagsGrid = styled.ul`
 
 const Tag = styled.li`
   padding: 6px 16px;
-  border-radius: 99px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-weight: 600;
   background-color: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.9);

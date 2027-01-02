@@ -102,9 +102,9 @@ const Wrapper = styled.button`
   color: var(--color-points);
   font: inherit;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   padding: 0.3rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid color-mix(in oklch, var(--color-points) 40%, transparent);
   background: color-mix(in oklch, var(--color-points) 6%, transparent);
   user-select: none;
@@ -128,7 +128,7 @@ const Count = styled.span`
 `;
 
 const Multiplier = styled.span`
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   opacity: 0.85;
 `;

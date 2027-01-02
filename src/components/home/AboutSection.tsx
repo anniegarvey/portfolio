@@ -131,7 +131,7 @@ const AboutText = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  font-size: 1.05rem;
+  font-size: var(--text-body);
   line-height: 1.7;
 
   p {
@@ -146,7 +146,7 @@ const AboutText = styled.div`
 
 const AboutSubtitle = styled.h3`
   font-family: var(--font-tangerine), cursive;
-  font-size: 2.2rem;
+  font-size: var(--text-title);
   font-weight: 700;
   color: light-dark(var(--color-primary-800), var(--color-primary-300));
   margin-bottom: 4px;
@@ -157,7 +157,7 @@ const HobbyBoard = styled.div`
   flex: 0 0 auto;
   width: min(320px, 100%);
   min-height: 280px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--color-grey-100), var(--color-grey-900));
   border: 1px solid var(--divider);
   padding: 24px;
@@ -176,8 +176,8 @@ const HobbyChip = styled.span<{ $bg: string; $rotate: string }>`
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 99px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-round);
+  font-size: var(--text-sm);
   font-weight: 600;
   color: white;
   background: ${({ $bg }) => $bg};

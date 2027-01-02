@@ -185,13 +185,13 @@ const Panel = styled.section`
   flex-direction: column;
   gap: 18px;
   padding: 20px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: light-dark(var(--surface), var(--color-grey-900));
   border: 1px solid var(--divider);
 `;
 
 const PanelHeading = styled.h2`
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   margin: 0;
 `;
@@ -209,7 +209,7 @@ const Group = styled.fieldset`
 `;
 
 const Legend = styled.legend`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   margin-bottom: 8px;
 `;
@@ -233,8 +233,8 @@ const SwatchLabel = styled.label`
   gap: 8px;
   min-height: 44px;
   padding: 6px 10px;
-  border-radius: 10px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   cursor: pointer;
   border: 1px solid var(--divider);
 
@@ -264,7 +264,7 @@ const Field = styled.div`
 `;
 
 const FieldLabel = styled.label`
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 `;
 
@@ -282,13 +282,13 @@ const Range = styled.input`
 const Ends = styled.div`
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-quiet);
 `;
 
 const Note = styled.p`
   margin: -10px 0 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-quiet);
 `;
